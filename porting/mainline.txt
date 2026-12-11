@@ -3,14 +3,6 @@ src/main/java/com/leclowndu93150/thaumaturge/platform/
 src/main/java/com/leclowndu93150/thaumaturge/mixin/
 src/main/java/com/leclowndu93150/thaumaturge/compat/
 src/main/java/com/leclowndu93150/thaumaturge/Thaumaturge.java
-# EntityTickEvent and RenderFrameEvent listeners: Forge has no event for every entity's tick.
-src/main/java/com/leclowndu93150/thaumaturge/client/casters/WandTipTracker.java
-src/main/java/com/leclowndu93150/thaumaturge/client/item/BathSaltsClientEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/client/trait/MobTraitClientEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/content/entity/trait/MobTraitEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/content/item/BathSaltsEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/content/legacy/LegacyTaintedAnimals.java
-src/main/java/com/leclowndu93150/thaumaturge/server/command/admin/ShowcaseEntities.java
 # Eldritch portal: rewritten in the mainline pass (see decisions.md).
 src/main/java/com/leclowndu93150/thaumaturge/content/eldritch/portal/
 # Damage pipeline: follows Thaumcraft 6's event order.

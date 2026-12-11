@@ -154,6 +154,12 @@ recipeList:
       oldFullyQualifiedTypeName: net.minecraft.world.level.block.Portal
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.Portal
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.event.tick.EntityTickEvent
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.event.EntityTickEvent
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.client.event.RenderFrameEvent
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.client.RenderFrameEvent
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.ItemInteractionResult
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
