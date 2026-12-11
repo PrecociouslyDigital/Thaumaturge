@@ -126,7 +126,7 @@ public final class MenuPech extends AbstractContainerMenu {
         return pech != null
                 && pech.isAlive()
                 && pech.isDomesticated()
-                && player.canInteractWithEntity(pech, REACH_BUFFER);
+                && pech.closerThan(player, REACH_BUFFER);
     }
 
     @Override

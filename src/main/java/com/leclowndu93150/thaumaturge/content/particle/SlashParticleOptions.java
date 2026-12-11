@@ -7,8 +7,10 @@ import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record SlashParticleOptions(int duration, float yaw, float pitch, float roll) implements ParticleOptions {
 
@@ -33,5 +35,16 @@ public record SlashParticleOptions(int duration, float yaw, float pitch, float r
     @Override
     public ParticleType<?> getType() {
         return TTParticles.SLASH.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY), this);
+    }
+
+    @Override
+    public String writeToString() {
+        return this.getType() + "[duration=" + this.duration + ",yaw=" + this.yaw + ",pitch=" + this.pitch
+                + ",roll=" + this.roll + "]";
     }
 }

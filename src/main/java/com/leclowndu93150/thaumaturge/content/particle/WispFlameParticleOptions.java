@@ -7,8 +7,10 @@ import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record WispFlameParticleOptions(int color, float alpha, float scale, float endScale, int delay)
         implements ParticleOptions {
@@ -38,5 +40,16 @@ public record WispFlameParticleOptions(int color, float alpha, float scale, floa
     @Override
     public ParticleType<?> getType() {
         return TTParticles.WISP_FLAME.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY), this);
+    }
+
+    @Override
+    public String writeToString() {
+        return this.getType() + "[color=" + this.color + ",alpha=" + this.alpha + ",scale=" + this.scale
+                + ",endScale=" + this.endScale + ",delay=" + this.delay + "]";
     }
 }

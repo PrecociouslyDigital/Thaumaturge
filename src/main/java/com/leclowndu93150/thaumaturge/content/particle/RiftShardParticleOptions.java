@@ -8,6 +8,7 @@ import com.mojang.serialization.MapCodec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record RiftShardParticleOptions(float scale) implements ParticleOptions {
 
@@ -21,5 +22,15 @@ public record RiftShardParticleOptions(float scale) implements ParticleOptions {
     @Override
     public ParticleType<?> getType() {
         return TTParticles.RIFT_SHARD.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
+    }
+
+    @Override
+    public String writeToString() {
+        return this.getType() + "[scale=" + this.scale + "]";
     }
 }

@@ -8,6 +8,7 @@ import com.mojang.serialization.MapCodec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record StabilizerRuneParticleOptions(int life) implements ParticleOptions {
 
@@ -21,5 +22,15 @@ public record StabilizerRuneParticleOptions(int life) implements ParticleOptions
     @Override
     public ParticleType<?> getType() {
         return TTParticles.STABILIZER_RUNE.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
+    }
+
+    @Override
+    public String writeToString() {
+        return this.getType() + "[life=" + this.life + "]";
     }
 }
