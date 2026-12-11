@@ -1,6 +1,6 @@
 {
   "values": {
-    "#c:bones": [
+    "#forge:bones": [
       {
         "aspect": "thaumaturge:mortuus",
         "amount": 5
@@ -10,7 +10,7 @@
         "amount": 5
       }
     ],
-    "#c:bricks/nether": [
+    "#forge:ingots/nether_brick": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -24,7 +24,7 @@
         "amount": 1
       }
     ],
-    "#c:buds": [
+    "#forge:buds": [
       {
         "aspect": "thaumaturge:vitreus",
         "amount": 5
@@ -34,7 +34,7 @@
         "amount": 1
       }
     ],
-    "#c:clusters": [
+    "#forge:clusters": [
       {
         "aspect": "thaumaturge:vitreus",
         "amount": 10
@@ -44,7 +44,7 @@
         "amount": 2
       }
     ],
-    "#c:cobblestones": [
+    "#forge:cobblestone": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -64,7 +64,7 @@
         "amount": 5
       }
     ],
-    "#c:concrete_powders": [
+    "#forge:concrete_powders": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -74,7 +74,7 @@
         "amount": 1
       }
     ],
-    "#c:concretes": [
+    "#forge:concretes": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -88,7 +88,7 @@
         "amount": 1
       }
     ],
-    "#c:dusts/glowstone": [
+    "#forge:dusts/glowstone": [
       {
         "aspect": "thaumaturge:sensus",
         "amount": 5
@@ -98,13 +98,13 @@
         "amount": 10
       }
     ],
-    "#c:dusts/redstone": [
+    "#forge:dusts/redstone": [
       {
         "aspect": "thaumaturge:potentia",
         "amount": 10
       }
     ],
-    "#c:dyes/black": [
+    "#forge:dyes/black": [
       {
         "aspect": "thaumaturge:aqua",
         "amount": 2
@@ -114,25 +114,25 @@
         "amount": 2
       }
     ],
-    "#c:dyes/blue": [
+    "#forge:dyes/blue": [
       {
         "aspect": "thaumaturge:sensus",
         "amount": 2
       }
     ],
-    "#c:dyes/brown": [
+    "#forge:dyes/brown": [
       {
         "aspect": "thaumaturge:herba",
         "amount": 2
       }
     ],
-    "#c:dyes/green": [
+    "#forge:dyes/green": [
       {
         "aspect": "thaumaturge:herba",
         "amount": 2
       }
     ],
-    "#c:dyes/red": [
+    "#forge:dyes/red": [
       {
         "aspect": "thaumaturge:desiderium",
         "amount": 2
@@ -142,7 +142,7 @@
         "amount": 2
       }
     ],
-    "#c:dyes/white": [
+    "#forge:dyes/white": [
       {
         "aspect": "thaumaturge:victus",
         "amount": 2
@@ -156,7 +156,7 @@
         "amount": 1
       }
     ],
-    "#c:dyes/yellow": [
+    "#forge:dyes/yellow": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 2
@@ -166,7 +166,7 @@
         "amount": 2
       }
     ],
-    "#c:eggs": [
+    "#forge:eggs": [
       {
         "aspect": "thaumaturge:victus",
         "amount": 5
@@ -176,7 +176,7 @@
         "amount": 5
       }
     ],
-    "#c:end_stones": [
+    "#forge:end_stones": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -186,7 +186,7 @@
         "amount": 5
       }
     ],
-    "#c:ender_pearls": [
+    "#forge:ender_pearls": [
       {
         "aspect": "thaumaturge:alienis",
         "amount": 10
@@ -196,7 +196,7 @@
         "amount": 15
       }
     ],
-    "#c:feathers": [
+    "#forge:feathers": [
       {
         "aspect": "thaumaturge:volatus",
         "amount": 5
@@ -206,7 +206,7 @@
         "amount": 5
       }
     ],
-    "#c:fence_gates/wooden": [
+    "#forge:fence_gates/wooden": [
       {
         "aspect": "thaumaturge:vinculum",
         "amount": 5
@@ -216,7 +216,7 @@
         "amount": 5
       }
     ],
-    "#c:gems/amethyst": [
+    "#forge:gems/amethyst": [
       {
         "aspect": "thaumaturge:vitreus",
         "amount": 10
@@ -226,7 +226,7 @@
         "amount": 5
       }
     ],
-    "#c:gems/diamond": [
+    "#forge:gems/diamond": [
       {
         "aspect": "thaumaturge:vitreus",
         "amount": 15
@@ -236,7 +236,7 @@
         "amount": 15
       }
     ],
-    "#c:gems/emerald": [
+    "#forge:gems/emerald": [
       {
         "aspect": "thaumaturge:vitreus",
         "amount": 15
@@ -246,31 +246,31 @@
         "amount": 10
       }
     ],
-    "#c:gems/lapis": [
+    "#forge:gems/lapis": [
       {
         "aspect": "thaumaturge:sensus",
         "amount": 5
       }
     ],
-    "#c:gems/quartz": [
+    "#forge:gems/quartz": [
       {
         "aspect": "thaumaturge:vitreus",
         "amount": 5
       }
     ],
-    "#c:glass_blocks": [
+    "#forge:glass": [
       {
         "aspect": "thaumaturge:vitreus",
         "amount": 5
       }
     ],
-    "#c:glass_panes": [
+    "#forge:glass_panes": [
       {
         "aspect": "thaumaturge:vitreus",
         "amount": 1
       }
     ],
-    "#c:glazed_terracottas": [
+    "#forge:glazed_terracottas": [
       {
         "aspect": "thaumaturge:aqua",
         "amount": 5
@@ -288,7 +288,7 @@
         "amount": 1
       }
     ],
-    "#c:gravels": [
+    "#forge:gravel": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -298,7 +298,7 @@
         "amount": 2
       }
     ],
-    "#c:gunpowders": [
+    "#forge:gunpowder": [
       {
         "aspect": "thaumaturge:ignis",
         "amount": 10
@@ -312,7 +312,7 @@
         "amount": 5
       }
     ],
-    "#c:ingots/copper": [
+    "#forge:ingots/copper": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 10
@@ -322,7 +322,7 @@
         "amount": 5
       }
     ],
-    "#c:ingots/gold": [
+    "#forge:ingots/gold": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 10
@@ -332,13 +332,13 @@
         "amount": 10
       }
     ],
-    "#c:ingots/iron": [
+    "#forge:ingots/iron": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 15
       }
     ],
-    "#c:ingots/netherite": [
+    "#forge:ingots/netherite": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 20
@@ -352,7 +352,7 @@
         "amount": 5
       }
     ],
-    "#c:leathers": [
+    "#forge:leather": [
       {
         "aspect": "thaumaturge:bestia",
         "amount": 5
@@ -362,7 +362,7 @@
         "amount": 5
       }
     ],
-    "#c:music_discs": [
+    "#forge:music_discs": [
       {
         "aspect": "thaumaturge:sensus",
         "amount": 15
@@ -376,7 +376,7 @@
         "amount": 10
       }
     ],
-    "#c:nether_stars": [
+    "#forge:nether_stars": [
       {
         "aspect": "thaumaturge:alienis",
         "amount": 10
@@ -394,7 +394,7 @@
         "amount": 10
       }
     ],
-    "#c:netherracks": [
+    "#forge:netherrack": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -404,13 +404,13 @@
         "amount": 2
       }
     ],
-    "#c:nuggets/copper": [
+    "#forge:nuggets/copper": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 1
       }
     ],
-    "#c:nuggets/gold": [
+    "#forge:nuggets/gold": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 1
@@ -420,13 +420,13 @@
         "amount": 1
       }
     ],
-    "#c:nuggets/iron": [
+    "#forge:nuggets/iron": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 1
       }
     ],
-    "#c:obsidians/crying": [
+    "#forge:obsidians/crying": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -444,7 +444,7 @@
         "amount": 5
       }
     ],
-    "#c:obsidians/normal": [
+    "#forge:obsidian": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -458,7 +458,7 @@
         "amount": 5
       }
     ],
-    "#c:ores/coal": [
+    "#forge:ores/coal": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -472,7 +472,7 @@
         "amount": 15
       }
     ],
-    "#c:ores/copper": [
+    "#forge:ores/copper": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 10
@@ -486,7 +486,7 @@
         "amount": 5
       }
     ],
-    "#c:ores/diamond": [
+    "#forge:ores/diamond": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -500,7 +500,7 @@
         "amount": 15
       }
     ],
-    "#c:ores/emerald": [
+    "#forge:ores/emerald": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -514,7 +514,7 @@
         "amount": 15
       }
     ],
-    "#c:ores/gold": [
+    "#forge:ores/gold": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -528,7 +528,7 @@
         "amount": 10
       }
     ],
-    "#c:ores/iron": [
+    "#forge:ores/iron": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -538,7 +538,7 @@
         "amount": 15
       }
     ],
-    "#c:ores/lapis": [
+    "#forge:ores/lapis": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -548,7 +548,7 @@
         "amount": 15
       }
     ],
-    "#c:ores/netherite_scrap": [
+    "#forge:ores/netherite_scrap": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -566,7 +566,7 @@
         "amount": 5
       }
     ],
-    "#c:ores/quartz": [
+    "#forge:ores/quartz": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -576,7 +576,7 @@
         "amount": 10
       }
     ],
-    "#c:ores/redstone": [
+    "#forge:ores/redstone": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -586,7 +586,7 @@
         "amount": 15
       }
     ],
-    "#c:raw_materials/copper": [
+    "#forge:raw_materials/copper": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 10
@@ -600,7 +600,7 @@
         "amount": 2
       }
     ],
-    "#c:raw_materials/cinnabar": [
+    "#forge:raw_materials/cinnabar": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 10
@@ -618,7 +618,7 @@
         "amount": 2
       }
     ],
-    "#c:raw_materials/gold": [
+    "#forge:raw_materials/gold": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 10
@@ -632,7 +632,7 @@
         "amount": 2
       }
     ],
-    "#c:raw_materials/iron": [
+    "#forge:raw_materials/iron": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 15
@@ -642,7 +642,7 @@
         "amount": 2
       }
     ],
-    "#c:rods/blaze": [
+    "#forge:rods/blaze": [
       {
         "aspect": "thaumaturge:ignis",
         "amount": 15
@@ -652,7 +652,7 @@
         "amount": 5
       }
     ],
-    "#c:rods/breeze": [
+    "#forge:rods/breeze": [
       {
         "aspect": "thaumaturge:aer",
         "amount": 15
@@ -662,13 +662,13 @@
         "amount": 5
       }
     ],
-    "#c:rods/wooden": [
+    "#forge:rods/wooden": [
       {
         "aspect": "thaumaturge:herba",
         "amount": 1
       }
     ],
-    "#c:sands": [
+    "#forge:sand": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
@@ -678,7 +678,7 @@
         "amount": 5
       }
     ],
-    "#c:shulker_boxes": [
+    "#forge:shulker_boxes": [
       {
         "aspect": "thaumaturge:vacuos",
         "amount": 15
@@ -692,7 +692,7 @@
         "amount": 5
       }
     ],
-    "#c:slime_balls": [
+    "#forge:slimeballs": [
       {
         "aspect": "thaumaturge:aqua",
         "amount": 5
@@ -706,13 +706,13 @@
         "amount": 1
       }
     ],
-    "#c:stones": [
+    "#forge:stone": [
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
       }
     ],
-    "#c:storage_blocks/copper": [
+    "#forge:storage_blocks/copper": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 30
@@ -726,7 +726,7 @@
         "amount": 5
       }
     ],
-    "#c:storage_blocks/diamond": [
+    "#forge:storage_blocks/diamond": [
       {
         "aspect": "thaumaturge:vitreus",
         "amount": 45
@@ -740,7 +740,7 @@
         "amount": 5
       }
     ],
-    "#c:storage_blocks/emerald": [
+    "#forge:storage_blocks/emerald": [
       {
         "aspect": "thaumaturge:vitreus",
         "amount": 45
@@ -754,7 +754,7 @@
         "amount": 5
       }
     ],
-    "#c:storage_blocks/gold": [
+    "#forge:storage_blocks/gold": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 30
@@ -768,7 +768,7 @@
         "amount": 5
       }
     ],
-    "#c:storage_blocks/iron": [
+    "#forge:storage_blocks/iron": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 45
@@ -778,7 +778,7 @@
         "amount": 5
       }
     ],
-    "#c:storage_blocks/lapis": [
+    "#forge:storage_blocks/lapis": [
       {
         "aspect": "thaumaturge:sensus",
         "amount": 45
@@ -788,7 +788,7 @@
         "amount": 5
       }
     ],
-    "#c:storage_blocks/redstone": [
+    "#forge:storage_blocks/redstone": [
       {
         "aspect": "thaumaturge:potentia",
         "amount": 30
@@ -798,7 +798,7 @@
         "amount": 5
       }
     ],
-    "#c:strings": [
+    "#forge:string": [
       {
         "aspect": "thaumaturge:bestia",
         "amount": 5

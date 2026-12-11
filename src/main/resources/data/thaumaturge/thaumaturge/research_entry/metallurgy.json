@@ -17,7 +17,7 @@
       ],
       "craft": [
         {
-          "items": "#c:ingots/brass",
+          "items": "#forge:ingots/brass",
           "amount": 1
         }
       ],
@@ -39,7 +39,7 @@
       ],
       "craft": [
         {
-          "items": "#c:ingots/thaumium",
+          "items": "#forge:ingots/thaumium",
           "amount": 1
         }
       ],
