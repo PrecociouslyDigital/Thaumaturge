@@ -79,7 +79,7 @@ public class BlockCrucible extends BaseEntityBlock {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack itemStack,
             BlockState state,
             Level level,
@@ -139,7 +139,7 @@ public class BlockCrucible extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!(level.getBlockEntity(pos) instanceof BlockEntityCrucible crucible)) return InteractionResult.PASS;
         if (!player.isCrouching()) return InteractionResult.PASS;

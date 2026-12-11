@@ -10,9 +10,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class FXManagerRegistry {
@@ -25,8 +25,11 @@ public final class FXManagerRegistry {
     private FXManagerRegistry() {}
 
     @SubscribeEvent
-    public static void onTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ClientLevel cl)) return;
+    public static void onTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        if (!(event.level instanceof ClientLevel cl)) return;
         for (AbstractFXManager<?> m : MANAGERS) m.tickAll(cl);
     }
 

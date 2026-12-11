@@ -44,7 +44,7 @@ public final class BlockPedestal extends BaseEntityBlock {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(CHARGE);
     }
 
@@ -69,13 +69,13 @@ public final class BlockPedestal extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         return swap(level, pos, player, InteractionHand.MAIN_HAND);
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,

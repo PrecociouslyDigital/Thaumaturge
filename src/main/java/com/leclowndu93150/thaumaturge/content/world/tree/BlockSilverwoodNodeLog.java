@@ -24,7 +24,6 @@ import net.minecraft.world.phys.HitResult;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockSilverwoodNodeLog extends RotatedPillarBlock implements EntityBlock, NodeHostBlock {
-
     public BlockSilverwoodNodeLog(Properties properties) {
         super(properties);
     }
@@ -58,7 +57,7 @@ public final class BlockSilverwoodNodeLog extends RotatedPillarBlock implements 
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,

@@ -41,7 +41,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockCondenserLattice extends Block {
-
     private static final Direction[] DIRECTIONS = Direction.values();
     private static final int MASK_COUNT = 1 << DIRECTIONS.length;
     private static final float CLEAN_SOUND_VOLUME = 0.5F;
@@ -118,7 +117,7 @@ public final class BlockCondenserLattice extends Block {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(PipeBlock.NORTH, PipeBlock.EAST, PipeBlock.SOUTH, PipeBlock.WEST, PipeBlock.UP, PipeBlock.DOWN);
     }
 
@@ -168,7 +167,7 @@ public final class BlockCondenserLattice extends Block {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,

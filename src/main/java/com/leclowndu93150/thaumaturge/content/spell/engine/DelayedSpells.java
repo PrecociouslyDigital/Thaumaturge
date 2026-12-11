@@ -13,9 +13,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class DelayedSpells {
@@ -31,9 +31,11 @@ public final class DelayedSpells {
     }
 
     @SubscribeEvent
-    public static void onLevelTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level)
-                || !Attachments.hasData(level, TTAttachments.DELAYED_SPELLS)) {
+    public static void onLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        if (!(event.level instanceof ServerLevel level) || !Attachments.hasData(level, TTAttachments.DELAYED_SPELLS)) {
             return;
         }
         DelayedSpells queue = Attachments.getData(level, TTAttachments.DELAYED_SPELLS);

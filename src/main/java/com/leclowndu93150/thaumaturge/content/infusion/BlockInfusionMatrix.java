@@ -15,7 +15,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockInfusionMatrix extends BaseEntityBlock {
-
     private static final VoxelShape SHAPE = box(0.8, 0.8, 0.8, 15.2, 15.2, 15.2);
 
     public BlockInfusionMatrix(Properties properties) {

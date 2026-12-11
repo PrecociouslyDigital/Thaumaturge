@@ -27,7 +27,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEssentiaPort extends BaseEntityBlock implements IEssentiaStreamPort {
-
     private static final VoxelShape MOUNT = box(5.0, 0.0, 5.0, 11.0, 1.0, 11.0);
 
     private static final Map<Direction, VoxelShape> FILLING_SHAPES = DeviceShapes.facingShapesFromUp(Shapes.or(
@@ -67,7 +66,7 @@ public final class BlockEssentiaPort extends BaseEntityBlock implements IEssenti
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockStateProperties.FACING);
     }
 

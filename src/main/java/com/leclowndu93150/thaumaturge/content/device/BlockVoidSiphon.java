@@ -30,7 +30,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockVoidSiphon extends BaseEntityBlock {
-
     public BlockVoidSiphon(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition().any().setValue(BlockStateProperties.ENABLED, true));
@@ -51,7 +50,7 @@ public final class BlockVoidSiphon extends BaseEntityBlock {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockStateProperties.ENABLED);
     }
 
@@ -77,7 +76,7 @@ public final class BlockVoidSiphon extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide() && !DeviceGate.passes(player, TTIds.rl("void_siphon"))) {
             return InteractionResult.CONSUME;

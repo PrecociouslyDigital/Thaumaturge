@@ -58,7 +58,7 @@ public final class BlockItemGrate extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         level.setBlock(pos, state.cycle(OPEN), UPDATE_CLIENTS);
         level.invalidateCapabilities(pos);
@@ -116,7 +116,7 @@ public final class BlockItemGrate extends BaseEntityBlock {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(OPEN, POWERED);
     }
 }

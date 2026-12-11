@@ -259,7 +259,7 @@ public class BlockEntityAlembic extends AbstractSyncedBlockEntity
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         aspect = TTNbt.read(input, ASPECT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries)
                 .orElse(null);
@@ -270,7 +270,7 @@ public class BlockEntityAlembic extends AbstractSyncedBlockEntity
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         if (aspect != null) TTNbt.store(output, ASPECT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries, aspect);
         if (filter != null) TTNbt.store(output, FILTER_KEY, LegacyIds.ASPECT_KEY_CODEC, registries, filter);
@@ -291,7 +291,7 @@ public class BlockEntityAlembic extends AbstractSyncedBlockEntity
     }
 
     @Override
-    public void applyImplicitComponents(DataComponentInput components) {
+    protected void applyImplicitComponents(DataComponentInput components) {
         super.applyImplicitComponents(components);
         EssentiaList stored = components.get(TTDataComponents.ESSENTIA_CONTENTS.get());
         if (stored != null && !stored.isEmpty()) {

@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockLampGrowth extends BlockLamp {
-
     public BlockLampGrowth(BlockBehaviour.Properties properties) {
         super(properties);
     }

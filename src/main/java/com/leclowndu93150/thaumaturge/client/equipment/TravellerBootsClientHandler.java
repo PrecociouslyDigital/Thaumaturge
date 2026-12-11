@@ -7,16 +7,19 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class TravellerBootsClientHandler {
     private TravellerBootsClientHandler() {}
 
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || !player.isAlive() || Minecraft.getInstance().isPaused()) {
             return;

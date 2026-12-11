@@ -642,7 +642,7 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putBoolean("Active", active);
         if (active && activeSince >= 0) output.putLong("ActiveSince", activeSince);
@@ -655,7 +655,7 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         active = (input.contains("Active") ? input.getBoolean("Active") : false);
         activeSince = input.contains("ActiveSince") ? input.getLong("ActiveSince") : -1L;

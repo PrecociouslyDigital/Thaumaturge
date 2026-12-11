@@ -241,7 +241,7 @@ public final class BlockEntityVisRelay extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         if (parentPos != null) {
             TTNbt.store(output, "Parent", BlockPos.CODEC, registries, parentPos);
@@ -250,7 +250,7 @@ public final class BlockEntityVisRelay extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         parentPos = TTNbt.read(input, "Parent", BlockPos.CODEC, registries).orElse(null);
         depth = input.getInt("Depth");

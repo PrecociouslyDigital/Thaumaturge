@@ -19,7 +19,6 @@ import net.minecraft.world.level.material.FluidState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockFluxGoo extends LiquidBlock implements PhysicalFluxBlock {
-
     private static final int REPLACEABLE_AMOUNT_THRESHOLD = 2;
     private static final float AURA_FLOOR_PER_QUANTUM = 0.5F;
     private static final float TAINT_WEIGHT_PER_QUANTUM = 1.0F;

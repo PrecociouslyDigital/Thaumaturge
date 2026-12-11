@@ -7,10 +7,10 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class HoverEvents {
@@ -20,8 +20,11 @@ public final class HoverEvents {
     private HoverEvents() {}
 
     @SubscribeEvent
-    public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || !HoverManager.isHovering(player)) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        if (!(event.player instanceof ServerPlayer player) || !HoverManager.isHovering(player)) {
             return;
         }
         if (!HoverManager.isWearingHoverGear(player)) {

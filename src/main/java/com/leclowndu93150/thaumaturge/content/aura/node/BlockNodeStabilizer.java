@@ -18,7 +18,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockNodeStabilizer extends Block implements EntityBlock {
-
     public static final VoxelShape SHAPE = Shapes.or(
             box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0),
             box(1.0, 2.0, 5.0, 15.0, 3.0, 11.0),

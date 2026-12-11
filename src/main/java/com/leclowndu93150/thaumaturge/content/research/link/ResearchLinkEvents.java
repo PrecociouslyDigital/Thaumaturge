@@ -17,10 +17,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class ResearchLinkEvents {
@@ -29,7 +29,10 @@ public final class ResearchLinkEvents {
     private ResearchLinkEvents() {}
 
     @SubscribeEvent
-    public static void onServerTick(ServerTickEvent.Post event) {
+    public static void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
         MinecraftServer server = event.getServer();
         ResearchLinkData data = ResearchLinkData.get(server);
         if (!data.pendingPlayers().isEmpty()) {

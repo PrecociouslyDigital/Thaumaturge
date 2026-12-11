@@ -29,7 +29,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockArcaneEar extends BaseEntityBlock {
-
     private static final VoxelShape EAR = Shapes.or(
             box(3.0, 0.0, 3.0, 13.0, 2.0, 13.0),
             box(5.0, 2.0, 5.0, 11.0, 3.0, 11.0),
@@ -71,7 +70,7 @@ public final class BlockArcaneEar extends BaseEntityBlock {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockStateProperties.FACING, BlockStateProperties.ENABLED);
     }
 
@@ -134,7 +133,7 @@ public final class BlockArcaneEar extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;

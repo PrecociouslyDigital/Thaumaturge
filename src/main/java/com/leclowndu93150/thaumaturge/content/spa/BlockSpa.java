@@ -22,7 +22,6 @@ import net.minecraftforge.fluids.FluidUtil;
 import org.jspecify.annotations.Nullable;
 
 public class BlockSpa extends BaseEntityBlock {
-
     public BlockSpa(Properties properties) {
         super(properties);
     }
@@ -47,7 +46,7 @@ public class BlockSpa extends BaseEntityBlock {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,
@@ -71,7 +70,7 @@ public class BlockSpa extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;

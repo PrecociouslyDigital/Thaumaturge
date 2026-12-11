@@ -64,13 +64,13 @@ public final class BlockEntityItemGrate extends BlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.put("Inventory", inventory.serializeNBT(registries));
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         if (input.contains("Inventory")) {
             inventory.deserializeNBT(registries, input.getCompound("Inventory"));

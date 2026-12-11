@@ -26,7 +26,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockJarNode extends Block implements EntityBlock {
-
     public BlockJarNode(BlockBehaviour.Properties properties) {
         super(properties);
     }
@@ -37,7 +36,7 @@ public final class BlockJarNode extends Block implements EntityBlock {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,

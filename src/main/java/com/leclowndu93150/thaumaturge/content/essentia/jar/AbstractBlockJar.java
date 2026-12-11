@@ -46,7 +46,7 @@ public abstract class AbstractBlockJar extends BaseEntityBlock
     private static final float KEY_VOLUME = 1.0F;
     private static final float KEY_PITCH = 1.0F;
 
-    public AbstractBlockJar(BlockBehaviour.Properties properties) {
+    protected AbstractBlockJar(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
@@ -67,13 +67,13 @@ public abstract class AbstractBlockJar extends BaseEntityBlock
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         return interact(level, pos, player, hit, ItemStack.EMPTY);
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,

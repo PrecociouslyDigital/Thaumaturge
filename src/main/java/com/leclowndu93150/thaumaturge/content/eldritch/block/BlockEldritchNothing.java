@@ -28,7 +28,7 @@ public final class BlockEldritchNothing extends Block implements EntityBlock {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(EXPOSED);
     }
 

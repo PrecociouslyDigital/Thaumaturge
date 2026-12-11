@@ -38,7 +38,7 @@ public final class MagicPlantBlock extends AbstractTTPlant {
     }
 
     @Override
-    public boolean mayPlaceOn(BlockState ground, BlockGetter level, BlockPos pos) {
+    protected boolean mayPlaceOn(BlockState ground, BlockGetter level, BlockPos pos) {
         return ground.is(soil);
     }
 

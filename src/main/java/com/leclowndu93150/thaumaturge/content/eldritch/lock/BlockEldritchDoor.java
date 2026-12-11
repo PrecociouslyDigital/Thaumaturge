@@ -17,7 +17,7 @@ public final class BlockEldritchDoor extends Block {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,

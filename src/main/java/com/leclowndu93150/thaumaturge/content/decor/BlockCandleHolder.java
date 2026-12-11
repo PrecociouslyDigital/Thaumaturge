@@ -52,7 +52,7 @@ public final class BlockCandleHolder extends AbstractCandleBlock implements IRes
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(CANDLE);
     }
 
@@ -72,7 +72,7 @@ public final class BlockCandleHolder extends AbstractCandleBlock implements IRes
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,
@@ -97,7 +97,7 @@ public final class BlockCandleHolder extends AbstractCandleBlock implements IRes
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         HeldCandle held = state.getValue(CANDLE);
         if (!held.isPresent()) {

@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 public abstract class BlockLamp extends BaseEntityBlock {
     private static final VoxelShape SHAPE = box(4.0, 2.0, 4.0, 12.0, 14.0, 12.0);
 
-    public BlockLamp(BlockBehaviour.Properties properties) {
+    protected BlockLamp(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition()
                 .any()
@@ -37,7 +37,7 @@ public abstract class BlockLamp extends BaseEntityBlock {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockStateProperties.FACING, BlockStateProperties.ENABLED);
     }
 

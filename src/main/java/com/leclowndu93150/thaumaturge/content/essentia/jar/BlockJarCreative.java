@@ -5,7 +5,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public final class BlockJarCreative extends AbstractBlockJar {
-
     public BlockJarCreative(BlockBehaviour.Properties properties) {
         super(properties);
     }

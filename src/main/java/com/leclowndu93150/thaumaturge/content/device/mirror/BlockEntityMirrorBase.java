@@ -202,7 +202,7 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         linked = input.getBoolean("linked");
         instability = input.getInt("instability");
@@ -217,7 +217,7 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putBoolean("linked", linked);
         output.putInt("instability", instability);
@@ -228,7 +228,7 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void collectImplicitComponents(DataComponentMap.Builder builder) {
+    protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
         if (linked && link != null) {
             builder.set(TTDataComponents.MIRROR_LINK.get(), link);
@@ -236,7 +236,7 @@ public abstract class BlockEntityMirrorBase extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void applyImplicitComponents(DataComponentInput components) {
+    protected void applyImplicitComponents(DataComponentInput components) {
         super.applyImplicitComponents(components);
         GlobalPos stored = components.get(TTDataComponents.MIRROR_LINK.get());
         if (stored != null) {

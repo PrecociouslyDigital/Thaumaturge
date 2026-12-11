@@ -210,7 +210,7 @@ public final class BlockEntityEverfullUrn extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.put(TANK_KEY, tank.writeToNBT(registries, new CompoundTag()));
         int[] cells = new int[targets.size()];
@@ -221,7 +221,7 @@ public final class BlockEntityEverfullUrn extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         if (input.contains(TANK_KEY)) {
             tank.readFromNBT(registries, input.getCompound(TANK_KEY));

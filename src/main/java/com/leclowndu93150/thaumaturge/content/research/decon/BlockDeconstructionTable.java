@@ -57,7 +57,7 @@ public final class BlockDeconstructionTable extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide()) {
             if (player instanceof ServerPlayer serverPlayer

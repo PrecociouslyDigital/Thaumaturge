@@ -100,7 +100,7 @@ public final class BlockEntityBellows extends AbstractSyncedBlockEntity implemen
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putLong("AnimationOffset", animationOffset);
         tag.putBoolean("AnimationClockInitialized", animationClockInitialized);
@@ -110,7 +110,7 @@ public final class BlockEntityBellows extends AbstractSyncedBlockEntity implemen
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         animationOffset = tag.getLong("AnimationOffset");
         pausedAt = tag.contains("AnimationPausedAt") ? tag.getLong("AnimationPausedAt") : -1L;

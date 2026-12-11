@@ -24,7 +24,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockTubeFilter extends BlockTube {
-
     private static final float KEY_VOLUME = 1.0F;
     private static final float KEY_PITCH = 1.0F;
 
@@ -44,7 +43,7 @@ public final class BlockTubeFilter extends BlockTube {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isSecondaryUseActive()
                 || !(level.getBlockEntity(pos) instanceof BlockEntityTubeFilter filter)
@@ -59,7 +58,7 @@ public final class BlockTubeFilter extends BlockTube {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,

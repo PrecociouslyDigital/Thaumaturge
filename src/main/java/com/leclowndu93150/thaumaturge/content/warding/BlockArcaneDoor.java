@@ -59,7 +59,7 @@ public final class BlockArcaneDoor extends DoorBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel server)) {
             return InteractionResult.SUCCESS;

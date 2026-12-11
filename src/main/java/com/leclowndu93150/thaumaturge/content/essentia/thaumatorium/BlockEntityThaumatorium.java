@@ -344,7 +344,7 @@ public final class BlockEntityThaumatorium extends AbstractSyncedBlockEntity imp
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.put(CATALYST_KEY, catalyst.serializeNBT(registries));
         TTNbt.store(output, QUEUE_KEY, LegacyIds.IDENTIFIER_CODEC.listOf(), registries, queue.ids());
@@ -356,7 +356,7 @@ public final class BlockEntityThaumatorium extends AbstractSyncedBlockEntity imp
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         if (input.contains(CATALYST_KEY)) catalyst.deserializeNBT(registries, input.getCompound(CATALYST_KEY));
         List<ResourceLocation> savedIds = TTNbt.read(input, QUEUE_KEY, LegacyIds.IDENTIFIER_CODEC.listOf(), registries)

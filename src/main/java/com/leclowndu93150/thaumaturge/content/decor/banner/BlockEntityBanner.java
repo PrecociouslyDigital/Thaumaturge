@@ -33,7 +33,7 @@ public final class BlockEntityBanner extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         String id = input.getString("aspect");
         ResourceLocation parsed = id.isEmpty() ? null : ResourceLocation.tryParse(id);
@@ -41,7 +41,7 @@ public final class BlockEntityBanner extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putString("aspect", aspect == null ? "" : aspect.location().toString());
     }

@@ -137,7 +137,7 @@ public class BlockPlaceholder extends Block {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (state.is(TTBlocks.PLACEHOLDER_IRON_BARS)
                 || state.is(TTBlocks.PLACEHOLDER_ANVIL)

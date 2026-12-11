@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEtherealBloom extends AbstractTTPlant implements EntityBlock {
-
     private static final int PARTICLE_CHANCE = 2;
     private static final double PARTICLE_Y = 0.45D;
     private static final double PARTICLE_SPREAD_XZ = 0.18D;
@@ -29,7 +28,7 @@ public final class BlockEtherealBloom extends AbstractTTPlant implements EntityB
     }
 
     @Override
-    public boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
         return state.isFaceSturdy(level, pos, Direction.UP);
     }
 

@@ -127,7 +127,7 @@ public class BlockAlembic extends BaseEntityBlock implements LabelTarget {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(NORTH, EAST, SOUTH, WEST);
     }
 
@@ -156,7 +156,7 @@ public class BlockAlembic extends BaseEntityBlock implements LabelTarget {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof BlockEntityAlembic alembic)) {
             return InteractionResult.PASS;

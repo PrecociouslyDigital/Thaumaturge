@@ -17,7 +17,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockStabilizer extends BaseEntityBlock {
-
     public BlockStabilizer(BlockBehaviour.Properties properties) {
         super(properties);
     }

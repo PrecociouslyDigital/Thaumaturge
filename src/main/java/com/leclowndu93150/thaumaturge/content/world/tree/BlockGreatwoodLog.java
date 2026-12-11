@@ -15,14 +15,13 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockGreatwoodLog extends RotatedPillarBlock {
-
     public BlockGreatwoodLog(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(TrunkCorner.PROPERTY, TrunkCorner.NONE));
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(TrunkCorner.PROPERTY);
     }

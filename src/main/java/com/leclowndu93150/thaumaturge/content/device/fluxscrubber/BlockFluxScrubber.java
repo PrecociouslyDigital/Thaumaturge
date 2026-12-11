@@ -26,7 +26,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockFluxScrubber extends BaseEntityBlock {
-
     private static final Map<Direction, VoxelShape> SHAPES = DeviceShapes.facingShapesFromNorth(Shapes.or(
             box(0.0, 0.0, 0.0, 16.0, 16.0, 2.0),
             box(2.0, 2.0, 2.0, 14.0, 14.0, 10.0),
@@ -41,7 +40,7 @@ public final class BlockFluxScrubber extends BaseEntityBlock {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockStateProperties.FACING);
     }
 

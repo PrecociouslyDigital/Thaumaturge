@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class BlockTaintLog extends RotatedPillarBlock implements ITaintBlock {
-
     private static final int DIE_CHANCE = 10;
 
     public BlockTaintLog(Properties properties) {

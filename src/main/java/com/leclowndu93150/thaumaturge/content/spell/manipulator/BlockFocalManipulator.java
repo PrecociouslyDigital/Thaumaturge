@@ -21,7 +21,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockFocalManipulator extends BaseEntityBlock {
-
     public BlockFocalManipulator(Properties properties) {
         super(properties);
     }
@@ -55,7 +54,7 @@ public final class BlockFocalManipulator extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && !DeviceGate.passes(player, TTIds.rl("unlock_auromancy"))) {
             return InteractionResult.CONSUME;

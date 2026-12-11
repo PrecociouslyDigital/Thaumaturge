@@ -22,7 +22,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockEffectShock extends Block {
-
     private static final float SHOCK_DAMAGE = 1.0F;
     private static final int SLOWNESS_DURATION = 20;
     private static final int SELF_REMOVE_ONE_IN = 100;

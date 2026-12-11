@@ -434,14 +434,14 @@ public final class BlockEntityCondenser extends BlockEntity implements IEssentia
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         essentia = input.getInt(ESSENTIA_KEY);
         flux = input.getInt(FLUX_KEY);
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putInt(ESSENTIA_KEY, essentia);
         output.putInt(FLUX_KEY, flux);

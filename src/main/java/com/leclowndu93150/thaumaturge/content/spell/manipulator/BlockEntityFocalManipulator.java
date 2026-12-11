@@ -300,7 +300,7 @@ public final class BlockEntityFocalManipulator extends AbstractSyncedBlockEntity
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.put("inventory", drawer.serializeNBT(registries));
         TTNbt.store(output, "Draft", Spell.CODEC, registries, draft);
@@ -311,7 +311,7 @@ public final class BlockEntityFocalManipulator extends AbstractSyncedBlockEntity
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         drawer.deserializeNBT(registries, input.getCompound("inventory"));
         draft = TTNbt.read(input, "Draft", Spell.CODEC, registries).orElse(Spell.empty());

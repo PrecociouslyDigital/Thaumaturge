@@ -5,7 +5,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class BlockEldritchPillar extends BlockEldritchStructure {
-
     public BlockEldritchPillar(BlockBehaviour.Properties properties) {
         super(properties);
     }

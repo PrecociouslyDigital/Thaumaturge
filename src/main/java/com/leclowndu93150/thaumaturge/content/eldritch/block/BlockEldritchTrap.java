@@ -15,7 +15,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEldritchTrap extends BaseEntityBlock {
-
     private static final float NO_GRAVITY = 0.0F;
     private static final double OFFSET_SPREAD = 0.6;
     private static final int MAX_OFFSET = 1;

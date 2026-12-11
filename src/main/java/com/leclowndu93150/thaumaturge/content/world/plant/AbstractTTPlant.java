@@ -26,12 +26,12 @@ public abstract class AbstractTTPlant extends BushBlock {
             0.6000000238418579D * 16.0D,
             0.699999988079071D * 16.0D);
 
-    public AbstractTTPlant(BlockBehaviour.Properties properties) {
+    protected AbstractTTPlant(BlockBehaviour.Properties properties) {
         super(properties.offsetType(BlockBehaviour.OffsetType.XZ));
     }
 
     @Override
-    public abstract boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos);
+    protected abstract boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos);
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
@@ -69,7 +69,7 @@ public abstract class AbstractTTPlant extends BushBlock {
     }
 
     @Override
-    public boolean isPathfindable(BlockState state, PathComputationType type) {
+    protected boolean isPathfindable(BlockState state, PathComputationType type) {
         return true;
     }
 

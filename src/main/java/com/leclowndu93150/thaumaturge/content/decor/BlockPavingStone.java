@@ -27,7 +27,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockPavingStone extends BaseEntityBlock {
-
     private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 15.0, 16.0);
     private static final int SPEED_DURATION = 40;
     private static final int SPEED_AMPLIFIER = 1;

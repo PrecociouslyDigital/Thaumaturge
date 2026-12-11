@@ -344,7 +344,7 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         TTNbt.store(output, ASPECTS_KEY, AspectList.CODEC, registries, essentiaStock);
         output.putInt(BURN_TIME_KEY, fuelRemaining);
@@ -356,7 +356,7 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         items.deserializeNBT(registries, input.getCompound("inventory"));
         loadFurnaceState(input);

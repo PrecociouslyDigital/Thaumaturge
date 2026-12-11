@@ -28,7 +28,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockTaintFeature extends DirectionalBlock implements ITaintBlock {
-
     private static final VoxelShape ORB_0 = Shapes.or(
             Block.box(3.0, 0.0, 3.0, 11.0, 1.0, 11.0),
             Block.box(2.0, 1.0, 3.0, 12.0, 9.0, 11.0),
@@ -86,7 +85,7 @@ public final class BlockTaintFeature extends DirectionalBlock implements ITaintB
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
     }
 

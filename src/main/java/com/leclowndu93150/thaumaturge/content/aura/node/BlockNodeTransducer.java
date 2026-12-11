@@ -18,7 +18,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockNodeTransducer extends Block implements EntityBlock {
-
     private static final VoxelShape SHAPE = DeviceShapes.rotate(BlockNodeStabilizer.SHAPE, 2, 0);
 
     public BlockNodeTransducer(BlockBehaviour.Properties properties) {

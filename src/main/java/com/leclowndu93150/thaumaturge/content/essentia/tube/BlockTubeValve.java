@@ -23,7 +23,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockTubeValve extends BlockTube {
-
     private static final double OPEN_DROP = 0.5;
     private static final double CLOSED_DROP = 2.0;
     private static final double STEM_MIN = 7.0;
@@ -77,7 +76,7 @@ public final class BlockTubeValve extends BlockTube {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof BlockEntityTubeValve valve)) {
             return InteractionResult.PASS;

@@ -5,7 +5,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public final class BlockJarCustom extends AbstractBlockJar {
-
     private final int capacity;
     private final ResourceLocation sideTexture;
     private final ResourceLocation topTexture;

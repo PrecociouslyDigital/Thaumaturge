@@ -6,9 +6,9 @@ import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.ViewportEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @Mod.EventBusSubscriber(value = Dist.CLIENT, modid = TTIds.MODID)
 public final class WarpFogEvents {
@@ -21,8 +21,11 @@ public final class WarpFogEvents {
     private WarpFogEvents() {}
 
     @SubscribeEvent
-    public static void onPlayerTick(PlayerTickEvent.Pre event) {
-        if (event.getEntity() instanceof LocalPlayer) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.START) {
+            return;
+        }
+        if (event.player instanceof LocalPlayer) {
             WarpFogState.tick();
         }
     }

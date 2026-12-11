@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** A warded transparent block. TransparentBlock supplies seam-free same-block face culling. */
 public final class BlockWardedGlass extends TransparentBlock {
-
     public BlockWardedGlass(BlockBehaviour.Properties properties) {
         super(properties);
     }

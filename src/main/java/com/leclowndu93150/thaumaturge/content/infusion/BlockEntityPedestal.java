@@ -43,7 +43,7 @@ public class BlockEntityPedestal extends AbstractSyncedBlockEntity implements Cl
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         if (!item.isEmpty()) {
             TTNbt.store(output, "Item", ItemStack.CODEC, registries, item);
@@ -51,7 +51,7 @@ public class BlockEntityPedestal extends AbstractSyncedBlockEntity implements Cl
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         item = TTNbt.read(input, "Item", ItemStack.CODEC, registries).orElse(ItemStack.EMPTY);
     }

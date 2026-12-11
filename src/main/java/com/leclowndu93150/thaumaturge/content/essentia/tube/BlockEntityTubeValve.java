@@ -163,14 +163,14 @@ public final class BlockEntityTubeValve extends BlockEntityTube {
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putBoolean(ALLOW_FLOW_KEY, valve.allowsFlow());
         output.putBoolean(HAD_POWER_KEY, valve.poweredAtLastSample());
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         valve = ValveState.of(
                 (input.contains(ALLOW_FLOW_KEY) ? input.getBoolean(ALLOW_FLOW_KEY) : true),

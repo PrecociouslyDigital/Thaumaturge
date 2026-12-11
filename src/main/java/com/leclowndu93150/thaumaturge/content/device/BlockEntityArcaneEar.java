@@ -129,7 +129,7 @@ public final class BlockEntityArcaneEar extends BlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         note = input.getByte("note");
         instrument = input.getByte("tone");
@@ -139,7 +139,7 @@ public final class BlockEntityArcaneEar extends BlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putByte("note", note);
         output.putByte("tone", instrument);

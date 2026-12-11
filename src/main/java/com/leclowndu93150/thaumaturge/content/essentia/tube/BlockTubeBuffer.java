@@ -17,7 +17,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockTubeBuffer extends BlockEssentiaTransport {
-
     public BlockTubeBuffer(BlockBehaviour.Properties properties) {
         super(properties, TubeGeometry.BUFFER);
     }
@@ -65,7 +64,7 @@ public final class BlockTubeBuffer extends BlockEssentiaTransport {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isSecondaryUseActive()) return InteractionResult.PASS;
         if (level.isClientSide()) return InteractionResult.SUCCESS;

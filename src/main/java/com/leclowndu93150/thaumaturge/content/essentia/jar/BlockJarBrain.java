@@ -27,7 +27,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockJarBrain extends BaseEntityBlock {
-
     private static final int EAT_DELAY_TICKS = 40;
     private static final int MAX_RELEASE = 63;
     private static final float CLICK_VOLUME = 0.2F;
@@ -72,7 +71,7 @@ public final class BlockJarBrain extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof BlockEntityJarBrain brain)) {
             return InteractionResult.PASS;

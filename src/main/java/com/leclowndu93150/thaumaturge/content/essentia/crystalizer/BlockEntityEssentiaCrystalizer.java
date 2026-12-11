@@ -353,7 +353,7 @@ public final class BlockEntityEssentiaCrystalizer extends BlockEntity implements
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         aspect = !input.contains("HasAspect") || input.getBoolean("HasAspect")
                 ? TTNbt.read(input, ASPECT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries)
@@ -363,7 +363,7 @@ public final class BlockEntityEssentiaCrystalizer extends BlockEntity implements
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putBoolean("HasAspect", aspect != null);
         if (aspect == null) {

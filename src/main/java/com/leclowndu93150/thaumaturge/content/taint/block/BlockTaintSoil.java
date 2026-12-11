@@ -7,7 +7,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class BlockTaintSoil extends AbstractTaintBlock {
-
     public BlockTaintSoil(Properties properties) {
         super(properties);
     }

@@ -167,7 +167,7 @@ public final class BlockEntityEtherealBloom extends BlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         ticks = (input.contains("Ticks") ? input.getInt("Ticks") : 0);
         idleWork = (input.contains("IdleWork") ? input.getInt("IdleWork") : 0);
@@ -175,7 +175,7 @@ public final class BlockEntityEtherealBloom extends BlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putInt("Ticks", ticks);
         output.putInt("IdleWork", idleWork);

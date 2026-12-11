@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockLampArcane extends BlockLamp {
-
     public BlockLampArcane(BlockBehaviour.Properties properties) {
         super(properties);
     }

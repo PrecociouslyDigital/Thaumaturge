@@ -184,14 +184,14 @@ public final class BlockEntityLevitator extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         TTNbt.store(output, REACH_KEY, LevitatorReach.CODEC, registries, reach);
         output.putInt(CHARGE_KEY, charge);
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         reach = TTNbt.read(input, REACH_KEY, LevitatorReach.CODEC, registries)
                 .orElseGet(() -> input.contains("range")

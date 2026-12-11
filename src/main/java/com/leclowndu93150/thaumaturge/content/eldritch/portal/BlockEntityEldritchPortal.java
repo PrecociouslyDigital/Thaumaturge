@@ -73,13 +73,13 @@ public final class BlockEntityEldritchPortal extends BlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         link = TTNbt.read(input, LINK, PortalLink.CODEC, registries);
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         link.ifPresent(value -> TTNbt.store(output, LINK, PortalLink.CODEC, registries, value));
     }

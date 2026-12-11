@@ -262,7 +262,7 @@ public final class BlockEntityEssentiaReservoir extends BlockEntity implements I
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         AspectList loaded =
                 TTNbt.read(input, ESSENTIA_KEY, AspectList.CODEC, registries).orElse(AspectList.EMPTY);
@@ -270,7 +270,7 @@ public final class BlockEntityEssentiaReservoir extends BlockEntity implements I
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         TTNbt.store(output, ESSENTIA_KEY, AspectList.CODEC, registries, contents);
     }

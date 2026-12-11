@@ -44,14 +44,14 @@ public final class BlockEntityRedstoneRelay extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         in = (input.contains("in") ? input.getByte("in") : (byte) 1);
         out = (input.contains("out") ? input.getByte("out") : (byte) 15);
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putByte("in", (byte) in);
         output.putByte("out", (byte) out);

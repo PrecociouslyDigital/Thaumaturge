@@ -29,7 +29,6 @@ import net.minecraftforge.fluids.FluidUtil;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEverfullUrn extends BaseEntityBlock {
-
     private static final VoxelShape SHAPE = Shapes.or(
             box(3.0, 1.0, 3.0, 13.0, 9.0, 13.0),
             box(4.0, 0.0, 4.0, 12.0, 1.0, 12.0),
@@ -56,7 +55,7 @@ public final class BlockEverfullUrn extends BaseEntityBlock {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,

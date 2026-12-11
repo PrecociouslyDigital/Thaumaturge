@@ -36,7 +36,7 @@ public final class BlockArcanePressurePlate extends PressurePlateBlock {
     }
 
     @Override
-    public int getSignalStrength(Level level, BlockPos pos) {
+    protected int getSignalStrength(Level level, BlockPos pos) {
         if (!(level instanceof ServerLevel server)) return 0;
         int mode = level.getBlockState(pos).getValue(MODE);
         for (Entity entity : level.getEntities(null, LevelSpaces.worldBox(level, pos, TOUCH_AABB.move(pos)))) {
@@ -48,7 +48,7 @@ public final class BlockArcanePressurePlate extends PressurePlateBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel server)) {
             return InteractionResult.SUCCESS;
@@ -63,7 +63,7 @@ public final class BlockArcanePressurePlate extends PressurePlateBlock {
     }
 
     @Override
-    public void createBlockStateDefinition(
+    protected void createBlockStateDefinition(
             StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
         builder.add(MODE);
         super.createBlockStateDefinition(builder);

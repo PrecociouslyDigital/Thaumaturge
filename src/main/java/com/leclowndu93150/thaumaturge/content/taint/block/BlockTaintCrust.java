@@ -20,7 +20,6 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 
 public final class BlockTaintCrust extends AbstractTaintBlock {
-
     private static final int CREEP_REACH = 4;
     private static final int GOO_BLOCKING_AMOUNT = 4;
     private static final int SWARMER_CHANCE = 200;

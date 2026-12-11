@@ -134,7 +134,7 @@ public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         eyes = (input.contains(EYES) ? input.getInt(EYES) : 0);
         site = TTNbt.read(input, SITE, ResourceKey.codec(ObeliskSite.REGISTRY_KEY), registries);
@@ -145,7 +145,7 @@ public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putInt(EYES, eyes);
         site.ifPresent(

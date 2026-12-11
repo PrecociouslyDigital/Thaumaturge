@@ -16,7 +16,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockPillar extends HorizontalDirectionalBlock {
-
     private static final VoxelShape NORTH_SHAPE = Shapes.or(
             box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0),
             box(3.0, 8.0, 3.0, 13.0, 19.0, 13.0),
@@ -66,7 +65,7 @@ public final class BlockPillar extends HorizontalDirectionalBlock {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
     }
 

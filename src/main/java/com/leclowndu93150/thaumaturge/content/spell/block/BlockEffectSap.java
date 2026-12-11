@@ -23,7 +23,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockEffectSap extends Block {
-
     private static final int EFFECT_DURATION_TICKS = 40;
     private static final int SLOWNESS_AMPLIFIER = 1;
     private static final int HUNGER_AMPLIFIER = 1;

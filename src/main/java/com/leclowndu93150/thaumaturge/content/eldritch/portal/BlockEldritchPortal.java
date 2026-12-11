@@ -24,7 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEldritchPortal extends BaseEntityBlock implements Portal {
-
     public BlockEldritchPortal(BlockBehaviour.Properties properties) {
         super(properties);
     }

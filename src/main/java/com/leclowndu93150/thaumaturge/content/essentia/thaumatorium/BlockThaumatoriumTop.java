@@ -61,7 +61,7 @@ public final class BlockThaumatoriumTop extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         BlockState below = level.getBlockState(pos.below());
         if (below.is(TTBlocks.THAUMATORIUM.get())) {

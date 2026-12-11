@@ -26,7 +26,7 @@ public class BlockEldritchInset extends DropExperienceBlock {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         EXPOSED.values().forEach(builder::add);
     }
 

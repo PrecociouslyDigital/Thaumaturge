@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 public final class BlockTaintGeyser extends AbstractTaintBlock {
-
     private static final float SWARM_SPAWN_CHANCE = 0.2F;
     private static final double SWARM_PLAYER_RANGE = 32.0;
     private static final double SWARM_EXCLUSION_RANGE = 32.0;

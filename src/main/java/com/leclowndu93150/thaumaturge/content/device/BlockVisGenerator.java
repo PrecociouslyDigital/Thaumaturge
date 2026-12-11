@@ -23,7 +23,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockVisGenerator extends BaseEntityBlock {
-
     public BlockVisGenerator(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition()
@@ -51,7 +50,7 @@ public final class BlockVisGenerator extends BaseEntityBlock {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockStateProperties.FACING, BlockStateProperties.ENABLED);
     }
 

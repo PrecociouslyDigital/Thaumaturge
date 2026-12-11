@@ -70,7 +70,7 @@ public class BlockArcaneWorkbenchCharger extends Block {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && !DeviceGate.passes(player, TTIds.rl("workbench_charger"))) {
             return InteractionResult.CONSUME;

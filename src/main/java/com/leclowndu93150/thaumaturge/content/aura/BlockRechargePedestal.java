@@ -28,7 +28,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockRechargePedestal extends BaseEntityBlock {
-
     private static final float POP_VOLUME = 0.25F;
     private static final float TAKE_PITCH = 1.45F;
     private static final float PLACE_PITCH = 1.7F;
@@ -67,13 +66,13 @@ public final class BlockRechargePedestal extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         return interact(level, pos, player, InteractionHand.MAIN_HAND);
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,

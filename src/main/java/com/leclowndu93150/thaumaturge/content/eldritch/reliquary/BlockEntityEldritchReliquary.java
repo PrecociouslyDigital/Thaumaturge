@@ -68,7 +68,7 @@ public final class BlockEntityEldritchReliquary extends AbstractSyncedBlockEntit
     }
 
     @Override
-    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         maze = TTNbt.read(input, MAZE, MazeId.CODEC, registries);
         role = TTNbt.read(input, ROLE, ReliquaryRole.CODEC, registries).orElse(ReliquaryRole.CACHE);
@@ -76,7 +76,7 @@ public final class BlockEntityEldritchReliquary extends AbstractSyncedBlockEntit
     }
 
     @Override
-    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         if (maze.orElse(null) != null) TTNbt.store(output, MAZE, MazeId.CODEC, registries, maze.orElse(null));
         TTNbt.store(output, ROLE, ReliquaryRole.CODEC, registries, role);

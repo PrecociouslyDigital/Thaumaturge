@@ -8,7 +8,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEldritchCap extends BlockEldritchStructure implements EntityBlock {
-
     public BlockEldritchCap(BlockBehaviour.Properties properties) {
         super(properties);
     }

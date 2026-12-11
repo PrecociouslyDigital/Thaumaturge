@@ -24,7 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockRedstoneRelay extends DiodeBlock implements EntityBlock {
-
     private static final int DELAY_TICKS = 2;
 
     private static final int SOUTH_TO_NORTH_QUARTERS = 2;
@@ -48,7 +47,7 @@ public final class BlockRedstoneRelay extends DiodeBlock implements EntityBlock 
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, POWERED);
     }
 
@@ -58,23 +57,23 @@ public final class BlockRedstoneRelay extends DiodeBlock implements EntityBlock 
     }
 
     @Override
-    public int getDelay(BlockState state) {
+    protected int getDelay(BlockState state) {
         return DELAY_TICKS;
     }
 
     @Override
-    public boolean shouldTurnOn(Level level, BlockPos pos, BlockState state) {
+    protected boolean shouldTurnOn(Level level, BlockPos pos, BlockState state) {
         int threshold = level.getBlockEntity(pos) instanceof BlockEntityRedstoneRelay relay ? relay.getIn() : 1;
         return this.getInputSignal(level, pos, state) >= threshold;
     }
 
     @Override
-    public int getOutputSignal(BlockGetter level, BlockPos pos, BlockState state) {
+    protected int getOutputSignal(BlockGetter level, BlockPos pos, BlockState state) {
         return level.getBlockEntity(pos) instanceof BlockEntityRedstoneRelay relay ? relay.getOut() : 15;
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!player.mayBuild()) {
             return InteractionResult.PASS;

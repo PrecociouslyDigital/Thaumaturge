@@ -33,7 +33,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockNode extends Block implements EntityBlock {
-
     private static final VoxelShape SHAPE = box(4.8, 4.8, 4.8, 11.2, 11.2, 11.2);
     private static final float PRIMORDIAL_PEARL_FLUX_POLLUTION = 25.0F;
     private static final float PEARL_EXPLOSION_BASE = 3.0F;
@@ -70,7 +69,7 @@ public final class BlockNode extends Block implements EntityBlock {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,

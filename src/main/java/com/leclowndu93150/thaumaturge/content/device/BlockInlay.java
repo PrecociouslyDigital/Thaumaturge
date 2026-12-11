@@ -50,7 +50,7 @@ public final class BlockInlay extends Block implements AltarStabiliser {
     }
 
     @Override
-    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(CHARGE, NORTH, EAST, SOUTH, WEST);
     }
 

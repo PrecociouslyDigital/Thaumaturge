@@ -18,7 +18,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockBarrier extends Block {
-
     public BlockBarrier(BlockBehaviour.Properties properties) {
         super(properties);
     }

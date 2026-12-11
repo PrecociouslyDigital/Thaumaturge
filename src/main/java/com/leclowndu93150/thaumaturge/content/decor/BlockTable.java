@@ -25,7 +25,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockTable extends Block {
-
     private static final VoxelShape SHAPE = Shapes.or(
             Block.box(0.0, 13.0, 0.0, 16.0, 16.0, 16.0),
             Block.box(1.0, 0.0, 1.0, 5.0, 2.0, 5.0),
@@ -59,7 +58,7 @@ public final class BlockTable extends Block {
             List.of(Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST);
 
     @Override
-    public ItemInteractionResult useItemOn(
+    protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,

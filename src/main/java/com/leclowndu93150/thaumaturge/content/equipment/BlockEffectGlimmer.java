@@ -11,7 +11,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockEffectGlimmer extends Block {
-
     public BlockEffectGlimmer(BlockBehaviour.Properties properties) {
         super(properties);
     }

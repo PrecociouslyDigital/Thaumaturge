@@ -17,7 +17,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockCentrifuge extends BaseEntityBlock {
-
     private static final VoxelShape SHAPE = Shapes.or(
             box(5.0, 0.0, 5.0, 11.0, 1.0, 11.0),
             box(3.0, 1.0, 3.0, 13.0, 15.0, 13.0),

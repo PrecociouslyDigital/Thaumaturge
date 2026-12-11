@@ -22,7 +22,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockHole extends BaseEntityBlock implements LiquidBlockContainer {
-
     public BlockHole(BlockBehaviour.Properties properties) {
         super(properties);
     }

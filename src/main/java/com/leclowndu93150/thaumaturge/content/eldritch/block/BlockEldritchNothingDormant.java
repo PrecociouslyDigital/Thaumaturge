@@ -7,7 +7,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class BlockEldritchNothingDormant extends Block {
-
     public BlockEldritchNothingDormant(BlockBehaviour.Properties properties) {
         super(properties);
     }

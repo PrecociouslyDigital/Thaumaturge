@@ -18,7 +18,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public class BlockTube extends BlockEssentiaTransport {
-
     public BlockTube(BlockBehaviour.Properties properties) {
         this(properties, TubeGeometry.PIPE);
     }
@@ -62,7 +61,7 @@ public class BlockTube extends BlockEssentiaTransport {
     }
 
     @Override
-    public InteractionResult useWithoutItem(
+    protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isSecondaryUseActive()) {
             return InteractionResult.PASS;

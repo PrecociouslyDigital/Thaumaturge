@@ -13,7 +13,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockHungryChest extends ChestBlock {
-
     public BlockHungryChest(BlockBehaviour.Properties properties) {
         super(properties, () -> TTBlockEntities.HUNGRY_CHEST.get());
     }
