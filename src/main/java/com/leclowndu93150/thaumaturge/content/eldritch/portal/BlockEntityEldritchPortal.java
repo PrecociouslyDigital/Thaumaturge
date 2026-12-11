@@ -5,7 +5,6 @@ import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -73,14 +72,14 @@ public final class BlockEntityEldritchPortal extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
-        link = TTNbt.read(input, LINK, PortalLink.CODEC, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
+        link = TTNbt.read(input, LINK, PortalLink.CODEC);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
-        link.ifPresent(value -> TTNbt.store(output, LINK, PortalLink.CODEC, registries, value));
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
+        link.ifPresent(value -> TTNbt.store(output, LINK, PortalLink.CODEC, value));
     }
 }

@@ -1,10 +1,10 @@
 package com.leclowndu93150.thaumaturge.content.world.tree;
 
 import com.leclowndu93150.thaumaturge.TTIds;
-import java.util.Optional;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.grower.AbstractTreeGrower;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
 public final class TTTreeGrowers {
@@ -13,10 +13,18 @@ public final class TTTreeGrowers {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERWOOD_TREE_GROWN =
             ResourceKey.create(Registries.CONFIGURED_FEATURE, TTIds.rl("silverwood_tree_grown"));
 
-    public static final TreeGrower GREATWOOD = new TreeGrower(
-            "thaumaturge:greatwood", Optional.of(GREATWOOD_TREE_GROWN), Optional.empty(), Optional.empty());
-    public static final TreeGrower SILVERWOOD = new TreeGrower(
-            "thaumaturge:silverwood", Optional.empty(), Optional.of(SILVERWOOD_TREE_GROWN), Optional.empty());
+    public static final AbstractTreeGrower GREATWOOD = new AbstractTreeGrower() {
+        @Override
+        protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean hasFlowers) {
+            return hasFlowers ? null : GREATWOOD_TREE_GROWN;
+        }
+    };
+    public static final AbstractTreeGrower SILVERWOOD = new AbstractTreeGrower() {
+        @Override
+        protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean hasFlowers) {
+            return SILVERWOOD_TREE_GROWN;
+        }
+    };
 
     private TTTreeGrowers() {}
 
