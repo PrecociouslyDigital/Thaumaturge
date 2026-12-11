@@ -17,7 +17,11 @@ import org.openrewrite.java.MethodMatcher;
 import org.openrewrite.java.tree.Expression;
 import org.openrewrite.java.tree.J;
 
-/** Replaces each call that matches a method pattern with a template built from its receiver and arguments. */
+/**
+ * Replaces each call that matches a method pattern with a template built from its receiver and arguments. A
+ * constructor pattern ({@code Type <constructor>(..)}) replaces {@code new} expressions, whose templates use only
+ * the arguments.
+ */
 public class ReplaceInvocation extends Recipe {
     private static final Pattern HOLE = Pattern.compile("\\{(select|\\d+)}");
 
@@ -92,6 +96,27 @@ public class ReplaceInvocation extends Recipe {
                         .imports(types.toArray(String[]::new))
                         .build()
                         .apply(updateCursor(m), m.getCoordinates().replace(), parameters.toArray());
+            }
+
+            @Override
+            public J visitNewClass(J.NewClass newClass, ExecutionContext ctx) {
+                J j = super.visitNewClass(newClass, ctx);
+                if (!(j instanceof J.NewClass n) || n.getBody() != null || !matcher.matches(n)) {
+                    return j;
+                }
+                List<Object> parameters = new ArrayList<>();
+                StringBuilder code = new StringBuilder();
+                Matcher hole = HOLE.matcher(template);
+                while (hole.find()) {
+                    parameters.add(n.getArguments().get(Integer.parseInt(hole.group(1))));
+                    hole.appendReplacement(code, Matcher.quoteReplacement("#{any()}"));
+                }
+                hole.appendTail(code);
+                types.forEach(type -> maybeAddImport(type, null, false));
+                return JavaTemplate.builder(code.toString())
+                        .imports(types.toArray(String[]::new))
+                        .build()
+                        .apply(updateCursor(n), n.getCoordinates().replace(), parameters.toArray());
             }
         };
     }

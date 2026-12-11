@@ -265,6 +265,30 @@ recipeList:
       template: "ForgeEventFactory.onFinalizeSpawn({0}, {1}, {2}, {3}, {4}, null)"
       imports: [net.minecraftforge.event.ForgeEventFactory]
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.entity.ai.attributes.AttributeModifier <constructor>(net.minecraft.resources.ResourceLocation, double, net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation)
+      template: "AttributeIds.modifier({0}, {1}, {2})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.AttributeIds]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.entity.ai.attributes.AttributeModifier id()
+      template: "AttributeIds.id({select})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.AttributeIds]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.entity.ai.attributes.AttributeModifier is(net.minecraft.resources.ResourceLocation)
+      template: "AttributeIds.is({select}, {0})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.AttributeIds]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.entity.ai.attributes.AttributeInstance removeModifier(net.minecraft.resources.ResourceLocation)
+      template: "{select}.removeModifier(AttributeIds.uuid({0}))"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.AttributeIds]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.entity.ai.attributes.AttributeInstance getModifier(net.minecraft.resources.ResourceLocation)
+      template: "{select}.getModifier(AttributeIds.uuid({0}))"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.AttributeIds]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.entity.ai.attributes.AttributeInstance hasModifier(net.minecraft.resources.ResourceLocation)
+      template: "{select}.getModifier(AttributeIds.uuid({0})) != null"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.AttributeIds]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: java.util.List getFirst()
       template: "{select}.get(0)"
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:

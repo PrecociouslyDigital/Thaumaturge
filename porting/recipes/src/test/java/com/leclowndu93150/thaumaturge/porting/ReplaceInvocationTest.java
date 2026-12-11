@@ -74,4 +74,33 @@ class ReplaceInvocationTest implements RewriteTest {
                         }
                         """));
     }
+
+    @Test
+    void replacesAConstructorCall() {
+        rewriteRun(
+                spec -> spec.recipe(new ReplaceInvocation(
+                                "mod.Modifier <constructor>(String, double)",
+                                "Modifiers.of({0}, {1})",
+                                List.of("mod.Modifiers"),
+                                null))
+                        .afterTypeValidationOptions(TypeValidation.none())
+                        .parser(org.openrewrite.java.JavaParser.fromJavaVersion().dependsOn(
+                                "package mod; public class Modifier { public Modifier(String id, double amount) {} }")),
+                java(
+                        """
+                        import mod.Modifier;
+
+                        class Armor {
+                            Modifier bonus = new Modifier("thaumaturge:bonus", 2.0);
+                        }
+                        """,
+                        """
+                        import mod.Modifier;
+                        import mod.Modifiers;
+
+                        class Armor {
+                            Modifier bonus = Modifiers.of("thaumaturge:bonus", 2.0);
+                        }
+                        """));
+    }
 }
