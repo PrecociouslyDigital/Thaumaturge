@@ -1,0 +1,5 @@
+# Path prefixes that burn-down rounds skip. The mainline model handles these.
+src/main/java/com/leclowndu93150/thaumaturge/platform/
+src/main/java/com/leclowndu93150/thaumaturge/mixin/
+src/main/java/com/leclowndu93150/thaumaturge/compat/
+src/main/java/com/leclowndu93150/thaumaturge/Thaumaturge.java

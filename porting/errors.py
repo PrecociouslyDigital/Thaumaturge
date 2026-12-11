@@ -21,6 +21,7 @@ JAVA_ROOT = "src/main/java/com/leclowndu93150/thaumaturge/"
 def parse(log_path, root):
     root = str(pathlib.Path(root).resolve()) + "/"
     current = None
+    after_caret = False
     rows = []
     for raw in pathlib.Path(log_path).read_text(errors="replace").splitlines():
         m = ERROR.match(raw)
@@ -33,10 +34,19 @@ def parse(log_path, root):
                 "location": "",
             }
             rows.append(current)
+            after_caret = False
+            continue
+        if current is None:
+            continue
+        if raw.strip() == "^":
+            after_caret = True
             continue
         d = DETAIL.match(raw)
-        if d and current is not None:
+        if d:
             current[d.group(1)] = d.group(2).strip()
+        elif after_caret and raw.startswith("  "):
+            # javac explains some errors on the lines after the caret, such as "attempting to assign weaker access".
+            current["message"] += "; " + raw.strip()
     for row in rows:
         print("\t".join(v.replace("\t", " ") for v in row.values()))
 
