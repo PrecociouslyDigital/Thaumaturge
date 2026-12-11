@@ -29,7 +29,8 @@ public record ConnectedCornersModel(ResourceLocation sprites, ResourceLocation p
             ModelBaker models,
             Function<Material, TextureAtlasSprite> sprites,
             ModelState modelState,
-            ItemOverrides overrides) {
+            ItemOverrides overrides,
+            ResourceLocation modelLocation) {
         ConnectedBakeContext baker = new ConnectedBakeContext(models, sprites);
         return new ConnectedBlockStateModel(
                 CornerFaceQuads.bake(baker, sprites()),
