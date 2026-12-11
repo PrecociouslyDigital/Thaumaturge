@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapSync;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.RegisterDataMapTypesEvent;
+import com.leclowndu93150.thaumaturge.platform.world.Portals;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -23,6 +24,7 @@ public final class Platform {
         modBus.addListener((FMLCommonSetupEvent event) -> {
             AttachmentSync.registerPayload();
             DataMapSync.registerPayload();
+            Portals.registerPayload();
             modBus.post(new RegisterPayloadHandlersEvent());
             modBus.post(new RegisterDataMapTypesEvent());
             modBus.post(new RegisterCapabilitiesEvent());
@@ -34,5 +36,6 @@ public final class Platform {
         AttachmentEvents.register(modBus, MinecraftForge.EVENT_BUS);
         DataMaps.init(MinecraftForge.EVENT_BUS);
         CapabilityLookups.init(MinecraftForge.EVENT_BUS);
+        Portals.init(MinecraftForge.EVENT_BUS);
     }
 }
