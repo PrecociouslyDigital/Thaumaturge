@@ -26,7 +26,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 
 /** Material variants are made from the active resource pack's copper golem at runtime. */
-@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class GolemSkins {
     public static final ResourceLocation COPPER = TTIds.rl("textures/entity/golem/copper_golem.png");
     public static final ResourceLocation EYES = TTIds.rl("textures/entity/golem/copper_golem_eyes.png");

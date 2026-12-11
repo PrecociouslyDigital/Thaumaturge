@@ -17,7 +17,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class TTGolemPartRenderHooks {
     private static final ResourceLocation CLAWS_MESH = TTIds.rl("models/mesh/golem_arms_claws.ttmesh");
     private static final ResourceLocation BREAKERS_MESH = TTIds.rl("models/mesh/golem_arms_breakers.ttmesh");

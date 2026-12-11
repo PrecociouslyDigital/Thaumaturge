@@ -19,7 +19,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
-@Mod.EventBusSubscriber(modid = TTIds.MODID, bus = EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class TTDataMaps {
     public static final DataMapType<Biome, BiomeAuraModifier> BIOME_AURA_MODIFIER = DataMapType.builder(
                     TTIds.rl("aura_modifier"), Registries.BIOME, BiomeAuraModifier.CODEC)

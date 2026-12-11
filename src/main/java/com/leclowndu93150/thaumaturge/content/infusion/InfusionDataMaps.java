@@ -8,7 +8,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
-@Mod.EventBusSubscriber(modid = TTIds.MODID, bus = EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class InfusionDataMaps {
     public static final DataMapType<Block, InfusionModifier> PILLAR_SET = DataMapType.builder(
                     TTIds.rl("infusion_pillar_set"), Registries.BLOCK, InfusionModifier.CODEC)

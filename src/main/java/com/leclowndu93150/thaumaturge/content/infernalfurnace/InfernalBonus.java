@@ -26,7 +26,7 @@ import net.neoforged.neoforge.registries.datamaps.AdvancedDataMapType;
 import net.neoforged.neoforge.registries.datamaps.DataMapValueRemover;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
-@Mod.EventBusSubscriber(modid = TTIds.MODID, bus = EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public record InfernalBonus(HolderSet<Item> items, IntProvider count, float chance) {
 
     private static final Codec<HolderSet<Item>> DIRECT_ITEMS_CODEC = Codec.either(

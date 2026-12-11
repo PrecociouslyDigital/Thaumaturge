@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import org.jspecify.annotations.Nullable;
 
-@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class TaintSkins {
     private static final List<TaintSkinSource> SOURCES =
             List.of(new HandPaintedTaintSkinSource(), new GeneratedTaintSkinSource(new VeinTaintOverlayPattern()));
