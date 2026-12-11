@@ -17,8 +17,8 @@ plugins {
 rootProject.name = "Thaumaturge"
 
 prism {
-    version("1.21.1") {
-        neoforge()
+    version("1.20.1") {
+        forge()
         atRoot()
     }
 }
