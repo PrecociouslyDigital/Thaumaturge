@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.particle;
 
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
@@ -9,6 +8,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record BlockRunesParticleOptions(float r, float g, float b, int duration, float gravity, boolean variant)
         implements ParticleOptions {
@@ -22,7 +23,7 @@ public record BlockRunesParticleOptions(float r, float g, float b, int duration,
                     Codec.BOOL.fieldOf("variant").forGetter(BlockRunesParticleOptions::variant))
             .apply(inst, BlockRunesParticleOptions::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, BlockRunesParticleOptions> STREAM_CODEC =
+    public static final StreamCodec<FriendlyByteBuf, BlockRunesParticleOptions> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.FLOAT,
                     BlockRunesParticleOptions::r,
@@ -41,5 +42,16 @@ public record BlockRunesParticleOptions(float r, float g, float b, int duration,
     @Override
     public ParticleType<?> getType() {
         return TTParticles.BLOCK_RUNES.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
+    }
+
+    @Override
+    public String writeToString() {
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.r + " " + this.g + " " + this.b
+                + " " + this.duration + " " + this.gravity + " " + this.variant;
     }
 }

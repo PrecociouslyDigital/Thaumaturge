@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.particle;
 
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
@@ -9,6 +8,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record FluxSwirlParticleOptions(int color, float scale, float endScale) implements ParticleOptions {
 
@@ -18,7 +19,7 @@ public record FluxSwirlParticleOptions(int color, float scale, float endScale) i
                     Codec.FLOAT.fieldOf("end_scale").forGetter(FluxSwirlParticleOptions::endScale))
             .apply(inst, FluxSwirlParticleOptions::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, FluxSwirlParticleOptions> STREAM_CODEC =
+    public static final StreamCodec<FriendlyByteBuf, FluxSwirlParticleOptions> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.INT,
                     FluxSwirlParticleOptions::color,
@@ -31,5 +32,16 @@ public record FluxSwirlParticleOptions(int color, float scale, float endScale) i
     @Override
     public ParticleType<?> getType() {
         return TTParticles.FLUX_SWIRL.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
+    }
+
+    @Override
+    public String writeToString() {
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.scale
+                + " " + this.endScale;
     }
 }

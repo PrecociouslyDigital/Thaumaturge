@@ -1,12 +1,13 @@
 package com.leclowndu93150.thaumaturge.content.particle;
 
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record FireMoteParticleOptions(
         double vx, double vy, double vz, float r, float g, float b, float alpha, float scale, boolean translucent)
@@ -26,7 +27,7 @@ public record FireMoteParticleOptions(
                             .forGetter(FireMoteParticleOptions::translucent))
             .apply(inst, FireMoteParticleOptions::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, FireMoteParticleOptions> STREAM_CODEC = StreamCodec.of(
+    public static final StreamCodec<FriendlyByteBuf, FireMoteParticleOptions> STREAM_CODEC = StreamCodec.of(
             (buf, o) -> {
                 buf.writeDouble(o.vx());
                 buf.writeDouble(o.vy());
@@ -52,5 +53,17 @@ public record FireMoteParticleOptions(
     @Override
     public ParticleType<?> getType() {
         return TTParticles.FIRE_MOTE.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
+    }
+
+    @Override
+    public String writeToString() {
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.vx + " " + this.vy
+                + " " + this.vz + " " + this.r + " " + this.g + " " + this.b + " " + this.alpha
+                + " " + this.scale + " " + this.translucent;
     }
 }

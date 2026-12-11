@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.particle;
 
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
@@ -8,6 +7,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record BoreSparkleParticleOptions(int targetEntityId, double tx, double ty, double tz, float r, float g, float b)
         implements ParticleOptions {
@@ -23,7 +24,7 @@ public record BoreSparkleParticleOptions(int targetEntityId, double tx, double t
                     Codec.FLOAT.fieldOf("b").forGetter(BoreSparkleParticleOptions::b))
             .apply(inst, BoreSparkleParticleOptions::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, BoreSparkleParticleOptions> STREAM_CODEC = StreamCodec.of(
+    public static final StreamCodec<FriendlyByteBuf, BoreSparkleParticleOptions> STREAM_CODEC = StreamCodec.of(
             (buf, o) -> {
                 buf.writeVarInt(o.targetEntityId());
                 buf.writeDouble(o.tx());
@@ -49,5 +50,16 @@ public record BoreSparkleParticleOptions(int targetEntityId, double tx, double t
     @Override
     public ParticleType<?> getType() {
         return TTParticles.BORE_SPARKLE.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
+    }
+
+    @Override
+    public String writeToString() {
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.targetEntityId + " " + this.tx
+                + " " + this.ty + " " + this.tz + " " + this.r + " " + this.g + " " + this.b;
     }
 }

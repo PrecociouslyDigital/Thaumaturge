@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.particle;
 
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
@@ -8,6 +7,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record BoltParticleOptions(
         double targetX, double targetY, double targetZ, float r, float g, float b, float width)
@@ -22,7 +23,7 @@ public record BoltParticleOptions(
                     Codec.FLOAT.fieldOf("width").forGetter(BoltParticleOptions::width))
             .apply(instance, BoltParticleOptions::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, BoltParticleOptions> STREAM_CODEC = StreamCodec.of(
+    public static final StreamCodec<FriendlyByteBuf, BoltParticleOptions> STREAM_CODEC = StreamCodec.of(
             (buf, o) -> {
                 buf.writeDouble(o.targetX());
                 buf.writeDouble(o.targetY());
@@ -44,5 +45,16 @@ public record BoltParticleOptions(
     @Override
     public ParticleType<?> getType() {
         return TTParticles.BOLT.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
+    }
+
+    @Override
+    public String writeToString() {
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.targetX + " " + this.targetY
+                + " " + this.targetZ + " " + this.r + " " + this.g + " " + this.b + " " + this.width;
     }
 }
