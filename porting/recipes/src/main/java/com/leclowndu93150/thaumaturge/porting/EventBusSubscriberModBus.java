@@ -64,7 +64,7 @@ public class EventBusSubscriberModBus extends Recipe {
                 Tree.randomId(),
                 Space.EMPTY,
                 Markers.EMPTY,
-                identifier("EventBusSubscriber", Space.EMPTY),
+                identifier("EventBusSubscriber", Space.EMPTY).withType(annotation.getType()),
                 JLeftPadded.build(identifier("Bus", Space.EMPTY)),
                 null);
         J.FieldAccess mod = new J.FieldAccess(

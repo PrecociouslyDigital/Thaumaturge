@@ -42,6 +42,38 @@ class EventBusSubscriberModBusTest implements RewriteTest {
     }
 
     @Test
+    void busFollowsTheAnnotationWhenItMovesToForge() {
+        rewriteRun(
+                spec -> spec.recipes(
+                        new EventBusSubscriberModBus(),
+                        new org.openrewrite.java.ChangeType(
+                                "net.neoforged.fml.common.EventBusSubscriber",
+                                "net.minecraftforge.fml.common.Mod$EventBusSubscriber",
+                                null)),
+                java(
+                        """
+                        import net.neoforged.bus.api.SubscribeEvent;
+                        import net.neoforged.fml.common.EventBusSubscriber;
+
+                        @EventBusSubscriber(modid = "thaumaturge")
+                        class Payloads {
+                            @SubscribeEvent
+                            static void register(RegisterThings event) {}
+                        }
+                        """,
+                        """
+                        import net.minecraftforge.fml.common.Mod;
+                        import net.neoforged.bus.api.SubscribeEvent;
+
+                        @Mod.EventBusSubscriber(modid = "thaumaturge", bus = Mod.EventBusSubscriber.Bus.MOD)
+                        class Payloads {
+                            @SubscribeEvent
+                            static void register(RegisterThings event) {}
+                        }
+                        """));
+    }
+
+    @Test
     void leavesGameAndMixedSubscribersAlone() {
         rewriteRun(
                 java(
