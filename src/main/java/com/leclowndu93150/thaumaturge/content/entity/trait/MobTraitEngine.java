@@ -20,7 +20,6 @@ import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
@@ -171,7 +170,7 @@ public final class MobTraitEngine {
         }
 
         @Override
-        public void add(Holder<Attribute> attribute, double amount, Operation operation) {
+        public void add(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation) {
             ResourceLocation id =
                     TTIds.rl(MODIFIER_ROOT + trait.getNamespace() + SEPARATOR + trait.getPath() + SEPARATOR + index++);
             expected.put(id, new Expected(attribute, new AttributeModifier(id, amount, operation)));
