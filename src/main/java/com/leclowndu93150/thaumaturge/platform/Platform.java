@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.platform.attachment.AttachmentSync;
 import com.leclowndu93150.thaumaturge.platform.attachment.AttachmentType;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.capabilities.RegisterCapabilitiesEvent;
+import com.leclowndu93150.thaumaturge.platform.client.RegisterClientExtensionsEvent;
 import com.leclowndu93150.thaumaturge.platform.client.RenderFrameEvent;
 import com.leclowndu93150.thaumaturge.platform.network.RegisterPayloadHandlersEvent;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
@@ -13,8 +14,10 @@ import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapSync;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.RegisterDataMapTypesEvent;
 import com.leclowndu93150.thaumaturge.platform.world.Portals;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 /** Wires the NeoForge-shaped shims in this package to Forge. The mod constructor calls {@link #init} first. */
@@ -39,5 +42,6 @@ public final class Platform {
         CapabilityLookups.init(MinecraftForge.EVENT_BUS);
         Portals.init(MinecraftForge.EVENT_BUS);
         RenderFrameEvent.init(MinecraftForge.EVENT_BUS);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RegisterClientExtensionsEvent.init(modBus));
     }
 }
