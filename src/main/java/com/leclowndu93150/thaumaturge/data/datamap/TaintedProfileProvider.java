@@ -85,7 +85,7 @@ public final class TaintedProfileProvider extends DataMapProvider {
                         List.of(),
                         true,
                         Optional.of(TTLootTables.TAINTED_VILLAGER)));
-        Map<Holder<Attribute>, Double> creeper = new LinkedHashMap<>();
+        Map<Attribute, Double> creeper = new LinkedHashMap<>();
         creeper.put(Attributes.MAX_HEALTH, 24.0);
         creeper.put(Attributes.MOVEMENT_SPEED, 0.28);
         creeper.put(Attributes.FOLLOW_RANGE, FOLLOW_RANGE);
@@ -111,8 +111,8 @@ public final class TaintedProfileProvider extends DataMapProvider {
         return new TaintedProfile(Map.of(), false, false, List.of(trait), naturalSpawns, Optional.empty());
     }
 
-    private static Map<Holder<Attribute>, Double> stats(double health, double attack, double speed, double armor) {
-        Map<Holder<Attribute>, Double> stats = new LinkedHashMap<>();
+    private static Map<Attribute, Double> stats(double health, double attack, double speed, double armor) {
+        Map<Attribute, Double> stats = new LinkedHashMap<>();
         stats.put(Attributes.MAX_HEALTH, health);
         stats.put(Attributes.ATTACK_DAMAGE, attack);
         stats.put(Attributes.MOVEMENT_SPEED, speed);

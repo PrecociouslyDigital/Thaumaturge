@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.world.crystal;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aura.BiomeAspects;
 import com.leclowndu93150.thaumaturge.data.worldgen.biome.TTBiomes;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTDataMaps;
 import com.mojang.serialization.Codec;
 import java.util.List;
@@ -100,7 +101,7 @@ public final class CrystalClusterFeature extends Feature<CrystalClusterConfig> {
         if (biome.is(TTBiomes.TAINTED_LANDS) && random.nextBoolean()) {
             return null;
         }
-        BiomeAspects aspects = biome.getData(TTDataMaps.BIOME_ASPECTS);
+        BiomeAspects aspects = DataMaps.getData(biome, TTDataMaps.BIOME_ASPECTS);
         if (aspects == null || aspects.aspects().isEmpty()) {
             return null;
         }

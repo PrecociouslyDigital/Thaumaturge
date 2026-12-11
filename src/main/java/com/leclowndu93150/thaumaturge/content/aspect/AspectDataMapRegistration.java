@@ -2,9 +2,9 @@ package com.leclowndu93150.thaumaturge.content.aspect;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectDataMaps;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.RegisterDataMapTypesEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class AspectDataMapRegistration {

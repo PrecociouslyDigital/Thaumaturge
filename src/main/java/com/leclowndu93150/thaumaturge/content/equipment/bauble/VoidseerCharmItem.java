@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
 import com.leclowndu93150.thaumaturge.api.items.IWarpingGear;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
+import com.leclowndu93150.thaumaturge.platform.world.TooltipContext;
 import com.leclowndu93150.thaumaturge.registry.TTAttributes;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -18,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 
 public final class VoidseerCharmItem extends Item implements IVisDiscountGear, IWarpingGear {
     public static final ResourceLocation DISCOUNT_MODIFIER_ID = TTIds.rl("voidseer_discount");
@@ -72,10 +74,10 @@ public final class VoidseerCharmItem extends Item implements IVisDiscountGear, I
     }
 
     @Override
-    public void appendHoverText(
-            ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> tooltip, TooltipFlag flag) {
+        TooltipContext context = TooltipContext.of(tooltipLevel);
         tooltip.add(Component.translatable("item.thaumaturge.voidseer_charm.text")
                 .withStyle(ChatFormatting.DARK_BLUE, ChatFormatting.ITALIC));
-        super.appendHoverText(stack, context, tooltip, flag);
+        super.appendHoverText(stack, context.level(), tooltip, flag);
     }
 }

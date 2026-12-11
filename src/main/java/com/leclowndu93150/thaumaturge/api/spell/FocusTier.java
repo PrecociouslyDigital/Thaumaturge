@@ -1,11 +1,11 @@
 package com.leclowndu93150.thaumaturge.api.spell;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
 
 /**
  * The limits a focus item puts on the spell inscribed into it. Attached to focus items through the

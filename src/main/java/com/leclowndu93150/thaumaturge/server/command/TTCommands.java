@@ -131,7 +131,7 @@ public final class TTCommands {
     private static final String RANDOM = "random";
     private static final String NO_MODIFIER = "none";
 
-    private static final Map<String, Holder<MobEffect>> EFFECTS = new LinkedHashMap<>();
+    private static final Map<String, MobEffect> EFFECTS = new LinkedHashMap<>();
     private static final Map<String, Supplier<? extends EntityType<?>>> ENTITIES = new LinkedHashMap<>();
 
     static {
@@ -813,7 +813,7 @@ public final class TTCommands {
         return Command.SINGLE_SUCCESS;
     }
 
-    private static int giveEffect(CommandSourceStack source, Holder<MobEffect> effect) throws CommandSyntaxException {
+    private static int giveEffect(CommandSourceStack source, MobEffect effect) throws CommandSyntaxException {
         source.getPlayerOrException()
                 .addEffect(new MobEffectInstance(effect, EFFECT_DURATION_TICKS, 0, true, true, true));
         return Command.SINGLE_SUCCESS;

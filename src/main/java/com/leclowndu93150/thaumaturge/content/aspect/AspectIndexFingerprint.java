@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.leclowndu93150.thaumaturge.Thaumaturge;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectDataMaps;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import java.nio.charset.StandardCharsets;
@@ -40,7 +41,8 @@ public record AspectIndexFingerprint(String digest, Map<String, String> sections
         }
         List<String> base = lines.computeIfAbsent(BASE_ASPECTS, key -> new ArrayList<>());
         for (Item item : BuiltInRegistries.ITEM) {
-            AspectList declared = BuiltInRegistries.ITEM.wrapAsHolder(item).getData(AspectDataMaps.BASE_ASPECTS);
+            AspectList declared =
+                    DataMaps.getData(BuiltInRegistries.ITEM.wrapAsHolder(item), AspectDataMaps.BASE_ASPECTS);
             if (declared == null || declared.isEmpty()) {
                 continue;
             }

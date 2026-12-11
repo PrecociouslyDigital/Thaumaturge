@@ -68,7 +68,7 @@ public final class SharingThaumonomiconItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> builder, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> builder, TooltipFlag flag) {
         ShareBinding binding = Components.get(stack, TTDataComponents.SHARE_BINDING.get());
         if (binding != null) {
             builder.add(Component.translatable("tooltip.thaumaturge.sharing.bound", binding.name())

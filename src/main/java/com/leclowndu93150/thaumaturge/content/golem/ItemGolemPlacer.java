@@ -38,8 +38,7 @@ public final class ItemGolemPlacer extends Item implements ISealDisplayer {
     }
 
     @Override
-    public void appendHoverText(
-            ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> tooltip, TooltipFlag flag) {
         GolemProperties props = Components.get(stack, TTDataComponents.GOLEM_PROPERTIES.get());
         if (props == null) {
             return;

@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.entity;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -152,7 +151,7 @@ public class EntityEldritchCrab extends Monster implements ISidedHurt {
         return super.finalizeSpawn(level, difficulty, reason, groupData);
     }
 
-    private static Holder<MobEffect> randomGroupEffect(RandomSource rand) {
+    private static MobEffect randomGroupEffect(RandomSource rand) {
         return switch (rand.nextInt(5)) {
             case 0, 1 -> MobEffects.MOVEMENT_SPEED;
             case 2 -> MobEffects.DAMAGE_BOOST;

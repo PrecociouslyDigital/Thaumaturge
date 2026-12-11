@@ -269,7 +269,7 @@ public final class AffinityBootstrap {
     }
 
     private static MobEffectAction effect(
-            Holder<MobEffect> effect,
+            MobEffect effect,
             float seconds,
             float secondsPerDuration,
             float amplifier,

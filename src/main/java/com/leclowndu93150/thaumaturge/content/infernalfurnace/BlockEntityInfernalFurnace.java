@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.BellowsHelper;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -331,7 +332,7 @@ public class BlockEntityInfernalFurnace extends AbstractSyncedBlockEntity {
 
     private ItemStack[] getSmeltingBonus(ItemStack in) {
         if (level == null) return new ItemStack[0];
-        List<InfernalBonus> bonuses = in.getItemHolder().getData(InfernalBonus.DATA_MAP);
+        List<InfernalBonus> bonuses = DataMaps.getData(in.getItemHolder(), InfernalBonus.DATA_MAP);
         if (bonuses == null || bonuses.isEmpty()) return new ItemStack[0];
         ArrayList<ItemStack> out = new ArrayList<>();
         for (InfernalBonus bonus : bonuses) {

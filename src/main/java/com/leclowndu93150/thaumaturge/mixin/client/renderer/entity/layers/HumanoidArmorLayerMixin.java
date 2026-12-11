@@ -17,7 +17,6 @@ import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.core.Holder;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.armortrim.ArmorTrim;
 import org.spongepowered.asm.mixin.Final;
@@ -56,7 +55,7 @@ public abstract class HumanoidArmorLayerMixin implements ArmorTrimSpriteSource {
                                     "Lnet/minecraft/client/renderer/texture/TextureAtlas;getSprite(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;"))
     private TextureAtlasSprite thaumaturge$armorTrimSprite(
             TextureAtlasSprite sprite,
-            @Local(argsOnly = true) Holder<ArmorMaterial> armorMaterial,
+            @Local(argsOnly = true) ArmorMaterial armorMaterial,
             @Local(argsOnly = true) ArmorTrim trim) {
         return thaumaturge$armorTrimSprite(new ArmorTrimSpriteKey(trim, armorMaterial), sprite);
     }

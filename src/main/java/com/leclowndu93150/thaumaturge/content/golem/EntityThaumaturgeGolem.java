@@ -37,7 +37,6 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -423,7 +422,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
                         * accessoryRangeFactor());
     }
 
-    private void setBaseAttribute(Holder<Attribute> attribute, double value) {
+    private void setBaseAttribute(Attribute attribute, double value) {
         AttributeInstance instance = getAttribute(attribute);
         if (instance != null) {
             instance.setBaseValue(value);

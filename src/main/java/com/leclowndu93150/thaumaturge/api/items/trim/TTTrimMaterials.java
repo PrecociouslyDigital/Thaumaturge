@@ -2,11 +2,11 @@ package com.leclowndu93150.thaumaturge.api.items.trim;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapType;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.armortrim.TrimMaterial;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
 
 /**
  * Public addon API for the armor trim materials Thaumaturge registers.

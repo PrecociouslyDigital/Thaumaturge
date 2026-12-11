@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.api.items;
 
 import com.leclowndu93150.thaumaturge.api.ApiBinding;
 import java.util.function.Predicate;
-import net.minecraft.core.Holder;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -93,7 +92,7 @@ public final class GogglesAccess {
         /**
          * @return the vis discount attribute
          */
-        Holder<Attribute> visDiscount();
+        Attribute visDiscount();
 
         /**
          * @param stack a non-empty stack

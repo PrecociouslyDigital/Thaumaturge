@@ -33,7 +33,7 @@ public final class ScanBootstrap {
             for (Holder.Reference<MobEffect> effect :
                     BuiltInRegistries.MOB_EFFECT.holders().toList()) {
                 ScanningManager.register(
-                        Scans.matching(ScanKeys.effect(effect.key().location()), CarriedTraits.effect(effect)));
+                        Scans.matching(ScanKeys.effect(effect.key().location()), CarriedTraits.effect(effect.value())));
             }
         });
     }

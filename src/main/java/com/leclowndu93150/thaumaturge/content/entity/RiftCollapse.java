@@ -6,7 +6,6 @@ import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -112,7 +111,7 @@ final class RiftCollapse {
         return Mth.floor(factor * maximum);
     }
 
-    private static void inflict(LivingEntity target, Holder<MobEffect> effect, int seconds) {
+    private static void inflict(LivingEntity target, MobEffect effect, int seconds) {
         if (seconds > 0) {
             target.addEffect(new MobEffectInstance(effect, seconds * TICKS_PER_SECOND, 0));
         }

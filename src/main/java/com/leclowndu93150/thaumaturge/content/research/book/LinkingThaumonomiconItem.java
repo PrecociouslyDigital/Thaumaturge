@@ -61,8 +61,7 @@ public final class LinkingThaumonomiconItem extends Item {
     }
 
     @Override
-    public void appendHoverText(
-            ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> tooltip, TooltipFlag flag) {
         LinkBinding binding = Components.get(stack, TTDataComponents.LINK_BINDING.get());
         if (binding != null) {
             tooltip.add(Component.translatable("tooltip.thaumaturge.sharing.bound", binding.name())

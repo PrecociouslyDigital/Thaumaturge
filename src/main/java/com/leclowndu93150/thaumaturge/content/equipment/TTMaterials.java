@@ -70,7 +70,7 @@ public final class TTMaterials {
     public static final int DURABILITY_CULTIST_BOOTS = 15;
     public static final int DURABILITY_CULTIST_LEADER = 30;
 
-    public static final Holder<ArmorMaterial> ARMOR_THAUMIUM = register(
+    public static final ArmorMaterial ARMOR_THAUMIUM = register(
             "thaumium",
             defense(2, 5, 6, 2),
             25,
@@ -79,7 +79,7 @@ public final class TTMaterials {
             0.0F,
             () -> Ingredient.of(TTItemTags.INGOTS_THAUMIUM),
             false);
-    public static final Holder<ArmorMaterial> ARMOR_GOGGLES = register(
+    public static final ArmorMaterial ARMOR_GOGGLES = register(
             "goggles_revealing",
             defense(0, 0, 0, 0),
             25,
@@ -88,7 +88,7 @@ public final class TTMaterials {
             0.0F,
             () -> Ingredient.EMPTY,
             false);
-    public static final Holder<ArmorMaterial> ARMOR_ROBES = register(
+    public static final ArmorMaterial ARMOR_ROBES = register(
             "robes",
             defense(1, 2, 3, 1),
             25,
@@ -97,7 +97,7 @@ public final class TTMaterials {
             0.0F,
             () -> Ingredient.of(ItemTags.WOOL),
             true);
-    public static final Holder<ArmorMaterial> ARMOR_TRAVELLER = register(
+    public static final ArmorMaterial ARMOR_TRAVELLER = register(
             "traveller",
             defense(1, 2, 3, 1),
             25,
@@ -106,7 +106,7 @@ public final class TTMaterials {
             0.0F,
             () -> Ingredient.of(Tags.Items.LEATHER),
             false);
-    public static final Holder<ArmorMaterial> ARMOR_VOID = register(
+    public static final ArmorMaterial ARMOR_VOID = register(
             "void",
             defense(3, 6, 8, 3),
             10,
@@ -115,7 +115,7 @@ public final class TTMaterials {
             0.0F,
             () -> Ingredient.of(TTItemTags.INGOTS_VOID_METAL),
             false);
-    public static final Holder<ArmorMaterial> ARMOR_VOID_ROBE = register(
+    public static final ArmorMaterial ARMOR_VOID_ROBE = register(
             "void_robe",
             defense(4, 7, 9, 4),
             10,
@@ -126,7 +126,7 @@ public final class TTMaterials {
             List.of(
                     new ArmorMaterial.Layer(TTIds.rl("void_robe"), "_over", true),
                     new ArmorMaterial.Layer(TTIds.rl("void_robe"), "", false)));
-    public static final Holder<ArmorMaterial> ARMOR_FORTRESS = register(
+    public static final ArmorMaterial ARMOR_FORTRESS = register(
             "fortress",
             defense(3, 6, 7, 3),
             25,
@@ -135,7 +135,7 @@ public final class TTMaterials {
             0.0F,
             () -> Ingredient.of(TTItemTags.INGOTS_THAUMIUM),
             false);
-    public static final Holder<ArmorMaterial> ARMOR_CULTIST_PLATE = register(
+    public static final ArmorMaterial ARMOR_CULTIST_PLATE = register(
             "cultist_plate",
             defense(2, 5, 6, 2),
             13,
@@ -144,7 +144,7 @@ public final class TTMaterials {
             0.0F,
             () -> Ingredient.of(Tags.Items.INGOTS_IRON),
             clothLayers("cultist_plate"));
-    public static final Holder<ArmorMaterial> ARMOR_CULTIST_ROBE = register(
+    public static final ArmorMaterial ARMOR_CULTIST_ROBE = register(
             "cultist_robe",
             defense(2, 4, 5, 2),
             13,
@@ -153,7 +153,7 @@ public final class TTMaterials {
             0.0F,
             () -> Ingredient.of(ItemTags.WOOL),
             clothLayers("cultist_robe"));
-    public static final Holder<ArmorMaterial> ARMOR_CULTIST_BOOTS = register(
+    public static final ArmorMaterial ARMOR_CULTIST_BOOTS = register(
             "cultist_boots",
             defense(2, 5, 6, 2),
             9,
@@ -162,7 +162,7 @@ public final class TTMaterials {
             0.0F,
             () -> Ingredient.of(Tags.Items.INGOTS_IRON),
             false);
-    public static final Holder<ArmorMaterial> ARMOR_CULTIST_RANGER = register(
+    public static final ArmorMaterial ARMOR_CULTIST_RANGER = register(
             "cultist_ranger",
             defense(2, 5, 6, 2),
             13,
@@ -171,7 +171,7 @@ public final class TTMaterials {
             0.0F,
             () -> Ingredient.of(Tags.Items.INGOTS_IRON),
             clothLayers("cultist_ranger"));
-    public static final Holder<ArmorMaterial> ARMOR_CULTIST_CAPTAIN = register(
+    public static final ArmorMaterial ARMOR_CULTIST_CAPTAIN = register(
             "cultist_captain",
             defense(2, 5, 6, 2),
             13,
@@ -180,7 +180,7 @@ public final class TTMaterials {
             0.0F,
             () -> Ingredient.of(Tags.Items.INGOTS_IRON),
             clothLayers("cultist_captain"));
-    public static final Holder<ArmorMaterial> ARMOR_CULTIST_LEADER = register(
+    public static final ArmorMaterial ARMOR_CULTIST_LEADER = register(
             "cultist_leader",
             defense(3, 6, 7, 3),
             20,
@@ -190,7 +190,7 @@ public final class TTMaterials {
             () -> Ingredient.of(Tags.Items.INGOTS_IRON),
             clothLayers("cultist_leader"));
 
-    public static final Holder<ArmorMaterial> ARMOR_THAUMOSTATIC_HARNESS = register(
+    public static final ArmorMaterial ARMOR_THAUMOSTATIC_HARNESS = register(
             "thaumostatic_harness",
             defense(1, 2, 3, 1),
             25,
@@ -200,7 +200,7 @@ public final class TTMaterials {
             () -> Ingredient.of(Tags.Items.INGOTS_GOLD),
             false);
 
-    private static Holder<ArmorMaterial> register(
+    private static ArmorMaterial register(
             String name,
             Map<ArmorItem.Type, Integer> defense,
             int enchantmentValue,
@@ -218,7 +218,7 @@ public final class TTMaterials {
                 name, defense, enchantmentValue, equipSound, toughness, knockbackResistance, repairIngredient, layers);
     }
 
-    private static Holder<ArmorMaterial> register(
+    private static ArmorMaterial register(
             String name,
             Map<ArmorItem.Type, Integer> defense,
             int enchantmentValue,
@@ -227,16 +227,18 @@ public final class TTMaterials {
             float knockbackResistance,
             Supplier<Ingredient> repairIngredient,
             List<ArmorMaterial.Layer> layers) {
-        return ARMOR_MATERIALS.register(
-                name,
-                () -> new ArmorMaterial(
-                        defense,
-                        enchantmentValue,
-                        equipSound,
-                        repairIngredient,
-                        layers,
-                        toughness,
-                        knockbackResistance));
+        return ARMOR_MATERIALS
+                .register(
+                        name,
+                        () -> new ArmorMaterial(
+                                defense,
+                                enchantmentValue,
+                                equipSound,
+                                repairIngredient,
+                                layers,
+                                toughness,
+                                knockbackResistance))
+                .value();
     }
 
     private static List<ArmorMaterial.Layer> clothLayers(String name) {

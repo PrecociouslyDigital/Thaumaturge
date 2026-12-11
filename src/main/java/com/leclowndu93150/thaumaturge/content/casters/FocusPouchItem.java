@@ -44,8 +44,7 @@ public final class FocusPouchItem extends Item {
     }
 
     @Override
-    public void appendHoverText(
-            ItemStack stack, Item.TooltipContext context, List<Component> builder, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> builder, TooltipFlag flag) {
         int count = 0;
         for (ItemStack focus : getInventory(stack)) {
             if (FocusItems.isFocus(focus)) {

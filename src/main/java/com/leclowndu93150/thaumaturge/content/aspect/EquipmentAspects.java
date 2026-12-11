@@ -76,7 +76,7 @@ final class EquipmentAspects {
         return list.add(aspect, amount);
     }
 
-    private static double attributeTotal(ItemStack stack, Holder<Attribute> attribute) {
+    private static double attributeTotal(ItemStack stack, Attribute attribute) {
         ItemAttributeModifiers modifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS);
         if (modifiers == null) {
             return 0.0;

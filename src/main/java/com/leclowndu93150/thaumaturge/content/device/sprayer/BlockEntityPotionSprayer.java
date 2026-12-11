@@ -248,7 +248,7 @@ public final class BlockEntityPotionSprayer extends AbstractSyncedBlockEntity im
     }
 
     private static void affect(ServerLevel serverLevel, LivingEntity target, MobEffectInstance effect) {
-        MobEffect kind = effect.getEffect().value();
+        MobEffect kind = effect.getEffect();
         if (kind.isInstantenous()) {
             kind.applyInstantenousEffect(null, null, target, effect.getAmplifier(), INSTANT_EFFECT_SCALE);
         } else {
