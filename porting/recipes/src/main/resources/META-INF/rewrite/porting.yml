@@ -32,6 +32,18 @@ recipeList:
       elementType: net.minecraft.world.entity.ai.attributes.Attribute
   - com.leclowndu93150.thaumaturge.porting.UnwrapHolder:
       elementType: net.minecraft.world.item.ArmorMaterial
+  - com.leclowndu93150.thaumaturge.porting.HolderCallToStatic:
+      receiverTypes:
+        - net.minecraft.world.level.Level
+        - net.minecraft.world.item.ItemStack
+        - net.minecraft.world.entity.Entity
+      methodNames: [getCapability]
+      keyType: net.neoforged.neoforge.capabilities.BaseCapability
+      staticClass: com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.neoforged.neoforge.common.extensions.ILevelExtension invalidateCapabilities(..)
+      template: "CapabilityLookups.invalidate({select})"
+      imports: [com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups]
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
   - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
@@ -101,6 +113,9 @@ recipeList:
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: net.neoforged.neoforge.registries.NeoForgeRegistries$Keys.BIOME_MODIFIERS
       fullyQualifiedConstantName: net.minecraftforge.registries.ForgeRegistries$Keys.BIOME_MODIFIERS
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: net.neoforged.neoforge.capabilities
+      newPackageName: com.leclowndu93150.thaumaturge.platform.capabilities
   - org.openrewrite.java.ChangePackage:
       oldPackageName: net.neoforged.neoforge.registries.datamaps
       newPackageName: com.leclowndu93150.thaumaturge.platform.registries.datamaps
@@ -201,6 +216,9 @@ recipeList:
   - org.openrewrite.java.ChangeMethodName:
       methodPattern: net.minecraft.world.item.ItemStack isSameItemSameComponents(..)
       newMethodName: isSameItemSameTags
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase is(net.minecraft.core.Holder)
+      template: "{select}.is({0}.value())"
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: java.util.List getFirst()
       template: "{select}.get(0)"
