@@ -10,7 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -55,7 +55,7 @@ public final class SpiderNestDecorator extends TreeDecorator {
         if (context.logs().isEmpty() || random.nextFloat() >= probability) {
             return;
         }
-        int lowest = context.logs().getFirst().getY();
+        int lowest = context.logs().get(0).getY();
         BlockPos foot = context.logs().stream()
                 .filter(pos -> pos.getY() == lowest)
                 .min(Comparator.comparingInt(Vec3i::getX).thenComparingInt(Vec3i::getZ))
@@ -77,7 +77,7 @@ public final class SpiderNestDecorator extends TreeDecorator {
         }
         BlockPos chestPos = foot.below(2);
         context.setBlock(chestPos, Blocks.CHEST.defaultBlockState());
-        RandomizableContainer.setBlockEntityLootTable(level, random, chestPos, BuiltInLootTables.SIMPLE_DUNGEON);
+        RandomizableContainerBlockEntity.setLootTable(level, random, chestPos, BuiltInLootTables.SIMPLE_DUNGEON);
     }
 
     private boolean clingsToTree(TreeDecorator.Context context, BlockPos web) {
