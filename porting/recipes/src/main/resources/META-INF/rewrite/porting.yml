@@ -52,6 +52,10 @@ recipeList:
       methodPattern: net.minecraft.world.entity.Entity setAsInsidePortal(net.minecraft.world.level.block.Portal, net.minecraft.core.BlockPos)
       template: "Portals.setAsInsidePortal({select}, {0}, {1})"
       imports: [com.leclowndu93150.thaumaturge.platform.world.Portals]
+  - com.leclowndu93150.thaumaturge.porting.ChangeStaticFieldOwner:
+      oldOwner: net.minecraft.client.renderer.RenderStateShard
+      newOwner: com.leclowndu93150.thaumaturge.platform.client.RenderStateShards
+  - com.leclowndu93150.thaumaturge.porting.CancelableEvents
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
   - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup

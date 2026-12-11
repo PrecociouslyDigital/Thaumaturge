@@ -110,3 +110,24 @@ The mod's own components (`TTDataComponents`) already work through `Components`.
 
 For any other vanilla component, look up the 1.20.1 `ItemStack` API with the api tool.
 
+
+## gui-layer: GUI layers become Forge overlays
+
+Matches: `LayeredDraw|class Layer|class DeltaTracker|variable VanillaGuiLayers`
+
+A 1.21 `LayeredDraw.Layer` becomes a Forge `IGuiOverlay`. `render` takes the Forge GUI, the graphics, the partial tick and the screen size. Use the `partialTick` argument where the code read the `DeltaTracker`.
+
+Before:
+```java
+public final class RadialFocusOverlay implements LayeredDraw.Layer {
+    @Override
+    public void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
+        renderRadialHud(graphics, mc, deltaTracker.getGameTimeDeltaPartialTick(false), time);
+```
+After:
+```java
+public final class RadialFocusOverlay implements IGuiOverlay {
+    @Override
+    public void render(ForgeGui gui, GuiGraphics graphics, float partialTick, int screenWidth, int screenHeight) {
+        renderRadialHud(graphics, mc, partialTick, time);
+```
