@@ -16,6 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
+import java.util.function.Function;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -24,12 +26,15 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.chunk.status.ChunkStatus;
-import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.portal.PortalInfo;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.util.ITeleporter;
 
 public final class LabyrinthTransit {
     private static final long NOTICE_INTERVAL = 40;
@@ -85,6 +90,65 @@ public final class LabyrinthTransit {
                         .orElse(!dimension.equals(OuterLands.DIMENSION));
     }
 
+    public static final Consumer<Entity> DO_NOTHING = entity -> {};
+    public static final Consumer<Entity> PLAY_PORTAL_SOUND = LabyrinthTransit::playPortalSound;
+
+    public record Transition(ServerLevel level, Vec3 pos, Vec3 speed, float yRot, float xRot, Consumer<Entity> post) {
+        public void teleport(ServerPlayer player) {
+            if (player.level() == level) {
+                player.teleportTo(level, pos.x, pos.y, pos.z, yRot, xRot);
+                player.setDeltaMovement(speed);
+                post.accept(player);
+            } else {
+                player.changeDimension(level, new TransitTeleporter(this));
+            }
+        }
+    }
+
+    private record TransitTeleporter(Transition transition) implements ITeleporter {
+        @Override
+        public PortalInfo getPortalInfo(
+                Entity entity, ServerLevel destWorld, Function<ServerLevel, PortalInfo> defaultPortalInfo) {
+            return new PortalInfo(transition.pos(), transition.speed(), transition.yRot(), transition.xRot());
+        }
+
+        @Override
+        public boolean isVanilla() {
+            return false;
+        }
+
+        @Override
+        public boolean playTeleportSound(ServerPlayer player, ServerLevel sourceWorld, ServerLevel destWorld) {
+            return false;
+        }
+
+        @Override
+        public Entity placeEntity(
+                Entity entity,
+                ServerLevel currentWorld,
+                ServerLevel destWorld,
+                float yaw,
+                Function<Boolean, Entity> repositionEntity) {
+            Entity placed = repositionEntity.apply(false);
+            if (placed != null) {
+                transition().post().accept(placed);
+            }
+            return placed;
+        }
+    }
+
+    private static void playPortalSound(Entity entity) {
+        entity.level().playSound(
+                null,
+                entity.getX(),
+                entity.getY(),
+                entity.getZ(),
+                SoundEvents.PORTAL_TRAVEL,
+                SoundSource.PLAYERS,
+                1.0F,
+                1.0F);
+    }
+
     private static CompletableFuture<Void> preload(ServerLevel level, ChunkPos center, int radius) {
         ServerChunkCache chunks = level.getChunkSource();
         chunks.addRegionTicket(TTTicketTypes.LABYRINTH_TRANSIT, center, radius, center);
@@ -117,7 +181,7 @@ public final class LabyrinthTransit {
         return player.getAbilities().invulnerable ? CREATIVE_WARMUP : config.warmupTicks.get();
     }
 
-    public static Optional<DimensionTransition> destination(ServerLevel level, ServerPlayer player) {
+    public static Optional<Transition> destination(ServerLevel level, ServerPlayer player) {
         Optional<TransitState.Pending> pending =
                 player.getData(TTAttachments.LABYRINTH_TRANSIT).pending();
         if (pending.isEmpty()) {
@@ -132,13 +196,12 @@ public final class LabyrinthTransit {
         if (target.isEmpty()) {
             return Optional.empty();
         }
-        DimensionTransition.PostDimensionTransition post =
-                DimensionTransition.PLAY_PORTAL_SOUND.then(LabyrinthTransit::finish);
+        Consumer<Entity> post = PLAY_PORTAL_SOUND.andThen(LabyrinthTransit::finish);
         if (link.kind() == PortalLink.Kind.TO_LABYRINTH && target.get().maze().isPresent()) {
             ArrivalPad.Arrival arrival =
                     ArrivalPad.prepare(target.get().level(), target.get().maze().get());
             return Optional.of(
-                    new DimensionTransition(target.get().level(), arrival.pos(), Vec3.ZERO, arrival.yaw(), 0.0F, post));
+                    new Transition(target.get().level(), arrival.pos(), Vec3.ZERO, arrival.yaw(), 0.0F, post));
         }
         return Optional.of(ReturnPointFinder.find(
                 player,
@@ -148,8 +211,8 @@ public final class LabyrinthTransit {
                 post));
     }
 
-    public static DimensionTransition returnTransition(
-            ServerPlayer player, Optional<MazeRecord> record, DimensionTransition.PostDimensionTransition post) {
+    public static Transition returnTransition(
+            ServerPlayer player, Optional<MazeRecord> record, Consumer<Entity> post) {
         Target target = origin(player.level().getServer(), record, true);
         return ReturnPointFinder.find(player, target.level(), target.anchor(), target.worldAnchor(), post);
     }

@@ -17,7 +17,7 @@ public class BlockEldritchInset extends DropExperienceBlock {
     public static final Map<Direction, BooleanProperty> EXPOSED = PipeBlock.PROPERTY_BY_DIRECTION;
 
     public BlockEldritchInset(IntProvider xpRange, Properties properties) {
-        super(xpRange, properties);
+        super(properties, xpRange);
         BlockState state = this.stateDefinition.any();
         for (BooleanProperty property : EXPOSED.values()) {
             state = state.setValue(property, false);
@@ -43,7 +43,7 @@ public class BlockEldritchInset extends DropExperienceBlock {
     }
 
     @Override
-    protected BlockState updateShape(
+    public BlockState updateShape(
             BlockState state,
             Direction directionToNeighbour,
             BlockState neighbourState,

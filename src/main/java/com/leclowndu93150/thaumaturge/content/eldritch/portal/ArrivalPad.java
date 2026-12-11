@@ -15,7 +15,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 
 public final class ArrivalPad {
@@ -47,8 +46,9 @@ public final class ArrivalPad {
             return;
         }
         Arrival arrival = prepare(outer, record);
-        player.changeDimension(new DimensionTransition(
-                outer, arrival.pos(), Vec3.ZERO, arrival.yaw(), 0.0F, DimensionTransition.DO_NOTHING));
+        new LabyrinthTransit.Transition(
+                        outer, arrival.pos(), Vec3.ZERO, arrival.yaw(), 0.0F, LabyrinthTransit.DO_NOTHING)
+                .teleport(player);
     }
 
     private static void ensureStamped(ServerLevel outer, MazeRecord record, BlockPos anchor) {
