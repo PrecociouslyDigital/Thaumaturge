@@ -71,3 +71,42 @@ public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Playe
     super.playerWillDestroy(level, pos, state, player);
 }
 ```
+
+## holder-as-supplier: A DeferredHolder is a Supplier of its registry type
+
+Matches: `DeferredHolder<.*> cannot be converted to Supplier<|DeferredItem<.*> cannot be converted to Supplier<|DeferredBlock<.*> cannot be converted to Supplier<`
+
+On Forge a `Holder<R>` is a `Supplier<R>`, so `DeferredHolder<R, T>` supplies `R`, not `T`. Pass a method reference where a `Supplier<T>` is expected.
+
+Before:
+```java
+EssentiaAccess.bind(TTDataComponents.ASPECT_FILTER);
+```
+After:
+```java
+EssentiaAccess.bind(TTDataComponents.ASPECT_FILTER::get);
+```
+
+## vanilla-components: Vanilla data components have 1.20.1 methods
+
+Matches: `variable DataComponents|package net.minecraft.core.component does not exist|class PotionContents|class DataComponentPatch|class DataComponentMap`
+
+The mod's own components (`TTDataComponents`) already work through `Components`. Vanilla's `DataComponents` do not exist in 1.20.1. Use the stack method that 1.20.1 has for each one.
+
+| 1.21 | 1.20.1 |
+|---|---|
+| `stack.get(DataComponents.DAMAGE)` | `stack.getDamageValue()` |
+| `stack.set(DataComponents.DAMAGE, n)` | `stack.setDamageValue(n)` |
+| `stack.has(DataComponents.CUSTOM_NAME)` | `stack.hasCustomHoverName()` |
+| `stack.get(DataComponents.CUSTOM_NAME)` | `stack.hasCustomHoverName() ? stack.getHoverName() : null` |
+| `stack.set(DataComponents.CUSTOM_NAME, name)` | `stack.setHoverName(name)` |
+| `stack.get(DataComponents.POTION_CONTENTS)` then `.potion()` | `PotionUtils.getPotion(stack)` |
+| `PotionContents.getAllEffects()` or `.customEffects()` | `PotionUtils.getMobEffects(stack)` |
+| `PotionContents.getColor()` | `PotionUtils.getColor(stack)` |
+| `stack.set(DataComponents.POTION_CONTENTS, new PotionContents(potion))` | `PotionUtils.setPotion(stack, potion.value())` |
+| `stack.get(DataComponents.RARITY)` | `stack.getRarity()` |
+| `stack.get(DataComponents.STORED_ENCHANTMENTS)` | `EnchantedBookItem.getEnchantments(stack)` |
+| `stack.get(DataComponents.BLOCK_ENTITY_DATA)` | `BlockItem.getBlockEntityData(stack)` |
+
+For any other vanilla component, look up the 1.20.1 `ItemStack` API with the api tool.
+

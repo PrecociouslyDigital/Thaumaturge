@@ -3,3 +3,67 @@ src/main/java/com/leclowndu93150/thaumaturge/platform/
 src/main/java/com/leclowndu93150/thaumaturge/mixin/
 src/main/java/com/leclowndu93150/thaumaturge/compat/
 src/main/java/com/leclowndu93150/thaumaturge/Thaumaturge.java
+# EntityTickEvent and RenderFrameEvent listeners: Forge has no event for every entity's tick.
+src/main/java/com/leclowndu93150/thaumaturge/client/casters/WandTipTracker.java
+src/main/java/com/leclowndu93150/thaumaturge/client/item/BathSaltsClientEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/client/trait/MobTraitClientEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/content/entity/trait/MobTraitEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/content/item/BathSaltsEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/content/legacy/LegacyTaintedAnimals.java
+src/main/java/com/leclowndu93150/thaumaturge/server/command/admin/ShowcaseEntities.java
+# Eldritch portal: rewritten in the mainline pass (see decisions.md).
+src/main/java/com/leclowndu93150/thaumaturge/content/eldritch/portal/
+# Damage pipeline: follows Thaumcraft 6's event order.
+src/main/java/com/leclowndu93150/thaumaturge/content/eldritch/encounter/EncounterCombatEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/content/entity/champion/ChampionEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/content/entity/trait/MobTraitEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/content/equipment/EquipmentEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/content/equipment/FortressArmorEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/content/equipment/runic/RunicShieldingEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/content/equipment/shield/ShieldEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/content/research/ResearchProgressionEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/content/taint/entity/TaintCreatureEvents.java
+src/main/java/com/leclowndu93150/thaumaturge/server/command/admin/ShowcaseEntities.java
+# Datagen providers.
+src/main/java/com/leclowndu93150/thaumaturge/data/
+# Custom recipe types: RecipeInput and RecipeHolder have no 1.20.1 form.
+src/main/java/com/leclowndu93150/thaumaturge/api/recipe/ArcaneCraftingTransaction.java
+src/main/java/com/leclowndu93150/thaumaturge/api/recipe/DustTriggerInput.java
+src/main/java/com/leclowndu93150/thaumaturge/api/recipe/IArcaneCraftingInput.java
+src/main/java/com/leclowndu93150/thaumaturge/api/recipe/IArcaneCraftingStore.java
+src/main/java/com/leclowndu93150/thaumaturge/api/recipe/IArcaneRecipe.java
+src/main/java/com/leclowndu93150/thaumaturge/api/wands/IWandRodOnAssemble.java
+src/main/java/com/leclowndu93150/thaumaturge/client/render/research/RecipeDisplayCache.java
+src/main/java/com/leclowndu93150/thaumaturge/client/render/research/RecipeDisplayWidget.java
+src/main/java/com/leclowndu93150/thaumaturge/client/screen/research/EntryDetailScreen.java
+src/main/java/com/leclowndu93150/thaumaturge/content/aspect/AspectIndexFingerprint.java
+src/main/java/com/leclowndu93150/thaumaturge/content/aspect/CookingAspectContributor.java
+src/main/java/com/leclowndu93150/thaumaturge/content/aspect/CraftingAspectContributor.java
+src/main/java/com/leclowndu93150/thaumaturge/content/aspect/CrucibleAspectContributor.java
+src/main/java/com/leclowndu93150/thaumaturge/content/aspect/InfusionAspectContributor.java
+src/main/java/com/leclowndu93150/thaumaturge/content/aspect/SmithingAspectContributor.java
+src/main/java/com/leclowndu93150/thaumaturge/content/aspect/SplitConservation.java
+src/main/java/com/leclowndu93150/thaumaturge/content/aspect/StonecuttingAspectContributor.java
+src/main/java/com/leclowndu93150/thaumaturge/content/crucible/BlockEntityCrucible.java
+src/main/java/com/leclowndu93150/thaumaturge/content/device/patterncrafter/BlockEntityPatternCrafter.java
+src/main/java/com/leclowndu93150/thaumaturge/content/essentia/thaumatorium/BlockEntityThaumatorium.java
+src/main/java/com/leclowndu93150/thaumaturge/content/essentia/thaumatorium/MenuThaumatorium.java
+src/main/java/com/leclowndu93150/thaumaturge/content/infernalfurnace/BlockEntityInfernalFurnace.java
+src/main/java/com/leclowndu93150/thaumaturge/content/infusion/InfusionInput.java
+src/main/java/com/leclowndu93150/thaumaturge/content/infusion/InfusionRecipeMatcher.java
+src/main/java/com/leclowndu93150/thaumaturge/content/item/SalisMundusItem.java
+src/main/java/com/leclowndu93150/thaumaturge/content/recipe/crucible/CrucibleRecipe.java
+src/main/java/com/leclowndu93150/thaumaturge/content/recipe/crucible/CrucibleRecipeInput.java
+src/main/java/com/leclowndu93150/thaumaturge/content/recipe/label/LabelFilterRecipe.java
+src/main/java/com/leclowndu93150/thaumaturge/content/recipe/pearl/PrimordialPearlRepairRecipe.java
+src/main/java/com/leclowndu93150/thaumaturge/content/recipe/SalisMundusRecipe.java
+src/main/java/com/leclowndu93150/thaumaturge/content/recipe/ThaumaturgeCraftingManager.java
+src/main/java/com/leclowndu93150/thaumaturge/content/recipe/workbench/ArcaneCraftingInput.java
+src/main/java/com/leclowndu93150/thaumaturge/content/recipe/workbench/ArcaneCraftingRecipe.java
+src/main/java/com/leclowndu93150/thaumaturge/content/recipe/workbench/ArcaneShapedCraftingRecipe.java
+src/main/java/com/leclowndu93150/thaumaturge/content/recipe/workbench/ArcaneShapedRecipePattern.java
+src/main/java/com/leclowndu93150/thaumaturge/content/recipe/workbench/ArcaneShapelessCraftingRecipe.java
+src/main/java/com/leclowndu93150/thaumaturge/content/wands/assembly/WandAssemblyHook.java
+src/main/java/com/leclowndu93150/thaumaturge/content/workbench/ArcaneCraftingTransactions.java
+src/main/java/com/leclowndu93150/thaumaturge/content/workbench/InventoryArcaneWorkbench.java
+src/main/java/com/leclowndu93150/thaumaturge/content/workbench/MenuArcaneWorkbench.java

@@ -219,6 +219,20 @@ recipeList:
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase is(net.minecraft.core.Holder)
       template: "{select}.is({0}.value())"
+  - org.openrewrite.java.ChangeMethodTargetToStatic:
+      methodPattern: net.neoforged.neoforge.event.EventHooks onBlockPlace(..)
+      fullyQualifiedTargetTypeName: net.minecraftforge.event.ForgeEventFactory
+  - org.openrewrite.java.ChangeMethodTargetToStatic:
+      methodPattern: net.neoforged.neoforge.event.EventHooks canLivingConvert(..)
+      fullyQualifiedTargetTypeName: net.minecraftforge.event.ForgeEventFactory
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.neoforged.neoforge.event.EventHooks canEntityGrief(..)
+      template: "ForgeEventFactory.getMobGriefingEvent({0}, {1})"
+      imports: [net.minecraftforge.event.ForgeEventFactory]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.neoforged.neoforge.event.EventHooks finalizeMobSpawn(..)
+      template: "ForgeEventFactory.onFinalizeSpawn({0}, {1}, {2}, {3}, {4}, null)"
+      imports: [net.minecraftforge.event.ForgeEventFactory]
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: java.util.List getFirst()
       template: "{select}.get(0)"
