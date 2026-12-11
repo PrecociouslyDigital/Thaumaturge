@@ -160,6 +160,12 @@ recipeList:
       oldFullyQualifiedTypeName: net.neoforged.neoforge.client.event.RenderFrameEvent
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.client.RenderFrameEvent
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.client.RegisterClientExtensionsEvent
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.level.block.TransparentBlock
+      newFullyQualifiedTypeName: net.minecraft.world.level.block.AbstractGlassBlock
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.ItemInteractionResult
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
