@@ -14,7 +14,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class TaintTraitVisuals {
     private static final float ALPHA = 0.3F;
     private static final float RED_BASE = 0.16F;

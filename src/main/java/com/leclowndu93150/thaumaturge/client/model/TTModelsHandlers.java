@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 
-@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class TTModelsHandlers {
     public static final ResourceLocation WAND_IS_STAFF_PROPERTY_ID = TTIds.rl("wand_is_staff");
     public static final ResourceLocation LINKED_PROPERTY_ID = TTIds.rl("linked");

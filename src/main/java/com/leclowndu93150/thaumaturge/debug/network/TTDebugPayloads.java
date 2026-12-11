@@ -6,7 +6,7 @@ import com.leclowndu93150.thaumaturge.platform.network.RegisterPayloadHandlersEv
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = TTIds.MODID)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class TTDebugPayloads {
 
     private TTDebugPayloads() {}

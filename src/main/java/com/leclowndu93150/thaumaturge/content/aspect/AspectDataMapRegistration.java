@@ -6,7 +6,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
-@Mod.EventBusSubscriber(modid = TTIds.MODID)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class AspectDataMapRegistration {
     private AspectDataMapRegistration() {}
 

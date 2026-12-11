@@ -9,7 +9,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
-@Mod.EventBusSubscriber(modid = TTIds.MODID)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, bus = EventBusSubscriber.Bus.MOD)
 public final class ChampionDataMaps {
     public static final DataMapType<EntityType<?>, Integer> CHAMPION_WHITELIST = DataMapType.builder(
                     TTIds.rl("champion_whitelist"), Registries.ENTITY_TYPE, Codec.intRange(0, 100))

@@ -9,7 +9,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 
-@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class TTBlockEntityRenderers {
     private static final float RECHARGE_PEDESTAL_ITEM_SCALE = 1.0F;
     private static final float RECHARGE_PEDESTAL_FLOAT = 0.2F;
