@@ -7,8 +7,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.common.util.BlockSnapshot;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.event.EventHooks;
 
 public final class SpellBlockAccess {
     private SpellBlockAccess() {}
@@ -34,7 +34,7 @@ public final class SpellBlockAccess {
         LivingEntity caster = ctx.caster();
         if (caster instanceof ServerPlayer player) {
             return player.mayInteract(level, pos)
-                    && !EventHooks.onBlockPlace(
+                    && !ForgeEventFactory.onBlockPlace(
                             player, BlockSnapshot.create(level.dimension(), level, pos), Direction.UP);
         }
         return mayGrief(ctx, caster);
@@ -44,6 +44,6 @@ public final class SpellBlockAccess {
         if (caster == null && ctx.casterId().isPresent()) {
             return false;
         }
-        return EventHooks.canEntityGrief(ctx.level(), caster);
+        return ForgeEventFactory.getMobGriefingEvent(ctx.level(), caster);
     }
 }

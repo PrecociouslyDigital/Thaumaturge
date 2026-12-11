@@ -26,12 +26,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.util.BlockSnapshot;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.event.EventHooks;
 import org.jspecify.annotations.Nullable;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
@@ -215,7 +215,8 @@ public final class BlockBreakerEngine {
         if (task.target() != null && current.is(task.target().getBlock())) {
             return false;
         }
-        if (EventHooks.onBlockPlace(player, BlockSnapshot.create(level.dimension(), level, task.pos()), Direction.UP)) {
+        if (ForgeEventFactory.onBlockPlace(
+                player, BlockSnapshot.create(level.dimension(), level, task.pos()), Direction.UP)) {
             return false;
         }
         return task.allowSwap().test(new BlockWorkQueues.SwapContext(level, player, task.pos()));
