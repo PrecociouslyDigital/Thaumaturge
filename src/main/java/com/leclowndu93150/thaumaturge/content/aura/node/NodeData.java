@@ -3,12 +3,12 @@ package com.leclowndu93150.thaumaturge.content.aura.node;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.nodes.NodeModifier;
 import com.leclowndu93150.thaumaturge.api.nodes.NodeType;
+import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 
 public record NodeData(NodeType type, Optional<NodeModifier> modifier, AspectList aspects, AspectList aspectsBase) {
     public static final Codec<NodeData> CODEC = RecordCodecBuilder.create(instance -> instance.group(

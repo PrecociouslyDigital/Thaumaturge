@@ -1,10 +1,10 @@
 package com.leclowndu93150.thaumaturge.registry;
 
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
 
 public final class TTColorParticleType extends ParticleType<ColorParticleOption> {
 

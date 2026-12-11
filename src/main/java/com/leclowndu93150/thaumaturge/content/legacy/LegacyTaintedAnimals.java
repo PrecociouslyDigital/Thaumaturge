@@ -14,11 +14,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
-@EventBusSubscriber(modid = TTIds.MODID)
+@Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class LegacyTaintedAnimals {
     private static final List<Replacement> REPLACEMENTS = List.of(
             new Replacement("taint_spider", TTEntities.LEGACY_TAINT_SPIDER, () -> EntityType.SPIDER, true),

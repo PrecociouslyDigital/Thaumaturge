@@ -28,13 +28,13 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 
-@EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class WardOverlayRenderer {
     private static final double RENDER_RANGE = 48.0;
     private static final double SECTION_RANGE = RENDER_RANGE + 16.0;

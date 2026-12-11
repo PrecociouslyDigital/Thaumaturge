@@ -22,15 +22,15 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobDespawnEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 /** Keeps command-created specimens inert on both sides, including entities with custom lifetimes. */
-@EventBusSubscriber(modid = TTIds.MODID)
+@Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class ShowcaseEntities {
     private static final String MARKER = "thaumaturge_showcase";
     private static final double TAINT_SEED_Y_OFFSET = 1.0;

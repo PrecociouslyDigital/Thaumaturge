@@ -13,11 +13,11 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
-@EventBusSubscriber(modid = TTIds.MODID)
+@Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class LabyrinthDirector {
     static final int RUN_INTERVAL = 20;
     private static final int HALL_TICKET_RADIUS = 2;

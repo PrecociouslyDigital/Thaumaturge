@@ -3,11 +3,12 @@ package com.leclowndu93150.thaumaturge.network;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
 import com.leclowndu93150.thaumaturge.api.research.IResearchCategory;
+import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
+import com.leclowndu93150.thaumaturge.platform.network.CustomPacketPayload;
 import java.util.Optional;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceKey;
 
 public record ClientboundKnowledgeGainPayload(
@@ -19,7 +20,7 @@ public record ClientboundKnowledgeGainPayload(
             StreamCodec.composite(
                     ByteBufCodecs.idMapper(index -> KnowledgeType.values()[index], KnowledgeType::ordinal),
                     ClientboundKnowledgeGainPayload::knowledgeType,
-                    ByteBufCodecs.optional(ResourceKey.streamCodec(IResearchCategory.REGISTRY_KEY)),
+                    ByteBufCodecs.optional(VanillaStreamCodecs.resourceKey(IResearchCategory.REGISTRY_KEY)),
                     ClientboundKnowledgeGainPayload::category,
                     ByteBufCodecs.VAR_INT,
                     ClientboundKnowledgeGainPayload::count,

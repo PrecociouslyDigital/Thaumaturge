@@ -17,12 +17,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import org.jspecify.annotations.Nullable;
 
-@EventBusSubscriber(modid = TTIds.MODID)
+@Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class AuraTickHandler {
     private static final int TICKS_PER_SECOND = 20;
     private static final int NEIGHBOUR_COUNT = 4;

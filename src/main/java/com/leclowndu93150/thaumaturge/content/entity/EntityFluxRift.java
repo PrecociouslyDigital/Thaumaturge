@@ -82,11 +82,11 @@ public final class EntityFluxRift extends Entity implements ISidedHurt {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(SEED, 0);
-        builder.define(SIZE, DEFAULT_SIZE);
-        builder.define(STABILITY, 0.0F);
-        builder.define(COLLAPSE, false);
+    protected void defineSynchedData() {
+        this.entityData.define(SEED, 0);
+        this.entityData.define(SIZE, DEFAULT_SIZE);
+        this.entityData.define(STABILITY, 0.0F);
+        this.entityData.define(COLLAPSE, false);
     }
 
     private <T> T synced(EntityDataAccessor<T> accessor) {

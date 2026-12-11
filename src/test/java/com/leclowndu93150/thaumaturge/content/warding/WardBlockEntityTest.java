@@ -10,6 +10,7 @@ import static org.mockito.Mockito.when;
 
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import java.util.UUID;
@@ -22,16 +23,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
 class WardBlockEntityTest {
     @Test
     void blockEntitiesAreAllowedByDefaultAndCanBeDisabled() {
-        ModConfigSpec.BooleanValue option = ThaumaturgeCommonConfig.ALLOW_WARDING_BLOCK_ENTITIES;
+        ForgeConfigSpec.BooleanValue option = ThaumaturgeCommonConfig.ALLOW_WARDING_BLOCK_ENTITIES;
         boolean original = option.get();
         BlockPos chestPos = BlockPos.ZERO;
         BlockPos stabilizerPos = BlockPos.ZERO.above();
@@ -79,7 +79,7 @@ class WardBlockEntityTest {
 
     @Test
     void wardingAndUnwardingKeepTheContainerBlockEntityAndItsContents() {
-        ModConfigSpec.BooleanValue option = ThaumaturgeCommonConfig.ALLOW_WARDING_BLOCK_ENTITIES;
+        ForgeConfigSpec.BooleanValue option = ThaumaturgeCommonConfig.ALLOW_WARDING_BLOCK_ENTITIES;
         boolean original = option.get();
         option.set(true);
 
@@ -118,7 +118,7 @@ class WardBlockEntityTest {
 
     @Test
     void placingIntoAFormerlyWardedPositionClearsItsStaleWard() {
-        ModConfigSpec.BooleanValue option = ThaumaturgeCommonConfig.ALLOW_WARDING_BLOCK_ENTITIES;
+        ForgeConfigSpec.BooleanValue option = ThaumaturgeCommonConfig.ALLOW_WARDING_BLOCK_ENTITIES;
         boolean original = option.get();
         option.set(true);
 

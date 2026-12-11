@@ -2,8 +2,8 @@ package com.leclowndu93150.thaumaturge.client.network;
 
 import com.leclowndu93150.thaumaturge.client.aura.ClientAuraCache;
 import com.leclowndu93150.thaumaturge.network.ClientboundAuraSnapshotPayload;
+import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
 import net.minecraft.world.level.ChunkPos;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public final class AuraSnapshotClientHandler {
     private AuraSnapshotClientHandler() {}

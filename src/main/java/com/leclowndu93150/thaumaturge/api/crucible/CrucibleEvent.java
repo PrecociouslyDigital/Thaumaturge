@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.ICancellableEvent;
+import net.minecraftforge.eventbus.api.ICancellableEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**

@@ -1,18 +1,18 @@
 package com.leclowndu93150.thaumaturge.content.world.space;
 
+import com.leclowndu93150.thaumaturge.platform.network.CustomPacketPayload;
+import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Position;
 import net.minecraft.core.Vec3i;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 public interface LevelSpaceProvider {

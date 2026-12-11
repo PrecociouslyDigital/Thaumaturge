@@ -1,6 +1,10 @@
 package com.leclowndu93150.thaumaturge.api.recipe;
 
 import com.google.common.collect.ImmutableList;
+import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -11,10 +15,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
@@ -165,7 +165,7 @@ public sealed interface BlueprintSource {
                         .apply(i, TagSource::new));
 
         static final StreamCodec<RegistryFriendlyByteBuf, TagSource> STREAM_CODEC_INSTANCE = StreamCodec.composite(
-                ResourceLocation.STREAM_CODEC.map(rl -> TagKey.create(Registries.BLOCK, rl), TagKey::location),
+                VanillaStreamCodecs.RESOURCE_LOCATION.map(rl -> TagKey.create(Registries.BLOCK, rl), TagKey::location),
                 TagSource::tag,
                 TagSource::new);
 

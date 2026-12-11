@@ -1,10 +1,10 @@
 package com.leclowndu93150.thaumaturge.debug.network;
 
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;

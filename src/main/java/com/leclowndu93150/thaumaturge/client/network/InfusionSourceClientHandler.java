@@ -3,9 +3,9 @@ package com.leclowndu93150.thaumaturge.client.network;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityInfusionMatrix;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityPedestal;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundInfusionSourcePayload;
+import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public final class InfusionSourceClientHandler {
     private static final int PEDESTAL_FX_TICKS = 60;

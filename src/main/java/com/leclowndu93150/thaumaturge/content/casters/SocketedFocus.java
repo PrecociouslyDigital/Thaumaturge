@@ -1,9 +1,10 @@
 package com.leclowndu93150.thaumaturge.content.casters;
 
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 
 public record SocketedFocus(ItemStack focus) {
@@ -16,5 +17,5 @@ public record SocketedFocus(ItemStack focus) {
                     .apply(i, SocketedFocus::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SocketedFocus> STREAM_CODEC =
-            StreamCodec.composite(ItemStack.STREAM_CODEC, SocketedFocus::focus, SocketedFocus::new);
+            StreamCodec.composite(VanillaStreamCodecs.ITEM_STACK, SocketedFocus::focus, SocketedFocus::new);
 }

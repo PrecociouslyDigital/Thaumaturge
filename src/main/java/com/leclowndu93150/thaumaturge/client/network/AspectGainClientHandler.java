@@ -5,10 +5,10 @@ import com.leclowndu93150.thaumaturge.client.hud.KnowledgeGainOverlay;
 import com.leclowndu93150.thaumaturge.compat.jei.AspectJeiSync;
 import com.leclowndu93150.thaumaturge.network.ClientboundAspectGainPayload;
 import com.leclowndu93150.thaumaturge.network.ClientboundUpdateJEIAspectListPayload;
+import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraftforge.fml.ModList;
 
 public final class AspectGainClientHandler {
     private static final int BASE_DURATION_TICKS = 40;

@@ -174,14 +174,14 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder entityData) {
-        super.defineSynchedData(entityData);
-        entityData.define(PROPS, GolemProperties.createDefault());
-        entityData.define(COLOR, (byte) 0);
-        entityData.define(FLAGS, (byte) 0);
-        entityData.define(CLIMBING, (byte) 0);
-        entityData.define(ACCESSORIES, "");
-        entityData.define(ACCESSORY_STATES, GolemAccessoryStates.EMPTY);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(PROPS, GolemProperties.createDefault());
+        this.entityData.define(COLOR, (byte) 0);
+        this.entityData.define(FLAGS, (byte) 0);
+        this.entityData.define(CLIMBING, (byte) 0);
+        this.entityData.define(ACCESSORIES, "");
+        this.entityData.define(ACCESSORY_STATES, GolemAccessoryStates.EMPTY);
     }
 
     public List<GolemAccessory> getAccessories() {

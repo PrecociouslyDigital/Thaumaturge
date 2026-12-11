@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.content.device.bore.ArcaneBoreHost;
 import com.leclowndu93150.thaumaturge.content.device.bore.ArcaneBoreTool;
 import com.leclowndu93150.thaumaturge.content.device.bore.MenuArcaneBore;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -13,7 +14,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -78,10 +78,10 @@ public class EntityArcaneBore extends EntityOwnedConstruct implements ArcaneBore
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder entityData) {
-        super.defineSynchedData(entityData);
-        entityData.define(FACING, Direction.NORTH);
-        entityData.define(ACTIVE, false);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(FACING, Direction.NORTH);
+        this.entityData.define(ACTIVE, false);
     }
 
     @Override

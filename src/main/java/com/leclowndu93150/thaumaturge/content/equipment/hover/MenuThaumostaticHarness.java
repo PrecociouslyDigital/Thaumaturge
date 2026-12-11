@@ -1,8 +1,8 @@
 package com.leclowndu93150.thaumaturge.content.equipment.hover;
 
 import com.leclowndu93150.thaumaturge.content.menu.AbstractHeldItemMenu;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;

@@ -3,6 +3,10 @@ package com.leclowndu93150.thaumaturge.content.infusion;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.recipe.ResearchGate;
 import com.leclowndu93150.thaumaturge.content.recipe.SimpleRecipeSerializer;
+import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -13,9 +17,6 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -41,9 +42,9 @@ public final class InfusionRecipe implements InfusionJobRecipe {
                     : DataResult.success(recipe));
 
     private static final StreamCodec<RegistryFriendlyByteBuf, List<Ingredient>> COMPONENTS_STREAM_CODEC =
-            Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list());
+            VanillaStreamCodecs.INGREDIENT.apply(ByteBufCodecs.list());
     private static final StreamCodec<RegistryFriendlyByteBuf, Optional<ItemStack>> RESULT_STREAM_CODEC =
-            ByteBufCodecs.optional(ItemStack.STREAM_CODEC);
+            ByteBufCodecs.optional(VanillaStreamCodecs.ITEM_STACK);
     private static final StreamCodec<RegistryFriendlyByteBuf, Optional<DataComponentPatch>> PATCH_STREAM_CODEC =
             ByteBufCodecs.optional(DataComponentPatch.STREAM_CODEC);
     private static final StreamCodec<RegistryFriendlyByteBuf, Optional<ResearchGate>> RESEARCH_STREAM_CODEC =
@@ -51,7 +52,7 @@ public final class InfusionRecipe implements InfusionJobRecipe {
 
     public static final StreamCodec<RegistryFriendlyByteBuf, InfusionRecipe> STREAM_CODEC = StreamCodec.of(
             (buffer, recipe) -> {
-                Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, recipe.catalyst);
+                VanillaStreamCodecs.INGREDIENT.encode(buffer, recipe.catalyst);
                 COMPONENTS_STREAM_CODEC.encode(buffer, recipe.components);
                 AspectList.STREAM_CODEC.encode(buffer, recipe.aspects);
                 ByteBufCodecs.VAR_INT.encode(buffer, recipe.instability);
@@ -60,7 +61,7 @@ public final class InfusionRecipe implements InfusionJobRecipe {
                 RESEARCH_STREAM_CODEC.encode(buffer, recipe.research);
             },
             buffer -> new InfusionRecipe(
-                    Ingredient.CONTENTS_STREAM_CODEC.decode(buffer),
+                    VanillaStreamCodecs.INGREDIENT.decode(buffer),
                     COMPONENTS_STREAM_CODEC.decode(buffer),
                     AspectList.STREAM_CODEC.decode(buffer),
                     ByteBufCodecs.VAR_INT.decode(buffer),

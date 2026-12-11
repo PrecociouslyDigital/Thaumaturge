@@ -4,10 +4,10 @@ import com.leclowndu93150.thaumaturge.client.effect.instance.BoreDigEffect;
 import com.leclowndu93150.thaumaturge.client.effect.manager.BoreDigEffectManager;
 import com.leclowndu93150.thaumaturge.content.particle.BoreDebrisParticleOptions;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundBoreDigPayload;
+import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public final class BoreDigClientHandler {
     private BoreDigClientHandler() {}

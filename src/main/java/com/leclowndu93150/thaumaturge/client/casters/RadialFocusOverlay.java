@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
 import com.leclowndu93150.thaumaturge.content.casters.FocusPouchItem;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.network.ServerboundFocusChangePayload;
+import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.math.Axis;
 import java.util.HashMap;
@@ -23,15 +24,14 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
-@EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class RadialFocusOverlay implements LayeredDraw.Layer {
     private static final ResourceLocation RADIAL_1 = TTScreenTextures.RADIAL_INNER;
     private static final ResourceLocation RADIAL_2 = TTScreenTextures.RADIAL_OUTER;

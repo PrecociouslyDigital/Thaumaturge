@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.entity.ai;
 
 import com.leclowndu93150.thaumaturge.content.entity.WispEntity;
 import com.leclowndu93150.thaumaturge.network.ClientboundWispZapPayload;
+import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -10,7 +11,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class WispZapGoal extends Goal {
     private static final double ZAP_RANGE_SQR = 16.0 * 16.0;

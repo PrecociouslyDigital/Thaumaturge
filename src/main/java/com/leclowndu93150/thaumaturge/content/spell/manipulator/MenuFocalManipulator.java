@@ -1,12 +1,12 @@
 package com.leclowndu93150.thaumaturge.content.spell.manipulator;
 
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;

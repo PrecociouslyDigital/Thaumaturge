@@ -55,9 +55,9 @@ public final class EntityGrapple extends ThrowableProjectile {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder entityData) {
-        entityData.define(PULLING, false);
-        entityData.define(MAIN_HAND, true);
+    protected void defineSynchedData() {
+        this.entityData.define(PULLING, false);
+        this.entityData.define(MAIN_HAND, true);
     }
 
     @Override

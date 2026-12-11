@@ -23,7 +23,7 @@ import com.leclowndu93150.thaumaturge.content.spell.manipulator.MenuFocalManipul
 import com.leclowndu93150.thaumaturge.content.workbench.MenuArcaneWorkbench;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
-import net.neoforged.bus.api.IEventBus;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
