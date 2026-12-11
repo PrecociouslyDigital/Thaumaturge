@@ -1,12 +1,15 @@
 package com.leclowndu93150.thaumaturge.porting;
 
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Predicate;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Recipe;
 import org.openrewrite.TreeVisitor;
 import org.openrewrite.internal.ListUtils;
 import org.openrewrite.java.JavaIsoVisitor;
 import org.openrewrite.java.tree.J;
+import org.openrewrite.java.tree.Space;
 import org.openrewrite.java.tree.Statement;
 import org.openrewrite.java.tree.TypeUtils;
 
@@ -37,26 +40,29 @@ public class BlockCodecRemoval extends Recipe {
                 if (!TypeUtils.isAssignableTo(BLOCK, c.getType())) {
                     return c;
                 }
-                boolean[] removedCodec = {false};
-                J.Block body = c.getBody().withStatements(ListUtils.map(c.getBody().getStatements(), statement -> {
-                    if (isCodecOverride(statement)) {
-                        removedCodec[0] = true;
-                        return null;
-                    }
-                    return statement;
-                }));
-                if (!removedCodec[0]) {
+                J.Block body = remove(c.getBody(), BlockCodecRemoval::isCodecOverride);
+                if (body == c.getBody()) {
                     return c;
                 }
                 J.ClassDeclaration withoutOverride = c.withBody(body);
                 if (codecReads(withoutOverride) == 0) {
-                    withoutOverride = withoutOverride.withBody(body.withStatements(
-                            ListUtils.map(body.getStatements(), s -> isCodecField(s) ? null : s)));
+                    withoutOverride = withoutOverride.withBody(remove(body, BlockCodecRemoval::isCodecField));
                 }
                 maybeRemoveImport(MAP_CODEC);
                 return withoutOverride;
             }
         };
+    }
+
+    /** The statement that becomes first takes the old first statement's spacing, so no blank line opens the class. */
+    private static J.Block remove(J.Block body, Predicate<Statement> unwanted) {
+        List<Statement> statements = body.getStatements();
+        List<Statement> kept = ListUtils.map(statements, s -> unwanted.test(s) ? null : s);
+        if (kept != statements && !kept.isEmpty() && unwanted.test(statements.get(0))) {
+            Space first = statements.get(0).getPrefix().withComments(List.of());
+            kept = ListUtils.mapFirst(kept, s -> s.withPrefix(first));
+        }
+        return body.withStatements(kept);
     }
 
     private static boolean isCodecOverride(Statement statement) {

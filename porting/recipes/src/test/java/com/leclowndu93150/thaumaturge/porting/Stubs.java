@@ -54,6 +54,7 @@ final class Stubs {
         public class Block extends net.minecraft.world.level.block.state.BlockBehaviour {
             protected static <B extends Block> com.mojang.serialization.MapCodec<B> simpleCodec(java.util.function.Function<Object, B> f) { return null; }
             protected com.mojang.serialization.MapCodec<? extends Block> codec() { return null; }
+            protected void createBlockStateDefinition(Object builder) {}
         }
         """
     };

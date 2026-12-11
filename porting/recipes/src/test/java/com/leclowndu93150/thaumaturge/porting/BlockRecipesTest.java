@@ -17,7 +17,7 @@ class BlockRecipesTest implements RewriteTest {
     }
 
     @Test
-    void removesCodecAndWidensAccess() {
+    void removesCodecAndWidensOnlyWhat1201DeclaresPublic() {
         rewriteRun(java(
                 """
                 import com.mojang.serialization.MapCodec;
@@ -36,6 +36,9 @@ class BlockRecipesTest implements RewriteTest {
                         return true;
                     }
 
+                    @Override
+                    protected void createBlockStateDefinition(Object builder) {}
+
                     protected void helper() {}
                 }
                 """,
@@ -43,11 +46,13 @@ class BlockRecipesTest implements RewriteTest {
                 import net.minecraft.world.level.block.Block;
 
                 class BlockTaintSoil extends Block {
-
                     @Override
                     public boolean isRandomlyTicking(Object state) {
                         return true;
                     }
+
+                    @Override
+                    protected void createBlockStateDefinition(Object builder) {}
 
                     protected void helper() {}
                 }
