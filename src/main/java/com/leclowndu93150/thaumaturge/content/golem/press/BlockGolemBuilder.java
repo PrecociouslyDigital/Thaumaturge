@@ -110,16 +110,16 @@ public final class BlockGolemBuilder extends BaseEntityBlock {
     }
 
     private static @Nullable BlockState counterpart(BlockState placeholder) {
-        if (placeholder.is(TTBlocks.PLACEHOLDER_IRON_BARS)) {
+        if (placeholder.is(TTBlocks.PLACEHOLDER_IRON_BARS.value())) {
             return Blocks.IRON_BARS.defaultBlockState();
         }
-        if (placeholder.is(TTBlocks.PLACEHOLDER_ANVIL)) {
+        if (placeholder.is(TTBlocks.PLACEHOLDER_ANVIL.value())) {
             return Blocks.ANVIL.defaultBlockState();
         }
-        if (placeholder.is(TTBlocks.PLACEHOLDER_CAULDRON)) {
+        if (placeholder.is(TTBlocks.PLACEHOLDER_CAULDRON.value())) {
             return Blocks.CAULDRON.defaultBlockState();
         }
-        if (placeholder.is(TTBlocks.PLACEHOLDER_TABLE)) {
+        if (placeholder.is(TTBlocks.PLACEHOLDER_TABLE.value())) {
             return TTBlocks.TABLE_STONE.get().defaultBlockState();
         }
         return null;

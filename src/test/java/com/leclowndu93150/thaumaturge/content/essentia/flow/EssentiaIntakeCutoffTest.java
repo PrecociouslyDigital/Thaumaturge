@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.mojang.serialization.Lifecycle;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -40,7 +41,7 @@ class EssentiaIntakeCutoffTest {
         when(host.intakeFace()).thenReturn(Direction.EAST);
         when(host.wantsEssentia()).thenReturn(true);
         supplier = mock(IEssentiaConduit.class);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST))
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST))
                 .thenReturn(supplier);
         when(supplier.releasesOn(Direction.WEST)).thenReturn(true);
         when(supplier.pull(Direction.WEST)).thenReturn(EssentiaPull.NONE);
@@ -51,7 +52,8 @@ class EssentiaIntakeCutoffTest {
     @Test
     void firstDrawUsesModernConduitAndThenWaitsExactlyFiveCalls() {
         assertTrue(intake.pullOne());
-        verify(level).getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST);
+        CapabilityLookups.getCapability(
+                verify(level), EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST);
         for (int i = 0; i < 4; i++) assertFalse(intake.pullOne());
         verify(supplier, times(1)).extract(aspect, 1, Direction.WEST, false);
         assertTrue(intake.pullOne());
@@ -111,6 +113,6 @@ class EssentiaIntakeCutoffTest {
         assertFalse(unknown.pullOne());
         when(host.getLevel()).thenReturn(null);
         assertFalse(intake.pullOne());
-        verify(level, never()).getCapability(any(), any(BlockPos.class), any(Direction.class));
+        CapabilityLookups.getCapability(verify(level, never()), any(), any(BlockPos.class), any(Direction.class));
     }
 }

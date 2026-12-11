@@ -21,6 +21,7 @@ import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.item.ThaumometerItem;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
 import com.leclowndu93150.thaumaturge.content.research.scan.ScanNode;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.List;
 import java.util.function.Supplier;
@@ -146,7 +147,7 @@ public final class ThaumometerLensRenderer {
         Component name = pick.isEmpty() || !state.getFluidState().isEmpty()
                 ? state.getBlock().getName()
                 : pick.getHoverName();
-        IAspectContainer container = level.getCapability(AspectCapabilities.CONTAINER, pos, null);
+        IAspectContainer container = CapabilityLookups.getCapability(level, AspectCapabilities.CONTAINER, pos, null);
         if (container != null && !container.getAspects().isEmpty()) {
             return Readout.plain(name, container.getAspects());
         }

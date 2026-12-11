@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.essentia.BellowsHelper;
 import com.leclowndu93150.thaumaturge.content.essentia.storage.LabelledVesselActions;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.mojang.serialization.Lifecycle;
@@ -381,9 +382,10 @@ class SmelteryCutoffTest {
         when(context.getClickedPos()).thenReturn(BlockPos.ZERO);
         var north = mock(IEssentiaConduit.class);
         var east = mock(IEssentiaConduit.class);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.north(), Direction.SOUTH))
+        when(CapabilityLookups.getCapability(
+                        level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.north(), Direction.SOUTH))
                 .thenReturn(north);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST))
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST))
                 .thenReturn(east);
         when(north.connectsOn(Direction.SOUTH)).thenReturn(true);
         when(level.hasChunk(-1, 0)).thenReturn(false);
@@ -392,8 +394,10 @@ class SmelteryCutoffTest {
         assertFalse(state.getValue(BlockAlembic.EAST));
         assertFalse(state.getValue(BlockAlembic.SOUTH));
         assertFalse(state.getValue(BlockAlembic.WEST));
-        verify(level).getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.north(), Direction.SOUTH);
-        verify(level, never()).getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.west(), Direction.EAST);
+        CapabilityLookups.getCapability(
+                verify(level), EssentiaCapabilities.CONDUIT, BlockPos.ZERO.north(), Direction.SOUTH);
+        CapabilityLookups.getCapability(
+                verify(level, never()), EssentiaCapabilities.CONDUIT, BlockPos.ZERO.west(), Direction.EAST);
         when(north.connectsOn(Direction.SOUTH)).thenReturn(false);
         assertFalse(block.updateShape(
                         state,

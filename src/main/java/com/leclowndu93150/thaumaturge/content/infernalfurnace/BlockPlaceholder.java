@@ -44,26 +44,26 @@ public class BlockPlaceholder extends Block {
                 return furnace;
             }
         }
-        if (state.is(TTBlocks.PLACEHOLDER_IRON_BARS)
-                || state.is(TTBlocks.PLACEHOLDER_ANVIL)
-                || state.is(TTBlocks.PLACEHOLDER_CAULDRON)
-                || state.is(TTBlocks.PLACEHOLDER_TABLE)) {
+        if (state.is(TTBlocks.PLACEHOLDER_IRON_BARS.value())
+                || state.is(TTBlocks.PLACEHOLDER_ANVIL.value())
+                || state.is(TTBlocks.PLACEHOLDER_CAULDRON.value())
+                || state.is(TTBlocks.PLACEHOLDER_TABLE.value())) {
             for (int x = -1; x <= 1; x++) {
                 for (int y = -1; y <= 0; y++) {
                     for (int z = -1; z <= 1; z++) {
                         BlockPos corePos = pos.offset(x, y, z);
                         BlockState core = level.getBlockState(corePos);
-                        if (core.is(TTBlocks.GOLEM_BUILDER)) {
+                        if (core.is(TTBlocks.GOLEM_BUILDER.value())) {
                             Direction facing = core.getValue(BlockGolemBuilder.FACING);
                             BlockPos offset = pos.subtract(corePos);
                             Direction right = facing.getClockWise();
                             Direction back = facing.getOpposite();
                             BlockPos expected;
-                            if (state.is(TTBlocks.PLACEHOLDER_IRON_BARS)) {
+                            if (state.is(TTBlocks.PLACEHOLDER_IRON_BARS.value())) {
                                 expected = BlockPos.ZERO.above();
-                            } else if (state.is(TTBlocks.PLACEHOLDER_TABLE)) {
+                            } else if (state.is(TTBlocks.PLACEHOLDER_TABLE.value())) {
                                 expected = BlockPos.ZERO.relative(right);
-                            } else if (state.is(TTBlocks.PLACEHOLDER_CAULDRON)) {
+                            } else if (state.is(TTBlocks.PLACEHOLDER_CAULDRON.value())) {
                                 expected = BlockPos.ZERO.relative(back);
                             } else {
                                 expected = BlockPos.ZERO.relative(right).relative(back);
@@ -98,7 +98,7 @@ public class BlockPlaceholder extends Block {
 
     @Override
     public void destroy(LevelAccessor level, BlockPos pos, BlockState state) {
-        if ((state.is(TTBlocks.NETHER_BRICKS_PLACEHOLDER) || state.is(TTBlocks.OBSIDIAN_PLACEHOLDER))
+        if ((state.is(TTBlocks.NETHER_BRICKS_PLACEHOLDER.value()) || state.is(TTBlocks.OBSIDIAN_PLACEHOLDER.value()))
                 && !level.isClientSide()) {
             destroyFor:
             for (int x = -1; x <= 1; x++) {
@@ -106,7 +106,7 @@ public class BlockPlaceholder extends Block {
                     for (int z = -1; z <= 1; z++) {
                         BlockPos offsetPos = pos.offset(x, y, z);
                         BlockState offsetState = level.getBlockState(offsetPos);
-                        if (offsetState.is(TTBlocks.INFERNAL_FURNACE)) {
+                        if (offsetState.is(TTBlocks.INFERNAL_FURNACE.value())) {
                             BlockInfernalFurnace.destroyFurnace(level, offsetPos, offsetState, pos);
                             break destroyFor;
                         }
@@ -115,16 +115,16 @@ public class BlockPlaceholder extends Block {
             }
         }
         if (!level.isClientSide()
-                && (state.is(TTBlocks.PLACEHOLDER_IRON_BARS)
-                        || state.is(TTBlocks.PLACEHOLDER_ANVIL)
-                        || state.is(TTBlocks.PLACEHOLDER_CAULDRON)
-                        || state.is(TTBlocks.PLACEHOLDER_TABLE))) {
+                && (state.is(TTBlocks.PLACEHOLDER_IRON_BARS.value())
+                        || state.is(TTBlocks.PLACEHOLDER_ANVIL.value())
+                        || state.is(TTBlocks.PLACEHOLDER_CAULDRON.value())
+                        || state.is(TTBlocks.PLACEHOLDER_TABLE.value()))) {
             restoreGolemPress:
             for (int x = -1; x <= 1; x++) {
                 for (int y = -1; y <= 1; y++) {
                     for (int z = -1; z <= 1; z++) {
                         BlockPos offsetPos = pos.offset(x, y, z);
-                        if (level.getBlockState(offsetPos).is(TTBlocks.GOLEM_BUILDER)) {
+                        if (level.getBlockState(offsetPos).is(TTBlocks.GOLEM_BUILDER.value())) {
                             BlockGolemBuilder.restoreStructure(level, offsetPos, pos);
                             break restoreGolemPress;
                         }
@@ -140,15 +140,15 @@ public class BlockPlaceholder extends Block {
 
     protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (state.is(TTBlocks.PLACEHOLDER_IRON_BARS)
-                || state.is(TTBlocks.PLACEHOLDER_ANVIL)
-                || state.is(TTBlocks.PLACEHOLDER_CAULDRON)
-                || state.is(TTBlocks.PLACEHOLDER_TABLE)) {
+        if (state.is(TTBlocks.PLACEHOLDER_IRON_BARS.value())
+                || state.is(TTBlocks.PLACEHOLDER_ANVIL.value())
+                || state.is(TTBlocks.PLACEHOLDER_CAULDRON.value())
+                || state.is(TTBlocks.PLACEHOLDER_TABLE.value())) {
             for (int x = -1; x <= 1; x++) {
                 for (int y = -1; y <= 1; y++) {
                     for (int z = -1; z <= 1; z++) {
                         BlockPos offsetPos = pos.offset(x, y, z);
-                        if (level.getBlockState(offsetPos).is(TTBlocks.GOLEM_BUILDER)) {
+                        if (level.getBlockState(offsetPos).is(TTBlocks.GOLEM_BUILDER.value())) {
                             return BlockGolemBuilder.openBuilderGui(level, offsetPos, player);
                         }
                     }

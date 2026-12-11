@@ -1,6 +1,8 @@
 package com.leclowndu93150.thaumaturge.api.research.scan;
 
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
+import com.leclowndu93150.thaumaturge.platform.capabilities.Capabilities;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -12,7 +14,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackLinkedSet;
 import net.minecraftforge.items.IItemHandler;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import org.jspecify.annotations.Nullable;
 
 final class ScanInventories {
@@ -63,10 +64,12 @@ final class ScanInventories {
         IItemHandler handler = null;
         if (target instanceof ScannedBlock block) {
             handler = LoadedChunks.contains(player.level(), block.pos())
-                    ? player.level().getCapability(Capabilities.ItemHandler.BLOCK, block.pos(), side)
+                    ? CapabilityLookups.getCapability(player.level(), Capabilities.ItemHandler.BLOCK, block.pos(), side)
                     : null;
         } else if (target instanceof ScannedEntity scanned) {
-            handler = side == null ? scanned.entity().getCapability(Capabilities.ItemHandler.ENTITY) : null;
+            handler = side == null
+                    ? CapabilityLookups.getCapability(scanned.entity(), Capabilities.ItemHandler.ENTITY)
+                    : null;
         }
         if (handler != null && seen.add(handler)) {
             handlers.add(handler);

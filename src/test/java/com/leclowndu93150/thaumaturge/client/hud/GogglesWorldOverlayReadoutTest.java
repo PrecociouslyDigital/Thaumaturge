@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.IAspectQuery;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityJarNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityInfusionMatrix;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -30,25 +31,28 @@ final class GogglesWorldOverlayReadoutTest {
         AspectList stored = mock(AspectList.class);
         IAspectContainer container = mock(IAspectContainer.class);
         when(container.getAspects()).thenReturn(stored);
-        when(level.getCapability(AspectCapabilities.CONTAINER, pos, side)).thenReturn(container);
+        when(CapabilityLookups.getCapability(level, AspectCapabilities.CONTAINER, pos, side))
+                .thenReturn(container);
 
         GogglesWorldOverlay.AspectReadout containerReadout = GogglesWorldOverlay.readAspects(level, null, pos, side);
 
         assertSame(stored, containerReadout.aspects());
         assertTrue(containerReadout.showAmounts());
-        verify(level).getCapability(AspectCapabilities.CONTAINER, pos, side);
+        CapabilityLookups.getCapability(verify(level), AspectCapabilities.CONTAINER, pos, side);
 
         IAspectQuery query = mock(IAspectQuery.class);
         AspectList intent = mock(AspectList.class);
-        when(level.getCapability(AspectCapabilities.CONTAINER, pos, side)).thenReturn(null);
-        when(level.getCapability(EssentiaCapabilities.ASPECT_QUERY, pos, side)).thenReturn(query);
+        when(CapabilityLookups.getCapability(level, AspectCapabilities.CONTAINER, pos, side))
+                .thenReturn(null);
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.ASPECT_QUERY, pos, side))
+                .thenReturn(query);
         when(query.queryAspects()).thenReturn(intent);
 
         GogglesWorldOverlay.AspectReadout queryReadout = GogglesWorldOverlay.readAspects(level, null, pos, side);
 
         assertSame(intent, queryReadout.aspects());
         assertFalse(queryReadout.showAmounts());
-        verify(level).getCapability(EssentiaCapabilities.ASPECT_QUERY, pos, side);
+        CapabilityLookups.getCapability(verify(level), EssentiaCapabilities.ASPECT_QUERY, pos, side);
         verify(query).queryAspects();
     }
 

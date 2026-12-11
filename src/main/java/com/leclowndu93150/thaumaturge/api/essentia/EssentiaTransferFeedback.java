@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.api.essentia;
 
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -44,7 +45,8 @@ public final class EssentiaTransferFeedback {
         if (transferred <= 0 || player.level().isClientSide()) {
             return;
         }
-        IEssentiaItemStorage storage = resultingStack.getCapability(EssentiaCapabilities.ITEM_STORAGE);
+        IEssentiaItemStorage storage =
+                CapabilityLookups.getCapability(resultingStack, EssentiaCapabilities.ITEM_STORAGE);
         if (storage != null) {
             storage.playTransferFeedback(player, direction);
         }

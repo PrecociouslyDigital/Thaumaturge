@@ -12,6 +12,8 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFlux;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
+import com.leclowndu93150.thaumaturge.platform.capabilities.RegisterCapabilitiesEvent;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTCapabilities;
@@ -31,7 +33,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -117,7 +118,7 @@ class ReservoirCompatibilityTest {
     void pullUsesItsOwnCadenceAndReadsOnlyLoadedConnectedChunks() {
         var reservoir = reservoir();
         IEssentiaConduit source = mock(IEssentiaConduit.class);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST))
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST))
                 .thenReturn(source);
         when(source.connectsOn(Direction.WEST)).thenReturn(true);
         when(source.releasesOn(Direction.WEST)).thenReturn(true);

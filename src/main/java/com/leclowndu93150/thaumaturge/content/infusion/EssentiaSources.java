@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.effect.EffectDispatch;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -154,7 +155,8 @@ public final class EssentiaSources {
         for (BlockPos pos : cache) {
             if (LoadedChunks.contains(level, pos)
                     && LevelSpaces.withinCube(level, owner, pos, range)
-                    && level.getCapability(AspectCapabilities.CONTAINER, pos, null) instanceof IAspectSource source) {
+                    && CapabilityLookups.getCapability(level, AspectCapabilities.CONTAINER, pos, null)
+                            instanceof IAspectSource source) {
                 candidates.add(new Candidate(
                         pos,
                         source,
@@ -223,7 +225,8 @@ public final class EssentiaSources {
 
     private boolean isSource(ServerLevel level, BlockPos pos) {
         return LoadedChunks.contains(level, pos)
-                && level.getCapability(AspectCapabilities.CONTAINER, pos, null) instanceof IAspectSource
+                && CapabilityLookups.getCapability(level, AspectCapabilities.CONTAINER, pos, null)
+                        instanceof IAspectSource
                 && !rejected(level, pos);
     }
 

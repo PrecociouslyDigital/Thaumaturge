@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.mojang.serialization.Lifecycle;
 import java.util.ArrayList;
@@ -163,7 +164,7 @@ class PotionSprayerConduitCutoffTest {
         configure(machine, new ItemStack(Items.POTION), AspectList.EMPTY.add(aspect, 2));
         BlockPos sourcePos = BlockPos.ZERO.above().east();
         var source = mock(IEssentiaConduit.class);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, sourcePos, Direction.WEST))
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.CONDUIT, sourcePos, Direction.WEST))
                 .thenReturn(source);
         when(source.releasesOn(Direction.WEST)).thenReturn(true);
         when(source.heldAmount(Direction.WEST)).thenReturn(1);
@@ -190,7 +191,8 @@ class PotionSprayerConduitCutoffTest {
         assertEquals(EssentiaPull.of(aspect, 128), machine.pull(null));
         assertEquals(EssentiaPull.NONE, machine.pull(Direction.EAST));
         verify(source, never()).extract(any(), anyInt(), any(), anyBoolean());
-        verify(level, never()).getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST);
+        CapabilityLookups.getCapability(
+                verify(level, never()), EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST);
     }
 
     @Test

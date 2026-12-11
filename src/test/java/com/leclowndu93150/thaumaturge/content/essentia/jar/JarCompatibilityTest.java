@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaStorage;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -142,7 +143,8 @@ class JarCompatibilityTest {
     void pullWaitsFiveTicksAndTransfersOneTypedUnit() {
         BlockEntityJar jar = jar();
         IEssentiaConduit source = mock(IEssentiaConduit.class);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.above(), Direction.DOWN))
+        when(CapabilityLookups.getCapability(
+                        level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.above(), Direction.DOWN))
                 .thenReturn(source);
         when(source.releasesOn(Direction.DOWN)).thenReturn(true);
         when(source.pull(Direction.DOWN)).thenReturn(EssentiaPull.NONE);
@@ -161,8 +163,8 @@ class JarCompatibilityTest {
         when(level.hasChunk(0, 0)).thenReturn(false);
         BlockEntityJar jar = jar();
         for (int i = 0; i < 5; i++) BlockEntityJar.serverTick(level, BlockPos.ZERO, jar.getBlockState(), jar);
-        verify(level, never())
-                .getCapability(eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class));
+        CapabilityLookups.getCapability(
+                verify(level, never()), eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class));
         assertEquals(0, jar.amount());
     }
 

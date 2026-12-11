@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.essentia.reservoir;
 
 import com.leclowndu93150.thaumaturge.api.casters.IInteractWithCaster;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEssentiaTransport;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -110,7 +111,7 @@ public final class BlockEssentiaReservoir extends BaseEntityBlock implements IIn
         Direction facing = player.isShiftKeyDown() ? side.getOpposite() : side;
         if (state.getValue(BlockStateProperties.FACING) != facing) {
             level.setBlock(pos, state.setValue(BlockStateProperties.FACING, facing), Block.UPDATE_ALL);
-            level.invalidateCapabilities(pos);
+            CapabilityLookups.invalidate(level);
             BlockEssentiaTransport.refreshConnectionsAround(level, pos);
         }
         player.swing(hand);

@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.effect.EffectDispatch;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -49,7 +50,7 @@ class EssentiaSourcesCutoffTest {
         when(level.getGameTime()).thenAnswer(call -> time);
         when(level.hasChunk(anyInt(), anyInt()))
                 .thenAnswer(call -> !unloaded.contains(new ChunkPos(call.getArgument(0), call.getArgument(1))));
-        when(level.getCapability(eq(AspectCapabilities.CONTAINER), any(BlockPos.class), isNull()))
+        when(CapabilityLookups.getCapability(level, eq(AspectCapabilities.CONTAINER), any(BlockPos.class), isNull()))
                 .thenAnswer(call -> sources.get(call.getArgument(1)));
         effects = mockStatic(EffectDispatch.class);
     }
@@ -69,7 +70,8 @@ class EssentiaSourcesCutoffTest {
         sources.put(pos, source);
         IEssentiaConduit conduit = mock(IEssentiaConduit.class);
         when(conduit.pull(null)).thenReturn(EssentiaPull.of(aspect, suction));
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, pos, null)).thenReturn(conduit);
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.CONDUIT, pos, null))
+                .thenReturn(conduit);
         return source;
     }
 
@@ -148,7 +150,7 @@ class EssentiaSourcesCutoffTest {
         var wrong = source(BlockPos.ZERO.east(), 0, false, 100);
         var conduit = mock(IEssentiaConduit.class);
         when(conduit.pull(null)).thenReturn(EssentiaPull.of(other, 100));
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), null))
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), null))
                 .thenReturn(conduit);
         assertTrue(new EssentiaSources(BlockPos.ZERO, 1).insert(level, aspect, 10));
         verify(first).fill(aspect, 1);
@@ -214,7 +216,8 @@ class EssentiaSourcesCutoffTest {
         assertTrue(search.drain(level, aspect, 10));
         verify(west).drain(aspect, 1);
         verifyNoInteractions(east);
-        verify(level, never()).getCapability(AspectCapabilities.CONTAINER, BlockPos.ZERO.east(), null);
+        CapabilityLookups.getCapability(
+                verify(level, never()), AspectCapabilities.CONTAINER, BlockPos.ZERO.east(), null);
     }
 
     @Test
@@ -226,7 +229,7 @@ class EssentiaSourcesCutoffTest {
         clearInvocations(level);
         time = 209;
         assertFalse(search.drain(level, aspect, 10));
-        verify(level, never()).getCapability(eq(AspectCapabilities.CONTAINER), any(), isNull());
+        CapabilityLookups.getCapability(verify(level, never()), eq(AspectCapabilities.CONTAINER), any(), isNull());
         time = 210;
         assertTrue(search.drain(level, aspect, 10));
         when(found.drain(aspect, 1)).thenReturn(false);

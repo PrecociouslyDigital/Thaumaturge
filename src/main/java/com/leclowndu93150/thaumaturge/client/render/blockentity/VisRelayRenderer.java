@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.client.render.aspect.StripUv;
 import com.leclowndu93150.thaumaturge.client.space.ClientSpaces;
 import com.leclowndu93150.thaumaturge.content.aura.relay.BlockEntityVisRelay;
 import com.leclowndu93150.thaumaturge.content.aura.relay.BlockVisRelay;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -63,7 +64,7 @@ public final class VisRelayRenderer implements BlockEntityRenderer<BlockEntityVi
         if (parentState.getBlock() instanceof BlockVisRelay) {
             target = BlockVisRelay.crystalPosition(parent, parentState);
         } else {
-            var source = relay.getLevel().getCapability(VisRelayCapabilities.SOURCE, parent, null);
+            var source = CapabilityLookups.getCapability(relay.getLevel(), VisRelayCapabilities.SOURCE, parent, null);
             target = source == null ? Vec3.atCenterOf(parent) : source.beamTarget(parent);
         }
         Vec3 start = ClientSpaces.renderPosition(relay.getLevel(), target)
