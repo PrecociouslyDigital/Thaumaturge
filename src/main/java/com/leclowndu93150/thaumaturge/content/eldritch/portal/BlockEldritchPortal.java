@@ -50,8 +50,7 @@ public final class BlockEldritchPortal extends BaseEntityBlock implements Portal
             int ticks = INSIDE_TICKS.merge(player, 1, Integer::sum);
             if (ticks >= LabyrinthTransit.transitionTime(level, player)) {
                 INSIDE_TICKS.remove(player);
-                LabyrinthTransit.destination(level, player)
-                        .ifPresent(transition -> transition.teleport(player));
+                LabyrinthTransit.destination(level, player).ifPresent(transition -> transition.teleport(player));
             }
         }
     }

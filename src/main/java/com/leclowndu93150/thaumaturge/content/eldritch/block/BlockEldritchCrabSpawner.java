@@ -120,7 +120,12 @@ public final class BlockEldritchCrabSpawner extends BaseEntityBlock {
 
     @Override
     public int getExpDrop(
-            BlockState state, LevelReader level, RandomSource random, BlockPos pos, int fortuneLevel, int silktouchChance) {
+            BlockState state,
+            LevelReader level,
+            RandomSource random,
+            BlockPos pos,
+            int fortuneLevel,
+            int silktouchChance) {
         return XP_BASE + random.nextInt(XP_ROLL) + random.nextInt(XP_ROLL);
     }
 

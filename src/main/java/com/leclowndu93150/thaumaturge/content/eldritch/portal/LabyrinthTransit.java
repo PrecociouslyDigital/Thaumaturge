@@ -139,15 +139,16 @@ public final class LabyrinthTransit {
     }
 
     private static void playPortalSound(Entity entity) {
-        entity.level().playSound(
-                null,
-                entity.getX(),
-                entity.getY(),
-                entity.getZ(),
-                SoundEvents.PORTAL_TRAVEL,
-                SoundSource.PLAYERS,
-                1.0F,
-                1.0F);
+        entity.level()
+                .playSound(
+                        null,
+                        entity.getX(),
+                        entity.getY(),
+                        entity.getZ(),
+                        SoundEvents.PORTAL_TRAVEL,
+                        SoundSource.PLAYERS,
+                        1.0F,
+                        1.0F);
     }
 
     private static CompletableFuture<Void> preload(ServerLevel level, ChunkPos center, int radius) {
@@ -212,8 +213,7 @@ public final class LabyrinthTransit {
                 post));
     }
 
-    public static Transition returnTransition(
-            ServerPlayer player, Optional<MazeRecord> record, Consumer<Entity> post) {
+    public static Transition returnTransition(ServerPlayer player, Optional<MazeRecord> record, Consumer<Entity> post) {
         Target target = origin(player.level().getServer(), record, true);
         return ReturnPointFinder.find(player, target.level(), target.anchor(), target.worldAnchor(), post);
     }

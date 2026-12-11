@@ -107,7 +107,6 @@ final class PayloadChannel {
         return entry;
     }
 
-
     private record Envelope(CustomPacketPayload payload) {}
 
     private static final class Entry<T extends CustomPacketPayload> {

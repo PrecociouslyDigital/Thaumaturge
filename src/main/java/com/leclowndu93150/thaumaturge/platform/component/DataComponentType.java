@@ -85,7 +85,8 @@ public final class DataComponentType<T> {
 
         public DataComponentType<T> build() {
             if (codec == null) {
-                throw new IllegalStateException("Stack components need a persistent codec, because the stack's tag stores them");
+                throw new IllegalStateException(
+                        "Stack components need a persistent codec, because the stack's tag stores them");
             }
             return new DataComponentType<>(codec, streamCodec);
         }

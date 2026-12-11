@@ -19,7 +19,8 @@ public final class Platform {
             AttachmentSync.registerPayload();
             modBus.post(new RegisterPayloadHandlersEvent());
         });
-        DeferredRegister<AttachmentType<?>> attachmentTypes = DeferredRegister.create(AttachmentType.REGISTRY_KEY, TTIds.MODID);
+        DeferredRegister<AttachmentType<?>> attachmentTypes =
+                DeferredRegister.create(AttachmentType.REGISTRY_KEY, TTIds.MODID);
         attachmentTypes.makeRegistry(builder -> builder.sync(false));
         attachmentTypes.register(modBus);
         AttachmentEvents.register(modBus, MinecraftForge.EVENT_BUS);

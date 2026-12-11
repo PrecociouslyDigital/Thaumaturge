@@ -25,12 +25,16 @@ public class DeferredHolder<R, T extends R> implements Holder<R> {
         this.object = object;
     }
 
-    public static <R, T extends R> DeferredHolder<R, T> create(ResourceKey<? extends Registry<R>> registry, ResourceLocation id) {
+    public static <R, T extends R> DeferredHolder<R, T> create(
+            ResourceKey<? extends Registry<R>> registry, ResourceLocation id) {
         return create(ResourceKey.create(registry, id));
     }
 
     public static <R, T extends R> DeferredHolder<R, T> create(ResourceKey<R> key) {
-        return new DeferredHolder<>(key, RegistryObject.create(key.location(), key.registry(), key.location().getNamespace()));
+        return new DeferredHolder<>(
+                key,
+                RegistryObject.create(
+                        key.location(), key.registry(), key.location().getNamespace()));
     }
 
     @Override

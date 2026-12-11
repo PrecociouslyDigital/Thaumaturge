@@ -29,7 +29,8 @@ public final class AttachmentSync {
 
     public static void registerPayload() {
         PayloadRegistrar.forChannel(CHANNEL, "1")
-                .playToClient(Payload.TYPE, Payload.STREAM_CODEC, (payload, context) -> ClientAttachments.apply(payload));
+                .playToClient(
+                        Payload.TYPE, Payload.STREAM_CODEC, (payload, context) -> ClientAttachments.apply(payload));
     }
 
     static void send(ICapabilityProvider holder, AttachmentType<?> type) {
@@ -43,7 +44,8 @@ public final class AttachmentSync {
 
     /** Sends every synced value of the holder that the player may see. */
     static void sendAll(ICapabilityProvider holder, ServerPlayer player) {
-        for (AttachmentType<?> type : List.copyOf(Attachments.storage(holder).values().keySet())) {
+        for (AttachmentType<?> type :
+                List.copyOf(Attachments.storage(holder).values().keySet())) {
             if (type.syncTo != null) {
                 sendTo(holder, type, player);
             }

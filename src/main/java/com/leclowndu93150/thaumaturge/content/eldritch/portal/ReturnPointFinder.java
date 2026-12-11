@@ -19,11 +19,7 @@ final class ReturnPointFinder {
     private ReturnPointFinder() {}
 
     static LabyrinthTransit.Transition find(
-            ServerPlayer player,
-            ServerLevel level,
-            BlockPos anchor,
-            BlockPos worldAnchor,
-            Consumer<Entity> post) {
+            ServerPlayer player, ServerLevel level, BlockPos anchor, BlockPos worldAnchor, Consumer<Entity> post) {
         var frame = LevelSpaces.frameOf(level, anchor);
         Optional<Vec3> landing = Optional.empty();
         if (!frame.isWorld()) {
@@ -43,7 +39,8 @@ final class ReturnPointFinder {
                     .map(Vec3::atBottomCenterOf);
         }
         if (landing.isPresent()) {
-            return new LabyrinthTransit.Transition(level, landing.get(), Vec3.ZERO, player.getYRot(), player.getXRot(), post);
+            return new LabyrinthTransit.Transition(
+                    level, landing.get(), Vec3.ZERO, player.getYRot(), player.getXRot(), post);
         }
         return respawn(player, post);
     }

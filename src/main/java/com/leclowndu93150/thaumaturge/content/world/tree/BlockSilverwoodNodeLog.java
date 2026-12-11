@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.world.tree;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.NodeHostBlock;
-import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -57,8 +56,7 @@ public final class BlockSilverwoodNodeLog extends RotatedPillarBlock implements 
     @Override
     public InteractionResult use(
             BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        InteractionResult pearlResult =
-                BlockNode.tryPrimordialPearl(player.getItemInHand(hand), level, pos, player);
+        InteractionResult pearlResult = BlockNode.tryPrimordialPearl(player.getItemInHand(hand), level, pos, player);
         return pearlResult != null ? pearlResult : super.use(state, level, pos, player, hand, hit);
     }
 

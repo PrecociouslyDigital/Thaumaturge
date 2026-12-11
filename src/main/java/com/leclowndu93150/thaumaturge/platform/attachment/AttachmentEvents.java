@@ -20,12 +20,18 @@ public final class AttachmentEvents {
 
     public static void register(IEventBus modBus, IEventBus gameBus) {
         modBus.addListener((RegisterCapabilitiesEvent event) -> event.register(AttachmentStorage.class));
-        gameBus.addGenericListener(Entity.class, (AttachCapabilitiesEvent<Entity> event) ->
-                event.addCapability(STORAGE, new AttachmentStorage(event.getObject())));
-        gameBus.addGenericListener(LevelChunk.class, (AttachCapabilitiesEvent<LevelChunk> event) ->
-                event.addCapability(STORAGE, new AttachmentStorage(event.getObject())));
-        gameBus.addGenericListener(Level.class, (AttachCapabilitiesEvent<Level> event) ->
-                event.addCapability(STORAGE, new AttachmentStorage(event.getObject())));
+        gameBus.addGenericListener(
+                Entity.class,
+                (AttachCapabilitiesEvent<Entity> event) ->
+                        event.addCapability(STORAGE, new AttachmentStorage(event.getObject())));
+        gameBus.addGenericListener(
+                LevelChunk.class,
+                (AttachCapabilitiesEvent<LevelChunk> event) ->
+                        event.addCapability(STORAGE, new AttachmentStorage(event.getObject())));
+        gameBus.addGenericListener(
+                Level.class,
+                (AttachCapabilitiesEvent<Level> event) ->
+                        event.addCapability(STORAGE, new AttachmentStorage(event.getObject())));
         gameBus.addListener(AttachmentEvents::onClone);
         gameBus.addListener((PlayerEvent.PlayerLoggedInEvent event) -> syncOwn(event.getEntity()));
         gameBus.addListener((PlayerEvent.PlayerRespawnEvent event) -> syncOwn(event.getEntity()));
@@ -35,7 +41,8 @@ public final class AttachmentEvents {
                 AttachmentSync.sendAll(event.getTarget(), player);
             }
         });
-        gameBus.addListener((ChunkWatchEvent.Watch event) -> AttachmentSync.sendAll(event.getChunk(), event.getPlayer()));
+        gameBus.addListener(
+                (ChunkWatchEvent.Watch event) -> AttachmentSync.sendAll(event.getChunk(), event.getPlayer()));
     }
 
     private static void onClone(PlayerEvent.Clone event) {

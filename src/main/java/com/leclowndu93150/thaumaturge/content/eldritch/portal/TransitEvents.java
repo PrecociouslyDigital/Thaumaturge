@@ -9,7 +9,6 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -29,7 +28,8 @@ public final class TransitEvents {
         BlockPos feet = player.blockPosition();
         Optional<MazeRecord> record = LabyrinthService.find(outer, feet);
         if (record.isEmpty() || !record.get().plan().geometry().bounds().isInside(feet)) {
-            LabyrinthTransit.returnTransition(player, record, LabyrinthTransit.DO_NOTHING).teleport(player);
+            LabyrinthTransit.returnTransition(player, record, LabyrinthTransit.DO_NOTHING)
+                    .teleport(player);
         } else {
             LabyrinthService.refresh(outer, outer.getChunkAt(feet), record.get());
             ArrivalPad.rescue(outer, record.get(), player);

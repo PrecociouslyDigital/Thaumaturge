@@ -6,7 +6,10 @@ import org.jetbrains.annotations.Nullable;
 /** The options a mod registry accepts. {@link DeferredRegister#makeRegistry} turns them into a Forge registry. */
 public final class RegistryBuilder<T> {
     boolean sync;
-    @Nullable ResourceLocation defaultKey;
+
+    @Nullable
+    ResourceLocation defaultKey;
+
     int maxId = Integer.MAX_VALUE - 1;
 
     public RegistryBuilder<T> sync(boolean sync) {

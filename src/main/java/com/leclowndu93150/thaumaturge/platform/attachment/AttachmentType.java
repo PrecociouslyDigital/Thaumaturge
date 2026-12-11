@@ -84,7 +84,8 @@ public final class AttachmentType<T> {
         }
 
         /** Sends the value to each player for whom {@code to} holds. Its first argument is the holder. */
-        public Builder<T> sync(BiPredicate<Object, ServerPlayer> to, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
+        public Builder<T> sync(
+                BiPredicate<Object, ServerPlayer> to, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
             this.syncTo = to;
             this.syncCodec = codec;
             return this;

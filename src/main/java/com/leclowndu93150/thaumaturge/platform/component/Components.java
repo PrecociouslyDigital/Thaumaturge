@@ -35,7 +35,8 @@ public final class Components {
         return decode(type, stored);
     }
 
-    public static <T> @Nullable T get(ItemStack stack, DeferredHolder<DataComponentType<?>, DataComponentType<T>> type) {
+    public static <T> @Nullable T get(
+            ItemStack stack, DeferredHolder<DataComponentType<?>, DataComponentType<T>> type) {
         return get(stack, type.get());
     }
 
@@ -44,7 +45,8 @@ public final class Components {
         return value != null ? value : fallback;
     }
 
-    public static <T> T getOrDefault(ItemStack stack, DeferredHolder<DataComponentType<?>, DataComponentType<T>> type, T fallback) {
+    public static <T> T getOrDefault(
+            ItemStack stack, DeferredHolder<DataComponentType<?>, DataComponentType<T>> type, T fallback) {
         return getOrDefault(stack, type.get(), fallback);
     }
 
@@ -52,7 +54,8 @@ public final class Components {
         return get(stack, type) != null;
     }
 
-    public static boolean has(ItemStack stack, DeferredHolder<DataComponentType<?>, ? extends DataComponentType<?>> type) {
+    public static boolean has(
+            ItemStack stack, DeferredHolder<DataComponentType<?>, ? extends DataComponentType<?>> type) {
         return has(stack, type.get());
     }
 
@@ -76,7 +79,8 @@ public final class Components {
         return set(stack, type, null);
     }
 
-    public static <T> @Nullable T remove(ItemStack stack, DeferredHolder<DataComponentType<?>, DataComponentType<T>> type) {
+    public static <T> @Nullable T remove(
+            ItemStack stack, DeferredHolder<DataComponentType<?>, DataComponentType<T>> type) {
         return remove(stack, type.get());
     }
 
@@ -87,7 +91,10 @@ public final class Components {
     }
 
     public static <T> T update(
-            ItemStack stack, DeferredHolder<DataComponentType<?>, DataComponentType<T>> type, T fallback, UnaryOperator<T> change) {
+            ItemStack stack,
+            DeferredHolder<DataComponentType<?>, DataComponentType<T>> type,
+            T fallback,
+            UnaryOperator<T> change) {
         return update(stack, type.get(), fallback, change);
     }
 
@@ -110,17 +117,17 @@ public final class Components {
     }
 
     private static <T> Tag encode(DataComponentType<T> type, T value) {
-        return type.codec()
-                .encodeStart(ops(), value)
-                .getOrThrow(false, message -> {
-                    throw new IllegalArgumentException("Cannot store " + value + " as " + type + ": " + message);
-                });
+        return type.codec().encodeStart(ops(), value).getOrThrow(false, message -> {
+            throw new IllegalArgumentException("Cannot store " + value + " as " + type + ": " + message);
+        });
     }
 
     @SuppressWarnings("unchecked")
     private static <T> @Nullable T decode(DataComponentType<T> type, Tag stored) {
         try {
-            return (T) DECODED.get(stored, () -> type.codec().parse(ops(), stored).result().map(value -> value))
+            return (T) DECODED.get(
+                            stored,
+                            () -> type.codec().parse(ops(), stored).result().map(value -> value))
                     .orElse(null);
         } catch (ExecutionException e) {
             throw new IllegalStateException("Cannot read " + type + " from " + stored, e.getCause());

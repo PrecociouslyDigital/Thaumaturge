@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.platform.registries;
 
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -8,7 +9,6 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
-import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -122,12 +122,15 @@ public class DeferredRegister<T> {
         }
 
         @Override
-        public <B extends Block> DeferredBlock<B> register(String name, Function<ResourceLocation, ? extends B> factory) {
+        public <B extends Block> DeferredBlock<B> register(
+                String name, Function<ResourceLocation, ? extends B> factory) {
             return (DeferredBlock<B>) super.register(name, factory);
         }
 
         public <B extends Block> DeferredBlock<B> registerBlock(
-                String name, Function<BlockBehaviour.Properties, ? extends B> factory, BlockBehaviour.Properties properties) {
+                String name,
+                Function<BlockBehaviour.Properties, ? extends B> factory,
+                BlockBehaviour.Properties properties) {
             return register(name, () -> factory.apply(properties));
         }
 
@@ -145,7 +148,8 @@ public class DeferredRegister<T> {
         }
 
         @Override
-        protected <I extends Block> DeferredHolder<Block, I> createHolder(ResourceKey<Block> key, RegistryObject<I> object) {
+        protected <I extends Block> DeferredHolder<Block, I> createHolder(
+                ResourceKey<Block> key, RegistryObject<I> object) {
             return new DeferredBlock<>(key, object);
         }
     }
@@ -170,7 +174,8 @@ public class DeferredRegister<T> {
             return register(name, () -> factory.apply(properties));
         }
 
-        public <I extends Item> DeferredItem<I> registerItem(String name, Function<Item.Properties, ? extends I> factory) {
+        public <I extends Item> DeferredItem<I> registerItem(
+                String name, Function<Item.Properties, ? extends I> factory) {
             return registerItem(name, factory, new Item.Properties());
         }
 
@@ -201,7 +206,8 @@ public class DeferredRegister<T> {
         }
 
         @Override
-        protected <I extends Item> DeferredHolder<Item, I> createHolder(ResourceKey<Item> key, RegistryObject<I> object) {
+        protected <I extends Item> DeferredHolder<Item, I> createHolder(
+                ResourceKey<Item> key, RegistryObject<I> object) {
             return new DeferredItem<>(key, object);
         }
     }
@@ -214,7 +220,9 @@ public class DeferredRegister<T> {
 
         public <D> DeferredHolder<DataComponentType<?>, DataComponentType<D>> registerComponentType(
                 String name, UnaryOperator<DataComponentType.Builder<D>> builder) {
-            return register(name, id -> builder.apply(DataComponentType.builder()).build().bind(id));
+            return register(
+                    name,
+                    id -> builder.apply(DataComponentType.builder()).build().bind(id));
         }
     }
 }
