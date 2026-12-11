@@ -102,6 +102,25 @@ for data_root in tree.glob("src/*/resources/data"):
                               for v in data["values"]]
         path.write_text(json.dumps(data, indent=2) + "\n")
 
+# Apothic Enchanting reads data/<ns>/apothic_enchanting/enchanting_stats with a "blocks" list. Apotheosis 7, its
+# 1.20.1 counterpart, reads data/<ns>/enchanting_stats with one "block" or "tag" per file.
+for stats_dir in tree.glob("src/*/resources/data/*/apothic_enchanting/enchanting_stats"):
+    target_dir = stats_dir.parent.parent / "enchanting_stats"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    for source in sorted(stats_dir.glob("*.json")):
+        data = json.loads(source.read_text())
+        blocks = data.pop("blocks")
+        entries = blocks if isinstance(blocks, list) else [blocks]
+        for index, entry in enumerate(entries):
+            key = ("tag", entry[1:]) if entry.startswith("#") else ("block", entry)
+            name = source.stem if len(entries) == 1 else f"{source.stem}_{index}"
+            out = {key[0]: key[1], **data}
+            (target_dir / f"{name}.json").write_text(json.dumps(out, indent=2) + "\n")
+        source.unlink()
+    stats_dir.rmdir()
+    if not any(stats_dir.parent.iterdir()):
+        stats_dir.parent.rmdir()
+
 for mcmeta in tree.glob("src/*/resources/**/pack.mcmeta"):
     meta = json.loads(mcmeta.read_text())
     meta["pack"]["pack_format"] = 15
