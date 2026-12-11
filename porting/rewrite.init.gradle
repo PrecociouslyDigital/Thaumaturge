@@ -19,6 +19,6 @@ rootProject {
 
     rewrite {
         activeRecipe('com.leclowndu93150.thaumaturge.porting.All')
-        failOnDryRunResults = false
+        failOnInvalidActiveRecipes = true
     }
 }

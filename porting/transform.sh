@@ -27,7 +27,11 @@ gradle_jdk_args=()
 
 echo "== building recipes"
 (cd "$checkout" && ./gradlew --console=plain -q -p porting/recipes build)
-recipes="$porting_dir/recipes/build/libs/thaumaturge-porting-recipes.jar"
+# The rewrite plugin caches recipe classloaders by path inside a warm daemon, so each jar gets a content-addressed name.
+built="$porting_dir/recipes/build/libs/thaumaturge-porting-recipes.jar"
+recipes="$cache/recipes/$(shasum -a 256 "$built" | cut -c1-16).jar"
+mkdir -p "$cache/recipes"
+cp "$built" "$recipes"
 
 echo "== checking out $sha in $work"
 if [[ ! -d "$work" ]]; then
