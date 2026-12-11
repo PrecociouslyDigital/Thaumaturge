@@ -9,7 +9,7 @@ import com.leclowndu93150.thaumaturge.compat.iris.IrisCompat;
 import com.leclowndu93150.thaumaturge.content.golem.seals.ClientSealHolder;
 import com.leclowndu93150.thaumaturge.content.golem.seals.SealEntity;
 import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -53,7 +53,7 @@ public final class SealWorldRenderer {
     private static final RenderType ICON_NO_DEPTH_TYPE =
             TTRenderTypes.translucentTexturedNoDepth(InventoryMenu.BLOCK_ATLAS);
     private static final MultiBufferSource.BufferSource SEAL_BUFFERS =
-            MultiBufferSource.immediate(new ByteBufferBuilder(RenderType.TRANSIENT_BUFFER_SIZE));
+            MultiBufferSource.immediate(new BufferBuilder(RenderType.TRANSIENT_BUFFER_SIZE));
 
     private static final Direction[][] ROT_FACES = {
         {Direction.DOWN, Direction.NORTH, Direction.WEST},
@@ -103,7 +103,7 @@ public final class SealWorldRenderer {
         PoseStack poseStack = event.getPoseStack();
         Vec3 cam = mc.gameRenderer.getMainCamera().getPosition();
         MultiBufferSource effectBuffers = IrisCompat.entityEffectBuffers(SEAL_BUFFERS);
-        float partialTicks = mc.getTimer().getGameTimeDeltaPartialTick(false);
+        float partialTicks = mc.getFrameTime();
         float time = player.tickCount % 360 + partialTicks;
         boolean seeThrough = player.isShiftKeyDown();
         for (SealEntity seal : ClientSealHolder.all().values()) {
@@ -327,10 +327,10 @@ public final class SealWorldRenderer {
         float g;
         float b;
         if (seal.color() > 0) {
-            int dye = DyeColor.byId(seal.color() - 1).getTextureDiffuseColor();
-            r = ARGB32.red(dye) / 255.0F;
-            g = ARGB32.green(dye) / 255.0F;
-            b = ARGB32.blue(dye) / 255.0F;
+            float[] diffuse = DyeColor.byId(seal.color() - 1).getTextureDiffuseColors();
+            r = diffuse[0];
+            g = diffuse[1];
+            b = diffuse[2];
         } else {
             r = 0.7F + Mth.sin((time + pos.getX()) / 4.0F) * 0.1F;
             g = 0.7F + Mth.sin((time + pos.getY()) / 5.0F) * 0.1F;

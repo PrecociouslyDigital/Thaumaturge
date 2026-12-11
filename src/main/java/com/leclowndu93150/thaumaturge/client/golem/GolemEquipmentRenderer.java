@@ -26,13 +26,15 @@ public final class GolemEquipmentRenderer {
 
     public static void renderColorBand(GolemRenderState state, PoseStack pose, MultiBufferSource buffers, int color) {
         if (state.color > 0) {
+            float[] diffuse = DyeColor.byId(state.color - 1).getTextureDiffuseColors();
             render(
                     COLOR_BAND,
                     pose,
                     buffers,
                     state.lightCoords,
                     ColorMath.color(
-                            ARGB32.alpha(color), DyeColor.byId(state.color - 1).getTextureDiffuseColor()));
+                            ARGB32.alpha(color),
+                            ColorMath.colorFromFloat(1.0F, diffuse[0], diffuse[1], diffuse[2])));
         }
     }
 

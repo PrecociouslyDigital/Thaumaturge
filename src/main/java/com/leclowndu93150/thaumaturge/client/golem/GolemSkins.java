@@ -81,11 +81,11 @@ public final class GolemSkins {
                     skin.setPixelRGBA(
                             x,
                             y,
-                            ABGR32.fromArgb32(ARGB32.color(
+                            ABGR32.color(
                                     ARGB32.alpha(pixel),
                                     Math.round(ARGB32.red(mapped) * detail),
                                     Math.round(ARGB32.green(mapped) * detail),
-                                    Math.round(ARGB32.blue(mapped) * detail))));
+                                    Math.round(ARGB32.blue(mapped) * detail)));
                 }
             }
             ResourceLocation id = TTIds.rl("dynamic/golem/" + material.getNamespace() + "/" + material.getPath());

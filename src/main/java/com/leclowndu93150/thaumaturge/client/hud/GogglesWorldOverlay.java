@@ -87,7 +87,7 @@ public final class GogglesWorldOverlay {
             resetAnimation();
             return;
         }
-        double now = mc.level.getGameTime() + event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        double now = mc.level.getGameTime() + event.getPartialTick();
         float scale = advanceAnimation(pos, now);
 
         boolean rechargePedestal = be instanceof BlockEntityRechargePedestal;
