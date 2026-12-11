@@ -21,6 +21,11 @@ recipeList:
       methodNames: [getData, setData, hasData, removeData, getExistingData, getExistingDataOrNull, syncData]
       keyType: net.neoforged.neoforge.attachment.AttachmentType
       staticClass: com.leclowndu93150.thaumaturge.platform.attachment.Attachments
+  - com.leclowndu93150.thaumaturge.porting.HolderCallToStatic:
+      receiverTypes: [net.minecraft.core.Holder]
+      methodNames: [getData]
+      keyType: net.neoforged.neoforge.registries.datamaps.DataMapType
+      staticClass: com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
   - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
@@ -89,6 +94,9 @@ recipeList:
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: net.neoforged.neoforge.registries.NeoForgeRegistries$Keys.BIOME_MODIFIERS
       fullyQualifiedConstantName: net.minecraftforge.registries.ForgeRegistries$Keys.BIOME_MODIFIERS
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: net.neoforged.neoforge.registries.datamaps
+      newPackageName: com.leclowndu93150.thaumaturge.platform.registries.datamaps
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.core.component.DataComponentType
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.DataComponentType
