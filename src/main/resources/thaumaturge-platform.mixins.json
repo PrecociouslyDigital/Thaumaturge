@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.leclowndu93150.thaumaturge.platform.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "thaumaturge.refmap.json",
+  "mixins": ["ServerLevelEntityTickMixin"],
+  "client": ["ClientLevelEntityTickMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

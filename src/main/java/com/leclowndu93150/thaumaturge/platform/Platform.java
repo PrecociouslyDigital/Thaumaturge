@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.platform.attachment.AttachmentSync;
 import com.leclowndu93150.thaumaturge.platform.attachment.AttachmentType;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.capabilities.RegisterCapabilitiesEvent;
+import com.leclowndu93150.thaumaturge.platform.client.RenderFrameEvent;
 import com.leclowndu93150.thaumaturge.platform.network.RegisterPayloadHandlersEvent;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapSync;
@@ -37,5 +38,6 @@ public final class Platform {
         DataMaps.init(MinecraftForge.EVENT_BUS);
         CapabilityLookups.init(MinecraftForge.EVENT_BUS);
         Portals.init(MinecraftForge.EVENT_BUS);
+        RenderFrameEvent.init(MinecraftForge.EVENT_BUS);
     }
 }
