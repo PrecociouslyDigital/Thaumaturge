@@ -6,7 +6,7 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import net.neoforged.neoforge.common.conditions.ICondition;
+import net.minecraftforge.common.crafting.conditions.ICondition;
 import org.junit.jupiter.api.Test;
 
 class BiomeGenerationConditionTest {

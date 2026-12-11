@@ -16,10 +16,10 @@ import com.leclowndu93150.thaumaturge.content.golem.seals.behavior.ProvideBehavi
 import com.leclowndu93150.thaumaturge.content.golem.seals.behavior.StockBehavior;
 import com.leclowndu93150.thaumaturge.content.golem.seals.behavior.StoreBehavior;
 import com.leclowndu93150.thaumaturge.content.golem.seals.behavior.UseBehavior;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTSeals {
     public static final DeferredRegister<SealType> SEALS = DeferredRegister.create(SealType.REGISTRY_KEY, TTIds.MODID);

@@ -16,12 +16,12 @@ import com.leclowndu93150.thaumaturge.content.world.plant.MagicForestFloraFeatur
 import com.leclowndu93150.thaumaturge.content.world.taint.TaintBiomeConfig;
 import com.leclowndu93150.thaumaturge.content.world.taint.TaintBiomeFeature;
 import com.leclowndu93150.thaumaturge.content.world.tree.OptionalDynamicTreeFeature;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTFeatures {
     public static final DeferredRegister<Feature<?>> FEATURES =

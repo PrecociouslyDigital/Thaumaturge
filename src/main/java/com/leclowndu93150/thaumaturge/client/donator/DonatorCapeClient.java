@@ -8,10 +8,10 @@ import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class DonatorCapeClient {

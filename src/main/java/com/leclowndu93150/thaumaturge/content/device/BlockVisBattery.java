@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -14,7 +13,6 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 public final class BlockVisBattery extends Block {
-    public static final MapCodec<BlockVisBattery> CODEC = simpleCodec(BlockVisBattery::new);
     public static final IntegerProperty CHARGE = IntegerProperty.create("charge", 0, 10);
 
     private static final int MAX_CHARGE = 10;
@@ -31,22 +29,17 @@ public final class BlockVisBattery extends Block {
     }
 
     @Override
-    protected MapCodec<BlockVisBattery> codec() {
-        return CODEC;
-    }
-
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(CHARGE);
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         updateTick(state, level, pos, random);
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         updateTick(state, level, pos, random);
     }
 
@@ -78,7 +71,7 @@ public final class BlockVisBattery extends Block {
     }
 
     @Override
-    protected void neighborChanged(
+    public void neighborChanged(
             BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean movedByPiston) {
         if (level instanceof ServerLevel server && server.hasNeighborSignal(pos) && state.getValue(CHARGE) > 0) {
             server.getBlockTicks().clearArea(new BoundingBox(pos));
@@ -87,12 +80,12 @@ public final class BlockVisBattery extends Block {
     }
 
     @Override
-    protected boolean hasAnalogOutputSignal(BlockState state) {
+    public boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return state.getValue(CHARGE);
     }
 }

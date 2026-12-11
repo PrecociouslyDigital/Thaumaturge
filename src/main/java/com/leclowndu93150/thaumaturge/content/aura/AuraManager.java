@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.transaction.Transaction;
 import com.leclowndu93150.thaumaturge.api.transaction.TransactionContext;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundSpawnParticlePayload;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
@@ -135,7 +136,7 @@ public final class AuraManager {
         if (chunk == null) {
             return null;
         }
-        AuraData found = chunk.getData(TTAttachments.AURA.get());
+        AuraData found = Attachments.getData(chunk, TTAttachments.AURA.get());
         found.setChunkPos(pos);
         return found;
     }

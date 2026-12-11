@@ -16,9 +16,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class TaintEnvironmentEvents {
@@ -48,8 +48,11 @@ public final class TaintEnvironmentEvents {
     private TaintEnvironmentEvents() {}
 
     @SubscribeEvent
-    public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % SYNC_INTERVAL != 0) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        if (!(event.player instanceof ServerPlayer player) || player.tickCount % SYNC_INTERVAL != 0) {
             return;
         }
         ServerLevel level = player.serverLevel();

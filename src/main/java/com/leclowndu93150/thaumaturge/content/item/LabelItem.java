@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.blocks.LabelTarget;
 import com.leclowndu93150.thaumaturge.api.items.ILabel;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.core.BlockPos;
@@ -33,18 +34,18 @@ public final class LabelItem extends Item implements ILabel {
 
     public static ItemStack withAspect(ResourceKey<IAspect> aspect) {
         ItemStack stack = new ItemStack(TTItems.LABEL.get());
-        stack.set(TTDataComponents.ASPECT_FILTER.get(), aspect);
+        Components.set(stack, TTDataComponents.ASPECT_FILTER.get(), aspect);
         return stack;
     }
 
     @Override
     public @Nullable ResourceKey<IAspect> getFilteredAspect(ItemStack stack) {
-        return stack.get(TTDataComponents.ASPECT_FILTER.get());
+        return Components.get(stack, TTDataComponents.ASPECT_FILTER.get());
     }
 
     @Override
     public Component getName(ItemStack stack) {
-        if (stack.has(TTDataComponents.ASPECT_FILTER.get())) {
+        if (Components.has(stack, TTDataComponents.ASPECT_FILTER.get())) {
             return Component.translatable(MARKED_NAME_KEY);
         }
         return super.getName(stack);

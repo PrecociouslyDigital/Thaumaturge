@@ -15,9 +15,8 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.neoforged.neoforge.common.world.BiomeModifier;
+import net.minecraftforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class TTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_ORES = key("add_ores");
@@ -49,7 +48,7 @@ public final class TTBiomeModifiers {
     private TTBiomeModifiers() {}
 
     private static ResourceKey<BiomeModifier> key(String path) {
-        return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, TTIds.rl(path));
+        return ResourceKey.create(ForgeRegistries.Keys.BIOME_MODIFIERS, TTIds.rl(path));
     }
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {

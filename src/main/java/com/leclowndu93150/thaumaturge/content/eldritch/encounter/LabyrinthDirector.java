@@ -13,9 +13,9 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class LabyrinthDirector {
@@ -25,8 +25,11 @@ public final class LabyrinthDirector {
     private LabyrinthDirector() {}
 
     @SubscribeEvent
-    public static void onLevelTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || level.dimension() != OuterLands.DIMENSION) {
+    public static void onLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        if (!(event.level instanceof ServerLevel level) || level.dimension() != OuterLands.DIMENSION) {
             return;
         }
         Optional<LabyrinthRuntime> runtime = LabyrinthService.runtime(level);

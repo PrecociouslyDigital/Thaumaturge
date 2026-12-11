@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.api.spell.event.SpellCastEvent;
 import com.leclowndu93150.thaumaturge.api.spell.event.SpellNodeEvent;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -66,7 +67,8 @@ public final class SpellEngine {
         CastRun run = new CastRun(level, UUID.randomUUID(), Optional.of(caster.getUUID()), caster);
         if (wandHand != null && spell.style() == CastStyle.CHANNELED && caster instanceof Player player) {
             var tier = Spells.tierOf(focus).orElse(null);
-            var summary = player.getData(com.leclowndu93150.thaumaturge.registry.TTAttachments.CHANNEL_SUMMARY)
+            var summary = Attachments.getData(
+                            player, com.leclowndu93150.thaumaturge.registry.TTAttachments.CHANNEL_SUMMARY)
                     .summaryFor(spell, tier, () -> Spells.analyze(spell, tier, level.registryAccess(), player));
             run.fx().setChannelInterval(summary.pulseInterval());
         }

@@ -15,7 +15,7 @@ import io.netty.buffer.Unpooled;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.network.connection.ConnectionType;
+import net.minecraftforge.network.ConnectionType;
 import org.junit.jupiter.api.Test;
 
 final class PlayerKnowledgeSavedPointsCutoffTest {

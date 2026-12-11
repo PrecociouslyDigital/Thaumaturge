@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.items.InfusionEnchantment;
 import com.leclowndu93150.thaumaturge.content.equipment.InfusionEnchantmentHelper;
 import com.leclowndu93150.thaumaturge.content.menu.AbstractTTMenu;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
@@ -77,7 +78,7 @@ public final class MenuArcaneGrindstone extends AbstractTTMenu {
             return ItemStack.EMPTY;
         }
         ItemStack stripped = input.copy();
-        stripped.remove(TTDataComponents.INFUSION_ENCHANTMENTS.get());
+        Components.remove(stripped, TTDataComponents.INFUSION_ENCHANTMENTS.get());
         return stripped;
     }
 

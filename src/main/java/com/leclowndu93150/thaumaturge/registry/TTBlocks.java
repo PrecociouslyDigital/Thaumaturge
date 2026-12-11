@@ -129,6 +129,8 @@ import com.leclowndu93150.thaumaturge.content.world.tree.BlockGreatwoodLog;
 import com.leclowndu93150.thaumaturge.content.world.tree.BlockSaplingTT;
 import com.leclowndu93150.thaumaturge.content.world.tree.BlockSilverwoodNodeLog;
 import com.leclowndu93150.thaumaturge.content.world.tree.TTTreeGrowers;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredBlock;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Optional;
@@ -159,8 +161,6 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTBlocks {
     private static final int WOODEN_BUTTON_PRESS_TICKS = 30;

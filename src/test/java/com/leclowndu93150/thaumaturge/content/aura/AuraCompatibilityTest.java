@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.content.aura.pressure.FluxPressureEvents;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFluxAuraFloor;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFluxOutbreaks;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundSpawnParticlePayload;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
@@ -38,8 +39,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraftforge.network.ConnectionType;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
-import net.neoforged.neoforge.network.connection.ConnectionType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -81,8 +82,8 @@ class AuraCompatibilityTest {
     private LevelChunk attach(ChunkPos pos, AuraData data) {
         LevelChunk chunk = mock(LevelChunk.class);
         when(chunk.getPos()).thenReturn(pos);
-        when(chunk.getData(TTAttachments.AURA.get())).thenReturn(data);
-        when(chunk.getExistingDataOrNull(TTAttachments.AURA.get())).thenReturn(data);
+        when(Attachments.getData(chunk, TTAttachments.AURA.get())).thenReturn(data);
+        when(Attachments.getExistingDataOrNull(chunk, TTAttachments.AURA.get())).thenReturn(data);
         chunks.put(pos, chunk);
         return chunk;
     }

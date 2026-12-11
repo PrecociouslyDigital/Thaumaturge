@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaStorage;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -224,7 +225,8 @@ class JarCompatibilityTest {
         assertEquals(1, dropped.getValue().getCount());
         assertEquals(
                 5,
-                dropped.getValue().get(TTDataComponents.ESSENTIA_CONTENTS.get()).totalAmount());
+                Components.get(dropped.getValue(), TTDataComponents.ESSENTIA_CONTENTS.get())
+                        .totalAmount());
         verify(player, never()).setItemInHand(any(), any());
         verify(player, never()).drop(any(ItemStack.class), anyBoolean());
     }

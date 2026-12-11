@@ -4,15 +4,16 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.taint.spread.TaintOrigins;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class FluxPressureEvents {
@@ -28,7 +29,7 @@ public final class FluxPressureEvents {
 
     public static void queue(ServerLevel level, ChunkPos chunkPos) {
         if (isEnabled()) {
-            level.getData(TTAttachments.FLUX_PRESSURE)
+            Attachments.getData(level, TTAttachments.FLUX_PRESSURE)
                     .queue(new BlockPos(chunkPos.getMinBlockX(), 0, chunkPos.getMinBlockZ()));
         }
     }
@@ -37,7 +38,7 @@ public final class FluxPressureEvents {
         if (!isEnabled()) {
             return false;
         }
-        FluxPressureState state = level.getData(TTAttachments.FLUX_PRESSURE);
+        FluxPressureState state = Attachments.getData(level, TTAttachments.FLUX_PRESSURE);
         if (!event.allowedNearTaint()
                 && (TaintOrigins.claimingOrigin(level, origin) != null
                         || state.hasRainNear(origin, STACK_SUPPRESSION_RANGE_SQ))) {
@@ -52,11 +53,14 @@ public final class FluxPressureEvents {
     }
 
     @SubscribeEvent
-    public static void onLevelTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) {
+    public static void onLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
             return;
         }
-        FluxPressureState state = level.getExistingDataOrNull(TTAttachments.FLUX_PRESSURE.get());
+        if (!(event.level instanceof ServerLevel level)) {
+            return;
+        }
+        FluxPressureState state = Attachments.getExistingDataOrNull(level, TTAttachments.FLUX_PRESSURE.get());
         if (state == null) {
             return;
         }

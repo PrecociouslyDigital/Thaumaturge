@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,8 +35,8 @@ class AmuletVisItemTest {
 
     private static ItemStack rechargeableStack(int capacity, int stored) {
         ItemStack stack = new ItemStack(Items.STICK);
-        stack.set(TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(capacity, ChargeDisplay.ALWAYS));
-        stack.set(TTDataComponents.CHARGE.get(), stored);
+        Components.set(stack, TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(capacity, ChargeDisplay.ALWAYS));
+        Components.set(stack, TTDataComponents.CHARGE.get(), stored);
         return stack;
     }
 }

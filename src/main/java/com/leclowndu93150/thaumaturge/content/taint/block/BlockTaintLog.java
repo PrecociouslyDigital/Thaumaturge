@@ -4,7 +4,6 @@ import com.leclowndu93150.thaumaturge.api.taint.ITaintBlock;
 import com.leclowndu93150.thaumaturge.content.taint.TaintHelper;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintBiomeManager;
 import com.leclowndu93150.thaumaturge.content.taint.spread.TaintOrigins;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -15,8 +14,6 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class BlockTaintLog extends RotatedPillarBlock implements ITaintBlock {
-    public static final MapCodec<BlockTaintLog> CODEC = simpleCodec(BlockTaintLog::new);
-
     private static final int DIE_CHANCE = 10;
 
     public BlockTaintLog(Properties properties) {
@@ -24,17 +21,12 @@ public final class BlockTaintLog extends RotatedPillarBlock implements ITaintBlo
     }
 
     @Override
-    public MapCodec<BlockTaintLog> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected boolean isRandomlyTicking(BlockState state) {
+    public boolean isRandomlyTicking(BlockState state) {
         return true;
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!TaintOrigins.isSustained(level, pos) && random.nextInt(DIE_CHANCE) == 0) {
             decay(level, pos, state);
             TaintBiomeManager.restoreIfCleared(level, pos);

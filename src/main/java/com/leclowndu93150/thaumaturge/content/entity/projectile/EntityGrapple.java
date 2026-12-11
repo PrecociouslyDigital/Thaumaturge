@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.entity.projectile;
 
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.mixin.server.network.ServerGamePacketListenerImplAccessor;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -130,13 +131,13 @@ public final class EntityGrapple extends ThrowableProjectile {
 
     private boolean claim(Entity owner) {
         if (!claimed) {
-            int tracked = owner.getData(TTAttachments.GRAPPLE_ID.get());
+            int tracked = Attachments.getData(owner, TTAttachments.GRAPPLE_ID.get());
             if (tracked >= 0 && tracked != getId() && level().getEntity(tracked) instanceof EntityGrapple previous) {
                 previous.discard();
             }
-            owner.setData(TTAttachments.GRAPPLE_ID.get(), getId());
+            Attachments.setData(owner, TTAttachments.GRAPPLE_ID.get(), getId());
             claimed = true;
-        } else if (owner.getData(TTAttachments.GRAPPLE_ID.get()) != getId()) {
+        } else if (Attachments.getData(owner, TTAttachments.GRAPPLE_ID.get()) != getId()) {
             return false;
         }
         return true;
@@ -186,8 +187,10 @@ public final class EntityGrapple extends ThrowableProjectile {
     }
 
     private void releaseTracker(Entity thrower) {
-        if (!level().isClientSide() && thrower != null && thrower.getData(TTAttachments.GRAPPLE_ID.get()) == getId()) {
-            thrower.setData(TTAttachments.GRAPPLE_ID.get(), -1);
+        if (!level().isClientSide()
+                && thrower != null
+                && Attachments.getData(thrower, TTAttachments.GRAPPLE_ID.get()) == getId()) {
+            Attachments.setData(thrower, TTAttachments.GRAPPLE_ID.get(), -1);
         }
     }
 

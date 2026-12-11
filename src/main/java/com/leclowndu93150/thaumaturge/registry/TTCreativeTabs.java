@@ -13,6 +13,10 @@ import com.leclowndu93150.thaumaturge.content.item.PhialItem;
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredItem;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import java.util.Comparator;
 import java.util.Optional;
 import net.minecraft.core.Holder;
@@ -24,9 +28,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
@@ -563,13 +564,13 @@ public final class TTCreativeTabs {
 
     private static ItemStack golemPlacer(GolemProperties props) {
         ItemStack stack = new ItemStack(TTItems.GOLEM_PLACER.get());
-        stack.set(TTDataComponents.GOLEM_PROPERTIES.get(), props);
+        Components.set(stack, TTDataComponents.GOLEM_PROPERTIES.get(), props);
         return stack;
     }
 
     private static ItemStack verdantVariant(int type) {
         ItemStack stack = new ItemStack(TTItems.VERDANT_CHARM.get());
-        stack.set(TTDataComponents.VERDANT_TYPE.get(), type);
+        Components.set(stack, TTDataComponents.VERDANT_TYPE.get(), type);
         return stack;
     }
 

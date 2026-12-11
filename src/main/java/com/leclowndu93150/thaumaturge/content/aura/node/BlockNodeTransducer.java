@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.aura.node;
 
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -19,8 +18,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockNodeTransducer extends Block implements EntityBlock {
-    private static final MapCodec<BlockNodeTransducer> CODEC = simpleCodec(BlockNodeTransducer::new);
-
     private static final VoxelShape SHAPE = DeviceShapes.rotate(BlockNodeStabilizer.SHAPE, 2, 0);
 
     public BlockNodeTransducer(BlockBehaviour.Properties properties) {
@@ -28,17 +25,12 @@ public final class BlockNodeTransducer extends Block implements EntityBlock {
     }
 
     @Override
-    protected MapCodec<BlockNodeTransducer> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.INVISIBLE;
     }
 

@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.manabean;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTEffectTags;
 import java.util.List;
@@ -37,7 +38,7 @@ public final class ItemManaBean extends Item {
     }
 
     public static @Nullable Holder<IAspect> aspectOf(ItemStack stack) {
-        AspectInstance stored = stack.get(TTDataComponents.CRYSTAL_ASPECT.get());
+        AspectInstance stored = Components.get(stack, TTDataComponents.CRYSTAL_ASPECT.get());
         return stored == null ? null : stored.aspect();
     }
 
@@ -69,7 +70,7 @@ public final class ItemManaBean extends Item {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        if (level instanceof ServerLevel serverLevel && !stack.has(TTDataComponents.CRYSTAL_ASPECT.get())) {
+        if (level instanceof ServerLevel serverLevel && !Components.has(stack, TTDataComponents.CRYSTAL_ASPECT.get())) {
             assignRandomAspect(stack, serverLevel);
         }
     }
@@ -81,7 +82,7 @@ public final class ItemManaBean extends Item {
                 .toList();
         if (!aspects.isEmpty()) {
             Holder<IAspect> aspect = aspects.get(level.getRandom().nextInt(aspects.size()));
-            stack.set(TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(aspect, 1));
+            Components.set(stack, TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(aspect, 1));
         }
     }
 

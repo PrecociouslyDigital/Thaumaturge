@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.equipment;
 
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -19,11 +20,11 @@ public final class FortressArmorItem extends ArmorItem {
     }
 
     public static boolean hasGoggles(ItemStack stack) {
-        return stack.has(TTDataComponents.GOGGLES_UPGRADE.get());
+        return Components.has(stack, TTDataComponents.GOGGLES_UPGRADE.get());
     }
 
     public static int mask(ItemStack stack) {
-        Integer mask = stack.get(TTDataComponents.FORTRESS_MASK.get());
+        Integer mask = Components.get(stack, TTDataComponents.FORTRESS_MASK.get());
         return mask == null ? NO_MASK : mask;
     }
 

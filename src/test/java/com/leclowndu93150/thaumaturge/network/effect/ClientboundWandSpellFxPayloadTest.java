@@ -8,7 +8,7 @@ import java.util.List;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.connection.ConnectionType;
+import net.minecraftforge.network.ConnectionType;
 import org.junit.jupiter.api.Test;
 
 class ClientboundWandSpellFxPayloadTest {

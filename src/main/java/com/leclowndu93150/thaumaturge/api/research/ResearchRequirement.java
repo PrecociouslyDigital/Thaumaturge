@@ -1,5 +1,7 @@
 package com.leclowndu93150.thaumaturge.api.research;
 
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Map;
@@ -8,7 +10,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.component.DataComponentPatch;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -60,13 +61,13 @@ public record ResearchRequirement(HolderSet<Item> items, DataComponentPatch comp
             DataComponentType<?> type = entry.getKey();
             Optional<?> required = entry.getValue();
             if (required.isEmpty()) {
-                if (stack.has(type)) {
+                if (Components.has(stack, type)) {
                     return false;
                 }
                 continue;
             }
             Object value = required.get();
-            Object present = stack.get(type);
+            Object present = Components.get(stack, type);
             if (value instanceof ItemEnchantments enchantments) {
                 if (!hasAtLeast(enchantments, present)) {
                     return false;

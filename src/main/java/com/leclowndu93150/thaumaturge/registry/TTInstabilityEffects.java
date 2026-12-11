@@ -7,10 +7,10 @@ import com.leclowndu93150.thaumaturge.content.infusion.instability.HarmEffect;
 import com.leclowndu93150.thaumaturge.content.infusion.instability.InstabilityEffectType;
 import com.leclowndu93150.thaumaturge.content.infusion.instability.WarpEffect;
 import com.leclowndu93150.thaumaturge.content.infusion.instability.ZapEffect;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTInstabilityEffects {
     public static final DeferredRegister<InstabilityEffectType<?>> EFFECTS =

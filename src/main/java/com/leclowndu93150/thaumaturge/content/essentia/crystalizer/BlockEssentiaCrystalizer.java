@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.essentia.crystalizer;
 
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,7 +27,6 @@ import org.jspecify.annotations.Nullable;
 
 /** Automated essentia-to-crystal endpoint. */
 public final class BlockEssentiaCrystalizer extends BaseEntityBlock {
-    public static final MapCodec<BlockEssentiaCrystalizer> CODEC = simpleCodec(BlockEssentiaCrystalizer::new);
     private static final VoxelShape BODY = Shapes.or(
             Block.box(5.0, 0.0, 5.0, 11.0, 1.0, 11.0),
             Block.box(2.0, 1.0, 2.0, 14.0, 3.0, 14.0),
@@ -60,11 +58,6 @@ public final class BlockEssentiaCrystalizer extends BaseEntityBlock {
     }
 
     @Override
-    protected MapCodec<BlockEssentiaCrystalizer> codec() {
-        return CODEC;
-    }
-
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockStateProperties.FACING);
     }
@@ -76,23 +69,23 @@ public final class BlockEssentiaCrystalizer extends BaseEntityBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(
                 BlockStateProperties.FACING, rotation.rotate(state.getValue(BlockStateProperties.FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return rotate(state, mirror.getRotation(state.getValue(BlockStateProperties.FACING)));
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         Direction facing = state.getValue(BlockStateProperties.FACING);
         return level.getBlockEntity(pos) instanceof BlockEntityEssentiaCrystalizer crystalizer
                         && crystalizer.aspectKey() != null
@@ -101,7 +94,7 @@ public final class BlockEssentiaCrystalizer extends BaseEntityBlock {
     }
 
     @Override
-    protected VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
+    public VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
         return Shapes.empty();
     }
 
@@ -111,7 +104,7 @@ public final class BlockEssentiaCrystalizer extends BaseEntityBlock {
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
         return true;
     }
 

@@ -20,6 +20,7 @@ import com.leclowndu93150.thaumaturge.api.items.InfusionEnchantment;
 import com.leclowndu93150.thaumaturge.content.aspect.EntityAspects;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -46,9 +47,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedConstruction;
@@ -301,7 +302,7 @@ class InfusionEnchantmentRankCapTest {
         ItemStack stack = new ItemStack(Items.IRON_PICKAXE);
         Map<InfusionEnchantment, Integer> levels = new EnumMap<>(InfusionEnchantment.class);
         levels.put(enchantment, level);
-        stack.set(TTDataComponents.INFUSION_ENCHANTMENTS.get(), new InfusionEnchantments(levels));
+        Components.set(stack, TTDataComponents.INFUSION_ENCHANTMENTS.get(), new InfusionEnchantments(levels));
         return stack;
     }
 

@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.network.ClientboundWardChunkPayload;
 import com.leclowndu93150.thaumaturge.network.ClientboundWardUpdatePayload;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
@@ -88,7 +89,7 @@ public final class WardHandler {
         if (chunk == null || !canWard(level, pos) || isWarded(level, pos)) {
             return false;
         }
-        chunk.getData(TTAttachments.WARDS.get()).put(pos, owner);
+        Attachments.getData(chunk, TTAttachments.WARDS.get()).put(pos, owner);
         chunk.setUnsaved(true);
         sendUpdate(level, chunk, new ClientboundWardUpdatePayload(pos, Optional.of(owner)));
         return true;
@@ -125,7 +126,7 @@ public final class WardHandler {
         }
         sourceChunk.setUnsaved(true);
         sendUpdate(fromLevel, sourceChunk, new ClientboundWardUpdatePayload(source.pos(), Optional.empty()));
-        target.getData(TTAttachments.WARDS.get()).restore(to, ward);
+        Attachments.getData(target, TTAttachments.WARDS.get()).restore(to, ward);
         target.setUnsaved(true);
         sendUpdate(toLevel, target, new ClientboundWardUpdatePayload(to, Optional.of(ward.owner())));
     }
@@ -138,18 +139,18 @@ public final class WardHandler {
     }
 
     public static @Nullable ClientboundWardChunkPayload chunkPayload(LevelChunk chunk) {
-        if (!chunk.hasData(TTAttachments.WARDS.get())) {
+        if (!Attachments.hasData(chunk, TTAttachments.WARDS.get())) {
             return null;
         }
-        WardChunkData data = chunk.getData(TTAttachments.WARDS.get());
+        WardChunkData data = Attachments.getData(chunk, TTAttachments.WARDS.get());
         return data.isEmpty() ? null : ClientboundWardChunkPayload.of(chunk.getPos(), data.owners());
     }
 
     public static void prune(LevelChunk chunk) {
-        if (!chunk.hasData(TTAttachments.WARDS.get())) {
+        if (!Attachments.hasData(chunk, TTAttachments.WARDS.get())) {
             return;
         }
-        WardChunkData data = chunk.getData(TTAttachments.WARDS.get());
+        WardChunkData data = Attachments.getData(chunk, TTAttachments.WARDS.get());
         Map<BlockPos, UUID> owners = data.owners();
         if (owners.keySet().removeIf(pos -> !canWard(chunk, pos))) {
             chunk.setUnsaved(true);
@@ -159,7 +160,9 @@ public final class WardHandler {
     private static @Nullable WardChunkData existing(ServerLevel level, BlockPos pos) {
         LevelChunk chunk = LevelSpaces.loadedChunk(level, pos);
         if (chunk == null) return null;
-        return chunk.hasData(TTAttachments.WARDS.get()) ? chunk.getData(TTAttachments.WARDS.get()) : null;
+        return Attachments.hasData(chunk, TTAttachments.WARDS.get())
+                ? Attachments.getData(chunk, TTAttachments.WARDS.get())
+                : null;
     }
 
     private static void sendUpdate(ServerLevel level, LevelChunk chunk, ClientboundWardUpdatePayload payload) {

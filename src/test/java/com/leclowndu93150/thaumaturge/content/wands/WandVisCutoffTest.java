@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.wands.IWandVisStorage;
 import com.leclowndu93150.thaumaturge.api.wands.WandCap;
 import com.leclowndu93150.thaumaturge.api.wands.WandRod;
 import com.leclowndu93150.thaumaturge.api.wands.WandVis;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
@@ -60,7 +61,7 @@ class WandVisCutoffTest {
         WandCap cap = new WandCap(0.5F, Map.of(), 1, TTIds.rl("test_cap"));
         WandRod rod = new WandRod(capacity, 1, TTIds.rl("test_rod"), null, false, false, false, null, storage);
         ItemStack stack = ItemWand.create(TTItems.WAND.get(), cap, rod, sceptre);
-        stack.set(TTDataComponents.WAND_VIS.get(), WandVis.EMPTY);
+        Components.set(stack, TTDataComponents.WAND_VIS.get(), WandVis.EMPTY);
         return stack;
     }
 
@@ -84,7 +85,7 @@ class WandVisCutoffTest {
         TTAspects.PRIMALS.forEach(aspect -> assertEquals(after, storage.charge.amount(aspect)));
         if (simulate) assertSame(before, storage.charge);
         else assertSame(storage.charge, storage.writes.getFirst());
-        assertSame(WandVis.EMPTY, stack.get(TTDataComponents.WAND_VIS.get()));
+        assertSame(WandVis.EMPTY, Components.get(stack, TTDataComponents.WAND_VIS.get()));
     }
 
     @ParameterizedTest

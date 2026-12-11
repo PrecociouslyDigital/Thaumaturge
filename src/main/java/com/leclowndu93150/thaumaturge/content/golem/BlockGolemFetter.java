@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.golem;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -12,7 +11,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockGolemFetter extends Block {
-    public static final MapCodec<BlockGolemFetter> CODEC = simpleCodec(BlockGolemFetter::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     public BlockGolemFetter(Properties properties) {
@@ -21,17 +19,12 @@ public final class BlockGolemFetter extends Block {
     }
 
     @Override
-    protected MapCodec<BlockGolemFetter> codec() {
-        return CODEC;
-    }
-
-    @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
     }
 
     @Override
-    protected void neighborChanged(
+    public void neighborChanged(
             BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean movedByPiston) {
         super.neighborChanged(state, level, pos, block, fromPos, movedByPiston);
         boolean powered = level.hasNeighborSignal(pos);

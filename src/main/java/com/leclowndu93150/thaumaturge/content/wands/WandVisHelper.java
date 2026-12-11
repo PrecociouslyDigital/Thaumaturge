@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.wands.IWandVisStorage;
 import com.leclowndu93150.thaumaturge.api.wands.WandVis;
 import com.leclowndu93150.thaumaturge.content.casters.CasterManager;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -19,7 +20,7 @@ public final class WandVisHelper {
     private WandVisHelper() {}
 
     public static WandParts getParts(ItemStack stack) {
-        WandParts parts = stack.get(TTDataComponents.WAND_PARTS.get());
+        WandParts parts = Components.get(stack, TTDataComponents.WAND_PARTS.get());
         return parts != null ? parts : WandParts.starter();
     }
 
@@ -28,7 +29,7 @@ public final class WandVisHelper {
         if (storage != null) {
             return storage.getVis(stack);
         }
-        WandVis vis = stack.get(TTDataComponents.WAND_VIS.get());
+        WandVis vis = Components.get(stack, TTDataComponents.WAND_VIS.get());
         return vis != null ? vis : WandVis.EMPTY;
     }
 
@@ -37,7 +38,7 @@ public final class WandVisHelper {
         if (storage != null) {
             storage.setVis(stack, vis);
         } else {
-            stack.set(TTDataComponents.WAND_VIS.get(), vis);
+            Components.set(stack, TTDataComponents.WAND_VIS.get(), vis);
         }
     }
 

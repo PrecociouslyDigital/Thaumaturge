@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.essentia.tube;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -12,15 +11,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockTubeRestrict extends BlockTube {
-    public static final MapCodec<BlockTubeRestrict> CODEC = simpleCodec(BlockTubeRestrict::new);
-
     public BlockTubeRestrict(BlockBehaviour.Properties properties) {
         super(properties, TubeGeometry.RESTRICTED);
-    }
-
-    @Override
-    protected MapCodec<? extends BlockTube> codec() {
-        return CODEC;
     }
 
     @Override

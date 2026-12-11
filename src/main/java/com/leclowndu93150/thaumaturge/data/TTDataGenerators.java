@@ -77,10 +77,9 @@ import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class TTDataGenerators {
@@ -102,7 +101,7 @@ public final class TTDataGenerators {
                 .add(Registries.LEVEL_STEM, OuterLandsBootstrap::bootstrapStems)
                 .add(Registries.STRUCTURE, TTStructureBootstrap::bootstrapStructures)
                 .add(Registries.STRUCTURE_SET, TTStructureBootstrap::bootstrapSets)
-                .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, TTBiomeModifiers::bootstrap)
+                .add(ForgeRegistries.Keys.BIOME_MODIFIERS, TTBiomeModifiers::bootstrap)
                 .add(SpellPart.REGISTRY_KEY, SpellPartBootstrap::bootstrap)
                 .add(AspectAffinity.REGISTRY_KEY, AffinityBootstrap::bootstrap)
                 .add(Registries.PROCESSOR_LIST, LabyrinthProcessorBootstrap::bootstrap)

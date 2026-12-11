@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
 import com.leclowndu93150.thaumaturge.content.research.ResearchGrants;
 import com.leclowndu93150.thaumaturge.mixin.world.entity.ExperienceOrbAccessor;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -15,12 +16,12 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingFallEvent;
+import net.minecraftforge.event.entity.player.PlayerXpEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class BaubleEvents {
@@ -44,7 +45,7 @@ public final class BaubleEvents {
             return;
         }
         boolean pending = hasPendingCloudJump(player);
-        player.setData(TTAttachments.CLOUD_JUMP_TIME, 0L);
+        Attachments.setData(player, TTAttachments.CLOUD_JUMP_TIME, 0L);
         if (!pending) {
             return;
         }
@@ -52,7 +53,7 @@ public final class BaubleEvents {
     }
 
     public static boolean hasPendingCloudJump(Player player) {
-        long lastJump = player.getData(TTAttachments.CLOUD_JUMP_TIME);
+        long lastJump = Attachments.getData(player, TTAttachments.CLOUD_JUMP_TIME);
         return lastJump != 0L && player.level().getGameTime() - lastJump <= CLOUD_JUMP_GRACE_WINDOW_TICKS;
     }
 

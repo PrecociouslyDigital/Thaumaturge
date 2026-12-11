@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.content.research.ResearchManager;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPoolData;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
 import com.leclowndu93150.thaumaturge.content.research.share.ShareBinding;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.List;
@@ -32,13 +33,14 @@ public final class SharingThaumonomiconItem extends Item {
             return InteractionResultHolder.success(player.getItemInHand(hand));
         }
         ItemStack stack = player.getItemInHand(hand);
-        ShareBinding binding = stack.get(TTDataComponents.SHARE_BINDING.get());
+        ShareBinding binding = Components.get(stack, TTDataComponents.SHARE_BINDING.get());
         PlayerResearch know = ResearchManager.of(serverPlayer);
         if (!(know instanceof PlayerKnowledge knowledge))
             return InteractionResultHolder.consume(player.getItemInHand(hand));
         AspectPoolData discoveredAspects = AspectPools.data(player);
         if (binding == null) {
-            stack.set(
+            Components.set(
+                    stack,
                     TTDataComponents.SHARE_BINDING.get(),
                     new ShareBinding(
                             player.getUUID(),
@@ -67,7 +69,7 @@ public final class SharingThaumonomiconItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> builder, TooltipFlag flag) {
-        ShareBinding binding = stack.get(TTDataComponents.SHARE_BINDING.get());
+        ShareBinding binding = Components.get(stack, TTDataComponents.SHARE_BINDING.get());
         if (binding != null) {
             builder.add(Component.translatable("tooltip.thaumaturge.sharing.bound", binding.name())
                     .withStyle(ChatFormatting.GRAY));

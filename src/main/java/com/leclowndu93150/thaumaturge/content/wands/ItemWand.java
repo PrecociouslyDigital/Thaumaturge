@@ -30,6 +30,7 @@ import com.leclowndu93150.thaumaturge.content.spell.item.FocusItem;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.world.crystal.BlockCrystal;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundStreamEffectPayload;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTWandParts;
@@ -77,7 +78,7 @@ public class ItemWand extends Item implements FocusCaster, AreaPreviewer, ICaste
 
     public static ItemStack create(Item wandItem, WandCap cap, WandRod rod, boolean sceptre) {
         ItemStack stack = new ItemStack(wandItem);
-        stack.set(TTDataComponents.WAND_PARTS.get(), new WandParts(cap, rod, sceptre));
+        Components.set(stack, TTDataComponents.WAND_PARTS.get(), new WandParts(cap, rod, sceptre));
         return stack;
     }
 
@@ -135,16 +136,16 @@ public class ItemWand extends Item implements FocusCaster, AreaPreviewer, ICaste
 
     @Override
     public ItemStack socketedFocus(ItemStack stack) {
-        SocketedFocus template = stack.get(TTDataComponents.SOCKETED_FOCUS.get());
+        SocketedFocus template = Components.get(stack, TTDataComponents.SOCKETED_FOCUS.get());
         return template == null ? ItemStack.EMPTY : template.focus().copy();
     }
 
     @Override
     public void socketFocus(ItemStack stack, @Nullable ItemStack focus) {
         if (focus == null || focus.isEmpty()) {
-            stack.remove(TTDataComponents.SOCKETED_FOCUS.get());
+            Components.remove(stack, TTDataComponents.SOCKETED_FOCUS.get());
         } else {
-            stack.set(TTDataComponents.SOCKETED_FOCUS.get(), new SocketedFocus(focus.copy()));
+            Components.set(stack, TTDataComponents.SOCKETED_FOCUS.get(), new SocketedFocus(focus.copy()));
         }
     }
 
@@ -176,7 +177,7 @@ public class ItemWand extends Item implements FocusCaster, AreaPreviewer, ICaste
 
     @Override
     public @Nullable BlockState rememberedBlock(ItemStack stack) {
-        return stack.get(TTDataComponents.PICKED_BLOCK.get());
+        return Components.get(stack, TTDataComponents.PICKED_BLOCK.get());
     }
 
     private static boolean pickerFocus(ItemStack focusStack, Level level) {
@@ -226,7 +227,7 @@ public class ItemWand extends Item implements FocusCaster, AreaPreviewer, ICaste
             if (pickerFocus(focusStack, level)) {
                 if (!level.isClientSide()) {
                     if (!state.isAir()) {
-                        stack.set(TTDataComponents.PICKED_BLOCK.get(), state);
+                        Components.set(stack, TTDataComponents.PICKED_BLOCK.get(), state);
                     }
                     return InteractionResult.SUCCESS;
                 }

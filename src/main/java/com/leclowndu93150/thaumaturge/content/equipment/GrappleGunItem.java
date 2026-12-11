@@ -4,6 +4,8 @@ import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.content.entity.projectile.EntityGrapple;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
@@ -39,12 +41,12 @@ public final class GrappleGunItem extends Item {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        if (level.isClientSide() || !Boolean.TRUE.equals(stack.get(TTDataComponents.GRAPPLE_LOADED))) {
+        if (level.isClientSide() || !Boolean.TRUE.equals(Components.get(stack, TTDataComponents.GRAPPLE_LOADED))) {
             return;
         }
-        int tracked = entity.getData(TTAttachments.GRAPPLE_ID.get());
+        int tracked = Attachments.getData(entity, TTAttachments.GRAPPLE_ID.get());
         if (tracked < 0 || !(level.getEntity(tracked) instanceof EntityGrapple grapple) || !grapple.isAlive()) {
-            stack.remove(TTDataComponents.GRAPPLE_LOADED);
+            Components.remove(stack, TTDataComponents.GRAPPLE_LOADED);
         }
     }
 
@@ -72,7 +74,7 @@ public final class GrappleGunItem extends Item {
                     player, player.getXRot(), player.getYRot(), LAUNCH_PITCH_OFFSET, LAUNCH_VELOCITY, 0.0F);
             if (level.addFreshEntity(grapple)) {
                 RechargeAccess.spendVis(stack, 1);
-                stack.set(TTDataComponents.GRAPPLE_LOADED, true);
+                Components.set(stack, TTDataComponents.GRAPPLE_LOADED, true);
             }
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());

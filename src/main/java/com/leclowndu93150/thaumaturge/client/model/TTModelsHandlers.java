@@ -5,17 +5,18 @@ import com.leclowndu93150.thaumaturge.client.model.mesh.TTMeshGeometry;
 import com.leclowndu93150.thaumaturge.client.render.crystal.CrystalUnbakedModel;
 import com.leclowndu93150.thaumaturge.content.item.CelestialBody;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class TTModelsHandlers {
@@ -61,10 +62,11 @@ public final class TTModelsHandlers {
             ItemProperties.register(
                     TTItems.VERDANT_CHARM.get(),
                     VERDANT_TYPE_PROPERTY_ID,
-                    (stack, level, entity, seed) -> stack.getOrDefault(TTDataComponents.VERDANT_TYPE.get(), 0));
+                    (stack, level, entity, seed) ->
+                            Components.getOrDefault(stack, TTDataComponents.VERDANT_TYPE.get(), 0));
             ItemProperties.register(
                     TTItems.CELESTIAL_NOTES.get(), CELESTIAL_BODY_PROPERTY_ID, (stack, level, entity, seed) -> {
-                        CelestialBody body = stack.get(TTDataComponents.CELESTIAL_BODY.get());
+                        CelestialBody body = Components.get(stack, TTDataComponents.CELESTIAL_BODY.get());
                         return body == null ? 0.0F : body.ordinal();
                     });
         });
@@ -79,6 +81,7 @@ public final class TTModelsHandlers {
     }
 
     private static void registerComponentFlag(Item item, ResourceLocation id, DataComponentType<?> component) {
-        ItemProperties.register(item, id, (stack, level, entity, seed) -> stack.has(component) ? 1.0F : 0.0F);
+        ItemProperties.register(
+                item, id, (stack, level, entity, seed) -> Components.has(stack, component) ? 1.0F : 0.0F);
     }
 }

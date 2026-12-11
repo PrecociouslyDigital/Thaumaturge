@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
@@ -21,8 +20,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockDioptra extends BaseEntityBlock {
-    public static final MapCodec<BlockDioptra> CODEC = simpleCodec(BlockDioptra::new);
-
     private static final int GRID_CENTER_INDEX =
             BlockEntityDioptra.GRID_SIZE * (BlockEntityDioptra.GRID_SIZE / 2) + BlockEntityDioptra.GRID_SIZE / 2;
     private static final float SIGNAL_SPAN = 14.0F;
@@ -30,11 +27,6 @@ public final class BlockDioptra extends BaseEntityBlock {
     public BlockDioptra(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition().any().setValue(BlockStateProperties.ENABLED, true));
-    }
-
-    @Override
-    protected MapCodec<BlockDioptra> codec() {
-        return CODEC;
     }
 
     @Override
@@ -56,12 +48,12 @@ public final class BlockDioptra extends BaseEntityBlock {
     }
 
     @Override
-    protected boolean hasAnalogOutputSignal(BlockState state) {
+    public boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         if (!(level.getBlockEntity(pos) instanceof BlockEntityDioptra dioptra)) {
             return 0;
         }
@@ -79,7 +71,7 @@ public final class BlockDioptra extends BaseEntityBlock {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 }

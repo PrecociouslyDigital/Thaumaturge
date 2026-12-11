@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.client.golem.GolemAccessoryRenderTable;
 import com.leclowndu93150.thaumaturge.client.golem.GolemRenderState;
 import com.leclowndu93150.thaumaturge.client.golem.GolemRenderer;
 import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -35,7 +36,8 @@ public final class GolemItemSpecialRenderer extends BlockEntityWithoutLevelRende
             model = new CopperGolemRig(Minecraft.getInstance().getEntityModels().bakeLayer(TTModelLayers.GOLEM));
         }
         GolemRenderState state = new GolemRenderState();
-        state.props = stack.getOrDefault(TTDataComponents.GOLEM_PROPERTIES.get(), GolemProperties.createDefault());
+        state.props = Components.getOrDefault(
+                stack, TTDataComponents.GOLEM_PROPERTIES.get(), GolemProperties.createDefault());
         state.lightCoords = light;
         model.setupAnim(state);
         pose.pushPose();

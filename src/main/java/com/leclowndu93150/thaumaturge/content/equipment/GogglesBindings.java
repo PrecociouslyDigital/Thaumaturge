@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.equipment;
 
 import com.leclowndu93150.thaumaturge.api.items.GogglesAccess;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTAttributes;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.core.Holder;
@@ -15,6 +16,6 @@ public final class GogglesBindings implements GogglesAccess.Bindings {
 
     @Override
     public boolean isRevealing(ItemStack stack) {
-        return stack.has(TTDataComponents.GOGGLES_UPGRADE.get());
+        return Components.has(stack, TTDataComponents.GOGGLES_UPGRADE.get());
     }
 }

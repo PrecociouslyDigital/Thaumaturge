@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.client.render.NodeAnimation;
 import com.leclowndu93150.thaumaturge.client.render.blockentity.NodeRenderState;
 import com.leclowndu93150.thaumaturge.client.render.blockentity.NodeRenderer;
 import com.leclowndu93150.thaumaturge.content.aura.node.NodeData;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -15,7 +16,7 @@ import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelData;
 
 public final class JarNodeItemSpecialRenderer extends BlockEntityWithoutLevelRenderer {
     private static final float NODE_HEIGHT = 0.4F;
@@ -48,7 +49,7 @@ public final class JarNodeItemSpecialRenderer extends BlockEntityWithoutLevelRen
                         ModelData.EMPTY,
                         null);
 
-        NodeData data = stack.get(TTDataComponents.NODE_DATA.get());
+        NodeData data = Components.get(stack, TTDataComponents.NODE_DATA.get());
         if (data == null || data.aspects().isEmpty()) {
             return;
         }

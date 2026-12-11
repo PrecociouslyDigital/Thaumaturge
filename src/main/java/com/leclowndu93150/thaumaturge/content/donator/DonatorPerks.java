@@ -1,13 +1,14 @@
 package com.leclowndu93150.thaumaturge.content.donator;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class DonatorPerks {
@@ -25,10 +26,10 @@ public final class DonatorPerks {
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)
                 || !Donators.is(player)
-                || player.getData(TTAttachments.DONATOR_WELCOMED)) {
+                || Attachments.getData(player, TTAttachments.DONATOR_WELCOMED)) {
             return;
         }
-        player.setData(TTAttachments.DONATOR_WELCOMED, true);
+        Attachments.setData(player, TTAttachments.DONATOR_WELCOMED, true);
         player.sendSystemMessage(Component.translatable(TITLE)
                 .withStyle(style -> style.withColor(TITLE_COLOR).withBold(true)));
         player.sendSystemMessage(
@@ -40,8 +41,8 @@ public final class DonatorPerks {
     }
 
     public static void setCapeVisible(ServerPlayer player, boolean visible) {
-        if (Donators.is(player) && player.getData(TTAttachments.DONATOR_CAPE) != visible) {
-            player.setData(TTAttachments.DONATOR_CAPE, visible);
+        if (Donators.is(player) && Attachments.getData(player, TTAttachments.DONATOR_CAPE) != visible) {
+            Attachments.setData(player, TTAttachments.DONATOR_CAPE, visible);
         }
     }
 }

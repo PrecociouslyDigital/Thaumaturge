@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.entity.champion;
 
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTrait;
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTMobTraits;
 import java.util.ArrayList;
@@ -24,11 +25,11 @@ public final class ChampionHelper {
     }
 
     public static boolean rolled(LivingEntity mob) {
-        return Boolean.TRUE.equals(mob.getExistingDataOrNull(TTAttachments.CHAMPION_ROLLED));
+        return Boolean.TRUE.equals(Attachments.getExistingDataOrNull(mob, TTAttachments.CHAMPION_ROLLED));
     }
 
     public static void markRolled(LivingEntity mob) {
-        mob.setData(TTAttachments.CHAMPION_ROLLED, true);
+        Attachments.setData(mob, TTAttachments.CHAMPION_ROLLED, true);
     }
 
     public static void makeChampion(Mob mob, boolean persist) {

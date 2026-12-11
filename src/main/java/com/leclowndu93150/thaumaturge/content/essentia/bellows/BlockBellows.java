@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.essentia.bellows;
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEssentiaTransport;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,8 +31,6 @@ import org.jspecify.annotations.Nullable;
 public class BlockBellows extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     public static final BooleanProperty ENABLED = BlockStateProperties.ENABLED;
-
-    private static final MapCodec<BlockBellows> CODEC = simpleCodec(BlockBellows::new);
     private static final VoxelShape NORTH_SHAPE = Shapes.or(
             Block.box(2.0, 2.0, 2.0, 14.0, 4.0, 14.0),
             Block.box(2.0, 7.0, 2.0, 14.0, 9.0, 14.0),
@@ -50,11 +47,6 @@ public class BlockBellows extends BaseEntityBlock {
         super(properties);
         registerDefaultState(
                 stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ENABLED, true));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -77,7 +69,7 @@ public class BlockBellows extends BaseEntityBlock {
     }
 
     @Override
-    protected void neighborChanged(
+    public void neighborChanged(
             BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean movedByPiston) {
         super.neighborChanged(state, level, pos, block, fromPos, movedByPiston);
         boolean enabled = !level.hasNeighborSignal(pos);
@@ -87,12 +79,12 @@ public class BlockBellows extends BaseEntityBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.get(state.getValue(FACING));
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 

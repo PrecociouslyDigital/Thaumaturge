@@ -5,10 +5,11 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.lang.reflect.Field;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -60,11 +61,11 @@ class EssentiaCrystalAccessTest {
         ItemStack unconfigured = new ItemStack(crystal);
         assertEquals(EssentiaCrystalAccess.State.UNCONFIGURED, EssentiaCrystalAccess.state(unconfigured));
         assertNull(EssentiaCrystalAccess.aspect(unconfigured));
-        unconfigured.set(component, new AspectInstance(aspect, 2));
+        Components.set(unconfigured, component, new AspectInstance(aspect, 2));
         assertEquals(EssentiaCrystalAccess.State.MALFORMED, EssentiaCrystalAccess.state(unconfigured));
         assertFalse(EssentiaCrystalAccess.isConfigured(unconfigured));
         ItemStack foreign = new ItemStack(Items.DIRT);
-        foreign.set(component, new AspectInstance(aspect, 1));
+        Components.set(foreign, component, new AspectInstance(aspect, 1));
         assertEquals(EssentiaCrystalAccess.State.NOT_CRYSTAL, EssentiaCrystalAccess.state(foreign));
         assertNull(EssentiaCrystalAccess.aspect(foreign));
     }
@@ -75,10 +76,10 @@ class EssentiaCrystalAccessTest {
         ItemStack first = EssentiaCrystalAccess.create(aspect, 3);
         ItemStack second = EssentiaCrystalAccess.create(aspect, 3);
         assertEquals(3, first.getCount());
-        assertEquals(new AspectInstance(aspect, 1), first.get(component));
+        assertEquals(new AspectInstance(aspect, 1), Components.get(first, component));
         assertSame(aspect, EssentiaCrystalAccess.aspect(first));
         assertEquals(EssentiaCrystalAccess.State.CONFIGURED, EssentiaCrystalAccess.state(first));
-        first.remove(component);
+        Components.remove(first, component);
         first.setCount(1);
         assertEquals(3, second.getCount());
         assertTrue(EssentiaCrystalAccess.isConfigured(second));

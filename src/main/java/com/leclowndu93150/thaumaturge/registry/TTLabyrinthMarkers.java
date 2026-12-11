@@ -12,10 +12,10 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.marker.LockMark
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.marker.LootMarker;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.marker.ReliquaryMarker;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.marker.SpawnerMarker;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTLabyrinthMarkers {
     public static final DeferredRegister<LabyrinthMarkerType<?>> MARKERS =

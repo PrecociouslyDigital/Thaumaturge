@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.essentia.thaumatorium;
 
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,8 +17,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockBrainBox extends Block {
-    public static final MapCodec<BlockBrainBox> CODEC = simpleCodec(BlockBrainBox::new);
-
     public BlockBrainBox(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition().any().setValue(BlockStateProperties.FACING, Direction.DOWN));
@@ -48,13 +45,8 @@ public final class BlockBrainBox extends Block {
             DeviceShapes.facingShapesFromDown(Shapes.or(CAGE, CORE, CONNECTOR));
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.get(state.getValue(BlockStateProperties.FACING));
-    }
-
-    @Override
-    protected MapCodec<BlockBrainBox> codec() {
-        return CODEC;
     }
 
     @Override

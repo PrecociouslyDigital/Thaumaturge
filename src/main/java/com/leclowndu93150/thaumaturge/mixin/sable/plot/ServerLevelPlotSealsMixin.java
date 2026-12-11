@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.mixin.sable.plot;
 import com.leclowndu93150.thaumaturge.content.golem.seals.SealEntity;
 import com.leclowndu93150.thaumaturge.content.golem.seals.SealHandler;
 import com.leclowndu93150.thaumaturge.content.golem.seals.SealsChunkData;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import com.mojang.serialization.Codec;
@@ -65,7 +66,7 @@ public abstract class ServerLevelPlotSealsMixin {
         for (PlotChunkHolder holder : plot.getLoadedChunks()) {
             LevelChunk chunk = holder.getChunk();
             SealHandler.unloadChunkSeals(level, chunk);
-            chunk.getData(TTAttachments.SEALS).seals().clear();
+            Attachments.getData(chunk, TTAttachments.SEALS).seals().clear();
         }
 
         ListTag savedChunks = tag.getList(SEAL_CHUNKS_KEY, Tag.TAG_COMPOUND);
@@ -80,7 +81,7 @@ public abstract class ServerLevelPlotSealsMixin {
             if (decoded.isEmpty()) {
                 continue;
             }
-            SealsChunkData data = chunk.getData(TTAttachments.SEALS);
+            SealsChunkData data = Attachments.getData(chunk, TTAttachments.SEALS);
             data.seals().addAll(decoded.get());
             chunk.setUnsaved(true);
             SealHandler.loadChunkSeals(level, chunk);

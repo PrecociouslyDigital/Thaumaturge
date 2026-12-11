@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaList;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaJar;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.core.BlockPos;
@@ -36,20 +37,20 @@ public class JarItem extends BlockItem {
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        EssentiaList contents = stack.get(TTDataComponents.ESSENTIA_CONTENTS.get());
+        EssentiaList contents = Components.get(stack, TTDataComponents.ESSENTIA_CONTENTS.get());
         return contents != null && !contents.isEmpty();
     }
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        EssentiaList contents = stack.get(TTDataComponents.ESSENTIA_CONTENTS.get());
+        EssentiaList contents = Components.get(stack, TTDataComponents.ESSENTIA_CONTENTS.get());
         int stored = contents == null ? 0 : contents.totalAmount();
         return Math.clamp(Math.round((float) stored * BAR_MAX_WIDTH / IEssentiaJar.DEFAULT_CAPACITY), 0, BAR_MAX_WIDTH);
     }
 
     @Override
     public int getBarColor(ItemStack stack) {
-        EssentiaList contents = stack.get(TTDataComponents.ESSENTIA_CONTENTS.get());
+        EssentiaList contents = Components.get(stack, TTDataComponents.ESSENTIA_CONTENTS.get());
         if (contents == null || contents.isEmpty()) {
             return 0;
         }
@@ -72,7 +73,7 @@ public class JarItem extends BlockItem {
         }
         ItemStack held = context.getItemInHand();
         AspectList contents = contentsOf(held);
-        ResourceKey<IAspect> filter = held.get(TTDataComponents.ASPECT_FILTER.get());
+        ResourceKey<IAspect> filter = Components.get(held, TTDataComponents.ASPECT_FILTER.get());
         if ((filter != null && !aspect.is(filter))
                 || (!contents.isEmpty()
                         && !contents.entries().getFirst().aspect().equals(aspect))) {
@@ -95,13 +96,14 @@ public class JarItem extends BlockItem {
     }
 
     private static AspectList contentsOf(ItemStack stack) {
-        EssentiaList contents = stack.get(TTDataComponents.ESSENTIA_CONTENTS.get());
+        EssentiaList contents = Components.get(stack, TTDataComponents.ESSENTIA_CONTENTS.get());
         return contents == null ? AspectList.EMPTY : contents.contents();
     }
 
     private static ItemStack scooped(ItemStack held, AspectList contents, Holder<IAspect> aspect, int scoop) {
         ItemStack result = held.copyWithCount(1);
-        result.set(
+        Components.set(
+                result,
                 TTDataComponents.ESSENTIA_CONTENTS.get(),
                 new EssentiaList(contents.add(new AspectInstance(aspect, scoop))));
         return result;

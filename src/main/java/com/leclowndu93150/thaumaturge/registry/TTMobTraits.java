@@ -21,13 +21,13 @@ import com.leclowndu93150.thaumaturge.content.taint.entity.TaintedTrait;
 import com.leclowndu93150.thaumaturge.content.taint.entity.ability.TaintLayingTrait;
 import com.leclowndu93150.thaumaturge.content.taint.entity.ability.TaintacleLureTrait;
 import com.leclowndu93150.thaumaturge.content.taint.entity.ability.WarpingStrikeTrait;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTMobTraits {
     private static final double BOLD_SPEED = 0.3;

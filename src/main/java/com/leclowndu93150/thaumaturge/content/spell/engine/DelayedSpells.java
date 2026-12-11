@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellContinuation;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -12,16 +13,16 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class DelayedSpells {
     private final List<Pending> pending = new ArrayList<>();
 
     static boolean schedule(ServerLevel level, int ticks, SpellContinuation continuation, List<SpellTarget> targets) {
-        DelayedSpells queue = level.getData(TTAttachments.DELAYED_SPELLS);
+        DelayedSpells queue = Attachments.getData(level, TTAttachments.DELAYED_SPELLS);
         if (queue.pending.size() >= ThaumaturgeServerConfig.SPELL_MAX_DELAYED_PER_LEVEL.get()) {
             return false;
         }
@@ -30,11 +31,14 @@ public final class DelayedSpells {
     }
 
     @SubscribeEvent
-    public static void onLevelTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || !level.hasData(TTAttachments.DELAYED_SPELLS)) {
+    public static void onLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
             return;
         }
-        DelayedSpells queue = level.getData(TTAttachments.DELAYED_SPELLS);
+        if (!(event.level instanceof ServerLevel level) || !Attachments.hasData(level, TTAttachments.DELAYED_SPELLS)) {
+            return;
+        }
+        DelayedSpells queue = Attachments.getData(level, TTAttachments.DELAYED_SPELLS);
         if (queue.pending.isEmpty()) {
             return;
         }

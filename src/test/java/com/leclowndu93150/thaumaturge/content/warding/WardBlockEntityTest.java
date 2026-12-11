@@ -10,6 +10,7 @@ import static org.mockito.Mockito.when;
 
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
@@ -24,7 +25,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.common.ForgeConfigSpec;
-import net.neoforged.neoforge.event.level.BlockEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
@@ -94,8 +95,8 @@ class WardBlockEntityTest {
         WardChunkData wards = new WardChunkData();
         when(level.getBlockState(pos)).thenReturn(chestState);
         when(level.getBlockEntity(pos)).thenReturn(chest);
-        when(chunk.hasData(TTAttachments.WARDS.get())).thenReturn(true);
-        when(chunk.getData(TTAttachments.WARDS.get())).thenReturn(wards);
+        when(Attachments.hasData(chunk, TTAttachments.WARDS.get())).thenReturn(true);
+        when(Attachments.getData(chunk, TTAttachments.WARDS.get())).thenReturn(wards);
 
         UUID owner = UUID.randomUUID();
         try (MockedStatic<LevelSpaces> spaces = mockStatic(LevelSpaces.class);
@@ -128,8 +129,8 @@ class WardBlockEntityTest {
         WardChunkData wards = new WardChunkData();
         BlockEvent.EntityPlaceEvent event = mock(BlockEvent.EntityPlaceEvent.class);
         when(level.getBlockState(pos)).thenReturn(Blocks.CHEST.defaultBlockState());
-        when(chunk.hasData(TTAttachments.WARDS.get())).thenReturn(true);
-        when(chunk.getData(TTAttachments.WARDS.get())).thenReturn(wards);
+        when(Attachments.hasData(chunk, TTAttachments.WARDS.get())).thenReturn(true);
+        when(Attachments.getData(chunk, TTAttachments.WARDS.get())).thenReturn(wards);
         when(event.getLevel()).thenReturn(level);
         when(event.getPos()).thenReturn(pos);
         when(event.isCanceled()).thenReturn(true, false);

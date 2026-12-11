@@ -5,12 +5,12 @@ import com.leclowndu93150.thaumaturge.content.eldritch.site.ObeliskSitePiece;
 import com.leclowndu93150.thaumaturge.content.eldritch.site.ObeliskSiteStructure;
 import com.leclowndu93150.thaumaturge.content.world.mound.MoundPiece;
 import com.leclowndu93150.thaumaturge.content.world.mound.MoundStructure;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTStructures {
     public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES =

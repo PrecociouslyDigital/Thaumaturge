@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.content.casters.SocketedFocus;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.wands.WandParts;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -295,7 +296,7 @@ public final class WandItemSpecialRenderer extends BlockEntityWithoutLevelRender
     public static WandArg extract(ItemStack stack) {
         WandParts parts = WandVisHelper.getParts(stack);
         ItemStack focusStack = ItemStack.EMPTY;
-        SocketedFocus template = stack.get(TTDataComponents.SOCKETED_FOCUS.get());
+        SocketedFocus template = Components.get(stack, TTDataComponents.SOCKETED_FOCUS.get());
         if (template != null) {
             focusStack = template.focus();
         }

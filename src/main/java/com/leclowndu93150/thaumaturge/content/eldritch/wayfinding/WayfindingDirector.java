@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeView;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.definition.LabyrinthDefinition;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.definition.LabyrinthGameplay;
 import com.leclowndu93150.thaumaturge.content.particle.WispyMoteParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -17,9 +18,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class WayfindingDirector {
@@ -34,8 +35,11 @@ public final class WayfindingDirector {
     private WayfindingDirector() {}
 
     @SubscribeEvent
-    public static void onLevelTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level)
+    public static void onLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        if (!(event.level instanceof ServerLevel level)
                 || level.dimension() != OuterLands.DIMENSION
                 || level.getGameTime() % RUN_INTERVAL != 0
                 || !ThaumaturgeServerConfig.LABYRINTH.glyphHints.get()) {
@@ -44,7 +48,7 @@ public final class WayfindingDirector {
         long now = level.getGameTime();
         int cooldown = ThaumaturgeServerConfig.LABYRINTH.glyphPulseCooldownTicks.get();
         for (ServerPlayer player : level.players()) {
-            if (player.isSpectator() || now - player.getData(TTAttachments.WAYFINDING_PULSE) < cooldown) {
+            if (player.isSpectator() || now - Attachments.getData(player, TTAttachments.WAYFINDING_PULSE) < cooldown) {
                 continue;
             }
             Optional<MazeRecord> record = LabyrinthService.find(level, player.blockPosition());
@@ -56,7 +60,7 @@ public final class WayfindingDirector {
             }
             nearestGlyph(record.get(), player).ifPresent(glyph -> {
                 if (pulse(player, record.get(), glyph)) {
-                    player.setData(TTAttachments.WAYFINDING_PULSE, now);
+                    Attachments.setData(player, TTAttachments.WAYFINDING_PULSE, now);
                 }
             });
         }

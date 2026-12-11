@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.essentia.tube;
 
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaAccess;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -21,7 +20,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockTubeOneway extends BlockTube {
-    public static final MapCodec<BlockTubeOneway> CODEC = simpleCodec(BlockTubeOneway::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     public BlockTubeOneway(BlockBehaviour.Properties properties) {
@@ -35,11 +33,6 @@ public final class BlockTubeOneway extends BlockTube {
                 .setValue(UP, false)
                 .setValue(DOWN, false)
                 .setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<? extends BlockTube> codec() {
-        return CODEC;
     }
 
     @Override
@@ -62,12 +55,12 @@ public final class BlockTubeOneway extends BlockTube {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return rotate(state, mirror.getRotation(state.getValue(FACING)));
     }
 

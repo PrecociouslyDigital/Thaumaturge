@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.content.equipment.TTMaterials;
 import com.leclowndu93150.thaumaturge.content.essentia.item.ComponentEssentia;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJar;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.JarItem;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -35,15 +36,15 @@ public final class ThaumostaticHarnessItem extends ArmorItem implements IHoverGe
     }
 
     public static ItemStack getJar(ItemStack harness) {
-        ItemStack jar = harness.get(TTDataComponents.HARNESS_JAR.get());
+        ItemStack jar = Components.get(harness, TTDataComponents.HARNESS_JAR.get());
         return jar == null ? ItemStack.EMPTY : jar.copy();
     }
 
     public static void setJar(ItemStack harness, ItemStack jar) {
         if (jar.isEmpty()) {
-            harness.remove(TTDataComponents.HARNESS_JAR.get());
+            Components.remove(harness, TTDataComponents.HARNESS_JAR.get());
         } else {
-            harness.set(TTDataComponents.HARNESS_JAR.get(), jar.copy());
+            Components.set(harness, TTDataComponents.HARNESS_JAR.get(), jar.copy());
         }
     }
 

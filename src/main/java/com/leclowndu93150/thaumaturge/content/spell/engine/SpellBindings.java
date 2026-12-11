@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellContinuation;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.api.spell.event.SpellCastEvent;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
@@ -22,17 +23,17 @@ public final class SpellBindings implements Spells.Bindings {
         if (focus.isEmpty()) {
             return null;
         }
-        Spell spell = focus.get(TTDataComponents.SPELL.get());
-        return spell != null ? spell : focus.get(TTDataComponents.LEGACY_FOCUS_PACKAGE.get());
+        Spell spell = Components.get(focus, TTDataComponents.SPELL.get());
+        return spell != null ? spell : Components.get(focus, TTDataComponents.LEGACY_FOCUS_PACKAGE.get());
     }
 
     @Override
     public void setSpell(ItemStack focus, @Nullable Spell spell) {
-        focus.remove(TTDataComponents.LEGACY_FOCUS_PACKAGE.get());
+        Components.remove(focus, TTDataComponents.LEGACY_FOCUS_PACKAGE.get());
         if (spell == null) {
-            focus.remove(TTDataComponents.SPELL.get());
+            Components.remove(focus, TTDataComponents.SPELL.get());
         } else {
-            focus.set(TTDataComponents.SPELL.get(), spell);
+            Components.set(focus, TTDataComponents.SPELL.get(), spell);
         }
     }
 

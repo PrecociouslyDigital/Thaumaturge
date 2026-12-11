@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.compat.jei.category.AspectCompositionCategory;
 import com.leclowndu93150.thaumaturge.compat.jei.category.AspectFromStacksCategory;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
@@ -71,11 +72,11 @@ public final class AspectJeiSync {
 
     private static @Nullable ResourceLocation gatedAspectOf(ItemStack stack) {
         if (stack.is(TTItems.ESSENTIA_CRYSTAL.get())) {
-            AspectInstance instance = stack.get(TTDataComponents.CRYSTAL_ASPECT.get());
+            AspectInstance instance = Components.get(stack, TTDataComponents.CRYSTAL_ASPECT.get());
             return instance == null ? null : AspectPools.idOf(instance.aspect());
         }
         if (stack.is(TTItems.PHIAL.get())) {
-            AspectList aspects = stack.get(TTDataComponents.ASPECTS.get());
+            AspectList aspects = Components.get(stack, TTDataComponents.ASPECTS.get());
             if (aspects == null || aspects.isEmpty()) {
                 return null;
             }

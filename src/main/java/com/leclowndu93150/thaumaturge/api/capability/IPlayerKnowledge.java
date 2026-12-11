@@ -1,11 +1,11 @@
 package com.leclowndu93150.thaumaturge.api.capability;
 
 import com.leclowndu93150.thaumaturge.api.research.IResearchCategory;
+import com.leclowndu93150.thaumaturge.platform.attachment.AttachmentType;
 import java.util.Set;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.attachment.AttachmentType;
 
 /**
  * Per-player record of completed research, in-progress stages, per-entry flags, and accumulated

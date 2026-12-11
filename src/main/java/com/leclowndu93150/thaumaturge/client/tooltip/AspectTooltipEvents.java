@@ -8,9 +8,9 @@ import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class AspectTooltipEvents {

@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.warding;
 
 import com.leclowndu93150.thaumaturge.content.world.space.BlockForwarding;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.core.BlockPos;
@@ -36,7 +37,7 @@ public final class ItemArcaneKey extends Item {
         }
 
         GlobalPos target = GlobalPos.of(level.dimension(), pos);
-        GlobalPos link = stack.get(TTDataComponents.ARCANE_KEY_LINK.get());
+        GlobalPos link = Components.get(stack, TTDataComponents.ARCANE_KEY_LINK.get());
         boolean gold = stack.is(com.leclowndu93150.thaumaturge.registry.TTItems.ARCANE_KEY_GOLD.get());
         if (link == null) {
             if (!ArcaneAccess.canBind(server, pos, player, gold)) {
@@ -44,7 +45,7 @@ public final class ItemArcaneKey extends Item {
                 return InteractionResult.FAIL;
             }
             ItemStack boundKey = stack.copyWithCount(1);
-            boundKey.set(TTDataComponents.ARCANE_KEY_LINK.get(), target);
+            Components.set(boundKey, TTDataComponents.ARCANE_KEY_LINK.get(), target);
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
             }

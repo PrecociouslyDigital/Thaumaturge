@@ -3,9 +3,6 @@ package com.leclowndu93150.thaumaturge.content.essentia;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaStreamPort;
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,10 +27,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEssentiaPort extends BaseEntityBlock implements IEssentiaStreamPort {
-    public static final MapCodec<BlockEssentiaPort> CODEC = RecordCodecBuilder.mapCodec(
-            instance -> instance.group(Codec.BOOL.fieldOf("input").forGetter(block -> block.input), propertiesCodec())
-                    .apply(instance, BlockEssentiaPort::new));
-
     private static final VoxelShape MOUNT = box(5.0, 0.0, 5.0, 11.0, 1.0, 11.0);
 
     private static final Map<Direction, VoxelShape> FILLING_SHAPES = DeviceShapes.facingShapesFromUp(Shapes.or(
@@ -73,17 +66,12 @@ public final class BlockEssentiaPort extends BaseEntityBlock implements IEssenti
     }
 
     @Override
-    protected MapCodec<BlockEssentiaPort> codec() {
-        return CODEC;
-    }
-
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockStateProperties.FACING);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return (input ? FILLING_SHAPES : EMPTYING_SHAPES).get(state.getValue(BlockStateProperties.FACING));
     }
 
@@ -116,7 +104,7 @@ public final class BlockEssentiaPort extends BaseEntityBlock implements IEssenti
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 }

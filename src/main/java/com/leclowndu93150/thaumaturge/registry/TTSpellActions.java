@@ -20,11 +20,11 @@ import com.leclowndu93150.thaumaturge.content.spell.action.PolluteAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.SapAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.TeleportAction;
 import com.leclowndu93150.thaumaturge.content.spell.action.WindBurstAction;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTSpellActions {
     public static final DeferredRegister<SpellActionType<?>> ACTIONS =

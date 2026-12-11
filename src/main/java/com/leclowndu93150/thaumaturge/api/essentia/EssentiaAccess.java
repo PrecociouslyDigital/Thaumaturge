@@ -1,10 +1,11 @@
 package com.leclowndu93150.thaumaturge.api.essentia;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -101,7 +102,7 @@ public final class EssentiaAccess {
      * @since 1.0.0
      */
     public static @Nullable ResourceKey<IAspect> aspectFilter(ItemStack stack) {
-        return stack.get(filterComponent());
+        return Components.get(stack, filterComponent());
     }
 
     /**
@@ -117,9 +118,9 @@ public final class EssentiaAccess {
     public static ItemStack withAspectFilter(ItemStack stack, @Nullable ResourceKey<IAspect> aspect) {
         ItemStack copy = stack.copy();
         if (aspect == null) {
-            copy.remove(filterComponent());
+            Components.remove(copy, filterComponent());
         } else {
-            copy.set(filterComponent(), aspect);
+            Components.set(copy, filterComponent(), aspect);
         }
         return copy;
     }

@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.data.worldgen.biome.TTBiomes;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import java.util.ArrayList;
@@ -96,7 +97,8 @@ public final class TaintBiomeManager {
 
     public static boolean isChangedColumn(ServerLevel level, BlockPos pos) {
         LevelChunk chunk = loadedChunk(level, pos);
-        TaintColumns columns = chunk == null ? null : chunk.getExistingDataOrNull(TTAttachments.TAINT_COLUMNS.get());
+        TaintColumns columns =
+                chunk == null ? null : Attachments.getExistingDataOrNull(chunk, TTAttachments.TAINT_COLUMNS.get());
         return columns != null && columns.isChanged(QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getZ()));
     }
 
@@ -354,14 +356,14 @@ public final class TaintBiomeManager {
 
     private static void setChanged(LevelChunk chunk, int quartX, int quartZ, boolean changed) {
         TaintColumns columns = changed
-                ? chunk.getData(TTAttachments.TAINT_COLUMNS.get())
-                : chunk.getExistingDataOrNull(TTAttachments.TAINT_COLUMNS.get());
+                ? Attachments.getData(chunk, TTAttachments.TAINT_COLUMNS.get())
+                : Attachments.getExistingDataOrNull(chunk, TTAttachments.TAINT_COLUMNS.get());
         if (columns == null) {
             return;
         }
         columns.setChanged(quartX, quartZ, changed);
         if (columns.isEmpty()) {
-            chunk.removeData(TTAttachments.TAINT_COLUMNS.get());
+            Attachments.removeData(chunk, TTAttachments.TAINT_COLUMNS.get());
         }
         chunk.setUnsaved(true);
     }

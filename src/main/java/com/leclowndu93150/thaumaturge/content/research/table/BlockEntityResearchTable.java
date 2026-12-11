@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.content.research.note.NoteRules;
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNoteData;
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNotes;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
@@ -44,7 +45,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import net.minecraftforge.items.ItemStackHandler;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity implements MenuProvider {
@@ -136,9 +137,9 @@ public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity im
         ItemStack resource = inventory.getStackInSlot(SLOT_NOTE);
         int amount = Math.max(1, inventory.getStackInSlot(SLOT_NOTE).getCount());
         ItemStack note = resource.copyWithCount(amount);
-        note.set(TTDataComponents.RESEARCH_NOTE.get(), data);
+        Components.set(note, TTDataComponents.RESEARCH_NOTE.get(), data);
         if (data.complete()) {
-            note.set(TTDataComponents.NOTE_COMPLETE.get(), true);
+            Components.set(note, TTDataComponents.NOTE_COMPLETE.get(), true);
         }
         inventory.setStackInSlot(SLOT_NOTE, note.copyWithCount(amount));
         setChanged();
@@ -299,7 +300,7 @@ public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity im
         ResearchNotes.consumeInk(player, false);
         consumePlayerItem(player, Items.PAPER);
         ItemStack copy = inventory.getStackInSlot(SLOT_NOTE).copyWithCount(1);
-        copy.set(TTDataComponents.RESEARCH_NOTE.get(), data.withCopies(data.copies() + 1));
+        Components.set(copy, TTDataComponents.RESEARCH_NOTE.get(), data.withCopies(data.copies() + 1));
         writeNoteData(data.withCopies(data.copies() + 1));
         if (!player.getInventory().add(copy)) {
             player.drop(copy, false);
@@ -414,7 +415,7 @@ public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity im
         public boolean isItemValid(int index, ItemStack resource) {
             return switch (index) {
                 case SLOT_SCRIBE_TOOLS -> resource.is(TTItemTags.SCRIBING_TOOLS);
-                case SLOT_NOTE -> resource.has(TTDataComponents.RESEARCH_NOTE.get());
+                case SLOT_NOTE -> Components.has(resource, TTDataComponents.RESEARCH_NOTE.get());
                 default -> false;
             };
         }

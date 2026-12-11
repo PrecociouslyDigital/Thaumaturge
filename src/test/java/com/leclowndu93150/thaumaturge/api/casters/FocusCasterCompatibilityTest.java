@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.content.spell.casting.CasterHands;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.content.workbench.SlotWorkbenchWand;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTWandParts;
@@ -165,7 +166,7 @@ class FocusCasterCompatibilityTest {
         assertEquals(3, wand.getFocusStack(stack).getCount());
         wand.setFocus(stack, ItemStack.EMPTY);
         assertTrue(wand.socketedFocus(stack).isEmpty());
-        assertFalse(stack.has(TTDataComponents.SOCKETED_FOCUS.get()));
+        assertFalse(Components.has(stack, TTDataComponents.SOCKETED_FOCUS.get()));
         wand.socketFocus(stack, null);
         assertTrue(wand.socketedFocus(stack).isEmpty());
     }

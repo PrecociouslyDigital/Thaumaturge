@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.aura.node;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -23,7 +24,8 @@ public final class JarNodeItem extends BlockItem {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        if (level instanceof ServerLevel serverLevel && stack.get(TTDataComponents.NODE_DATA.get()) == null) {
+        if (level instanceof ServerLevel serverLevel
+                && Components.get(stack, TTDataComponents.NODE_DATA.get()) == null) {
             NodeData data = NodeGenerator.rollRandomNodeData(
                     serverLevel,
                     entity.blockPosition(),
@@ -34,7 +36,7 @@ public final class JarNodeItem extends BlockItem {
                     NodeGenerator.DEFAULT_SPECIAL_RARITY,
                     NodeGenerator.DEFAULT_BASE_AURA);
             if (data != null) {
-                stack.set(TTDataComponents.NODE_DATA.get(), data);
+                Components.set(stack, TTDataComponents.NODE_DATA.get(), data);
             }
         }
     }
@@ -42,7 +44,7 @@ public final class JarNodeItem extends BlockItem {
     @Override
     public void appendHoverText(
             ItemStack stack, Item.TooltipContext context, List<Component> builder, TooltipFlag flag) {
-        NodeData data = stack.get(TTDataComponents.NODE_DATA.get());
+        NodeData data = Components.get(stack, TTDataComponents.NODE_DATA.get());
         if (data == null) {
             return;
         }

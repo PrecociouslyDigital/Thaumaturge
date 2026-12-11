@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.recipe.IArcaneCraftingInput;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
@@ -177,9 +178,9 @@ public class ArcaneCraftingInput implements IArcaneCraftingInput {
         List<ItemStack> crystals = items.subList(items.size() - 7, items.size() - 1);
         List<AspectInstance> aspects = new ArrayList<>();
         for (ItemStack crystal : crystals) {
-            if (crystal.is(TTItems.ESSENTIA_CRYSTAL) && crystal.has(TTDataComponents.CRYSTAL_ASPECT)) {
-                Holder<IAspect> aspect =
-                        crystal.get(TTDataComponents.CRYSTAL_ASPECT.get()).aspect();
+            if (crystal.is(TTItems.ESSENTIA_CRYSTAL) && Components.has(crystal, TTDataComponents.CRYSTAL_ASPECT)) {
+                Holder<IAspect> aspect = Components.get(crystal, TTDataComponents.CRYSTAL_ASPECT.get())
+                        .aspect();
                 aspects.add(new AspectInstance(aspect, crystal.getCount()));
             }
         }

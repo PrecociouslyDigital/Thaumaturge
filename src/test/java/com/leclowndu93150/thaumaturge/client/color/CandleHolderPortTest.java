@@ -8,6 +8,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.leclowndu93150.thaumaturge.content.decor.BlockCandleHolder;
 import com.leclowndu93150.thaumaturge.content.decor.HeldCandle;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredBlock;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,8 +20,7 @@ import java.util.Map;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import org.junit.jupiter.api.Test;
 
 final class CandleHolderPortTest {

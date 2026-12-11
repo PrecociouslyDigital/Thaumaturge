@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.jar.BlockJar;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockAlembic;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
 import com.leclowndu93150.thaumaturge.content.item.LabelItem;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -32,7 +33,7 @@ class LabelledVesselCutoffTest {
     void storedAspectTakesPriorityOverDifferentWrittenFilterWithoutChangingLabel() {
         ItemStack label = LabelItem.withAspect(TTAspects.IGNIS);
         assertEquals(TTAspects.ORDO, LabelledVesselActions.aspectToLabel(label, null, TTAspects.ORDO, 7));
-        assertEquals(TTAspects.IGNIS, label.get(TTDataComponents.ASPECT_FILTER));
+        assertEquals(TTAspects.IGNIS, Components.get(label, TTDataComponents.ASPECT_FILTER));
         assertEquals(1, label.getCount());
     }
 
@@ -79,7 +80,7 @@ class LabelledVesselCutoffTest {
         assertEquals(Direction.WEST, jar.facing());
         assertEquals(TTAspects.ORDO, jar.aspectKey());
         assertEquals(7, jar.amount());
-        assertEquals(TTAspects.IGNIS, label.get(TTDataComponents.ASPECT_FILTER));
+        assertEquals(TTAspects.IGNIS, Components.get(label, TTDataComponents.ASPECT_FILTER));
         verify(level, atLeastOnce()).sendBlockUpdated(any(), any(), any(), anyInt());
         verify(level).playSound(null, BlockPos.ZERO, TTSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
     }

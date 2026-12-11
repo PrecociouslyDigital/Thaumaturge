@@ -6,6 +6,7 @@ import static org.mockito.Mockito.*;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.eldritch.OuterLands;
 import com.leclowndu93150.thaumaturge.content.misc.TTActionBar;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
@@ -20,7 +21,7 @@ class LabyrinthDisabledTest {
         ServerPlayer player = mock(ServerPlayer.class);
         when(level.dimension()).thenReturn(Level.OVERWORLD);
         when(level.getGameTime()).thenReturn(100L);
-        when(player.getData(TTAttachments.LABYRINTH_TRANSIT)).thenReturn(new TransitState());
+        when(Attachments.getData(player, TTAttachments.LABYRINTH_TRANSIT)).thenReturn(new TransitState());
         try (var messages = mockStatic(TTActionBar.class)) {
             assertFalse(LabyrinthTransit.touch(level, player, Optional.empty(), false));
             messages.verify(() -> TTActionBar.sendPurple(player, "gui.thaumaturge.labyrinth.disabled"));

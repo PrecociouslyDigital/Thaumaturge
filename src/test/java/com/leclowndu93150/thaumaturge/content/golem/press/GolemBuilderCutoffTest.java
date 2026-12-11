@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.api.golems.parts.*;
 import com.leclowndu93150.thaumaturge.api.items.InvHelper;
 import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
 import com.leclowndu93150.thaumaturge.content.particle.VentParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.*;
 import com.mojang.serialization.Lifecycle;
 import java.util.HashMap;
@@ -141,7 +142,7 @@ class GolemBuilderCutoffTest {
 
     private ItemStack placer(GolemProperties props, int count) {
         ItemStack stack = new ItemStack(TTItems.GOLEM_PLACER.get(), count);
-        stack.set(TTDataComponents.GOLEM_PROPERTIES.get(), props);
+        Components.set(stack, TTDataComponents.GOLEM_PROPERTIES.get(), props);
         return stack;
     }
 
@@ -309,7 +310,7 @@ class GolemBuilderCutoffTest {
         assertEquals(0, builder.totalCost());
         assertEquals(
                 GolemProperties.createDefault(),
-                builder.outputHandler().getStackInSlot(0).get(TTDataComponents.GOLEM_PROPERTIES.get()));
+                Components.get(builder.outputHandler().getStackInSlot(0), TTDataComponents.GOLEM_PROPERTIES.get()));
         verify(level).playSound(null, BlockPos.ZERO, TTSounds.WAND.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 

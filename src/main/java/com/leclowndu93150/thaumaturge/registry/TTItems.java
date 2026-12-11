@@ -81,6 +81,8 @@ import com.leclowndu93150.thaumaturge.content.wands.ItemWandRod;
 import com.leclowndu93150.thaumaturge.content.warding.ItemArcaneKey;
 import com.leclowndu93150.thaumaturge.content.warp.ItemSanitySoap;
 import com.leclowndu93150.thaumaturge.content.world.mound.LootBagItem;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredItem;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.BiFunction;
@@ -102,11 +104,9 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.block.Block;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTItems {
     private static final int SPAWN_EGG_BASE = 0x51436C;

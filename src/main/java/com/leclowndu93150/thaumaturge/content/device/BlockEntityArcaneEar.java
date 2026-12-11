@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -41,14 +42,15 @@ public final class BlockEntityArcaneEar extends BlockEntity {
     public void onLoad() {
         super.onLoad();
         if (level != null && !level.isClientSide()) {
-            level.getData(TTAttachments.EAR_INDEX.get()).add(getBlockPos().immutable());
+            Attachments.getData(level, TTAttachments.EAR_INDEX.get())
+                    .add(getBlockPos().immutable());
         }
     }
 
     @Override
     public void setRemoved() {
         if (level != null && !level.isClientSide()) {
-            level.getData(TTAttachments.EAR_INDEX.get()).remove(getBlockPos());
+            Attachments.getData(level, TTAttachments.EAR_INDEX.get()).remove(getBlockPos());
         }
         super.setRemoved();
     }

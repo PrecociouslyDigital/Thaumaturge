@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.lock;
 
 import com.leclowndu93150.thaumaturge.api.labyrinth.MazeId;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.Optional;
@@ -13,12 +14,12 @@ public final class LabyrinthKeys {
 
     public static ItemStack bound(MazeId maze) {
         ItemStack tablet = new ItemStack(TTItems.RUNED_TABLET.get());
-        tablet.set(TTDataComponents.LABYRINTH_KEY.get(), maze);
+        Components.set(tablet, TTDataComponents.LABYRINTH_KEY.get(), maze);
         return tablet;
     }
 
     public static Optional<MazeId> boundTo(ItemStack stack) {
-        return Optional.ofNullable(stack.get(TTDataComponents.LABYRINTH_KEY.get()));
+        return Optional.ofNullable(Components.get(stack, TTDataComponents.LABYRINTH_KEY.get()));
     }
 
     public static boolean carries(Player player, MazeId maze) {

@@ -5,7 +5,6 @@ import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -39,7 +38,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockThaumatorium extends BaseEntityBlock {
-    public static final MapCodec<BlockThaumatorium> CODEC = simpleCodec(BlockThaumatorium::new);
     private static final Map<Direction, VoxelShape> SHAPES = DeviceShapes.facingShapesFromNorth(Shapes.or(
             box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0),
             box(2.0, 2.0, 2.0, 14.0, 13.0, 14.0),
@@ -66,11 +64,6 @@ public final class BlockThaumatorium extends BaseEntityBlock {
     public BlockThaumatorium(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition().any().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<BlockThaumatorium> codec() {
-        return CODEC;
     }
 
     @Override
@@ -101,13 +94,12 @@ public final class BlockThaumatorium extends BaseEntityBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapeFacing(state.getValue(HorizontalDirectionalBlock.FACING));
     }
 
     @Override
-    protected VoxelShape getCollisionShape(
-            BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return getShape(state, level, pos, context);
     }
 
@@ -167,7 +159,7 @@ public final class BlockThaumatorium extends BaseEntityBlock {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 }
