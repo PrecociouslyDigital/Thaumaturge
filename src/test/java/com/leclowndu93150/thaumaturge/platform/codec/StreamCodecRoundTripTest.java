@@ -87,8 +87,9 @@ class StreamCodecRoundTripTest {
     @Test
     void mappedAndDispatchedCodecs() {
         roundTrips(ByteBufCodecs.idMapper(i -> Direction.values()[i], Direction::ordinal), this::randomDirection);
-        roundTrips(ByteBufCodecs.VAR_INT.map(Integer::toBinaryString, s -> Integer.parseUnsignedInt(s, 2)), () ->
-                Integer.toBinaryString(random.nextInt()));
+        roundTrips(
+                ByteBufCodecs.VAR_INT.map(Integer::toBinaryString, s -> Integer.parseUnsignedInt(s, 2)),
+                () -> Integer.toBinaryString(random.nextInt()));
 
         StreamCodec<ByteBuf, Object> dispatched = ByteBufCodecs.BOOL.dispatch(
                 value -> value instanceof String,
@@ -98,28 +99,47 @@ class StreamCodecRoundTripTest {
 
     @Test
     void compositesOfEveryArity() {
-        roundTrips(StreamCodec.composite(ByteBufCodecs.INT, Six::a, i -> new Six(i, 0, 0, 0, 0, 0)), () ->
-                new Six(random.nextInt(), 0, 0, 0, 0, 0));
+        roundTrips(
+                StreamCodec.composite(ByteBufCodecs.INT, Six::a, i -> new Six(i, 0, 0, 0, 0, 0)),
+                () -> new Six(random.nextInt(), 0, 0, 0, 0, 0));
         roundTrips(
                 StreamCodec.composite(
-                        ByteBufCodecs.INT, Six::a,
-                        ByteBufCodecs.VAR_INT, Six::b,
-                        ByteBufCodecs.INT, Six::c,
-                        ByteBufCodecs.VAR_INT, Six::d,
-                        ByteBufCodecs.INT, Six::e,
-                        ByteBufCodecs.VAR_INT, Six::f,
+                        ByteBufCodecs.INT,
+                        Six::a,
+                        ByteBufCodecs.VAR_INT,
+                        Six::b,
+                        ByteBufCodecs.INT,
+                        Six::c,
+                        ByteBufCodecs.VAR_INT,
+                        Six::d,
+                        ByteBufCodecs.INT,
+                        Six::e,
+                        ByteBufCodecs.VAR_INT,
+                        Six::f,
                         Six::new),
-                () -> new Six(random.nextInt(), random.nextInt(), random.nextInt(), random.nextInt(), random.nextInt(), random.nextInt()));
+                () -> new Six(
+                        random.nextInt(),
+                        random.nextInt(),
+                        random.nextInt(),
+                        random.nextInt(),
+                        random.nextInt(),
+                        random.nextInt()));
     }
 
     @Test
     void vanillaValues() {
-        roundTrips(VanillaStreamCodecs.BLOCK_POS, () -> new BlockPos(
-                random.nextInt(60_000_000) - 30_000_000, random.nextInt(4064) - 2032, random.nextInt(60_000_000) - 30_000_000));
+        roundTrips(
+                VanillaStreamCodecs.BLOCK_POS,
+                () -> new BlockPos(
+                        random.nextInt(60_000_000) - 30_000_000,
+                        random.nextInt(4064) - 2032,
+                        random.nextInt(60_000_000) - 30_000_000));
         roundTrips(VanillaStreamCodecs.UUID_CODEC, () -> new UUID(random.nextLong(), random.nextLong()));
         roundTrips(VanillaStreamCodecs.DIRECTION, this::randomDirection);
-        roundTrips(VanillaStreamCodecs.RESOURCE_LOCATION, () ->
-                ResourceLocation.fromNamespaceAndPath("thaumaturge", "thing_" + Integer.toUnsignedString(random.nextInt(), 36)));
+        roundTrips(
+                VanillaStreamCodecs.RESOURCE_LOCATION,
+                () -> ResourceLocation.fromNamespaceAndPath(
+                        "thaumaturge", "thing_" + Integer.toUnsignedString(random.nextInt(), 36)));
     }
 
     private record Six(int a, int b, int c, int d, int e, int f) {}

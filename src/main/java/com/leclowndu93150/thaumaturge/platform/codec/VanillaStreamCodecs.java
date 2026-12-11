@@ -29,8 +29,9 @@ public final class VanillaStreamCodecs {
                 buf.writeLong(id.getLeastSignificantBits());
             },
             buf -> new UUID(buf.readLong(), buf.readLong()));
-    public static final StreamCodec<ByteBuf, GlobalPos> GLOBAL_POS =
-            StreamCodec.of((buf, pos) -> friendly(buf).writeGlobalPos(pos), buf -> friendly(buf).readGlobalPos());
+    public static final StreamCodec<ByteBuf, GlobalPos> GLOBAL_POS = StreamCodec.of(
+            (buf, pos) -> friendly(buf).writeGlobalPos(pos),
+            buf -> friendly(buf).readGlobalPos());
     public static final StreamCodec<ByteBuf, Direction> DIRECTION =
             ByteBufCodecs.idMapper(Direction::from3DDataValue, Direction::get3DDataValue);
     public static final StreamCodec<RegistryFriendlyByteBuf, ItemStack> ITEM_STACK =

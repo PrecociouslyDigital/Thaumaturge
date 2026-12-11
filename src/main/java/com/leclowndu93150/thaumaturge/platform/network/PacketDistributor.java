@@ -57,13 +57,17 @@ public final class PacketDistributor {
 
     public static void sendToPlayersTrackingEntityAndSelf(
             Entity entity, CustomPacketPayload payload, CustomPacketPayload... payloads) {
-        send(net.minecraftforge.network.PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), payload, payloads);
+        send(
+                net.minecraftforge.network.PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
+                payload,
+                payloads);
     }
 
     public static void sendToPlayersTrackingChunk(
             ServerLevel level, ChunkPos chunk, CustomPacketPayload payload, CustomPacketPayload... payloads) {
         send(
-                net.minecraftforge.network.PacketDistributor.TRACKING_CHUNK.with(() -> level.getChunk(chunk.x, chunk.z)),
+                net.minecraftforge.network.PacketDistributor.TRACKING_CHUNK.with(
+                        () -> level.getChunk(chunk.x, chunk.z)),
                 payload,
                 payloads);
     }

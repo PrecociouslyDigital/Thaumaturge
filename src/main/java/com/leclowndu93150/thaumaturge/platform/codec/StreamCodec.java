@@ -75,7 +75,8 @@ public interface StreamCodec<B, V> {
 
     /** Writes the value's key with this codec, then the value with the codec chosen by that key. */
     default <U> StreamCodec<B, U> dispatch(
-            Function<? super U, ? extends V> keyOf, Function<? super V, ? extends StreamCodec<? super B, ? extends U>> codecOf) {
+            Function<? super U, ? extends V> keyOf,
+            Function<? super V, ? extends StreamCodec<? super B, ? extends U>> codecOf) {
         StreamCodec<B, V> self = this;
         return of(
                 (buf, value) -> {

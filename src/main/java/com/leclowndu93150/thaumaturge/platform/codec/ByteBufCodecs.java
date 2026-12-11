@@ -26,7 +26,8 @@ import net.minecraft.resources.ResourceKey;
 public final class ByteBufCodecs {
     public static final int MAX_STRING_LENGTH = 32767;
 
-    public static final StreamCodec<ByteBuf, Boolean> BOOL = StreamCodec.of(ByteBuf::writeBoolean, ByteBuf::readBoolean);
+    public static final StreamCodec<ByteBuf, Boolean> BOOL =
+            StreamCodec.of(ByteBuf::writeBoolean, ByteBuf::readBoolean);
     public static final StreamCodec<ByteBuf, Byte> BYTE =
             StreamCodec.of((buf, value) -> buf.writeByte(value), ByteBuf::readByte);
     public static final StreamCodec<ByteBuf, Short> SHORT =
@@ -35,8 +36,10 @@ public final class ByteBufCodecs {
     public static final StreamCodec<ByteBuf, Long> LONG = StreamCodec.of(ByteBuf::writeLong, ByteBuf::readLong);
     public static final StreamCodec<ByteBuf, Float> FLOAT = StreamCodec.of(ByteBuf::writeFloat, ByteBuf::readFloat);
     public static final StreamCodec<ByteBuf, Double> DOUBLE = StreamCodec.of(ByteBuf::writeDouble, ByteBuf::readDouble);
-    public static final StreamCodec<ByteBuf, Integer> VAR_INT = StreamCodec.of(ByteBufCodecs::writeVarInt, ByteBufCodecs::readVarInt);
-    public static final StreamCodec<ByteBuf, Long> VAR_LONG = StreamCodec.of(ByteBufCodecs::writeVarLong, ByteBufCodecs::readVarLong);
+    public static final StreamCodec<ByteBuf, Integer> VAR_INT =
+            StreamCodec.of(ByteBufCodecs::writeVarInt, ByteBufCodecs::readVarInt);
+    public static final StreamCodec<ByteBuf, Long> VAR_LONG =
+            StreamCodec.of(ByteBufCodecs::writeVarLong, ByteBufCodecs::readVarLong);
     public static final StreamCodec<ByteBuf, String> STRING_UTF8 = stringUtf8(MAX_STRING_LENGTH);
     public static final StreamCodec<ByteBuf, byte[]> BYTE_ARRAY = StreamCodec.of(
             (buf, bytes) -> {
@@ -48,8 +51,8 @@ public final class ByteBufCodecs {
                 buf.readBytes(bytes);
                 return bytes;
             });
-    public static final StreamCodec<ByteBuf, CompoundTag> COMPOUND_TAG =
-            StreamCodec.of((buf, tag) -> friendly(buf).writeNbt(tag), buf -> friendly(buf).readAnySizeNbt());
+    public static final StreamCodec<ByteBuf, CompoundTag> COMPOUND_TAG = StreamCodec.of(
+            (buf, tag) -> friendly(buf).writeNbt(tag), buf -> friendly(buf).readAnySizeNbt());
 
     private ByteBufCodecs() {}
 
@@ -116,7 +119,10 @@ public final class ByteBufCodecs {
     }
 
     public static <B extends ByteBuf, K, V, M extends Map<K, V>> StreamCodec<B, M> map(
-            IntFunction<? extends M> factory, StreamCodec<? super B, K> keys, StreamCodec<? super B, V> values, int maxSize) {
+            IntFunction<? extends M> factory,
+            StreamCodec<? super B, K> keys,
+            StreamCodec<? super B, V> values,
+            int maxSize) {
         return StreamCodec.of(
                 (buf, map) -> {
                     writeCount(buf, map.size(), maxSize);
@@ -156,14 +162,16 @@ public final class ByteBufCodecs {
 
     public static <T> StreamCodec<RegistryFriendlyByteBuf, T> registry(ResourceKey<? extends Registry<T>> key) {
         return StreamCodec.of(
-                (buf, value) -> writeVarInt(buf, buf.registryAccess().registryOrThrow(key).getId(value)),
+                (buf, value) -> writeVarInt(
+                        buf, buf.registryAccess().registryOrThrow(key).getId(value)),
                 buf -> buf.registryAccess().registryOrThrow(key).byIdOrThrow(readVarInt(buf)));
     }
 
     public static <T> StreamCodec<RegistryFriendlyByteBuf, Holder<T>> holderRegistry(
             ResourceKey<? extends Registry<T>> key) {
         return StreamCodec.of(
-                (buf, holder) -> writeVarInt(buf, buf.registryAccess().registryOrThrow(key).getId(holder.value())),
+                (buf, holder) -> writeVarInt(
+                        buf, buf.registryAccess().registryOrThrow(key).getId(holder.value())),
                 buf -> {
                     int id = readVarInt(buf);
                     return buf.registryAccess()
@@ -237,20 +245,18 @@ public final class ByteBufCodecs {
             Codec<T> codec, java.util.function.Function<B, DynamicOps<Tag>> opsFor) {
         return StreamCodec.of(
                 (buf, value) -> {
-                    Tag tag = codec.encodeStart(opsFor.apply(buf), value)
-                            .getOrThrow(false, message -> {
-                                throw new EncoderException("Failed to encode " + value + ": " + message);
-                            });
+                    Tag tag = codec.encodeStart(opsFor.apply(buf), value).getOrThrow(false, message -> {
+                        throw new EncoderException("Failed to encode " + value + ": " + message);
+                    });
                     CompoundTag wrapper = new CompoundTag();
                     wrapper.put("v", tag);
                     friendly(buf).writeNbt(wrapper);
                 },
                 buf -> {
                     CompoundTag wrapper = friendly(buf).readAnySizeNbt();
-                    return codec.parse(opsFor.apply(buf), wrapper.get("v"))
-                            .getOrThrow(false, message -> {
-                                throw new DecoderException("Failed to decode: " + message);
-                            });
+                    return codec.parse(opsFor.apply(buf), wrapper.get("v")).getOrThrow(false, message -> {
+                        throw new DecoderException("Failed to decode: " + message);
+                    });
                 });
     }
 }

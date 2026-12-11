@@ -1,9 +1,9 @@
 package com.leclowndu93150.thaumaturge.platform.network;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.client.ClientAccess;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
-import com.leclowndu93150.thaumaturge.platform.client.ClientAccess;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
@@ -16,8 +16,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.thread.BlockableEventLoop;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.common.util.LogicalSidedProvider;
+import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
@@ -94,9 +94,8 @@ final class PayloadChannel {
 
     private void handle(Envelope envelope, Supplier<NetworkEvent.Context> forgeContext) {
         NetworkEvent.Context forge = forgeContext.get();
-        PacketFlow flow = forge.getDirection().getReceptionSide().isClient()
-                ? PacketFlow.CLIENTBOUND
-                : PacketFlow.SERVERBOUND;
+        PacketFlow flow =
+                forge.getDirection().getReceptionSide().isClient() ? PacketFlow.CLIENTBOUND : PacketFlow.SERVERBOUND;
         entry(envelope.payload().type().id()).handle(envelope.payload(), new Context(forge, flow));
     }
 
@@ -173,7 +172,8 @@ final class PayloadChannel {
         }
 
         private BlockableEventLoop<?> mainThread() {
-            return LogicalSidedProvider.WORKQUEUE.get(flow == PacketFlow.CLIENTBOUND ? LogicalSide.CLIENT : LogicalSide.SERVER);
+            return LogicalSidedProvider.WORKQUEUE.get(
+                    flow == PacketFlow.CLIENTBOUND ? LogicalSide.CLIENT : LogicalSide.SERVER);
         }
     }
 }

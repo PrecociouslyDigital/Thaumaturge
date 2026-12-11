@@ -30,8 +30,9 @@ trap 'rm -rf "$classes"' EXIT
 find "$tree/src/main/java" -name '*.java' > "$classes/sources"
 
 set +e
-"$javac" -d "$classes" -cp "$(cat "$cache/main.classpath")" -proc:none -encoding UTF-8 -nowarn \
-    -Xmaxerrs 100000 "@$classes/sources" > "$out/javac.log" 2>&1
+# javac drops a javac.<date>.args file in its working directory when it fails, so it runs inside the scratch directory.
+(cd "$classes" && "$javac" -d "$classes" -cp "$(cat "$cache/main.classpath")" -proc:none -encoding UTF-8 -nowarn \
+    -Xmaxerrs 100000 "@$classes/sources") > "$out/javac.log" 2>&1
 set -e
 
 python3 -I "$porting_dir/errors.py" parse "$out/javac.log" "$tree" > "$out/errors.tsv"
