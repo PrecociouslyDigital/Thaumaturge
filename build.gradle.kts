@@ -96,6 +96,11 @@ prism {
                 }
                 dependencies {
                     add("compileOnly", "org.jspecify:jspecify:1.0.0")
+                    // NeoForge ships MixinExtras. Forge 47 does not, so the jar carries it.
+                    add("compileOnly", "io.github.llamalad7:mixinextras-common:0.5.5")
+                    add("annotationProcessor", "io.github.llamalad7:mixinextras-common:0.5.5")
+                    add("implementation", "io.github.llamalad7:mixinextras-forge:0.5.5")
+                    add("jarJar", "io.github.llamalad7:mixinextras-forge:0.5.5")
                     add("compileOnly", "dev.ftb.mods:ftb-library-forge:${prop("ftb_library_version")}") {
                         (this as ExternalModuleDependency).isTransitive = false
                     }
