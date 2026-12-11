@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.api.research.IResearchStage;
 import com.leclowndu93150.thaumaturge.api.research.KnowledgeReward;
 import com.leclowndu93150.thaumaturge.content.research.PlayerKnowledge;
 import com.leclowndu93150.thaumaturge.content.research.table.MenuResearchTable;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -101,7 +102,7 @@ public final class ResearchNotes {
     }
 
     public static @Nullable ResearchNoteData dataOf(ItemStack stack) {
-        return stack.get(TTDataComponents.RESEARCH_NOTE.get());
+        return Components.get(stack, TTDataComponents.RESEARCH_NOTE.get());
     }
 
     public static boolean hasNoteFor(Player player, ResourceLocation learnKey) {
@@ -141,7 +142,7 @@ public final class ResearchNotes {
         ResearchNoteData data =
                 NoteGenerator.generate(entryId, ordinal, anchors, entry.complexity(), player.getRandom());
         ItemStack note = new ItemStack(TTItems.RESEARCH_NOTE.get());
-        note.set(TTDataComponents.RESEARCH_NOTE.get(), data);
+        Components.set(note, TTDataComponents.RESEARCH_NOTE.get(), data);
         if (!player.getInventory().add(note)) {
             player.drop(note, false);
         }

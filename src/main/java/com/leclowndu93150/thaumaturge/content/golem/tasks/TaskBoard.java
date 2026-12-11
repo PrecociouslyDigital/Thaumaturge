@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.golems.seals.SealPos;
 import com.leclowndu93150.thaumaturge.api.golems.tasks.Task;
 import com.leclowndu93150.thaumaturge.content.golem.seals.SealHandler;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.Comparator;
 import java.util.Iterator;
@@ -31,7 +32,7 @@ public final class TaskBoard {
     private int lastId;
 
     public static TaskBoard of(Level level) {
-        return level.getData(TTAttachments.GOLEM_TASKS);
+        return Attachments.getData(level, TTAttachments.GOLEM_TASKS);
     }
 
     public List<SupplyOrder> supplyOrders() {

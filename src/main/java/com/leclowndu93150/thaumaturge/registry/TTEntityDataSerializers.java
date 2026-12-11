@@ -3,15 +3,14 @@ package com.leclowndu93150.thaumaturge.registry;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
 import com.leclowndu93150.thaumaturge.content.golem.accessory.GolemAccessoryStates;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class TTEntityDataSerializers {
     public static final DeferredRegister<EntityDataSerializer<?>> SERIALIZERS =
-            DeferredRegister.create(NeoForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, TTIds.MODID);
+            DeferredRegister.create(ForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, TTIds.MODID);
 
     public static final DeferredHolder<EntityDataSerializer<?>, EntityDataSerializer<GolemProperties>>
             GOLEM_PROPERTIES = SERIALIZERS.register(

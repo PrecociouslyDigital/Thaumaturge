@@ -3,10 +3,10 @@ package com.leclowndu93150.thaumaturge.registry;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.spell.fx.SpellFxStyle;
 import com.leclowndu93150.thaumaturge.content.spell.fx.SpellFxStyles;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTSpellFx {
     public static final DeferredRegister<SpellFxStyle> STYLES =

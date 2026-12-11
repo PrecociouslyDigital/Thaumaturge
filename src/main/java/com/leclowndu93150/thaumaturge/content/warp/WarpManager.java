@@ -9,6 +9,8 @@ import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
 import com.leclowndu93150.thaumaturge.content.equipment.trim.TrimBonuses;
 import com.leclowndu93150.thaumaturge.content.research.ResearchManager;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -28,7 +30,7 @@ public final class WarpManager {
     private WarpManager() {}
 
     public static WarpData data(Player player) {
-        return player.getData(TTAttachments.WARP);
+        return Attachments.getData(player, TTAttachments.WARP);
     }
 
     public static void addWarp(ServerPlayer player, int amount, WarpType type) {
@@ -47,7 +49,7 @@ public final class WarpManager {
         } else {
             notifyLoss(player, type);
         }
-        player.syncData(TTAttachments.WARP);
+        Attachments.syncData(player, TTAttachments.WARP);
     }
 
     private static final ResourceLocation WARP_RESEARCH = TTIds.rl("warp");
@@ -78,7 +80,7 @@ public final class WarpManager {
             warp += gear.warp(stack, wearer);
         }
         warp += TrimBonuses.of(stack).warp();
-        warp += stack.getOrDefault(TTDataComponents.STACK_WARP.get(), 0);
+        warp += Components.getOrDefault(stack, TTDataComponents.STACK_WARP.get(), 0);
         return warp;
     }
 

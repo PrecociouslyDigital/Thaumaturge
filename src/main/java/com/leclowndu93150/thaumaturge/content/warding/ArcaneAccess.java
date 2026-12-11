@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.warding;
 
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import java.util.UUID;
@@ -86,6 +87,6 @@ public final class ArcaneAccess {
     }
 
     private static ArcaneLockChunkData locks(ServerLevel level, BlockPos pos) {
-        return level.getChunkAt(pos).getData(TTAttachments.ARCANE_LOCKS.get());
+        return Attachments.getData(level.getChunkAt(pos), TTAttachments.ARCANE_LOCKS.get());
     }
 }

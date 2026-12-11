@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.labyrinth.EncounterScaling;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.eldritch.EldritchSpawns;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeRecord;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -41,7 +42,8 @@ final class EncounterSpawner {
             return Optional.empty();
         }
         Mob mob = prepared.get();
-        mob.setData(
+        Attachments.setData(
+                mob,
                 TTAttachments.LABYRINTH_BINDING,
                 LabyrinthBinding.of(record.plan().id(), role));
         scale(mob, scaling, participants, true);

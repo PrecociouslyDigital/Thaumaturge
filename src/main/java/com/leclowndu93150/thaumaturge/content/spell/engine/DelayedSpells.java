@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellContinuation;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -21,7 +22,7 @@ public final class DelayedSpells {
     private final List<Pending> pending = new ArrayList<>();
 
     static boolean schedule(ServerLevel level, int ticks, SpellContinuation continuation, List<SpellTarget> targets) {
-        DelayedSpells queue = level.getData(TTAttachments.DELAYED_SPELLS);
+        DelayedSpells queue = Attachments.getData(level, TTAttachments.DELAYED_SPELLS);
         if (queue.pending.size() >= ThaumaturgeServerConfig.SPELL_MAX_DELAYED_PER_LEVEL.get()) {
             return false;
         }
@@ -31,10 +32,11 @@ public final class DelayedSpells {
 
     @SubscribeEvent
     public static void onLevelTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || !level.hasData(TTAttachments.DELAYED_SPELLS)) {
+        if (!(event.getLevel() instanceof ServerLevel level)
+                || !Attachments.hasData(level, TTAttachments.DELAYED_SPELLS)) {
             return;
         }
-        DelayedSpells queue = level.getData(TTAttachments.DELAYED_SPELLS);
+        DelayedSpells queue = Attachments.getData(level, TTAttachments.DELAYED_SPELLS);
         if (queue.pending.isEmpty()) {
             return;
         }

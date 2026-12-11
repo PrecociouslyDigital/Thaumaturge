@@ -9,7 +9,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.InteractionHand;
-import net.neoforged.neoforge.network.connection.ConnectionType;
+import net.minecraftforge.network.ConnectionType;
 import org.junit.jupiter.api.Test;
 
 class ClientboundStreamEffectPayloadTest {

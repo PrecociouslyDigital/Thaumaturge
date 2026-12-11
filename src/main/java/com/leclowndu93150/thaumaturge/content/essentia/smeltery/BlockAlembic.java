@@ -8,7 +8,6 @@ import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.content.essentia.storage.LabelledVesselActions;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import com.mojang.serialization.MapCodec;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -41,8 +40,6 @@ public class BlockAlembic extends BaseEntityBlock implements LabelTarget {
     public static final BooleanProperty EAST = BlockStateProperties.EAST;
     public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;
     public static final BooleanProperty WEST = BlockStateProperties.WEST;
-
-    private static final MapCodec<BlockAlembic> CODEC = simpleCodec(BlockAlembic::new);
     private static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
     private static final Map<Direction, BooleanProperty> SIDE_PROPERTIES = sideProperties();
     private static final VoxelShape[] SHAPES = buildShapes();
@@ -91,17 +88,12 @@ public class BlockAlembic extends BaseEntityBlock implements LabelTarget {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected BlockState updateShape(
+    public BlockState updateShape(
             BlockState state,
             Direction direction,
             BlockState neighborState,
@@ -135,7 +127,7 @@ public class BlockAlembic extends BaseEntityBlock implements LabelTarget {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(NORTH, EAST, SOUTH, WEST);
     }
 
@@ -164,7 +156,7 @@ public class BlockAlembic extends BaseEntityBlock implements LabelTarget {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
+    public InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof BlockEntityAlembic alembic)) {
             return InteractionResult.PASS;
@@ -186,7 +178,7 @@ public class BlockAlembic extends BaseEntityBlock implements LabelTarget {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         int mask = 0;
         for (int i = 0; i < SIDES.length; i++) {
             if (state.getValue(SIDE_PROPERTIES.get(SIDES[i]))) {
@@ -197,12 +189,12 @@ public class BlockAlembic extends BaseEntityBlock implements LabelTarget {
     }
 
     @Override
-    protected boolean hasAnalogOutputSignal(BlockState state) {
+    public boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         if (!(level.getBlockEntity(pos) instanceof BlockEntityAlembic alembic)) {
             return 0;
         }

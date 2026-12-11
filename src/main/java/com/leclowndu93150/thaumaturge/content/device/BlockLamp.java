@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 public abstract class BlockLamp extends BaseEntityBlock {
     private static final VoxelShape SHAPE = box(4.0, 2.0, 4.0, 12.0, 14.0, 12.0);
 
-    protected BlockLamp(BlockBehaviour.Properties properties) {
+    public BlockLamp(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(getStateDefinition()
                 .any()
@@ -37,17 +37,17 @@ public abstract class BlockLamp extends BaseEntityBlock {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockStateProperties.FACING, BlockStateProperties.ENABLED);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -59,13 +59,13 @@ public abstract class BlockLamp extends BaseEntityBlock {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         Direction facing = state.getValue(BlockStateProperties.FACING);
         return !level.getBlockState(pos.relative(facing)).isAir();
     }
 
     @Override
-    protected BlockState updateShape(
+    public BlockState updateShape(
             BlockState state,
             Direction directionToNeighbour,
             BlockState neighbourState,

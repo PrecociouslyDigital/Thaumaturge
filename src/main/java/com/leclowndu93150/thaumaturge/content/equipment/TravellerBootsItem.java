@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,9 +19,9 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class TravellerBootsItem extends ArmorItem {
@@ -79,13 +80,13 @@ public final class TravellerBootsItem extends ArmorItem {
             return;
         }
         if (player.tickCount % ENERGY_INTERVAL_TICKS == 0) {
-            int energy = stack.getOrDefault(TTDataComponents.ENERGY.get(), 0);
+            int energy = Components.getOrDefault(stack, TTDataComponents.ENERGY.get(), 0);
             if (energy > 0) {
                 energy--;
             } else if (RechargeAccess.spendVis(stack, 1)) {
                 energy = ENERGY_PER_CHARGE;
             }
-            stack.set(TTDataComponents.ENERGY.get(), energy);
+            Components.set(stack, TTDataComponents.ENERGY.get(), energy);
         }
         boolean active = isActive(player, stack);
         boolean stepActive = isStepActive(player, stack);

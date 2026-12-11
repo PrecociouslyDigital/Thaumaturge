@@ -7,6 +7,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.leclowndu93150.thaumaturge.network.ClientboundWardChunkPayload;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -22,8 +23,8 @@ class WardChunkSnapshotTest {
         LevelChunk chunk = mock(LevelChunk.class);
         WardChunkData wards = new WardChunkData();
         when(chunk.getPos()).thenReturn(new ChunkPos(pos));
-        when(chunk.hasData(TTAttachments.WARDS.get())).thenReturn(true);
-        when(chunk.getData(TTAttachments.WARDS.get())).thenReturn(wards);
+        when(Attachments.hasData(chunk, TTAttachments.WARDS.get())).thenReturn(true);
+        when(Attachments.getData(chunk, TTAttachments.WARDS.get())).thenReturn(wards);
 
         assertNull(WardHandler.chunkPayload(chunk));
         wards.put(pos, owner);

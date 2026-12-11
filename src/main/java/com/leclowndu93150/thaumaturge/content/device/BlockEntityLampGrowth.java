@@ -230,14 +230,14 @@ public final class BlockEntityLampGrowth extends AbstractSyncedBlockEntity imple
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         reserve = input.getBoolean(RESERVE_KEY);
         charges = input.contains(CHARGES_KEY) ? input.getInt(CHARGES_KEY) : IDLE_CHARGES;
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putBoolean(RESERVE_KEY, reserve);
         output.putInt(CHARGES_KEY, charges);

@@ -205,13 +205,13 @@ public final class BlockEntityJarBrain extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         xp = input.getInt(XP_KEY);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putInt(XP_KEY, xp);
     }
@@ -225,7 +225,7 @@ public final class BlockEntityJarBrain extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput components) {
+    public void applyImplicitComponents(DataComponentInput components) {
         super.applyImplicitComponents(components);
         Integer stored = components.get(TTDataComponents.STORED_XP.get());
         if (stored != null) {

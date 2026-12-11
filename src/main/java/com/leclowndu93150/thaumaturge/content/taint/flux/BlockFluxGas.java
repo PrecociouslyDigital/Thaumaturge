@@ -6,7 +6,6 @@ import com.leclowndu93150.thaumaturge.content.taint.FluxImmunityHelper;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -38,8 +37,6 @@ import org.jspecify.annotations.Nullable;
 
 public final class BlockFluxGas extends Block implements PhysicalFluxBlock, LiquidBlockContainer {
     private static final int MIN_SPREAD_DIFFERENCE = 2;
-
-    public static final MapCodec<BlockFluxGas> CODEC = simpleCodec(BlockFluxGas::new);
     public static final IntegerProperty AMOUNT = IntegerProperty.create("amount", 1, PhysicalFlux.MAX_QUANTA);
 
     private static final int TICK_DELAY = 10;
@@ -64,12 +61,7 @@ public final class BlockFluxGas extends Block implements PhysicalFluxBlock, Liqu
     }
 
     @Override
-    protected MapCodec<BlockFluxGas> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AMOUNT);
     }
 
@@ -111,17 +103,17 @@ public final class BlockFluxGas extends Block implements PhysicalFluxBlock, Liqu
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return Shapes.empty();
     }
 
     @Override
-    protected boolean skipRendering(BlockState state, BlockState adjacent, Direction direction) {
+    public boolean skipRendering(BlockState state, BlockState adjacent, Direction direction) {
         return adjacent.is(this) || super.skipRendering(state, adjacent, direction);
     }
 
     @Override
-    protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
         return state.getValue(AMOUNT) <= REPLACEABLE_AMOUNT;
     }
 
@@ -137,7 +129,7 @@ public final class BlockFluxGas extends Block implements PhysicalFluxBlock, Liqu
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
@@ -148,12 +140,12 @@ public final class BlockFluxGas extends Block implements PhysicalFluxBlock, Liqu
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         PhysicalFluxAuraFloor.observe(level, pos);
     }
 
     @Override
-    protected BlockState updateShape(
+    public BlockState updateShape(
             BlockState state,
             Direction directionToNeighbour,
             BlockState neighbourState,
@@ -165,7 +157,7 @@ public final class BlockFluxGas extends Block implements PhysicalFluxBlock, Liqu
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int remaining = flowUp(level, pos, state.getValue(AMOUNT));
         if (remaining > 0 && level.getBlockState(pos).is(this)) {
             spreadSideways(level, pos, remaining, random);
@@ -272,7 +264,7 @@ public final class BlockFluxGas extends Block implements PhysicalFluxBlock, Liqu
     }
 
     @Override
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!(level instanceof ServerLevel serverLevel)
                 || !(entity instanceof LivingEntity living)
                 || resists(living)

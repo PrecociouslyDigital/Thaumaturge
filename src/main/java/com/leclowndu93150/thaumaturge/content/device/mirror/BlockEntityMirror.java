@@ -16,8 +16,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.ItemStackHandler;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEntityMirror extends BlockEntityMirrorBase {
@@ -154,7 +154,7 @@ public final class BlockEntityMirror extends BlockEntityMirrorBase {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         outputStacks = new ArrayList<>(
                 TTNbt.read(input, "Items", ItemStack.CODEC.listOf(), registries).orElse(List.of()));
@@ -164,7 +164,7 @@ public final class BlockEntityMirror extends BlockEntityMirrorBase {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         List<ItemStack> filtered =
                 outputStacks.stream().filter(stack -> !stack.isEmpty()).toList();

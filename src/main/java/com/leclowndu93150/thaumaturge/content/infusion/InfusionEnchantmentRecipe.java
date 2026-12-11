@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import com.mojang.serialization.MapCodec;
@@ -116,7 +117,10 @@ public final class InfusionEnchantmentRecipe implements InfusionJobRecipe {
         }
         if (random.nextInt(WARP_ROLL_BOUND)
                 < InfusionEnchantmentHelper.list(catalyst).size()) {
-            out.set(TTDataComponents.STACK_WARP.get(), out.getOrDefault(TTDataComponents.STACK_WARP.get(), 0) + 1);
+            Components.set(
+                    out,
+                    TTDataComponents.STACK_WARP.get(),
+                    Components.getOrDefault(out, TTDataComponents.STACK_WARP.get(), 0) + 1);
         }
         InfusionEnchantmentHelper.add(out, enchantment, existing + 1);
         return out;

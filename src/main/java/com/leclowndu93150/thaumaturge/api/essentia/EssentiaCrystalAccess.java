@@ -2,9 +2,10 @@ package com.leclowndu93150.thaumaturge.api.essentia;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import java.util.function.Supplier;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -39,7 +40,7 @@ public final class EssentiaCrystalAccess {
             return ItemStack.EMPTY;
         }
         ItemStack stack = new ItemStack(item(), count);
-        stack.set(component(), new AspectInstance(aspect, 1));
+        Components.set(stack, component(), new AspectInstance(aspect, 1));
         return stack;
     }
 
@@ -54,7 +55,7 @@ public final class EssentiaCrystalAccess {
         if (!stack.is(item())) {
             return State.NOT_CRYSTAL;
         }
-        AspectInstance configured = stack.get(component());
+        AspectInstance configured = Components.get(stack, component());
         if (configured == null) {
             return State.UNCONFIGURED;
         }
@@ -80,7 +81,7 @@ public final class EssentiaCrystalAccess {
      * @throws IllegalStateException when called before the implementation has bound the facade
      */
     public static @Nullable Holder<IAspect> aspect(ItemStack stack) {
-        return isConfigured(stack) ? stack.get(component()).aspect() : null;
+        return isConfigured(stack) ? Components.get(stack, component()).aspect() : null;
     }
 
     /**

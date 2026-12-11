@@ -3,9 +3,6 @@ package com.leclowndu93150.thaumaturge.content.decor;
 import com.leclowndu93150.thaumaturge.content.particle.BlockRunesParticleOptions;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -30,9 +27,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockPavingStone extends BaseEntityBlock {
-    public static final MapCodec<BlockPavingStone> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                    Codec.BOOL.fieldOf("barrier").forGetter(block -> block.barrier), propertiesCodec())
-            .apply(instance, BlockPavingStone::new));
 
     private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 15.0, 16.0);
     private static final int SPEED_DURATION = 40;
@@ -53,17 +47,12 @@ public final class BlockPavingStone extends BaseEntityBlock {
     }
 
     @Override
-    protected MapCodec<BlockPavingStone> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 

@@ -23,6 +23,7 @@ import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
 import com.leclowndu93150.thaumaturge.content.golem.press.BlockEntityGolemBuilder;
 import com.leclowndu93150.thaumaturge.content.golem.press.MenuGolemBuilder;
 import com.leclowndu93150.thaumaturge.network.ServerboundGolemPressPayload;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTGolemParts;
@@ -420,7 +421,8 @@ public final class GolemBuilderScreen extends AbstractTTContainerScreen<MenuGole
     private static ItemStack materialStack(GolemMaterial material) {
         GolemProperties defaults = GolemProperties.createDefault();
         ItemStack stack = new ItemStack(TTItems.GOLEM_PLACER.get());
-        stack.set(
+        Components.set(
+                stack,
                 TTDataComponents.GOLEM_PROPERTIES.get(),
                 new GolemProperties(material, defaults.head(), defaults.arms(), defaults.legs(), defaults.addon(), 0));
         return stack;

@@ -38,12 +38,7 @@ public final class MagicPlantBlock extends AbstractTTPlant {
     }
 
     @Override
-    protected MapCodec<MagicPlantBlock> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected boolean mayPlaceOn(BlockState ground, BlockGetter level, BlockPos pos) {
+    public boolean mayPlaceOn(BlockState ground, BlockGetter level, BlockPos pos) {
         return ground.is(soil);
     }
 

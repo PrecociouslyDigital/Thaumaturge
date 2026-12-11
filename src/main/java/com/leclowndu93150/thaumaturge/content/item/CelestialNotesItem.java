@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
@@ -29,12 +30,12 @@ public final class CelestialNotesItem extends Item {
 
     public static ItemStack stackOf(CelestialBody body) {
         ItemStack stack = new ItemStack(TTItems.CELESTIAL_NOTES.get());
-        stack.set(TTDataComponents.CELESTIAL_BODY.get(), body);
+        Components.set(stack, TTDataComponents.CELESTIAL_BODY.get(), body);
         return stack;
     }
 
     public static CelestialBody bodyOf(ItemStack stack) {
-        return stack.getOrDefault(TTDataComponents.CELESTIAL_BODY.get(), CelestialBody.SUN);
+        return Components.getOrDefault(stack, TTDataComponents.CELESTIAL_BODY.get(), CelestialBody.SUN);
     }
 
     @Override

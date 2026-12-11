@@ -38,7 +38,7 @@ public final class BlockEntityHungryChest extends ChestBlockEntity {
     }
 
     @Override
-    protected Component getDefaultName() {
+    public Component getDefaultName() {
         return TTBlocks.HUNGRY_CHEST.get().getName();
     }
 

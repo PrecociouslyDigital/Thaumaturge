@@ -442,7 +442,7 @@ public class BlockEntityTube extends AbstractSyncedBlockEntity implements IEssen
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         if (cell.aspect() != null) TTNbt.store(output, ESSENTIA_TYPE_KEY, ASPECT_KEY_CODEC, registries, cell.aspect());
         output.putInt(ESSENTIA_AMOUNT_KEY, cell.amount());
@@ -454,7 +454,7 @@ public class BlockEntityTube extends AbstractSyncedBlockEntity implements IEssen
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         cell = new TubeCell(
                 TTNbt.read(input, ESSENTIA_TYPE_KEY, ASPECT_KEY_CODEC, registries)

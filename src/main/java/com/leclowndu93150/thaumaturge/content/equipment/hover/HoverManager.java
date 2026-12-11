@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.items.IHoverGear;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
 import com.leclowndu93150.thaumaturge.mixin.server.network.ServerGamePacketListenerImplAccessor;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.resources.ResourceLocation;
@@ -32,7 +33,7 @@ public final class HoverManager {
     private HoverManager() {}
 
     public static boolean isHovering(Player player) {
-        return player.getData(TTAttachments.HOVERING);
+        return Attachments.getData(player, TTAttachments.HOVERING);
     }
 
     public static ItemStack wornHoverGear(Player player) {
@@ -91,7 +92,7 @@ public final class HoverManager {
     }
 
     public static void setHovering(ServerPlayer player, boolean hovering) {
-        player.setData(TTAttachments.HOVERING, hovering);
+        Attachments.setData(player, TTAttachments.HOVERING, hovering);
         if (hovering) {
             keepAloft(player);
         } else {
@@ -100,11 +101,11 @@ public final class HoverManager {
     }
 
     private static void burnFuel(ServerPlayer player, ItemStack stack, IHoverGear gear) {
-        ChargeTick tick = advanceCharge(player.getData(TTAttachments.HOVER_CHARGE));
+        ChargeTick tick = advanceCharge(Attachments.getData(player, TTAttachments.HOVER_CHARGE));
         if (tick.consumeFuel()) {
             gear.consumeHoverFuel(stack);
         }
-        player.setData(TTAttachments.HOVER_CHARGE, tick.elapsedTicks());
+        Attachments.setData(player, TTAttachments.HOVER_CHARGE, tick.elapsedTicks());
     }
 
     static ChargeTick advanceCharge(int elapsedTicks) {

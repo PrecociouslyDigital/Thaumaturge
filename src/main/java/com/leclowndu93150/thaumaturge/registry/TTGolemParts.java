@@ -11,6 +11,8 @@ import com.leclowndu93150.thaumaturge.api.golems.parts.GolemPartModel;
 import com.leclowndu93150.thaumaturge.content.golem.parts.GolemArmDart;
 import com.leclowndu93150.thaumaturge.content.golem.parts.GolemLegLevitator;
 import com.leclowndu93150.thaumaturge.content.golem.parts.RollerLegDust;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.Registry;
@@ -20,8 +22,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTGolemParts {
     public static final DeferredRegister<GolemMaterial> MATERIALS =

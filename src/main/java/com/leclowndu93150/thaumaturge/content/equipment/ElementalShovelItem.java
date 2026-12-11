@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.equipment;
 
 import com.leclowndu93150.thaumaturge.api.items.AreaPreviewer;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +24,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.minecraftforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.event.EventHooks;
 import org.jspecify.annotations.Nullable;
 
@@ -45,11 +46,11 @@ public final class ElementalShovelItem extends ShovelItem implements AreaPreview
     }
 
     public static int getOrientation(ItemStack stack) {
-        return stack.getOrDefault(TTDataComponents.TOOL_ORIENTATION.get(), MODE_PARALLEL) % MODE_COUNT;
+        return Components.getOrDefault(stack, TTDataComponents.TOOL_ORIENTATION.get(), MODE_PARALLEL) % MODE_COUNT;
     }
 
     public static void cycleOrientation(ItemStack stack) {
-        stack.set(TTDataComponents.TOOL_ORIENTATION.get(), (getOrientation(stack) + 1) % MODE_COUNT);
+        Components.set(stack, TTDataComponents.TOOL_ORIENTATION.get(), (getOrientation(stack) + 1) % MODE_COUNT);
     }
 
     @Override

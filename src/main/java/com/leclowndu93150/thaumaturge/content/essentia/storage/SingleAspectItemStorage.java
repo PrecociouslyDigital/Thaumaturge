@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaItemStorage;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
 import com.leclowndu93150.thaumaturge.api.essentia.ItemEssentiaTransferResult;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.function.Function;
@@ -88,7 +89,7 @@ public final class SingleAspectItemStorage implements IEssentiaItemStorage {
     }
 
     private boolean passesFilter(Holder<IAspect> aspect) {
-        ResourceKey<IAspect> filter = stack.get(TTDataComponents.ASPECT_FILTER.get());
+        ResourceKey<IAspect> filter = Components.get(stack, TTDataComponents.ASPECT_FILTER.get());
         return filter == null || aspect.is(filter);
     }
 

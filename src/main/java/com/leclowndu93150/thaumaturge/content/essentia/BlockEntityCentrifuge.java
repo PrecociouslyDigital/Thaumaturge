@@ -258,14 +258,14 @@ public final class BlockEntityCentrifuge extends AbstractSyncedBlockEntity imple
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         if (intake != null) TTNbt.store(output, INPUT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries, intake);
         if (product != null) TTNbt.store(output, OUTPUT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries, product);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         intake = TTNbt.read(input, INPUT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries)
                 .orElse(null);

@@ -7,6 +7,7 @@ import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.concurrent.atomic.AtomicReference;
@@ -33,13 +34,13 @@ class FortressAtlasPortTest {
         assertFalse(visor.getChild("goggles").visible);
 
         for (int mask = 0; mask <= 2; mask++) {
-            stack.set(TTDataComponents.FORTRESS_MASK.get(), mask);
+            Components.set(stack, TTDataComponents.FORTRESS_MASK.get(), mask);
             model.setupAnim(entity, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
             assertMaskVisibility(visor, mask);
             assertFalse(visor.getChild("goggles").visible);
         }
 
-        stack.set(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE);
+        Components.set(stack, TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE);
         model.setupAnim(entity, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
         assertMaskVisibility(visor, 2);
         assertTrue(visor.getChild("goggles").visible);

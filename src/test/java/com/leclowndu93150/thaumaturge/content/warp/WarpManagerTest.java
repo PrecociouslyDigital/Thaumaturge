@@ -10,6 +10,7 @@ import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
 import com.leclowndu93150.thaumaturge.api.items.IWarpingGear;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -35,7 +36,8 @@ class WarpManagerTest {
 
         when(stack.isEmpty()).thenReturn(false);
         when(stack.getItem()).thenReturn(item);
-        when(stack.getOrDefault(TTDataComponents.STACK_WARP.get(), 0)).thenReturn(3);
+        when(Components.getOrDefault(stack, TTDataComponents.STACK_WARP.get(), 0))
+                .thenReturn(3);
         when(gear.warp(stack, wearer)).thenReturn(2);
 
         assertEquals(5, WarpManager.getFinalWarp(stack, wearer));

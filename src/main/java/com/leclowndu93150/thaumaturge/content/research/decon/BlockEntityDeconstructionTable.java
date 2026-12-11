@@ -29,7 +29,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import net.minecraftforge.items.ItemStackHandler;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEntityDeconstructionTable extends AbstractSyncedBlockEntity implements MenuProvider {
@@ -139,7 +139,7 @@ public final class BlockEntityDeconstructionTable extends AbstractSyncedBlockEnt
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         inventory.deserializeNBT(registries, input.getCompound("inventory"));
         resultAspect = TTNbt.read(input, "result_aspect", LegacyIds.IDENTIFIER_CODEC, registries)
@@ -148,7 +148,7 @@ public final class BlockEntityDeconstructionTable extends AbstractSyncedBlockEnt
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.put("inventory", inventory.serializeNBT(registries));
         if (resultAspect != null) {

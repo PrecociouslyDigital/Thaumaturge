@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeRecord;
 import com.leclowndu93150.thaumaturge.content.eldritch.lock.BlockEntityEldritchLock;
 import com.leclowndu93150.thaumaturge.content.eldritch.portal.PortalLink;
 import com.leclowndu93150.thaumaturge.content.eldritch.reliquary.ReliquaryPlacement;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
@@ -210,7 +211,8 @@ public final class EncounterPhases {
     static void shareBar(ServerLevel level, EncounterState state) {
         for (LivingEntity living : EncounterMonitor.living(level, state, true)) {
             LabyrinthBinding.on(living)
-                    .ifPresent(binding -> living.setData(TTAttachments.LABYRINTH_BINDING, binding.withSharedBar()));
+                    .ifPresent(binding ->
+                            Attachments.setData(living, TTAttachments.LABYRINTH_BINDING, binding.withSharedBar()));
         }
     }
 

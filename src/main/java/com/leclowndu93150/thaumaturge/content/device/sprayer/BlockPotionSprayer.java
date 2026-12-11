@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.device.sprayer;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -29,7 +28,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockPotionSprayer extends BaseEntityBlock {
-    public static final MapCodec<BlockPotionSprayer> CODEC = simpleCodec(BlockPotionSprayer::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     public BlockPotionSprayer(Properties properties) {
@@ -39,12 +37,7 @@ public final class BlockPotionSprayer extends BaseEntityBlock {
     }
 
     @Override
-    protected MapCodec<BlockPotionSprayer> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, BlockStateProperties.ENABLED);
     }
 
@@ -60,7 +53,7 @@ public final class BlockPotionSprayer extends BaseEntityBlock {
     }
 
     @Override
-    protected void neighborChanged(
+    public void neighborChanged(
             BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean movedByPiston) {
         boolean enabled = !level.hasNeighborSignal(pos);
         if (enabled != state.getValue(BlockStateProperties.ENABLED)) {
@@ -69,7 +62,7 @@ public final class BlockPotionSprayer extends BaseEntityBlock {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -79,7 +72,7 @@ public final class BlockPotionSprayer extends BaseEntityBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof BlockEntityPotionSprayer sprayer) {
             sprayer.dropPotionOnBreak(pos);
         }
@@ -96,7 +89,7 @@ public final class BlockPotionSprayer extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
+    public InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && !DeviceGate.passes(player, TTIds.rl("potion_sprayer"))) {
             return InteractionResult.SUCCESS;

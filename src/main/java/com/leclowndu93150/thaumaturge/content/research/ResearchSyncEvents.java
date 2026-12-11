@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.research;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -17,8 +18,8 @@ public final class ResearchSyncEvents {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        if (player.getData(TTAttachments.KNOWLEDGE).takeSyncPending()) {
-            player.syncData(TTAttachments.KNOWLEDGE);
+        if (Attachments.getData(player, TTAttachments.KNOWLEDGE).takeSyncPending()) {
+            Attachments.syncData(player, TTAttachments.KNOWLEDGE);
         }
         AspectPools.flush(player);
     }

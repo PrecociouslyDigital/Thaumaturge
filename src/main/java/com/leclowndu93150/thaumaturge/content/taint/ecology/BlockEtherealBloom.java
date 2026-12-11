@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.taint.ecology;
 
 import com.leclowndu93150.thaumaturge.content.world.plant.AbstractTTPlant;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEtherealBloom extends AbstractTTPlant implements EntityBlock {
-    public static final MapCodec<BlockEtherealBloom> CODEC = simpleCodec(BlockEtherealBloom::new);
 
     private static final int PARTICLE_CHANCE = 2;
     private static final double PARTICLE_Y = 0.45D;
@@ -31,12 +29,7 @@ public final class BlockEtherealBloom extends AbstractTTPlant implements EntityB
     }
 
     @Override
-    protected MapCodec<BlockEtherealBloom> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
         return state.isFaceSturdy(level, pos, Direction.UP);
     }
 

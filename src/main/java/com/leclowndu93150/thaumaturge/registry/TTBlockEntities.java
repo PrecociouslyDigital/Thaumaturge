@@ -74,6 +74,8 @@ import com.leclowndu93150.thaumaturge.content.spell.block.BlockEntityHole;
 import com.leclowndu93150.thaumaturge.content.spell.manipulator.BlockEntityFocalManipulator;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.BlockEntityEtherealBloom;
 import com.leclowndu93150.thaumaturge.content.workbench.BlockEntityArcaneWorkbench;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -84,8 +86,6 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =

@@ -23,6 +23,7 @@ import com.leclowndu93150.thaumaturge.content.golem.ai.EntityTaskGoal;
 import com.leclowndu93150.thaumaturge.content.golem.ai.ReturnHomeGoal;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.content.world.space.SpaceFrame;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTEntityDataSerializers;
@@ -902,8 +903,8 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
         dropCarried();
         dropAccessories();
         ItemStack placer = new ItemStack(TTItems.GOLEM_PLACER.get());
-        placer.set(TTDataComponents.GOLEM_PROPERTIES.get(), properties());
-        placer.set(TTDataComponents.GOLEM_XP.get(), rankXp);
+        Components.set(placer, TTDataComponents.GOLEM_PROPERTIES.get(), properties());
+        Components.set(placer, TTDataComponents.GOLEM_XP.get(), rankXp);
         spawnAtLocation(placer, 0.5F);
         discard();
         player.swing(hand, true);

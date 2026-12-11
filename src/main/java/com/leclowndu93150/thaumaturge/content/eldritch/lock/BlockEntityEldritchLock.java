@@ -52,14 +52,14 @@ public final class BlockEntityEldritchLock extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         maze = TTNbt.read(input, MAZE, MazeId.CODEC, registries);
         chargedAt = (input.contains(CHARGED_AT) ? input.getLong(CHARGED_AT) : -1L);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         if (maze.orElse(null) != null) TTNbt.store(output, MAZE, MazeId.CODEC, registries, maze.orElse(null));
         output.putLong(CHARGED_AT, chargedAt);

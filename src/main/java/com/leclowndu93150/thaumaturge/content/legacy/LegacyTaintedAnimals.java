@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.legacy;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.Thaumaturge;
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.registry.TTMobTraits;
@@ -65,7 +66,7 @@ public final class LegacyTaintedAnimals {
         // A fresh identity lets both entities coexist during that attempt.
         replacement.setUUID(UUID.randomUUID());
         if (mapping.spiderling()) {
-            replacement.setData(TTAttachments.LEGACY_TAINT_SPIDERLING, true);
+            Attachments.setData(replacement, TTAttachments.LEGACY_TAINT_SPIDERLING, true);
         }
         if (!level.addFreshEntity(replacement)) {
             Thaumaturge.LOGGER.error(

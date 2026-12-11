@@ -2,7 +2,6 @@ package com.leclowndu93150.thaumaturge.content.device.levitator;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
-import com.mojang.serialization.MapCodec;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -29,7 +28,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockLevitator extends BaseEntityBlock {
-    public static final MapCodec<BlockLevitator> CODEC = simpleCodec(BlockLevitator::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     private static final int BACK_INSET_PX = 2;
@@ -56,12 +54,7 @@ public final class BlockLevitator extends BaseEntityBlock {
     }
 
     @Override
-    protected MapCodec<BlockLevitator> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, BlockStateProperties.ENABLED);
     }
 
@@ -77,7 +70,7 @@ public final class BlockLevitator extends BaseEntityBlock {
     }
 
     @Override
-    protected void neighborChanged(
+    public void neighborChanged(
             BlockState state,
             Level level,
             BlockPos pos,
@@ -91,17 +84,17 @@ public final class BlockLevitator extends BaseEntityBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.get(state.getValue(FACING));
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
+    public InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (hit.getDirection() != state.getValue(FACING).getOpposite()
                 || !(level.getBlockEntity(pos) instanceof BlockEntityLevitator levitator)) {

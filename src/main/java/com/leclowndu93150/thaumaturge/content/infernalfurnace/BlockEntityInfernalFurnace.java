@@ -37,8 +37,8 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraftforge.items.ItemStackHandler;
 
 public class BlockEntityInfernalFurnace extends AbstractSyncedBlockEntity {
     private static final int OUTPUT_INVENTORY_DISTANCE = 2;
@@ -97,7 +97,7 @@ public class BlockEntityInfernalFurnace extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         furnaceCookTime = input.getShort("CookTime");
         speedyTime = input.getShort("SpeedyTime");
@@ -105,7 +105,7 @@ public class BlockEntityInfernalFurnace extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putShort("CookTime", (short) furnaceCookTime);
         output.putShort("SpeedyTime", (short) speedyTime);

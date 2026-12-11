@@ -211,14 +211,14 @@ public final class BlockEntityNodeTransducer extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.putInt("Count", count);
         output.putInt("Status", status);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         float previousRenderCount = getRenderCount(0.0F);
         super.loadAdditional(input, registries);
         count = input.contains("Count") ? input.getInt("Count") : UNSET_COUNT;

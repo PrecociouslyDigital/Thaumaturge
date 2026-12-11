@@ -22,11 +22,6 @@ public final class BlockSaplingTT extends SaplingBlock {
     }
 
     @Override
-    public MapCodec<? extends BlockSaplingTT> codec() {
-        return CODEC;
-    }
-
-    @Override
     public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
         return random.nextFloat() < BONEMEAL_SUCCESS_CHANCE;
     }

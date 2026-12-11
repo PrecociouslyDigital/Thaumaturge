@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.processor.Stair
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.processor.StripMarkersProcessor;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.room.CompiledRoom;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.room.RoomTransform;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.Optional;
 import java.util.function.Predicate;
@@ -44,19 +45,19 @@ public final class RoomStamper {
         if (placed.isPresent()) {
             place(level, chunkPos, plan, runtime, placed.get());
         }
-        chunk.setData(TTAttachments.LABYRINTH_STAMP, MazeStamp.of(plan));
+        Attachments.setData(chunk, TTAttachments.LABYRINTH_STAMP, MazeStamp.of(plan));
     }
 
     public static boolean isStamped(ChunkAccess chunk, MazePlan plan) {
-        return chunk.getData(TTAttachments.LABYRINTH_STAMP).matches(plan);
+        return Attachments.getData(chunk, TTAttachments.LABYRINTH_STAMP).matches(plan);
     }
 
     public static boolean isStale(ChunkAccess chunk, MazePlan plan) {
-        return chunk.getData(TTAttachments.LABYRINTH_STAMP).staleFor(plan);
+        return Attachments.getData(chunk, TTAttachments.LABYRINTH_STAMP).staleFor(plan);
     }
 
     public static void unstamp(ChunkAccess chunk) {
-        chunk.setData(TTAttachments.LABYRINTH_STAMP, MazeStamp.NONE);
+        Attachments.setData(chunk, TTAttachments.LABYRINTH_STAMP, MazeStamp.NONE);
     }
 
     public static boolean ensureStamped(

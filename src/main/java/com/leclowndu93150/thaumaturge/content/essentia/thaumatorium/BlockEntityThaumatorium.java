@@ -44,7 +44,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import net.minecraftforge.items.ItemStackHandler;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEntityThaumatorium extends AbstractSyncedBlockEntity implements SinkOnlyEssentiaFace {
@@ -344,7 +344,7 @@ public final class BlockEntityThaumatorium extends AbstractSyncedBlockEntity imp
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         output.put(CATALYST_KEY, catalyst.serializeNBT(registries));
         TTNbt.store(output, QUEUE_KEY, LegacyIds.IDENTIFIER_CODEC.listOf(), registries, queue.ids());
@@ -356,7 +356,7 @@ public final class BlockEntityThaumatorium extends AbstractSyncedBlockEntity imp
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         if (input.contains(CATALYST_KEY)) catalyst.deserializeNBT(registries, input.getCompound(CATALYST_KEY));
         List<ResourceLocation> savedIds = TTNbt.read(input, QUEUE_KEY, LegacyIds.IDENTIFIER_CODEC.listOf(), registries)

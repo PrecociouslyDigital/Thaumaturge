@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.golem;
 import com.leclowndu93150.thaumaturge.api.golems.GolemTrait;
 import com.leclowndu93150.thaumaturge.api.golems.ISealDisplayer;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.registry.TTGolemTraits;
@@ -31,14 +32,14 @@ public final class ItemGolemPlacer extends Item implements ISealDisplayer {
     @Override
     public Component getName(ItemStack stack) {
         Component name = super.getName(stack);
-        GolemProperties props = stack.get(TTDataComponents.GOLEM_PROPERTIES.get());
+        GolemProperties props = Components.get(stack, TTDataComponents.GOLEM_PROPERTIES.get());
         return props == null ? name : props.name(name);
     }
 
     @Override
     public void appendHoverText(
             ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        GolemProperties props = stack.get(TTDataComponents.GOLEM_PROPERTIES.get());
+        GolemProperties props = Components.get(stack, TTDataComponents.GOLEM_PROPERTIES.get());
         if (props == null) {
             return;
         }
@@ -51,7 +52,7 @@ public final class ItemGolemPlacer extends Item implements ISealDisplayer {
             if (props.rank() >= EntityThaumaturgeGolem.MAX_RANK) {
                 tooltip.add(rank);
             } else {
-                int xp = stack.getOrDefault(TTDataComponents.GOLEM_XP.get(), 0);
+                int xp = Components.getOrDefault(stack, TTDataComponents.GOLEM_XP.get(), 0);
                 int needed = EntityThaumaturgeGolem.xpForNextRank(props.rank());
                 tooltip.add(Component.translatable(
                         "tooltip.thaumaturge.golem.rank_progress",
@@ -94,11 +95,11 @@ public final class ItemGolemPlacer extends Item implements ISealDisplayer {
         golem.setValidSpawn();
         golem.setOwner(player);
         ItemStack held = context.getItemInHand();
-        GolemProperties props = held.get(TTDataComponents.GOLEM_PROPERTIES.get());
+        GolemProperties props = Components.get(held, TTDataComponents.GOLEM_PROPERTIES.get());
         if (props != null) {
             golem.applyBuild(props);
         }
-        golem.setRankXp(held.getOrDefault(TTDataComponents.GOLEM_XP.get(), 0));
+        golem.setRankXp(Components.getOrDefault(held, TTDataComponents.GOLEM_XP.get(), 0));
         EventHooks.finalizeMobSpawn(
                 golem, serverLevel, serverLevel.getCurrentDifficultyAt(pos), MobSpawnType.MOB_SUMMONED, null);
         if (LevelSpaces.isDetached(serverLevel, pos)) {

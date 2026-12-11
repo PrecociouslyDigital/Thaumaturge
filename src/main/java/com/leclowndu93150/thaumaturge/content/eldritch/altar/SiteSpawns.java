@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.eldritch.altar;
 
 import com.leclowndu93150.thaumaturge.content.eldritch.EldritchSpawns;
 import com.leclowndu93150.thaumaturge.content.eldritch.portal.SafeSpot;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.List;
 import java.util.Optional;
@@ -41,7 +42,7 @@ final class SiteSpawns {
                 return Optional.empty();
             }
             Mob mob = prepared.get();
-            mob.setData(TTAttachments.OBELISK_SITE_MEMBER, altar.immutable());
+            Attachments.setData(mob, TTAttachments.OBELISK_SITE_MEMBER, altar.immutable());
             return level.addFreshEntity(mob) ? Optional.of(mob) : Optional.empty();
         }
         return Optional.empty();
@@ -52,7 +53,8 @@ final class SiteSpawns {
                 Mob.class,
                 new AABB(altar).inflate(radius),
                 mob -> mob.isAlive()
-                        && mob.hasData(TTAttachments.OBELISK_SITE_MEMBER)
-                        && mob.getData(TTAttachments.OBELISK_SITE_MEMBER).equals(altar));
+                        && Attachments.hasData(mob, TTAttachments.OBELISK_SITE_MEMBER)
+                        && Attachments.getData(mob, TTAttachments.OBELISK_SITE_MEMBER)
+                                .equals(altar));
     }
 }

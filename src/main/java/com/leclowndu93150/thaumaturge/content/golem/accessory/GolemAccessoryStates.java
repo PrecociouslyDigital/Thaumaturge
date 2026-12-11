@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.network.connection.ConnectionType;
+import net.minecraftforge.network.ConnectionType;
 
 public record GolemAccessoryStates(List<AccessoryStateSlot<?>> slots) implements GolemAccessoryStateView {
     public static final GolemAccessoryStates EMPTY = new GolemAccessoryStates(List.of());

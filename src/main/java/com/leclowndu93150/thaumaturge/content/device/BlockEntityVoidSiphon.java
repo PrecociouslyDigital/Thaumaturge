@@ -22,7 +22,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import net.minecraftforge.items.ItemStackHandler;
 
 public final class BlockEntityVoidSiphon extends AbstractSyncedBlockEntity {
     public static final int PROGRESS_REQUIRED = 2000;
@@ -141,7 +141,7 @@ public final class BlockEntityVoidSiphon extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         progress = input.getInt("progress");
         if (input.contains("Output")) {
@@ -150,7 +150,7 @@ public final class BlockEntityVoidSiphon extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output_, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output_, HolderLookup.Provider registries) {
         super.saveAdditional(output_, registries);
         output_.putInt("progress", progress);
         output_.put("Output", output.serializeNBT(registries));

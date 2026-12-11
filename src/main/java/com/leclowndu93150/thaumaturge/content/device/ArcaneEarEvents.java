@@ -2,14 +2,15 @@ package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.level.NoteBlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.level.NoteBlockEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class ArcaneEarEvents {
@@ -23,7 +24,7 @@ public final class ArcaneEarEvents {
             return;
         }
         BlockPos source = event.getPos();
-        List<BlockPos> ears = List.copyOf(level.getData(TTAttachments.EAR_INDEX.get()));
+        List<BlockPos> ears = List.copyOf(Attachments.getData(level, TTAttachments.EAR_INDEX.get()));
         for (BlockPos earPos : ears) {
             if (LevelSpaces.distanceSqr(level, Vec3.atCenterOf(earPos), Vec3.atCenterOf(source)) > MAX_RANGE_SQ) {
                 continue;

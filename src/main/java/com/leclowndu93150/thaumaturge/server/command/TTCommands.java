@@ -44,6 +44,8 @@ import com.leclowndu93150.thaumaturge.content.taint.flux.FluxGooFluid;
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
 import com.leclowndu93150.thaumaturge.content.warp.WarpEvents;
 import com.leclowndu93150.thaumaturge.data.worldgen.feature.TTConfiguredFeatures;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
@@ -104,9 +106,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import org.jspecify.annotations.Nullable;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
@@ -519,7 +521,8 @@ public final class TTCommands {
         Holder<IAspect> aspect =
                 player.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(key);
         ItemStack jar = new ItemStack(TTItems.JAR_NORMAL.get());
-        jar.set(
+        Components.set(
+                jar,
                 TTDataComponents.ESSENTIA_CONTENTS.get(),
                 new EssentiaList(AspectList.of(new AspectInstance(aspect, amount))));
         if (!player.getInventory().add(jar)) {
@@ -615,7 +618,7 @@ public final class TTCommands {
         }
 
         ItemStack stack = new ItemStack(TTItems.JAR_NODE.get());
-        stack.set(TTDataComponents.NODE_DATA.get(), data);
+        Components.set(stack, TTDataComponents.NODE_DATA.get(), data);
         if (!player.getInventory().add(stack)) {
             player.drop(stack, false);
         }
@@ -705,7 +708,7 @@ public final class TTCommands {
     private static int warpClear(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         WarpHelper.getWarp(player).clear();
-        player.syncData(TTAttachments.WARP);
+        Attachments.syncData(player, TTAttachments.WARP);
         success(source, "warp.cleared");
         return Command.SINGLE_SUCCESS;
     }

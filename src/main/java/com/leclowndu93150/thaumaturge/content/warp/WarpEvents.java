@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.content.entity.EntityMindSpider;
 import com.leclowndu93150.thaumaturge.content.equipment.FortressArmorItem;
 import com.leclowndu93150.thaumaturge.content.research.ResearchManager;
 import com.leclowndu93150.thaumaturge.network.ClientboundWarpFXPayload;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
@@ -174,7 +175,7 @@ public final class WarpEvents {
                 checkWarpMilestones(player, nw + pw);
             }
         }
-        player.syncData(TTAttachments.WARP);
+        Attachments.syncData(player, TTAttachments.WARP);
     }
 
     private static void dispatchEvent(ServerPlayer player, int eff, Roll roll) {

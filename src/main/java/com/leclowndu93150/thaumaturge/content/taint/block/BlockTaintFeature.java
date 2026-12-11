@@ -9,7 +9,6 @@ import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintBiomeManager;
 import com.leclowndu93150.thaumaturge.content.taint.spread.TaintOrigins;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
-import com.mojang.serialization.MapCodec;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -29,7 +28,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockTaintFeature extends DirectionalBlock implements ITaintBlock {
-    public static final MapCodec<BlockTaintFeature> CODEC = simpleCodec(BlockTaintFeature::new);
 
     private static final VoxelShape ORB_0 = Shapes.or(
             Block.box(3.0, 0.0, 3.0, 11.0, 1.0, 11.0),
@@ -88,12 +86,7 @@ public final class BlockTaintFeature extends DirectionalBlock implements ITaintB
     }
 
     @Override
-    public MapCodec<BlockTaintFeature> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
     }
 
@@ -103,19 +96,19 @@ public final class BlockTaintFeature extends DirectionalBlock implements ITaintB
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return ORB_SHAPES
                 .get(RandomSource.create(state.getSeed(pos)).nextInt(ORB_SHAPES.size()))
                 .get(state.getValue(FACING));
     }
 
     @Override
-    protected boolean isRandomlyTicking(BlockState state) {
+    public boolean isRandomlyTicking(BlockState state) {
         return true;
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!TaintOrigins.isSustained(level, pos) && random.nextInt(DIE_CHANCE) == 0) {
             decay(level, pos, state);
             TaintBiomeManager.restoreIfCleared(level, pos);
@@ -132,7 +125,7 @@ public final class BlockTaintFeature extends DirectionalBlock implements ITaintB
     }
 
     @Override
-    protected void onRemove(BlockState state, Level world, BlockPos pos, BlockState next, boolean movedByPiston) {
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState next, boolean movedByPiston) {
         super.onRemove(state, world, pos, next, movedByPiston);
         if (state.is(next.getBlock()) || !(world instanceof ServerLevel level)) return;
         RandomSource random = level.getRandom();

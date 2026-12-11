@@ -4,11 +4,11 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.compat.dynamictrees.DynamicTreesPlacement;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import com.mojang.serialization.MapCodec;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -38,7 +38,6 @@ import net.minecraftforge.fml.ModList;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockManaPod extends BaseEntityBlock {
-    public static final MapCodec<BlockManaPod> CODEC = simpleCodec(BlockManaPod::new);
     public static final IntegerProperty AGE = BlockStateProperties.AGE_7;
     public static final IntegerProperty DYNAMIC_TREE_LIFT = IntegerProperty.create("dynamic_tree_lift", 0, 4);
 
@@ -64,23 +63,17 @@ public final class BlockManaPod extends BaseEntityBlock {
     }
 
     @Override
-    protected MapCodec<BlockManaPod> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AGE, DYNAMIC_TREE_LIFT);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES[state.getValue(DYNAMIC_TREE_LIFT)][state.getValue(AGE)];
     }
 
     @Override
-    protected VoxelShape getCollisionShape(
-            BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return BODIES[state.getValue(DYNAMIC_TREE_LIFT)][state.getValue(AGE)];
     }
 
@@ -96,7 +89,7 @@ public final class BlockManaPod extends BaseEntityBlock {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -125,7 +118,7 @@ public final class BlockManaPod extends BaseEntityBlock {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof BlockEntityManaPod pod && pod.isShowcase()) {
             return level.getBlockState(pos.above()).is(BlockTags.LOGS);
         }
@@ -133,7 +126,7 @@ public final class BlockManaPod extends BaseEntityBlock {
     }
 
     @Override
-    protected BlockState updateShape(
+    public BlockState updateShape(
             BlockState state,
             Direction direction,
             BlockState neighborState,
@@ -147,14 +140,14 @@ public final class BlockManaPod extends BaseEntityBlock {
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canSurvive(state, level, pos)) {
             level.destroyBlock(pos, true);
         }
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canSurvive(state, level, pos)) {
             level.destroyBlock(pos, true);
             return;
@@ -167,7 +160,7 @@ public final class BlockManaPod extends BaseEntityBlock {
     }
 
     @Override
-    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+    public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
         return super.getDestroyProgress(state, player, level, pos) * (MAX_HARDNESS_STEPS - state.getValue(AGE));
     }
 
@@ -178,7 +171,7 @@ public final class BlockManaPod extends BaseEntityBlock {
         if (level.getBlockEntity(pos) instanceof BlockEntityManaPod pod) {
             Holder<IAspect> aspect = pod.aspect();
             if (aspect != null) {
-                stack.set(TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(aspect, 1));
+                Components.set(stack, TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(aspect, 1));
             }
         }
         return stack;

@@ -5,6 +5,7 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.BlockEntityJar;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.core.BlockPos;
@@ -62,7 +63,10 @@ class PhialItemTest {
         verify(player).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         ArgumentCaptor<ItemStack> output = ArgumentCaptor.forClass(ItemStack.class);
         verify(inventory).add(output.capture());
-        assertEquals(10, output.getValue().get(TTDataComponents.ASPECTS.get()).totalAmount());
+        assertEquals(
+                10,
+                Components.get(output.getValue(), TTDataComponents.ASPECTS.get())
+                        .totalAmount());
     }
 
     @Test

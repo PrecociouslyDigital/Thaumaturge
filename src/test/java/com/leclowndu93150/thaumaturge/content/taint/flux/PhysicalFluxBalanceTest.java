@@ -8,6 +8,7 @@ import static org.mockito.Mockito.*;
 import com.leclowndu93150.thaumaturge.content.taint.TaintHelper;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintEcology;
 import com.leclowndu93150.thaumaturge.content.taint.spread.TaintSprouting;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BooleanSupplier;
@@ -86,7 +87,7 @@ class PhysicalFluxBalanceTest {
     private static PhysicalFluxSamples sample(LevelChunk chunk, BlockPos pos) {
         PhysicalFluxSamples samples = new PhysicalFluxSamples();
         samples.add(pos);
-        when(chunk.getExistingDataOrNull(TTAttachments.PHYSICAL_FLUX_SAMPLES.get()))
+        when(Attachments.getExistingDataOrNull(chunk, TTAttachments.PHYSICAL_FLUX_SAMPLES.get()))
                 .thenReturn(samples);
         return samples;
     }

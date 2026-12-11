@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.aura.node;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -19,8 +18,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockNodeStabilizer extends Block implements EntityBlock {
-    private static final MapCodec<BlockNodeStabilizer> CODEC =
-            simpleCodec(props -> new BlockNodeStabilizer(props, false));
 
     public static final VoxelShape SHAPE = Shapes.or(
             box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0),
@@ -57,22 +54,17 @@ public final class BlockNodeStabilizer extends Block implements EntityBlock {
         this.advanced = advanced;
     }
 
-    @Override
-    protected MapCodec<BlockNodeStabilizer> codec() {
-        return CODEC;
-    }
-
     public boolean isAdvanced() {
         return advanced;
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.INVISIBLE;
     }
 

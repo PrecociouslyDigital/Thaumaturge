@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.research.decon;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -28,8 +27,6 @@ import org.jspecify.annotations.Nullable;
 public final class BlockDeconstructionTable extends BaseEntityBlock {
     private static final ResourceLocation DECONSTRUCTOR_RESEARCH = TTIds.rl("deconstructor");
 
-    public static final MapCodec<BlockDeconstructionTable> CODEC = simpleCodec(BlockDeconstructionTable::new);
-
     private static final VoxelShape SHAPE = Shapes.or(
             box(0.0, 13.0, 0.0, 16.0, 16.0, 16.0),
             box(0.0, 0.0, 0.0, 3.0, 13.0, 3.0),
@@ -50,22 +47,17 @@ public final class BlockDeconstructionTable extends BaseEntityBlock {
     }
 
     @Override
-    protected MapCodec<BlockDeconstructionTable> codec() {
-        return CODEC;
-    }
-
-    @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BlockEntityDeconstructionTable(pos, state);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
+    public InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide()) {
             if (player instanceof ServerPlayer serverPlayer

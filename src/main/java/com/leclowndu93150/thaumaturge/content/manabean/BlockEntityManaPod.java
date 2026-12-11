@@ -193,7 +193,7 @@ public final class BlockEntityManaPod extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         if (aspect != null) {
             TTNbt.store(output, "Aspect", ASPECT_KEY_CODEC, registries, aspect);
@@ -204,7 +204,7 @@ public final class BlockEntityManaPod extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         ResourceKey<IAspect> previous = aspect;
         aspect = TTNbt.read(input, "Aspect", ASPECT_KEY_CODEC, registries).orElse(null);

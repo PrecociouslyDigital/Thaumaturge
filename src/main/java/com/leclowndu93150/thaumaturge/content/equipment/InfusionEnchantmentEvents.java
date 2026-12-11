@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.entity.EntityFollowingItem;
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
@@ -43,16 +44,16 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraftforge.common.Tags;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent.LeftClickBlock.Action;
+import net.minecraftforge.event.level.BlockEvent.BreakEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock.Action;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
-import net.neoforged.neoforge.event.level.BlockEvent.BreakEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class InfusionEnchantmentEvents {
@@ -214,7 +215,8 @@ public final class InfusionEnchantmentEvents {
         }
 
         ServerLevel level = (ServerLevel) event.getLevel();
-        DestructiveSwingMemory swingMemory = player.getExistingDataOrNull(TTAttachments.DESTRUCTIVE_SWING.get());
+        DestructiveSwingMemory swingMemory =
+                Attachments.getExistingDataOrNull(player, TTAttachments.DESTRUCTIVE_SWING.get());
         Direction face = swingMemory == null ? null : swingMemory.takeFace(level.dimension(), event.getPos());
         if (face == null) {
             face = Direction.getNearest(
@@ -235,10 +237,10 @@ public final class InfusionEnchantmentEvents {
                 || event.getFace() == null
                 || !InfusionEnchantmentHelper.has(held, InfusionEnchantment.DESTRUCTIVE)
                 || !held.isCorrectToolForDrops(event.getLevel().getBlockState(event.getPos()))) {
-            player.getData(TTAttachments.DESTRUCTIVE_SWING).forget();
+            Attachments.getData(player, TTAttachments.DESTRUCTIVE_SWING).forget();
             return;
         }
-        player.getData(TTAttachments.DESTRUCTIVE_SWING)
+        Attachments.getData(player, TTAttachments.DESTRUCTIVE_SWING)
                 .remember(event.getLevel().dimension(), event.getPos(), event.getFace());
     }
 
@@ -252,7 +254,8 @@ public final class InfusionEnchantmentEvents {
             addRareNugget(event, level, state);
             return;
         }
-        DestructiveSwingMemory swingMemory = player.getExistingDataOrNull(TTAttachments.DESTRUCTIVE_SWING.get());
+        DestructiveSwingMemory swingMemory =
+                Attachments.getExistingDataOrNull(player, TTAttachments.DESTRUCTIVE_SWING.get());
         Direction swungFace = swingMemory == null ? null : swingMemory.takeFace(level.dimension(), pos);
         ItemStack held = player.getMainHandItem();
 

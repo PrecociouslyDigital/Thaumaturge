@@ -20,6 +20,7 @@ import com.leclowndu93150.thaumaturge.content.recipe.workbench.ArcaneShapelessCr
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
 import com.leclowndu93150.thaumaturge.mixin.world.item.crafting.SmithingTransformRecipeAccessor;
 import com.leclowndu93150.thaumaturge.mixin.world.item.crafting.SmithingTrimRecipeAccessor;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -67,7 +68,7 @@ import net.minecraft.world.item.crafting.SmithingRecipe;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 
 public final class RecipeDisplayWidget {
@@ -621,7 +622,8 @@ public final class RecipeDisplayWidget {
     }
 
     private static boolean isBareCrystal(ItemStack stack) {
-        return stack.is(TTItems.ESSENTIA_CRYSTAL.get()) && stack.get(TTDataComponents.CRYSTAL_ASPECT.get()) == null;
+        return stack.is(TTItems.ESSENTIA_CRYSTAL.get())
+                && Components.get(stack, TTDataComponents.CRYSTAL_ASPECT.get()) == null;
     }
 
     private static List<ItemStack> crystals(IArcaneRecipe arcane) {

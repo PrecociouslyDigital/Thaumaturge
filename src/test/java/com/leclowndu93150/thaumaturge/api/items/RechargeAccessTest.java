@@ -6,6 +6,7 @@ import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -83,8 +84,8 @@ class RechargeAccessTest {
 
     private static ItemStack rechargeableStack(int capacity, int stored) {
         ItemStack stack = new ItemStack(Items.STICK);
-        stack.set(TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(capacity, ChargeDisplay.ALWAYS));
-        stack.set(TTDataComponents.CHARGE.get(), stored);
+        Components.set(stack, TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(capacity, ChargeDisplay.ALWAYS));
+        Components.set(stack, TTDataComponents.CHARGE.get(), stored);
         return stack;
     }
 }

@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeView;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.definition.LabyrinthDefinition;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.definition.LabyrinthGameplay;
 import com.leclowndu93150.thaumaturge.content.particle.WispyMoteParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -44,7 +45,7 @@ public final class WayfindingDirector {
         long now = level.getGameTime();
         int cooldown = ThaumaturgeServerConfig.LABYRINTH.glyphPulseCooldownTicks.get();
         for (ServerPlayer player : level.players()) {
-            if (player.isSpectator() || now - player.getData(TTAttachments.WAYFINDING_PULSE) < cooldown) {
+            if (player.isSpectator() || now - Attachments.getData(player, TTAttachments.WAYFINDING_PULSE) < cooldown) {
                 continue;
             }
             Optional<MazeRecord> record = LabyrinthService.find(level, player.blockPosition());
@@ -56,7 +57,7 @@ public final class WayfindingDirector {
             }
             nearestGlyph(record.get(), player).ifPresent(glyph -> {
                 if (pulse(player, record.get(), glyph)) {
-                    player.setData(TTAttachments.WAYFINDING_PULSE, now);
+                    Attachments.setData(player, TTAttachments.WAYFINDING_PULSE, now);
                 }
             });
         }

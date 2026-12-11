@@ -86,7 +86,7 @@ public final class BlockEntityDioptra extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         int[] saved = input.getIntArray("aura_steps");
         if (saved.length != GRID_LENGTH) {
@@ -100,7 +100,7 @@ public final class BlockEntityDioptra extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         int[] out = new int[GRID_LENGTH];
         for (int i = 0; i < GRID_LENGTH; i++) {

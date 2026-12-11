@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeRecord;
 import com.leclowndu93150.thaumaturge.content.misc.TTActionBar;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaceProvider.TrackedBlock;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTTicketTypes;
 import java.util.ArrayList;
@@ -43,7 +44,7 @@ public final class LabyrinthTransit {
     }
 
     static boolean touch(ServerLevel level, ServerPlayer player, Optional<PortalLink> link, boolean enabled) {
-        TransitState state = player.getData(TTAttachments.LABYRINTH_TRANSIT);
+        TransitState state = Attachments.getData(player, TTAttachments.LABYRINTH_TRANSIT);
         long now = level.getGameTime();
         if (entryDisabled(enabled, link, level.dimension())) {
             release(level.getServer(), state);
@@ -104,7 +105,7 @@ public final class LabyrinthTransit {
 
     public static int transitionTime(ServerLevel level, ServerPlayer player) {
         Optional<TransitState.Pending> pending =
-                player.getData(TTAttachments.LABYRINTH_TRANSIT).pending();
+                Attachments.getData(player, TTAttachments.LABYRINTH_TRANSIT).pending();
         if (pending.isEmpty()) {
             return Integer.MAX_VALUE;
         }
@@ -119,13 +120,13 @@ public final class LabyrinthTransit {
 
     public static Optional<DimensionTransition> destination(ServerLevel level, ServerPlayer player) {
         Optional<TransitState.Pending> pending =
-                player.getData(TTAttachments.LABYRINTH_TRANSIT).pending();
+                Attachments.getData(player, TTAttachments.LABYRINTH_TRANSIT).pending();
         if (pending.isEmpty()) {
             return Optional.empty();
         }
         PortalLink link = pending.get().link();
         if (!ThaumaturgeServerConfig.LABYRINTH.enabled.get() && link.kind() == PortalLink.Kind.TO_LABYRINTH) {
-            release(level.getServer(), player.getData(TTAttachments.LABYRINTH_TRANSIT));
+            release(level.getServer(), Attachments.getData(player, TTAttachments.LABYRINTH_TRANSIT));
             return Optional.empty();
         }
         Optional<Target> target = resolve(level.getServer(), link, true);
@@ -155,12 +156,12 @@ public final class LabyrinthTransit {
     }
 
     public static void abandon(ServerPlayer player) {
-        release(player.level().getServer(), player.getData(TTAttachments.LABYRINTH_TRANSIT));
+        release(player.level().getServer(), Attachments.getData(player, TTAttachments.LABYRINTH_TRANSIT));
     }
 
     private static void finish(Entity entity) {
         if (entity instanceof ServerPlayer player) {
-            TransitState state = player.getData(TTAttachments.LABYRINTH_TRANSIT);
+            TransitState state = Attachments.getData(player, TTAttachments.LABYRINTH_TRANSIT);
             release(player.level().getServer(), state);
             state.setCooldownUntil(
                     player.level().getGameTime() + ThaumaturgeServerConfig.LABYRINTH.cooldownTicks.get());

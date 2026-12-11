@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.api.research.ResearchEvent;
 import com.leclowndu93150.thaumaturge.api.research.ResearchParent;
 import com.leclowndu93150.thaumaturge.api.research.pool.AspectPoolAccess;
 import com.leclowndu93150.thaumaturge.content.research.link.ResearchLinkData;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.mojang.serialization.Lifecycle;
 import java.util.List;
@@ -190,7 +191,7 @@ final class ResearchManagerIntegrationTest {
         ServerPlayer player = mock(ServerPlayer.class);
         when(player.getUUID()).thenReturn(new UUID(1L, 2L));
         when(player.registryAccess()).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(entries)));
-        when(player.getData(TTAttachments.KNOWLEDGE)).thenReturn(knowledge);
+        when(Attachments.getData(player, TTAttachments.KNOWLEDGE)).thenReturn(knowledge);
         return player;
     }
 }

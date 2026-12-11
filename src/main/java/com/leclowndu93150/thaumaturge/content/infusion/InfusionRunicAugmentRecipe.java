@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
@@ -75,7 +76,7 @@ public final class InfusionRunicAugmentRecipe implements InfusionJobRecipe {
     }
 
     public static int charge(ItemStack stack) {
-        return stack.getOrDefault(TTDataComponents.RUNIC_CHARGE.get(), 0);
+        return Components.getOrDefault(stack, TTDataComponents.RUNIC_CHARGE.get(), 0);
     }
 
     public static boolean isShieldable(ItemStack stack) {
@@ -136,7 +137,7 @@ public final class InfusionRunicAugmentRecipe implements InfusionJobRecipe {
 
     public ItemStack augmentedResult(ItemStack catalyst) {
         ItemStack out = catalyst.copyWithCount(1);
-        out.set(TTDataComponents.RUNIC_CHARGE.get(), Math.min(MAX_CHARGE, charge(catalyst) + 1));
+        Components.set(out, TTDataComponents.RUNIC_CHARGE.get(), Math.min(MAX_CHARGE, charge(catalyst) + 1));
         return out;
     }
 
@@ -175,7 +176,7 @@ public final class InfusionRunicAugmentRecipe implements InfusionJobRecipe {
                 .map(ItemStack::copy)
                 .orElse(ItemStack.EMPTY);
         if (!base.isEmpty()) {
-            base.set(TTDataComponents.RUNIC_CHARGE.get(), 1);
+            Components.set(base, TTDataComponents.RUNIC_CHARGE.get(), 1);
         }
         return base;
     }

@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.compat.apothicenchanting.BlockEnchantingStats;
 import com.leclowndu93150.thaumaturge.compat.apothicenchanting.EnchantingStats;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredBlock;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.mojang.serialization.JsonOps;
 import java.util.ArrayList;
@@ -19,7 +20,6 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.DeferredBlock;
 
 public final class EnchantingStatsProvider implements DataProvider {
     private static final String REGISTRY_PATH = "apothic_enchanting/enchanting_stats";

@@ -153,7 +153,7 @@ public final class BlockEntityFluxScrubber extends BlockEntity implements IEssen
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         essentia = Math.min(storedOrZero(input, ESSENTIA_KEY), essentiaCapacity());
         charges = storedOrZero(input, CHARGES_KEY);
@@ -161,7 +161,7 @@ public final class BlockEntityFluxScrubber extends BlockEntity implements IEssen
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         writeCounters(output);
     }

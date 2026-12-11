@@ -10,6 +10,8 @@ import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
@@ -265,12 +267,12 @@ public final class CasterManager {
     }
 
     private static CasterArea area(ItemStack stack) {
-        CasterArea area = stack.get(TTDataComponents.CASTER_AREA.get());
+        CasterArea area = Components.get(stack, TTDataComponents.CASTER_AREA.get());
         return area == null ? CasterArea.DEFAULT : area;
     }
 
     private static void setArea(ItemStack stack, CasterArea area) {
-        stack.set(TTDataComponents.CASTER_AREA.get(), area);
+        Components.set(stack, TTDataComponents.CASTER_AREA.get(), area);
     }
 
     private static int getAreaSize(ItemStack stack) {
@@ -294,20 +296,22 @@ public final class CasterManager {
     }
 
     public static boolean isOnCooldown(LivingEntity entity) {
-        return entity.getData(TTAttachments.CASTER_COOLDOWN) > entity.level().getGameTime();
+        return Attachments.getData(entity, TTAttachments.CASTER_COOLDOWN)
+                > entity.level().getGameTime();
     }
 
     public static float getCooldown(LivingEntity entity) {
-        long remaining =
-                entity.getData(TTAttachments.CASTER_COOLDOWN) - entity.level().getGameTime();
+        long remaining = Attachments.getData(entity, TTAttachments.CASTER_COOLDOWN)
+                - entity.level().getGameTime();
         return remaining > 0 ? (float) remaining / TICKS_PER_SECOND : 0.0F;
     }
 
     public static void setCooldown(LivingEntity entity, int ticks) {
         if (ticks == 0) {
-            entity.setData(TTAttachments.CASTER_COOLDOWN, 0L);
+            Attachments.setData(entity, TTAttachments.CASTER_COOLDOWN, 0L);
         } else {
-            entity.setData(TTAttachments.CASTER_COOLDOWN, entity.level().getGameTime() + ticks);
+            Attachments.setData(
+                    entity, TTAttachments.CASTER_COOLDOWN, entity.level().getGameTime() + ticks);
         }
     }
 }

@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.equipment.bauble;
 import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import java.util.List;
@@ -37,7 +38,7 @@ public final class VerdantCharmItem extends Item {
     }
 
     public static int type(ItemStack stack) {
-        return stack.getOrDefault(TTDataComponents.VERDANT_TYPE.get(), TYPE_BASE);
+        return Components.getOrDefault(stack, TTDataComponents.VERDANT_TYPE.get(), TYPE_BASE);
     }
 
     public void wornTick(ItemStack stack, LivingEntity wearer) {

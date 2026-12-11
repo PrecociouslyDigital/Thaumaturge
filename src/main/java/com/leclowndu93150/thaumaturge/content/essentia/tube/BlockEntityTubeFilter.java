@@ -66,14 +66,14 @@ public final class BlockEntityTubeFilter extends BlockEntityTube implements IAsp
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         if (filter.suctionFilter() != null)
             TTNbt.store(output, ASPECT_FILTER_KEY, ASPECT_KEY_CODEC, registries, filter.suctionFilter());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         ResourceKey<IAspect> previous = filter.suctionFilter();
         filter.setAspectFilter(TTNbt.read(input, ASPECT_FILTER_KEY, ASPECT_KEY_CODEC, registries)

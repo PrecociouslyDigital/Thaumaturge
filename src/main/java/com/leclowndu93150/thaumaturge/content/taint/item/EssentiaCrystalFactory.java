@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.taint.item;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
@@ -19,7 +20,7 @@ public final class EssentiaCrystalFactory {
 
     public static ItemStack of(Holder<IAspect> aspect, int count) {
         ItemStack stack = new ItemStack(TTItems.ESSENTIA_CRYSTAL.get(), count);
-        stack.set(TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(aspect, 1));
+        Components.set(stack, TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(aspect, 1));
         return stack;
     }
 

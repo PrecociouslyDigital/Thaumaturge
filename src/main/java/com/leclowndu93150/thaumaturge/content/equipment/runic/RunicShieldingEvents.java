@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.equipment.runic;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.particle.WardFlashParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.core.BlockPos;
@@ -10,9 +11,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
@@ -73,6 +74,7 @@ public final class RunicShieldingEvents {
     }
 
     private static boolean hasActiveShield(ServerPlayer player) {
-        return player.getAbsorptionAmount() > 0.0F && player.getData(TTAttachments.RUNIC_SHIELD.get()).maxCharge > 0;
+        return player.getAbsorptionAmount() > 0.0F
+                && Attachments.getData(player, TTAttachments.RUNIC_SHIELD.get()).maxCharge > 0;
     }
 }

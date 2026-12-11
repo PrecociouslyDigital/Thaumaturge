@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.taint.flux;
 
 import com.leclowndu93150.thaumaturge.content.particle.BubbleParticleOptions;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.FastColor.ARGB32;
@@ -20,8 +19,6 @@ import net.minecraft.world.level.material.FluidState;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockFluxGoo extends LiquidBlock implements PhysicalFluxBlock {
-    public static final MapCodec<LiquidBlock> CODEC =
-            simpleCodec(p -> (LiquidBlock) new BlockFluxGoo(FluxGooRefs.sourceFluid(), p));
 
     private static final int REPLACEABLE_AMOUNT_THRESHOLD = 2;
     private static final float AURA_FLOOR_PER_QUANTUM = 0.5F;
@@ -38,12 +35,7 @@ public final class BlockFluxGoo extends LiquidBlock implements PhysicalFluxBlock
     }
 
     @Override
-    public MapCodec<LiquidBlock> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
         FluidState fluidState = state.getFluidState();
         return fluidState.getAmount() <= REPLACEABLE_AMOUNT_THRESHOLD;
     }
@@ -97,7 +89,7 @@ public final class BlockFluxGoo extends LiquidBlock implements PhysicalFluxBlock
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         if (level instanceof ServerLevel serverLevel) {
             PhysicalFluxAuraFloor.observe(serverLevel, pos);
@@ -105,7 +97,7 @@ public final class BlockFluxGoo extends LiquidBlock implements PhysicalFluxBlock
     }
 
     @Override
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         FluxGooFluid.applyEntityInside(level, pos, entity);
     }
 

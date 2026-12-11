@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.definition.Guar
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.definition.LabyrinthDefinition;
 import com.leclowndu93150.thaumaturge.content.eldritch.portal.SafeSpot;
 import com.leclowndu93150.thaumaturge.content.entity.champion.ChampionHelper;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.ArrayList;
 import java.util.List;
@@ -113,7 +114,8 @@ public final class GuardianPosts {
             return Optional.empty();
         }
         Mob mob = prepared.get();
-        mob.setData(
+        Attachments.setData(
+                mob,
                 TTAttachments.LABYRINTH_BINDING,
                 LabyrinthBinding.of(record.plan().id(), EncounterRole.MINION));
         double override = ThaumaturgeServerConfig.LABYRINTH.championChanceOverride.get();

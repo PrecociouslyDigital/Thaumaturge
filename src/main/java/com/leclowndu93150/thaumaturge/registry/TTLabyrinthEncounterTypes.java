@@ -4,10 +4,10 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.labyrinth.LabyrinthEncounterType;
 import com.leclowndu93150.thaumaturge.content.eldritch.encounter.SingleBossEncounter;
 import com.leclowndu93150.thaumaturge.content.eldritch.encounter.SwarmEncounter;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTLabyrinthEncounterTypes {
     public static final DeferredRegister<LabyrinthEncounterType<?>> TYPES =

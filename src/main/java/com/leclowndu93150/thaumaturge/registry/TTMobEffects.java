@@ -10,11 +10,11 @@ import com.leclowndu93150.thaumaturge.content.warp.effect.SunScornedEffect;
 import com.leclowndu93150.thaumaturge.content.warp.effect.ThaumarhiaEffect;
 import com.leclowndu93150.thaumaturge.content.warp.effect.UnnaturalHungerEffect;
 import com.leclowndu93150.thaumaturge.content.warp.effect.WarpWardEffect;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTMobEffects {
     public static final DeferredRegister<MobEffect> MOB_EFFECTS =

@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.content.spell.engine.SpellEngine;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
@@ -72,7 +73,7 @@ public final class SpellCasting {
             return;
         }
         FocusTier tier = Spells.tierOf(focus).orElse(null);
-        SpellSummary summary = player.getData(TTAttachments.CHANNEL_SUMMARY)
+        SpellSummary summary = Attachments.getData(player, TTAttachments.CHANNEL_SUMMARY)
                 .summaryFor(spell, tier, () -> Spells.analyze(spell, tier, level.registryAccess(), player));
         if (usedTicks % summary.pulseInterval() != 0) {
             return;

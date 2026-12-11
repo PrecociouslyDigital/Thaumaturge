@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.network.ClientboundAspectGainPayload;
 import com.leclowndu93150.thaumaturge.network.ClientboundUpdateJEIAspectListPayload;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -37,7 +38,7 @@ public final class AspectPools {
     private AspectPools() {}
 
     public static AspectPoolData data(Player player) {
-        return player.getData(TTAttachments.ASPECT_POOL);
+        return Attachments.getData(player, TTAttachments.ASPECT_POOL);
     }
 
     public static void sync(ServerPlayer player) {
@@ -46,7 +47,7 @@ public final class AspectPools {
 
     public static void flush(ServerPlayer player) {
         if (data(player).takeSyncPending()) {
-            player.syncData(TTAttachments.ASPECT_POOL);
+            Attachments.syncData(player, TTAttachments.ASPECT_POOL);
             PacketDistributor.sendToPlayer(player, ClientboundUpdateJEIAspectListPayload.INSTANCE);
         }
     }

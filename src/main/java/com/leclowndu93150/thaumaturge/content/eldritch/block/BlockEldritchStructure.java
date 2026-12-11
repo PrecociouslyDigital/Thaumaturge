@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -14,7 +13,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 public class BlockEldritchStructure extends Block {
-    public static final MapCodec<BlockEldritchStructure> CODEC = simpleCodec(BlockEldritchStructure::new);
     public static final BooleanProperty SEALED = BooleanProperty.create("sealed");
 
     public BlockEldritchStructure(BlockBehaviour.Properties properties) {
@@ -23,22 +21,17 @@ public class BlockEldritchStructure extends Block {
     }
 
     @Override
-    protected MapCodec<? extends BlockEldritchStructure> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(SEALED);
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.INVISIBLE;
     }
 
     @Override
-    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+    public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
         return state.getValue(SEALED) ? 0.0F : super.getDestroyProgress(state, player, level, pos);
     }
 

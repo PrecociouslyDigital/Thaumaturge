@@ -53,17 +53,17 @@ public abstract class BlockEssentiaTransport extends BaseEntityBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos at, CollisionContext ctx) {
+    public VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos at, CollisionContext ctx) {
         return geometry.shape(state);
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter getter, BlockPos at, CollisionContext ctx) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter getter, BlockPos at, CollisionContext ctx) {
         return getShape(state, getter, at, ctx);
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(DECLARED_PROPERTIES);
     }
 
@@ -109,7 +109,7 @@ public abstract class BlockEssentiaTransport extends BaseEntityBlock {
     }
 
     @Override
-    protected BlockState updateShape(
+    public BlockState updateShape(
             BlockState state,
             Direction directionToNeighbour,
             BlockState neighbourState,

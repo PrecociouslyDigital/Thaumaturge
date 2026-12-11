@@ -26,6 +26,8 @@ import com.leclowndu93150.thaumaturge.content.research.note.ResearchNoteData;
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNotes;
 import com.leclowndu93150.thaumaturge.content.workbench.MenuArcaneWorkbench;
 import com.leclowndu93150.thaumaturge.content.workbench.SlotCrystalEssentia;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTFluids;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -63,7 +65,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -72,8 +73,8 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidType;
 import org.jspecify.annotations.Nullable;
 
 @JeiPlugin
@@ -152,11 +153,12 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
 
     private static ItemStack displayNote(ResourceLocation entry, int ordinal, int color, boolean complete) {
         ItemStack stack = new ItemStack(TTItems.RESEARCH_NOTE.get());
-        stack.set(
+        Components.set(
+                stack,
                 TTDataComponents.RESEARCH_NOTE.get(),
                 new ResearchNoteData(entry, ordinal, color, complete, 0, List.of()));
         if (complete) {
-            stack.set(TTDataComponents.NOTE_COMPLETE.get(), true);
+            Components.set(stack, TTDataComponents.NOTE_COMPLETE.get(), true);
         }
         return stack;
     }
@@ -610,7 +612,7 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
     }
 
     private static String aspectsSubtype(ItemStack stack, UidContext context) {
-        AspectList list = stack.get(TTDataComponents.ASPECTS.get());
+        AspectList list = Components.get(stack, TTDataComponents.ASPECTS.get());
         if (list == null || list.isEmpty()) {
             return "";
         }
@@ -618,22 +620,22 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
     }
 
     private static String aspectFilterSubtype(ItemStack stack, UidContext context) {
-        var filter = stack.get(TTDataComponents.ASPECT_FILTER.get());
+        var filter = Components.get(stack, TTDataComponents.ASPECT_FILTER.get());
         return filter == null ? "" : filter.toString();
     }
 
     private static String crystalAspectSubtype(ItemStack stack, UidContext context) {
-        var crystal = stack.get(TTDataComponents.CRYSTAL_ASPECT.get());
+        var crystal = Components.get(stack, TTDataComponents.CRYSTAL_ASPECT.get());
         return crystal == null ? "" : crystal.toString();
     }
 
     private static String celestialBodySubtype(ItemStack stack, UidContext context) {
-        var body = stack.get(TTDataComponents.CELESTIAL_BODY.get());
+        var body = Components.get(stack, TTDataComponents.CELESTIAL_BODY.get());
         return body == null ? "" : body.toString();
     }
 
     private static String researchNoteSubtype(ItemStack stack, UidContext context) {
-        var note = stack.get(TTDataComponents.RESEARCH_NOTE.get());
+        var note = Components.get(stack, TTDataComponents.RESEARCH_NOTE.get());
         return note == null ? "" : note.toString();
     }
 
@@ -642,7 +644,7 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
     }
 
     private static String verdantTypeSubtype(ItemStack stack, UidContext context) {
-        Integer type = stack.get(TTDataComponents.VERDANT_TYPE.get());
+        Integer type = Components.get(stack, TTDataComponents.VERDANT_TYPE.get());
         return type == null ? "" : type.toString();
     }
 
@@ -651,7 +653,7 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
     }
 
     private static <T> String encodedSubtype(ItemStack stack, DataComponentType<T> type) {
-        T value = stack.get(type);
+        T value = Components.get(stack, type);
         if (value == null || type.codec() == null) {
             return "";
         }

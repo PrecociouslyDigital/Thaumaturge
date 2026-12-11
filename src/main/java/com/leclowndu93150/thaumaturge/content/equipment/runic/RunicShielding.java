@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.infusion.InfusionRunicAugmentRecipe;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -40,7 +41,7 @@ public final class RunicShielding {
     }
 
     public static void tick(ServerPlayer player) {
-        RunicShieldState state = player.getData(TTAttachments.RUNIC_SHIELD.get());
+        RunicShieldState state = Attachments.getData(player, TTAttachments.RUNIC_SHIELD.get());
         if (player.tickCount % RESCAN_INTERVAL_TICKS == 0) {
             ShieldRescan.run(player, state);
         }

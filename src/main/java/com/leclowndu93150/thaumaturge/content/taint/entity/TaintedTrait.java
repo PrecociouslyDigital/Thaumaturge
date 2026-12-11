@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraitModifiers;
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
 import com.leclowndu93150.thaumaturge.content.taint.spread.TaintOrigins;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.Map;
 import net.minecraft.core.Holder;
@@ -72,7 +73,7 @@ public final class TaintedTrait implements MobTrait {
 
     @Override
     public void modifiers(LivingEntity mob, MobTraitModifiers modifiers) {
-        if (mob.getData(TTAttachments.LEGACY_TAINT_SPIDERLING)) {
+        if (Attachments.getData(mob, TTAttachments.LEGACY_TAINT_SPIDERLING)) {
             legacySpiderlingModifiers(modifiers);
             return;
         }

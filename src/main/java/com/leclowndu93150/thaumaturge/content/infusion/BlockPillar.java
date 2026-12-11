@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.infusion;
 
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
-import com.mojang.serialization.MapCodec;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -17,7 +16,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockPillar extends HorizontalDirectionalBlock {
-    public static final MapCodec<BlockPillar> CODEC = simpleCodec(BlockPillar::new);
 
     private static final VoxelShape NORTH_SHAPE = Shapes.or(
             box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0),
@@ -48,11 +46,6 @@ public final class BlockPillar extends HorizontalDirectionalBlock {
         this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<BlockPillar> codec() {
-        return CODEC;
-    }
-
     private static Map<Direction, VoxelShape> shapes() {
         Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
         shapes.put(Direction.NORTH, NORTH_SHAPE);
@@ -63,17 +56,17 @@ public final class BlockPillar extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.get(state.getValue(FACING));
     }
 
     @Override
-    protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+    public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
         return 1.0F;
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
     }
 

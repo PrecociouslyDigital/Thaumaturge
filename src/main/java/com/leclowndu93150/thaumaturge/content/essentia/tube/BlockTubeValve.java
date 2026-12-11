@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.essentia.tube;
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,7 +23,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockTubeValve extends BlockTube {
-    public static final MapCodec<BlockTubeValve> CODEC = simpleCodec(BlockTubeValve::new);
 
     private static final double OPEN_DROP = 0.5;
     private static final double CLOSED_DROP = 2.0;
@@ -54,12 +52,7 @@ public final class BlockTubeValve extends BlockTube {
     }
 
     @Override
-    protected MapCodec<? extends BlockTube> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape base = super.getShape(state, level, pos, context);
         if (!(level.getBlockEntity(pos) instanceof BlockEntityTubeValve valve)) {
             return base;
@@ -84,7 +77,7 @@ public final class BlockTubeValve extends BlockTube {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
+    public InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof BlockEntityTubeValve valve)) {
             return InteractionResult.PASS;

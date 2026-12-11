@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.warding;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -23,7 +22,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockArcaneDoor extends DoorBlock {
-    public static final MapCodec<BlockArcaneDoor> CODEC = simpleCodec(BlockArcaneDoor::new);
     private static final BlockSetType ARCANE = new BlockSetType(
             "thaumaturge_arcane",
             false,
@@ -45,11 +43,6 @@ public final class BlockArcaneDoor extends DoorBlock {
     }
 
     @Override
-    public MapCodec<BlockArcaneDoor> codec() {
-        return CODEC;
-    }
-
-    @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = super.getStateForPlacement(context);
         return state == null ? null : state.setValue(POWERED, false).setValue(OPEN, false);
@@ -66,7 +59,7 @@ public final class BlockArcaneDoor extends DoorBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
+    public InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel server)) {
             return InteractionResult.SUCCESS;
@@ -79,7 +72,7 @@ public final class BlockArcaneDoor extends DoorBlock {
     }
 
     @Override
-    protected void neighborChanged(
+    public void neighborChanged(
             BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
         if (!(level instanceof ServerLevel server) || defaultBlockState().is(block)) {
             return;

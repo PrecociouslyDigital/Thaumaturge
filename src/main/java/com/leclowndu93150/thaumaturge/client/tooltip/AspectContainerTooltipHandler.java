@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
 import com.leclowndu93150.thaumaturge.api.items.ILabel;
 import com.leclowndu93150.thaumaturge.content.essentia.EssentiaTransportHelper;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -22,9 +23,9 @@ import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class AspectContainerTooltipHandler {
@@ -42,7 +43,7 @@ public final class AspectContainerTooltipHandler {
             filterLine = renderAspectList(essentia.getAspects(), event.getToolTip());
         }
 
-        ResourceKey<IAspect> filter = stack.get(TTDataComponents.ASPECT_FILTER.get());
+        ResourceKey<IAspect> filter = Components.get(stack, TTDataComponents.ASPECT_FILTER.get());
         if (filter == null && stack.getItem() instanceof ILabel label) {
             filter = label.getFilteredAspect(stack);
         }

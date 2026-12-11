@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.research.scan.ScanTarget;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanningManager;
 import com.leclowndu93150.thaumaturge.content.item.ThaumometerItem;
 import com.leclowndu93150.thaumaturge.content.research.scan.ScanSlots;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
@@ -35,10 +36,11 @@ public record ServerboundScanSlotPayload(int slot) implements CustomPacketPayloa
             AbstractContainerMenu menu = player.containerMenu;
             long now = player.level().getGameTime();
             if (!(menu.getCarried().getItem() instanceof ThaumometerItem)
-                    || now - player.getData(TTAttachments.SLOT_SCAN_TIME) < CHANNEL_TICKS - LATENCY_ALLOWANCE_TICKS) {
+                    || now - Attachments.getData(player, TTAttachments.SLOT_SCAN_TIME)
+                            < CHANNEL_TICKS - LATENCY_ALLOWANCE_TICKS) {
                 return;
             }
-            player.setData(TTAttachments.SLOT_SCAN_TIME, now);
+            Attachments.setData(player, TTAttachments.SLOT_SCAN_TIME, now);
             if (payload.slot() == SELF) {
                 ScanningManager.scan(player, ScanTarget.entity(player));
                 return;

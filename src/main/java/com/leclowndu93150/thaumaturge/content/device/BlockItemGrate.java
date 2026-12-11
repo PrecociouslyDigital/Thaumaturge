@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -28,7 +27,6 @@ import org.jspecify.annotations.Nullable;
 
 /** Hopper-fed grate: it accepts insertion only from above while open, then drops the stack below. */
 public final class BlockItemGrate extends BaseEntityBlock {
-    public static final MapCodec<BlockItemGrate> CODEC = simpleCodec(BlockItemGrate::new);
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     private static final VoxelShape SHAPE = Block.box(0.0, 14.0, 0.0, 16.0, 16.0, 16.0);
@@ -39,12 +37,7 @@ public final class BlockItemGrate extends BaseEntityBlock {
     }
 
     @Override
-    protected MapCodec<BlockItemGrate> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -54,7 +47,7 @@ public final class BlockItemGrate extends BaseEntityBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
@@ -65,7 +58,7 @@ public final class BlockItemGrate extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
+    public InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         level.setBlock(pos, state.cycle(OPEN), UPDATE_CLIENTS);
         level.invalidateCapabilities(pos);
@@ -79,8 +72,7 @@ public final class BlockItemGrate extends BaseEntityBlock {
     }
 
     @Override
-    protected VoxelShape getCollisionShape(
-            BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         if (state.getValue(OPEN)
                 && context instanceof EntityCollisionContext entityContext
                 && entityContext.getEntity() instanceof ItemEntity) {
@@ -90,7 +82,7 @@ public final class BlockItemGrate extends BaseEntityBlock {
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock())
                 && !level.isClientSide()
                 && level.getBlockEntity(pos) instanceof BlockEntityItemGrate grate) {
@@ -100,7 +92,7 @@ public final class BlockItemGrate extends BaseEntityBlock {
     }
 
     @Override
-    protected void neighborChanged(
+    public void neighborChanged(
             BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean moved) {
         boolean powered = level.hasNeighborSignal(pos);
         if (powered != state.getValue(POWERED)) {
@@ -124,7 +116,7 @@ public final class BlockItemGrate extends BaseEntityBlock {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(OPEN, POWERED);
     }
 }

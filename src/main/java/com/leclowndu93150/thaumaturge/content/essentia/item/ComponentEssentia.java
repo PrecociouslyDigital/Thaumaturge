@@ -4,10 +4,11 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaList;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.function.Function;
 import java.util.function.Supplier;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.ItemStack;
 
 public record ComponentEssentia<T>(
@@ -35,16 +36,16 @@ public record ComponentEssentia<T>(
 
     @Override
     public AspectList getAspects() {
-        T stored = stack.get(type.get());
+        T stored = Components.get(stack, type.get());
         return stored == null ? AspectList.EMPTY : reader.apply(stored);
     }
 
     @Override
     public void setAspects(AspectList aspects) {
         if (aspects.isEmpty()) {
-            stack.remove(type.get());
+            Components.remove(stack, type.get());
         } else {
-            stack.set(type.get(), writer.apply(aspects));
+            Components.set(stack, type.get(), writer.apply(aspects));
         }
     }
 }

@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -18,7 +17,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockStabilizer extends BaseEntityBlock {
-    public static final MapCodec<BlockStabilizer> CODEC = simpleCodec(BlockStabilizer::new);
 
     public BlockStabilizer(BlockBehaviour.Properties properties) {
         super(properties);
@@ -32,13 +30,8 @@ public final class BlockStabilizer extends BaseEntityBlock {
             box(4.0, 13.0, 4.0, 12.0, 16.0, 12.0));
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
-    }
-
-    @Override
-    protected MapCodec<BlockStabilizer> codec() {
-        return CODEC;
     }
 
     @Override
@@ -47,12 +40,12 @@ public final class BlockStabilizer extends BaseEntityBlock {
     }
 
     @Override
-    protected boolean hasAnalogOutputSignal(BlockState state) {
+    public boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof BlockEntityStabilizer stabilizer ? stabilizer.charge() : 0;
     }
 
@@ -66,7 +59,7 @@ public final class BlockStabilizer extends BaseEntityBlock {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 }

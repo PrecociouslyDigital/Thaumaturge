@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.warding;
 
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -20,18 +19,11 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 public final class BlockArcanePressurePlate extends PressurePlateBlock {
-    public static final MapCodec<BlockArcanePressurePlate> CODEC = simpleCodec(BlockArcanePressurePlate::new);
     public static final IntegerProperty MODE = IntegerProperty.create("mode", 0, 2);
 
     public BlockArcanePressurePlate(BlockBehaviour.Properties properties) {
         super(BlockSetType.OAK, properties);
         registerDefaultState(defaultBlockState().setValue(MODE, 0));
-    }
-
-    @Override
-    @SuppressWarnings("unchecked")
-    public MapCodec<PressurePlateBlock> codec() {
-        return (MapCodec<PressurePlateBlock>) (MapCodec<?>) CODEC;
     }
 
     @Override
@@ -44,7 +36,7 @@ public final class BlockArcanePressurePlate extends PressurePlateBlock {
     }
 
     @Override
-    protected int getSignalStrength(Level level, BlockPos pos) {
+    public int getSignalStrength(Level level, BlockPos pos) {
         if (!(level instanceof ServerLevel server)) return 0;
         int mode = level.getBlockState(pos).getValue(MODE);
         for (Entity entity : level.getEntities(null, LevelSpaces.worldBox(level, pos, TOUCH_AABB.move(pos)))) {
@@ -56,7 +48,7 @@ public final class BlockArcanePressurePlate extends PressurePlateBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
+    public InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel server)) {
             return InteractionResult.SUCCESS;
@@ -71,7 +63,7 @@ public final class BlockArcanePressurePlate extends PressurePlateBlock {
     }
 
     @Override
-    protected void createBlockStateDefinition(
+    public void createBlockStateDefinition(
             StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
         builder.add(MODE);
         super.createBlockStateDefinition(builder);

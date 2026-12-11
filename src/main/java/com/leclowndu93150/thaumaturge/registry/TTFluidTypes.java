@@ -4,18 +4,17 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.alchemy.LiquidDeathFluidType;
 import com.leclowndu93150.thaumaturge.content.spa.PurifyingFluidType;
 import com.leclowndu93150.thaumaturge.content.taint.flux.FluxGooFluidType;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Rarity;
+import net.minecraftforge.common.SoundActions;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.common.SoundActions;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraftforge.fluids.FluidType;
 
 public final class TTFluidTypes {
     public static final DeferredRegister<FluidType> FLUID_TYPES =
-            DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, TTIds.MODID);
+            DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, TTIds.MODID);
 
     public static final DeferredHolder<FluidType, FluxGooFluidType> FLUX_GOO = FLUID_TYPES.register(
             "flux_goo",

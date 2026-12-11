@@ -24,6 +24,7 @@ import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNoteData;
 import com.leclowndu93150.thaumaturge.network.ClientboundKnowledgeGainPayload;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.List;
@@ -332,7 +333,7 @@ public final class ResearchManager {
     }
 
     private static PlayerKnowledge record(ServerPlayer player) {
-        return player.getData(TTAttachments.KNOWLEDGE);
+        return Attachments.getData(player, TTAttachments.KNOWLEDGE);
     }
 
     private static @Nullable IResearchEntry entryOf(ServerPlayer player, ResourceLocation id) {

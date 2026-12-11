@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
-import com.mojang.serialization.MapCodec;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,7 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockRedstoneRelay extends DiodeBlock implements EntityBlock {
-    public static final MapCodec<BlockRedstoneRelay> CODEC = simpleCodec(BlockRedstoneRelay::new);
 
     private static final int DELAY_TICKS = 2;
 
@@ -50,38 +48,33 @@ public final class BlockRedstoneRelay extends DiodeBlock implements EntityBlock 
     }
 
     @Override
-    public MapCodec<BlockRedstoneRelay> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, POWERED);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.get(state.getValue(FACING));
     }
 
     @Override
-    protected int getDelay(BlockState state) {
+    public int getDelay(BlockState state) {
         return DELAY_TICKS;
     }
 
     @Override
-    protected boolean shouldTurnOn(Level level, BlockPos pos, BlockState state) {
+    public boolean shouldTurnOn(Level level, BlockPos pos, BlockState state) {
         int threshold = level.getBlockEntity(pos) instanceof BlockEntityRedstoneRelay relay ? relay.getIn() : 1;
         return this.getInputSignal(level, pos, state) >= threshold;
     }
 
     @Override
-    protected int getOutputSignal(BlockGetter level, BlockPos pos, BlockState state) {
+    public int getOutputSignal(BlockGetter level, BlockPos pos, BlockState state) {
         return level.getBlockEntity(pos) instanceof BlockEntityRedstoneRelay relay ? relay.getOut() : 15;
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
+    public InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!player.mayBuild()) {
             return InteractionResult.PASS;

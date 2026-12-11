@@ -4,12 +4,11 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -20,7 +19,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -43,9 +41,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockCondenserLattice extends Block {
-    public static final MapCodec<BlockCondenserLattice> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                    Codec.BOOL.fieldOf("dirty").forGetter(BlockCondenserLattice::isDirty), propertiesCodec())
-            .apply(instance, BlockCondenserLattice::new));
 
     private static final Direction[] DIRECTIONS = Direction.values();
     private static final int MASK_COUNT = 1 << DIRECTIONS.length;
@@ -123,12 +118,7 @@ public final class BlockCondenserLattice extends Block {
     }
 
     @Override
-    protected MapCodec<BlockCondenserLattice> codec() {
-        return CODEC;
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(PipeBlock.NORTH, PipeBlock.EAST, PipeBlock.SOUTH, PipeBlock.WEST, PipeBlock.UP, PipeBlock.DOWN);
     }
 
@@ -138,7 +128,7 @@ public final class BlockCondenserLattice extends Block {
     }
 
     @Override
-    protected BlockState updateShape(
+    public BlockState updateShape(
             BlockState state,
             Direction directionToNeighbour,
             BlockState neighbourState,
@@ -152,7 +142,7 @@ public final class BlockCondenserLattice extends Block {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         if (!level.isClientSide() && !oldState.is(this)) {
             LatticeAnchor.schedule(level, pos, this);
@@ -160,12 +150,12 @@ public final class BlockCondenserLattice extends Block {
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         LatticeAnchor.settle(level, pos);
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         super.onRemove(state, level, pos, newState, movedByPiston);
         if (!state.is(newState.getBlock()) && level instanceof ServerLevel server) {
             LatticeAnchor.released(server, pos);
@@ -173,12 +163,12 @@ public final class BlockCondenserLattice extends Block {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapes[maskOf(state)];
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
+    public ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,
@@ -218,7 +208,7 @@ public final class BlockCondenserLattice extends Block {
             return;
         }
         ItemStack crystal = new ItemStack(TTItems.ESSENTIA_CRYSTAL.get());
-        crystal.set(TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(vitium, CRYSTAL_AMOUNT));
+        Components.set(crystal, TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(vitium, CRYSTAL_AMOUNT));
         Vec3 drop = Vec3.atCenterOf(pos)
                 .add(face.getStepX() / FACE_SHIFT_DIVISOR, 0.0, face.getStepZ() / FACE_SHIFT_DIVISOR);
         level.addFreshEntity(new ItemEntity(level, drop.x, drop.y, drop.z, crystal));

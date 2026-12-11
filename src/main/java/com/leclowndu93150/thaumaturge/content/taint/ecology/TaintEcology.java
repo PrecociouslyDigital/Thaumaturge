@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.taint.ecology;
 
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import net.minecraft.core.BlockPos;
@@ -23,7 +24,8 @@ public final class TaintEcology {
 
     public static float getSaturation(ServerLevel level, BlockPos pos) {
         LevelChunk chunk = loadedChunk(level, pos);
-        TaintPressure pressure = chunk == null ? null : chunk.getExistingDataOrNull(TTAttachments.TAINT_PRESSURE.get());
+        TaintPressure pressure =
+                chunk == null ? null : Attachments.getExistingDataOrNull(chunk, TTAttachments.TAINT_PRESSURE.get());
         if (pressure == null) {
             return 0.0F;
         }
@@ -68,20 +70,20 @@ public final class TaintEcology {
             return 0.0F;
         }
         long now = level.getGameTime();
-        TaintPressure existing = chunk.getExistingDataOrNull(TTAttachments.TAINT_PRESSURE.get());
+        TaintPressure existing = Attachments.getExistingDataOrNull(chunk, TTAttachments.TAINT_PRESSURE.get());
         float current = existing == null ? 0.0F : existing.saturationAt(now, decayRate(level, pos));
         return store(chunk, now, Mth.clamp(current + delta, 0.0F, 1.0F), activeSeed);
     }
 
     private static float store(LevelChunk chunk, long gameTime, float saturation, boolean activeSeed) {
         if (saturation < MINIMUM_SATURATION) {
-            if (chunk.getExistingDataOrNull(TTAttachments.TAINT_PRESSURE.get()) != null) {
-                chunk.removeData(TTAttachments.TAINT_PRESSURE.get());
+            if (Attachments.getExistingDataOrNull(chunk, TTAttachments.TAINT_PRESSURE.get()) != null) {
+                Attachments.removeData(chunk, TTAttachments.TAINT_PRESSURE.get());
                 chunk.setUnsaved(true);
             }
             return 0.0F;
         }
-        TaintPressure pressure = chunk.getData(TTAttachments.TAINT_PRESSURE.get());
+        TaintPressure pressure = Attachments.getData(chunk, TTAttachments.TAINT_PRESSURE.get());
         pressure.set(saturation, gameTime);
         if (activeSeed) {
             pressure.markActiveSeed(gameTime);

@@ -1,8 +1,8 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.lock;
 
+import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -17,7 +17,7 @@ public final class BlockEldritchDoor extends Block {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(
+    public ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
             Level level,

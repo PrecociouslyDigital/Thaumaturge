@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaJar;
 import com.leclowndu93150.thaumaturge.client.render.blockentity.JarRenderer;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -16,7 +17,7 @@ import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelData;
 
 public final class JarItemSpecialRenderer extends BlockEntityWithoutLevelRenderer {
 
@@ -64,7 +65,7 @@ public final class JarItemSpecialRenderer extends BlockEntityWithoutLevelRendere
                     poseStack,
                     buffers);
         }
-        var filterKey = stack.get(TTDataComponents.ASPECT_FILTER.get());
+        var filterKey = Components.get(stack, TTDataComponents.ASPECT_FILTER.get());
         var filter = filterKey == null ? null : Aspects.resolve(Minecraft.getInstance().level, filterKey);
         if (filter != null) {
             JarRenderer.submitFilterLabel(
@@ -79,7 +80,7 @@ public final class JarItemSpecialRenderer extends BlockEntityWithoutLevelRendere
     }
 
     private static AspectInstance extractContents(ItemStack stack) {
-        var essentiaList = stack.get(TTDataComponents.ESSENTIA_CONTENTS.get());
+        var essentiaList = Components.get(stack, TTDataComponents.ESSENTIA_CONTENTS.get());
         if (essentiaList == null || essentiaList.isEmpty()) {
             return null;
         }

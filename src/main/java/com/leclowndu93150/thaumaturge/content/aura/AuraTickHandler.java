@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.aura.pressure.FluxPressureEvents;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFluxAuraFloor;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFluxOutbreaks;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -78,7 +79,7 @@ public final class AuraTickHandler {
 
     private static void balanceChunk(
             ServerLevel level, LevelChunk chunk, ChunkPos pos, MoonProfile profile, RandomSource random) {
-        AuraData data = chunk.getData(TTAttachments.AURA.get());
+        AuraData data = Attachments.getData(chunk, TTAttachments.AURA.get());
         AuraGenHandler.initializeIfNeeded(level, chunk, data);
         PhysicalFluxOutbreaks.tryOutbreak(level, chunk, random);
         data.setChunkPos(pos);

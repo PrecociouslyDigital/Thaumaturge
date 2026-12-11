@@ -5,11 +5,11 @@ import com.leclowndu93150.thaumaturge.content.world.objects.ConfigNodeSpawnFilte
 import com.leclowndu93150.thaumaturge.content.world.objects.ConfigRarityFilter;
 import com.leclowndu93150.thaumaturge.content.world.objects.MagicalCaveFloorPlacement;
 import com.leclowndu93150.thaumaturge.content.world.objects.SurfaceBiomeSearch;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class TTPlacementModifiers {
     public static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_MODIFIERS =

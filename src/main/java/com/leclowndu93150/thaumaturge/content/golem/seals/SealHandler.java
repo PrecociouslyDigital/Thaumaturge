@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.golems.seals.SealType;
 import com.leclowndu93150.thaumaturge.content.golem.tasks.TaskBoard;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.network.ClientboundSealPayload;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +30,7 @@ public final class SealHandler {
     private SealHandler() {}
 
     private static SealWorldIndex index(ServerLevel level) {
-        return level.getData(TTAttachments.SEAL_INDEX);
+        return Attachments.getData(level, TTAttachments.SEAL_INDEX);
     }
 
     public static @Nullable SealEntity getSealEntity(Level level, @Nullable SealPos pos) {
@@ -56,7 +57,7 @@ public final class SealHandler {
     }
 
     public static List<SealEntity> getSealsInChunk(LevelChunk chunk) {
-        return chunk.getData(TTAttachments.SEALS).seals();
+        return Attachments.getData(chunk, TTAttachments.SEALS).seals();
     }
 
     public static boolean place(ServerLevel level, SealPos pos, ResourceLocation typeId, SealType type, Player player) {
@@ -74,7 +75,7 @@ public final class SealHandler {
             return false;
         }
         index.seals().put(seal.pos(), seal);
-        SealsChunkData data = chunk.getData(TTAttachments.SEALS);
+        SealsChunkData data = Attachments.getData(chunk, TTAttachments.SEALS);
         if (!data.seals().contains(seal)) {
             data.seals().add(seal);
         }
@@ -91,7 +92,7 @@ public final class SealHandler {
         seal.behavior().onRemoved(level, seal);
         LevelChunk chunk = LevelSpaces.loadedChunk(level, pos.pos());
         if (chunk != null) {
-            chunk.getData(TTAttachments.SEALS).seals().remove(seal);
+            Attachments.getData(chunk, TTAttachments.SEALS).seals().remove(seal);
             chunk.setUnsaved(true);
         }
         if (!quiet) {
@@ -119,14 +120,14 @@ public final class SealHandler {
 
     public static void loadChunkSeals(ServerLevel level, LevelChunk chunk) {
         SealWorldIndex index = index(level);
-        for (SealEntity seal : chunk.getData(TTAttachments.SEALS).seals()) {
+        for (SealEntity seal : Attachments.getData(chunk, TTAttachments.SEALS).seals()) {
             index.seals().put(seal.pos(), seal);
         }
     }
 
     public static void unloadChunkSeals(ServerLevel level, LevelChunk chunk) {
         SealWorldIndex index = index(level);
-        for (SealEntity seal : chunk.getData(TTAttachments.SEALS).seals()) {
+        for (SealEntity seal : Attachments.getData(chunk, TTAttachments.SEALS).seals()) {
             index.seals().remove(seal.pos(), seal);
         }
     }

@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.recipe;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeSerializers;
@@ -21,7 +22,7 @@ import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraftforge.common.Tags;
 
 public final class SalisMundusRecipe extends CustomRecipe {
     public static final SalisMundusRecipe INSTANCE = new SalisMundusRecipe();
@@ -70,7 +71,7 @@ public final class SalisMundusRecipe extends CustomRecipe {
                 }
                 redstone = true;
             } else {
-                AspectInstance aspect = stack.get(TTDataComponents.CRYSTAL_ASPECT.get());
+                AspectInstance aspect = Components.get(stack, TTDataComponents.CRYSTAL_ASPECT.get());
                 if (!stack.is(TTItems.ESSENTIA_CRYSTAL.get()) || aspect == null) {
                     return false;
                 }

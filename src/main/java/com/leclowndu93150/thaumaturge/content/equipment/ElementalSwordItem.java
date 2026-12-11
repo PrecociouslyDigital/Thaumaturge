@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.items.IChanneledItem;
 import com.leclowndu93150.thaumaturge.client.effect.ClientEffects;
 import com.leclowndu93150.thaumaturge.content.misc.TTActionBar;
 import com.leclowndu93150.thaumaturge.mixin.server.network.ServerGamePacketListenerImplAccessor;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.List;
@@ -63,8 +64,8 @@ public final class ElementalSwordItem extends SwordItem implements IChanneledIte
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player.isSecondaryUseActive()) {
-            boolean disabled = !stack.getOrDefault(TTDataComponents.WHIRLWIND_DISABLED.get(), false);
-            stack.set(TTDataComponents.WHIRLWIND_DISABLED.get(), disabled);
+            boolean disabled = !Components.getOrDefault(stack, TTDataComponents.WHIRLWIND_DISABLED.get(), false);
+            Components.set(stack, TTDataComponents.WHIRLWIND_DISABLED.get(), disabled);
             if (!level.isClientSide()) {
                 TTActionBar.sendPurple(
                         player,
@@ -83,7 +84,7 @@ public final class ElementalSwordItem extends SwordItem implements IChanneledIte
             }
             return InteractionResultHolder.success(stack);
         }
-        if (stack.getOrDefault(TTDataComponents.WHIRLWIND_DISABLED.get(), false)) {
+        if (Components.getOrDefault(stack, TTDataComponents.WHIRLWIND_DISABLED.get(), false)) {
             return InteractionResultHolder.pass(stack);
         }
         player.startUsingItem(hand);

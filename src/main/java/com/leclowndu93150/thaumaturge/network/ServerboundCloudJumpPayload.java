@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.network;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
 import com.leclowndu93150.thaumaturge.content.equipment.bauble.BaubleEvents;
+import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.network.CustomPacketPayload;
@@ -29,7 +30,8 @@ public record ServerboundCloudJumpPayload() implements CustomPacketPayload {
                 return;
             }
             player.resetFallDistance();
-            player.setData(TTAttachments.CLOUD_JUMP_TIME, player.level().getGameTime());
+            Attachments.setData(
+                    player, TTAttachments.CLOUD_JUMP_TIME, player.level().getGameTime());
         });
     }
 

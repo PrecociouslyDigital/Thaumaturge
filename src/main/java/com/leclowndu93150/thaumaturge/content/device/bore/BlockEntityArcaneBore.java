@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import net.minecraftforge.common.util.FakePlayer;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEntityArcaneBore extends AbstractSyncedBlockEntity implements ArcaneBoreHost {
@@ -215,7 +215,7 @@ public final class BlockEntityArcaneBore extends AbstractSyncedBlockEntity imple
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+    public void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
         super.saveAdditional(output, registries);
         if (!tool.isEmpty()) {
             TTNbt.store(output, "Tool", ItemStack.CODEC, registries, tool);
@@ -233,7 +233,7 @@ public final class BlockEntityArcaneBore extends AbstractSyncedBlockEntity imple
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
         super.loadAdditional(input, registries);
         tool = TTNbt.read(input, "Tool", ItemStack.CODEC, registries).orElse(ItemStack.EMPTY);
         core.setCharge(input.getFloat("Charge"));
