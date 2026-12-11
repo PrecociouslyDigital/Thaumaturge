@@ -1,0 +1,102 @@
+# The recipe transform.sh runs. Order matters: specific type moves come before the package moves that would catch them.
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.leclowndu93150.thaumaturge.porting.All
+displayName: Port Thaumaturge sources from NeoForge 1.21.1 to Forge 1.20.1
+description: Everything transform.sh applies to the upstream sources.
+recipeList:
+  - com.leclowndu93150.thaumaturge.porting.EventBusSubscriberModBus
+  - com.leclowndu93150.thaumaturge.porting.PlatformNetworking
+  - com.leclowndu93150.thaumaturge.porting.ForgeImports
+  - com.leclowndu93150.thaumaturge.porting.DefineSynchedDataWithoutBuilder
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.leclowndu93150.thaumaturge.porting.PlatformNetworking
+displayName: Use the payload and stream codec shims
+description: Points payload networking and stream codecs at com.leclowndu93150.thaumaturge.platform.
+recipeList:
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.network.codec.StreamCodec
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.codec.StreamCodec
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.network.codec.ByteBufCodecs
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.network.RegistryFriendlyByteBuf
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.network.protocol.common.custom.CustomPacketPayload
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.network.CustomPacketPayload
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.network.PacketDistributor
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.network.PacketDistributor
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.network.handling.IPayloadContext
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.network.IPayloadContext
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.network.handling.IPayloadHandler
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.network.IPayloadHandler
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.network.registration.PayloadRegistrar
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.network.PayloadRegistrar
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.network.RegisterPayloadHandlersEvent
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.core.BlockPos.STREAM_CODEC
+      fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs.BLOCK_POS
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.resources.ResourceLocation.STREAM_CODEC
+      fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs.RESOURCE_LOCATION
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.core.UUIDUtil.STREAM_CODEC
+      fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs.UUID_CODEC
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.core.GlobalPos.STREAM_CODEC
+      fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs.GLOBAL_POS
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.core.Direction.STREAM_CODEC
+      fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs.DIRECTION
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.world.item.ItemStack.STREAM_CODEC
+      fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs.ITEM_STACK
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.world.item.ItemStack.OPTIONAL_STREAM_CODEC
+      fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs.OPTIONAL_ITEM_STACK
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.world.item.crafting.Ingredient.CONTENTS_STREAM_CODEC
+      fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs.INGREDIENT
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.core.particles.ParticleTypes.STREAM_CODEC
+      fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs.PARTICLE
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: net.minecraft.resources.ResourceKey streamCodec(..)
+      newMethodName: resourceKey
+  - org.openrewrite.java.ChangeMethodTargetToStatic:
+      methodPattern: net.minecraft.resources.ResourceKey resourceKey(..)
+      fullyQualifiedTargetTypeName: com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.leclowndu93150.thaumaturge.porting.ForgeImports
+displayName: Move NeoForge types to their Forge 47 names
+description: Types that kept their shape between NeoForge 21.1 and Forge 47 and only changed package or name.
+recipeList:
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.fml.common.EventBusSubscriber
+      newFullyQualifiedTypeName: net.minecraftforge.fml.common.Mod$EventBusSubscriber
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.common.NeoForge
+      newFullyQualifiedTypeName: net.minecraftforge.common.MinecraftForge
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.common.ModConfigSpec
+      newFullyQualifiedTypeName: net.minecraftforge.common.ForgeConfigSpec
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: net.neoforged.api.distmarker
+      newPackageName: net.minecraftforge.api.distmarker
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: net.neoforged.bus.api
+      newPackageName: net.minecraftforge.eventbus.api
+  - org.openrewrite.java.ChangePackage:
+      oldPackageName: net.neoforged.fml
+      newPackageName: net.minecraftforge.fml
+      recursive: true

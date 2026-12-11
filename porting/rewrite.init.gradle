@@ -1,0 +1,24 @@
+// Adds OpenRewrite to upstream's own build without editing its build files.
+// transform.sh passes the recipe jar as -PthaumaturgeRecipes=<path>.
+initscript {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.openrewrite:plugin:7.39.0'
+    }
+}
+
+rootProject {
+    apply plugin: org.openrewrite.gradle.RewritePlugin
+
+    dependencies {
+        rewrite files(providers.gradleProperty('thaumaturgeRecipes').get())
+    }
+
+    rewrite {
+        activeRecipe('com.leclowndu93150.thaumaturge.porting.All')
+        failOnDryRunResults = false
+    }
+}
