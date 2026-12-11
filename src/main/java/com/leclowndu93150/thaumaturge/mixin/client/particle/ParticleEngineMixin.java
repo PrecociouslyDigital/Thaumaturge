@@ -6,17 +6,17 @@ import com.leclowndu93150.thaumaturge.content.warding.WardHandler;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.MeshData;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.Tesselator;
 import java.util.Set;
-import java.util.function.Predicate;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.core.BlockPos;
@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ParticleEngineMixin {
     @ModifyExpressionValue(
             method =
-                    "render(Lnet/minecraft/client/renderer/LightTexture;Lnet/minecraft/client/Camera;FLnet/minecraft/client/renderer/culling/Frustum;Ljava/util/function/Predicate;)V",
+                    "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/renderer/LightTexture;Lnet/minecraft/client/Camera;FLnet/minecraft/client/renderer/culling/Frustum;)V",
             at = @At(value = "INVOKE", target = "Ljava/util/Map;keySet()Ljava/util/Set;"))
     private Set<ParticleRenderType> thaumaturge$orderNitorLayers(Set<ParticleRenderType> layers) {
         return TTParticleLayers.orderNitorLayers(layers);
@@ -38,22 +38,23 @@ public class ParticleEngineMixin {
 
     @WrapOperation(
             method =
-                    "render(Lnet/minecraft/client/renderer/LightTexture;Lnet/minecraft/client/Camera;FLnet/minecraft/client/renderer/culling/Frustum;Ljava/util/function/Predicate;)V",
+                    "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/renderer/LightTexture;Lnet/minecraft/client/Camera;FLnet/minecraft/client/renderer/culling/Frustum;)V",
             at =
                     @At(
                             value = "INVOKE",
                             target =
-                                    "Lcom/mojang/blaze3d/vertex/BufferUploader;drawWithShader(Lcom/mojang/blaze3d/vertex/MeshData;)V"))
-    private void thaumaturge$blendNitorWithWorld(MeshData mesh, Operation<Void> draw, @Local ParticleRenderType layer) {
+                                    "Lnet/minecraft/client/particle/ParticleRenderType;end(Lcom/mojang/blaze3d/vertex/Tesselator;)V"))
+    private void thaumaturge$blendNitorWithWorld(
+            ParticleRenderType layer, Tesselator tesselator, Operation<Void> draw) {
         if (!Minecraft.useShaderTransparency() || !TTParticleLayers.usesNitorAdditiveBlend(layer)) {
-            draw.call(mesh);
+            draw.call(layer, tesselator);
             return;
         }
 
         // Fabulous composites its particle target with alpha, which dims the world behind additive particles.
         RenderStateShard.PARTICLES_TARGET.clearRenderState();
         try {
-            draw.call(mesh);
+            draw.call(layer, tesselator);
         } finally {
             RenderStateShard.PARTICLES_TARGET.setupRenderState();
         }
@@ -61,14 +62,15 @@ public class ParticleEngineMixin {
 
     @Inject(
             method =
-                    "render(Lnet/minecraft/client/renderer/LightTexture;Lnet/minecraft/client/Camera;FLnet/minecraft/client/renderer/culling/Frustum;Ljava/util/function/Predicate;)V",
+                    "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/renderer/LightTexture;Lnet/minecraft/client/Camera;FLnet/minecraft/client/renderer/culling/Frustum;)V",
             at = @At("RETURN"))
     private void thaumaturge$restoreDepthTest(
+            PoseStack poseStack,
+            MultiBufferSource.BufferSource bufferSource,
             LightTexture lightTexture,
             Camera camera,
             float partialTick,
             Frustum frustum,
-            Predicate<ParticleRenderType> renderTypeFilter,
             CallbackInfo ci) {
         RenderSystem.enableDepthTest();
     }
