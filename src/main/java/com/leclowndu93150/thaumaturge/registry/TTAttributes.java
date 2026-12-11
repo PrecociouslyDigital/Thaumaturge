@@ -57,7 +57,7 @@ public final class TTAttributes {
                                 BuiltInRegistries.ITEM.getKey(
                                         event.getItemStack().getItem()),
                                 contribution,
-                                AttributeModifier.Operation.ADD_VALUE),
+                                AttributeModifier.Operation.ADDITION),
                         gear.getAppliedSlot(event.getItemStack()));
             }
         }
@@ -72,7 +72,7 @@ public final class TTAttributes {
             event.addModifier(
                     VIS_DISCOUNT,
                     new AttributeModifier(
-                            TRIM_DISCOUNT_IDS.get(slot), discount / PERCENT, AttributeModifier.Operation.ADD_VALUE),
+                            TRIM_DISCOUNT_IDS.get(slot), discount / PERCENT, AttributeModifier.Operation.ADDITION),
                     EquipmentSlotGroup.bySlot(slot));
         }
     }

@@ -19,7 +19,7 @@ public final class ModelPolygonCollector implements VertexConsumer {
     }
 
     @Override
-    public VertexConsumer addVertex(float x, float y, float z) {
+    public VertexConsumer vertex(float x, float y, float z) {
         this.x = x;
         this.y = y;
         this.z = z;
@@ -27,7 +27,7 @@ public final class ModelPolygonCollector implements VertexConsumer {
     }
 
     @Override
-    public VertexConsumer setUv(float u, float v) {
+    public VertexConsumer uv(float u, float v) {
         pending[pendingCount++] = new Vertex(x, y, z, u, v);
         if (pendingCount == VERTICES_PER_POLYGON) {
             polygons.add(pending);
@@ -38,22 +38,22 @@ public final class ModelPolygonCollector implements VertexConsumer {
     }
 
     @Override
-    public VertexConsumer setColor(int red, int green, int blue, int alpha) {
+    public VertexConsumer color(int red, int green, int blue, int alpha) {
         return this;
     }
 
     @Override
-    public VertexConsumer setUv1(int u, int v) {
+    public VertexConsumer overlayCoords(int u, int v) {
         return this;
     }
 
     @Override
-    public VertexConsumer setUv2(int u, int v) {
+    public VertexConsumer uv2(int u, int v) {
         return this;
     }
 
     @Override
-    public VertexConsumer setNormal(float normalX, float normalY, float normalZ) {
+    public VertexConsumer normal(float normalX, float normalY, float normalZ) {
         return this;
     }
 

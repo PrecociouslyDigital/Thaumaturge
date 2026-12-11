@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.RenderTypeHelper;
@@ -49,7 +50,7 @@ public final class TubeValveRenderer implements BlockEntityRenderer<BlockEntityT
     }
 
     static float sinkOffset(float rotation) {
-        float closed = Math.clamp(rotation / FULL_TURN, 0.0F, 1.0F);
+        float closed = Mth.clamp(rotation / FULL_TURN, 0.0F, 1.0F);
         return -closed * SINK_TRAVEL;
     }
 

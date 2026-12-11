@@ -210,7 +210,7 @@ class WorkbenchCraftingTransactionTest {
         assertEquals(1, changes.size());
         assertEquals(1, inventory.dirtyCalls);
         assertEquals(1, overflow.size());
-        assertEquals(Items.DIRT, overflow.getFirst().getItem());
+        assertEquals(Items.DIRT, overflow.get(0).getItem());
 
         IArcaneCraftingStore.Consumption stale = new IArcaneCraftingStore.Consumption(
                 List.of(new ItemStack(Items.STONE, 9)),

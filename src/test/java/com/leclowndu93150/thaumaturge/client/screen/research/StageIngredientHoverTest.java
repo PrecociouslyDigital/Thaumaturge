@@ -71,7 +71,7 @@ class StageIngredientHoverTest {
         HolderLookup.RegistryLookup<IResearchEntry> entries = mock(HolderLookup.RegistryLookup.class);
         Holder.Reference<IResearchEntry> entry = mock(Holder.Reference.class);
         IResearchEntry research = mock(IResearchEntry.class);
-        when(minecraft.player.registryAccess()).thenReturn(registries);
+        when(minecraft.player.level().registryAccess()).thenReturn(registries);
         when(registries.lookup(IResearchEntry.REGISTRY_KEY)).thenReturn(Optional.of(entries));
         when(entries.get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, prerequisite)))
                 .thenReturn(Optional.of(entry));
@@ -96,7 +96,7 @@ class StageIngredientHoverTest {
         Holder<IAspect> aspect = Holder.direct(mock(IAspect.class));
         RegistryAccess registries = mock(RegistryAccess.class);
         HolderLookup.RegistryLookup<IAspect> registry = mock(HolderLookup.RegistryLookup.class);
-        when(minecraft.player.registryAccess()).thenReturn(registries);
+        when(minecraft.player.level().registryAccess()).thenReturn(registries);
         when(registries.lookupOrThrow(IAspect.REGISTRY_KEY)).thenReturn(registry);
         ResourceLocation prerequisite =
                 ResourceLocation.fromNamespaceAndPath("thaumaturge", "scanned/aspect/thaumaturge/aer");

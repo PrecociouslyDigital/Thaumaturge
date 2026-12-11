@@ -140,11 +140,12 @@ public final class OccludingEffectRenderer {
             float u,
             float v,
             Portal portal) {
-        buffer.addVertex(matrix, x, y, 0.0F)
-                .setUv(u, v)
-                .setColor(portal.tint)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(portal.light)
-                .setNormal(pose, 0.0F, 0.0F, -1.0F);
+        buffer.vertex(matrix, x, y, 0.0F)
+                .uv(u, v)
+                .color(portal.tint)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(portal.light)
+                .normal(pose.normal(), 0.0F, 0.0F, -1.0F)
+                .endVertex();
     }
 }

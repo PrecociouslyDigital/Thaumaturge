@@ -39,7 +39,7 @@ public final class ShieldRescan {
         attribute.removeModifier(RunicShielding.MODIFIER_ID);
         if (max != NONE) {
             attribute.addTransientModifier(
-                    new AttributeModifier(RunicShielding.MODIFIER_ID, max, AttributeModifier.Operation.ADD_VALUE));
+                    new AttributeModifier(RunicShielding.MODIFIER_ID, max, AttributeModifier.Operation.ADDITION));
         }
     }
 }

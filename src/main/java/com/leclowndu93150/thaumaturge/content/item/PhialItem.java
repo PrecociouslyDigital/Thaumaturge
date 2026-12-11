@@ -56,7 +56,7 @@ public final class PhialItem extends Item {
         }
         return Component.translatable(
                 getDescriptionId() + FILLED_SUFFIX,
-                AspectComponents.name(contents.getFirst().aspect()));
+                AspectComponents.name(contents.get(0).aspect()));
     }
 
     @Override
@@ -77,7 +77,7 @@ public final class PhialItem extends Item {
         if (stored.isEmpty()) {
             return interaction.draw(container);
         }
-        return jar ? interaction.store(container, stored.entries().getFirst()) : InteractionResult.PASS;
+        return jar ? interaction.store(container, stored.entries().get(0)) : InteractionResult.PASS;
     }
 
     private enum Flow {

@@ -62,9 +62,9 @@ class TaintBiomeWorldgenTest {
                 120);
 
         JsonElement encoded =
-                TaintBiomeConfig.CODEC.encodeStart(JsonOps.INSTANCE, config).getOrThrow();
+                TaintBiomeConfig.CODEC.encodeStart(JsonOps.INSTANCE, config).getOrThrow(false, message -> {});
         TaintBiomeConfig decoded =
-                TaintBiomeConfig.CODEC.parse(JsonOps.INSTANCE, encoded).getOrThrow();
+                TaintBiomeConfig.CODEC.parse(JsonOps.INSTANCE, encoded).getOrThrow(false, message -> {});
 
         assertEquals(config.crust(), decoded.crust());
         assertEquals(7, decoded.maxCrustBlobs());

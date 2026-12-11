@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -193,8 +194,9 @@ public final class BlockEntityManaPod extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         if (aspect != null) {
             TTNbt.store(output, "Aspect", ASPECT_KEY_CODEC, registries, aspect);
         }
@@ -204,8 +206,9 @@ public final class BlockEntityManaPod extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         ResourceKey<IAspect> previous = aspect;
         aspect = TTNbt.read(input, "Aspect", ASPECT_KEY_CODEC, registries).orElse(null);
         showcase = input.getBoolean("Showcase");

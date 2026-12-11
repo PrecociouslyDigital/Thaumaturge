@@ -226,9 +226,9 @@ class PotionSprayerConduitCutoffTest {
     void firstPoweredTickDoesNotFireAndClientTicksDoNotWork() {
         var machine = machine(Direction.UP);
         configure(machine, new ItemStack(Items.POTION), AspectList.EMPTY.add(aspect, 1));
-        var saved = machine.getUpdateTag(registries);
+        var saved = machine.getUpdateTag();
         saved.putInt("Charges", 3);
-        machine.loadAdditional(saved, registries);
+        machine.load(saved);
         tick(machine, 1, false);
         assertEquals(3, machine.sprayShots());
         verify(level, never()).getEntitiesOfClass(eq(LivingEntity.class), any(AABB.class), any());
@@ -282,18 +282,18 @@ class PotionSprayerConduitCutoffTest {
         var machine = machine(Direction.UP);
         configure(machine, new ItemStack(Items.POTION), AspectList.EMPTY.add(aspect, 3));
         machine.insert(aspect, 2, Direction.DOWN, false);
-        var saved = machine.getUpdateTag(registries);
+        var saved = machine.getUpdateTag();
         assertEquals(java.util.Set.of("Potion", "Recipe", "Progress", "Charges", "Color"), saved.getAllKeys());
         var loaded = machine(Direction.UP);
-        loaded.loadAdditional(saved, registries);
-        assertEquals(saved, loaded.getUpdateTag(registries));
+        loaded.load(saved);
+        assertEquals(saved, loaded.getUpdateTag());
         saved.putInt("Charges", 99);
-        loaded.loadAdditional(saved, registries);
+        loaded.load(saved);
         assertEquals(8, loaded.sprayShots());
         saved.putInt("Charges", -3);
-        loaded.loadAdditional(saved, registries);
+        loaded.load(saved);
         assertEquals(0, loaded.sprayShots());
-        loaded.loadAdditional(new CompoundTag(), registries);
+        loaded.load(new CompoundTag());
         assertEquals(0x3A3A3A, loaded.color());
     }
 

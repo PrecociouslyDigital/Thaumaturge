@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.content.particle.ShieldSparkParticleOption
 import com.leclowndu93150.thaumaturge.content.particle.SparkParticleOptions;
 import com.leclowndu93150.thaumaturge.content.particle.SparkleParticleOptions;
 import com.leclowndu93150.thaumaturge.content.particle.WispyMoteParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -31,7 +32,7 @@ public final class SpellFxStyles {
         add(
                 level,
                 new SparkleParticleOptions(
-                        ARGB32.color(255, color),
+                        ColorMath.color(255, color),
                         0.7F + random.nextFloat() * 0.4F,
                         0,
                         1.0F,
@@ -46,7 +47,7 @@ public final class SpellFxStyles {
         add(
                 level,
                 new WispyMoteParticleOptions(
-                        ARGB32.color(255, color),
+                        ColorMath.color(255, color),
                         MOTE_AGE + random.nextInt(6),
                         0.0F,
                         WispyMoteParticleOptions.NO_ENTITY,
@@ -116,7 +117,7 @@ public final class SpellFxStyles {
         add(
                 level,
                 new ShieldSparkParticleOptions(
-                        ARGB32.color(255, color),
+                        ColorMath.color(255, color),
                         0.9F,
                         0.6F + random.nextFloat() * 0.4F,
                         6 + random.nextInt(6),
@@ -130,7 +131,7 @@ public final class SpellFxStyles {
         add(
                 level,
                 new BubbleParticleOptions(
-                        ARGB32.color(255, color),
+                        ColorMath.color(255, color),
                         0.9F,
                         0.3F + random.nextFloat() * 0.3F,
                         14 + random.nextInt(8),
@@ -143,7 +144,7 @@ public final class SpellFxStyles {
     public static void spark(Level level, Vec3 at, Vec3 motion, int color, RandomSource random) {
         add(
                 level,
-                new SparkParticleOptions(ARGB32.color(255, color), 0.9F, 0.3F + random.nextFloat() * 0.2F),
+                new SparkParticleOptions(ColorMath.color(255, color), 0.9F, 0.3F + random.nextFloat() * 0.2F),
                 at,
                 Vec3.ZERO);
     }

@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.crucible;
 
 import com.leclowndu93150.thaumaturge.content.entity.EntitySpecialItem;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -78,7 +79,6 @@ public class BlockCrucible extends BaseEntityBlock {
         return SHAPE;
     }
 
-    @Override
     protected ItemInteractionResult useItemOn(
             ItemStack itemStack,
             BlockState state,
@@ -104,7 +104,7 @@ public class BlockCrucible extends BaseEntityBlock {
                 return ItemInteractionResult.CONSUME;
             }
         }
-        return super.useItemOn(itemStack, state, level, pos, player, hand, hitResult);
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
@@ -138,7 +138,6 @@ public class BlockCrucible extends BaseEntityBlock {
         return Math.min(MAX_SIGNAL, filledSteps + 1);
     }
 
-    @Override
     protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!(level.getBlockEntity(pos) instanceof BlockEntityCrucible crucible)) return InteractionResult.PASS;
@@ -197,5 +196,11 @@ public class BlockCrucible extends BaseEntityBlock {
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(this::useItemOn, this::useWithoutItem, state, level, pos, player, hand, hit);
     }
 }

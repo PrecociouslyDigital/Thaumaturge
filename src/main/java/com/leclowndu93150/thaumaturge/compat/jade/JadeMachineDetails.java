@@ -21,6 +21,7 @@ import com.leclowndu93150.thaumaturge.content.spa.BlockEntitySpa;
 import com.leclowndu93150.thaumaturge.content.spell.manipulator.BlockEntityFocalManipulator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Mth;
 
 final class JadeMachineDetails {
     private JadeMachineDetails() {}
@@ -225,6 +226,6 @@ final class JadeMachineDetails {
     }
 
     private static void progress(JadeDetailBuilder data, int value, int maximum) {
-        if (maximum > 0) data.detail("jade.thaumaturge.machine.progress", Math.clamp(value * 100 / maximum, 0, 100));
+        if (maximum > 0) data.detail("jade.thaumaturge.machine.progress", Mth.clamp(value * 100 / maximum, 0, 100));
     }
 }

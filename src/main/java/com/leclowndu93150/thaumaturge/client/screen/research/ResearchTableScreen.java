@@ -22,6 +22,7 @@ import com.leclowndu93150.thaumaturge.network.ServerboundTableCombinePayload;
 import com.leclowndu93150.thaumaturge.network.ServerboundTableDuplicatePayload;
 import com.leclowndu93150.thaumaturge.network.ServerboundTablePlaceAspectPayload;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.mojang.math.Axis;
@@ -534,7 +535,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
             }
         } else {
             GuiBlend.blitTinted(
-                    graphics, UNKNOWN_ASPECT, x, y, 16, 16, 0.0F, 0.0F, 32, 32, 32, 32, ARGB32.color(128, 0x000000));
+                    graphics, UNKNOWN_ASPECT, x, y, 16, 16, 0.0F, 0.0F, 32, 32, 32, 32, ColorMath.color(128, 0x000000));
         }
     }
 
@@ -572,7 +573,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
                         32,
                         32,
                         32,
-                        ARGB32.color(hover ? 255 : 64, 0xFFFFFF));
+                        ColorMath.color(hover ? 255 : 64, 0xFFFFFF));
             }
             Holder<IAspect> aspect = cell.aspectOrNull();
             if (aspect != null) {
@@ -590,7 +591,7 @@ public final class ResearchTableScreen extends AbstractTTContainerScreen<MenuRes
                             32,
                             32,
                             32,
-                            ARGB32.color(128, 0x000000));
+                            ColorMath.color(128, 0x000000));
                     if (cell.hex().equals(hoveredHex)) {
                         DeferredTooltip.set(
                                 Component.translatable("tooltip.thaumaturge.aspect.unknown"), mouseX, mouseY);

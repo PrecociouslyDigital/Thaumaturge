@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.reliquary;
 
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import java.util.Map;
@@ -98,7 +99,6 @@ public final class BlockEldritchReliquary extends BaseEntityBlock {
                         type, TTBlockEntities.ELDRITCH_RELIQUARY.get(), BlockEntityEldritchReliquary::serverTick);
     }
 
-    @Override
     protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel serverLevel) {
@@ -107,7 +107,6 @@ public final class BlockEldritchReliquary extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
-    @Override
     protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
@@ -118,5 +117,11 @@ public final class BlockEldritchReliquary extends BaseEntityBlock {
             BlockHitResult hit) {
         useWithoutItem(state, level, pos, player, hit);
         return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(this::useItemOn, this::useWithoutItem, state, level, pos, player, hand, hit);
     }
 }

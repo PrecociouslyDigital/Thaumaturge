@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.portal;
 
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -73,14 +74,16 @@ public final class BlockEntityEldritchPortal extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         link = TTNbt.read(input, LINK, PortalLink.CODEC, registries);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         link.ifPresent(value -> TTNbt.store(output, LINK, PortalLink.CODEC, registries, value));
     }
 }

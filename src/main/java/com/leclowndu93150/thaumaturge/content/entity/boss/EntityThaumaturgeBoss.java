@@ -229,7 +229,7 @@ public class EntityThaumaturgeBoss extends Monster {
             return false;
         }
         if (wanted) {
-            instance.addTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_VALUE));
+            instance.addTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADDITION));
         } else {
             instance.removeModifier(id);
         }

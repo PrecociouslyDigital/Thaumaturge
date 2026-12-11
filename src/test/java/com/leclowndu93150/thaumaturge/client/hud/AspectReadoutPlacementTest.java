@@ -23,14 +23,14 @@ final class AspectReadoutPlacementTest {
         when(air.isAir()).thenReturn(true);
 
         BlockState glass = mock(BlockState.class);
-        when(glass.is(Tags.Blocks.GLASS_BLOCKS)).thenReturn(true);
+        when(glass.is(Tags.Blocks.GLASS)).thenReturn(true);
 
         BlockState pane = mock(BlockState.class);
         when(pane.is(Tags.Blocks.GLASS_PANES)).thenReturn(true);
 
         BlockState otherNonSolid = mock(BlockState.class);
         when(otherNonSolid.isAir()).thenReturn(false);
-        when(otherNonSolid.is(Tags.Blocks.GLASS_BLOCKS)).thenReturn(false);
+        when(otherNonSolid.is(Tags.Blocks.GLASS)).thenReturn(false);
         when(otherNonSolid.is(Tags.Blocks.GLASS_PANES)).thenReturn(false);
 
         assertTrue(AspectReadoutPlacement.canHost(air));

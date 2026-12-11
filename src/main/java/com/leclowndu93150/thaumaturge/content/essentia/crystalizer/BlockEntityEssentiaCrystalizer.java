@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.items.InvHelper;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.essentia.flow.EssentiaFlowHandler;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.Optional;
@@ -353,8 +354,9 @@ public final class BlockEntityEssentiaCrystalizer extends BlockEntity implements
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         aspect = !input.contains("HasAspect") || input.getBoolean("HasAspect")
                 ? TTNbt.read(input, ASPECT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries)
                         .orElse(null)
@@ -363,8 +365,9 @@ public final class BlockEntityEssentiaCrystalizer extends BlockEntity implements
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         output.putBoolean("HasAspect", aspect != null);
         if (aspect == null) {
             return;
@@ -384,8 +387,9 @@ public final class BlockEntityEssentiaCrystalizer extends BlockEntity implements
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        return saveWithoutMetadata();
     }
 
     @Override

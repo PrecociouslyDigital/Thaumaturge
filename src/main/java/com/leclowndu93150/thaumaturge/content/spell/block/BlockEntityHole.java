@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.spell.block;
 
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.particle.SparkleParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -193,8 +194,9 @@ public final class BlockEntityHole extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         TTNbt.store(output, "oldblock", BlockState.CODEC, registries, oldblock);
         output.putInt("countdown", countdown);
         output.putInt("countdownmax", countdownmax);
@@ -203,8 +205,9 @@ public final class BlockEntityHole extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         oldblock = TTNbt.read(input, "oldblock", BlockState.CODEC, registries).orElse(Blocks.AIR.defaultBlockState());
         countdown = (input.contains("countdown") ? input.getInt("countdown") : 0);
         countdownmax = (input.contains("countdownmax") ? input.getInt("countdownmax") : DEFAULT_COUNTDOWN_MAX);

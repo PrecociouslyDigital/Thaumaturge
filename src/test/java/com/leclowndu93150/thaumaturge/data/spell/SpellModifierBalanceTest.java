@@ -12,7 +12,7 @@ import com.leclowndu93150.thaumaturge.content.spell.engine.SpellAnalyzer;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.resources.ResourceKey;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +22,7 @@ class SpellModifierBalanceTest {
         var method = AffinityBootstrap.class.getDeclaredMethod("curse");
         method.setAccessible(true);
         var actions = (java.util.List<?>) method.invoke(null);
-        var damage = (DamageAction) actions.getFirst();
+        var damage = (DamageAction) actions.get(0);
         assertEquals(0.5F, damage.base());
         assertEquals(0.5F, damage.perPower());
     }
@@ -30,13 +30,13 @@ class SpellModifierBalanceTest {
     @Test
     @SuppressWarnings("unchecked")
     void modifierLimitsAndSpreadCostsAreRegistered() throws Exception {
-        BootstrapContext<SpellPart> context = mock(BootstrapContext.class);
+        BootstapContext<SpellPart> context = mock(BootstapContext.class);
         Map<ResourceKey<SpellPart>, SpellPart> parts = new HashMap<>();
         when(context.register(any(ResourceKey.class), any(SpellPart.class))).thenAnswer(call -> {
             parts.put(call.getArgument(0), call.getArgument(1));
             return null;
         });
-        var method = SpellPartBootstrap.class.getDeclaredMethod("modifiers", BootstrapContext.class);
+        var method = SpellPartBootstrap.class.getDeclaredMethod("modifiers", BootstapContext.class);
         method.setAccessible(true);
         method.invoke(null, context);
         assertEquals(1, parts.get(TTSpellParts.AMPLIFY).maxPerSpell());

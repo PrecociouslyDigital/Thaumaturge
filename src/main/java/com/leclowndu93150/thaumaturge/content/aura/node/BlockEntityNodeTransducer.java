@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFlux;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -163,8 +164,9 @@ public final class BlockEntityNodeTransducer extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        return saveWithoutMetadata();
     }
 
     private void checkStatus(@Nullable BlockEntityNode node) {
@@ -211,16 +213,16 @@ public final class BlockEntityNodeTransducer extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
         output.putInt("Count", count);
         output.putInt("Status", status);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+    public void load(CompoundTag input) {
         float previousRenderCount = getRenderCount(0.0F);
-        super.loadAdditional(input, registries);
+        super.load(input);
         count = input.contains("Count") ? input.getInt("Count") : UNSET_COUNT;
         status = input.getInt("Status");
         if (level != null && level.isClientSide()) {

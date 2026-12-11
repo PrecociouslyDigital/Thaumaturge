@@ -72,7 +72,7 @@ final class EncounterSpawner {
             instance.removeModifier(TTIds.LABYRINTH_SCALING);
             return;
         }
-        instance.addOrReplacePermanentModifier(new AttributeModifier(
-                TTIds.LABYRINTH_SCALING, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        instance.addOrReplacePermanentModifier(
+                new AttributeModifier(TTIds.LABYRINTH_SCALING, amount, AttributeModifier.Operation.MULTIPLY_TOTAL));
     }
 }

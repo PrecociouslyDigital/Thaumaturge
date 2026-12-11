@@ -13,7 +13,6 @@ import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -163,15 +162,15 @@ public final class BlockEntityTubeValve extends BlockEntityTube {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
         output.putBoolean(ALLOW_FLOW_KEY, valve.allowsFlow());
         output.putBoolean(HAD_POWER_KEY, valve.poweredAtLastSample());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         valve = ValveState.of(
                 (input.contains(ALLOW_FLOW_KEY) ? input.getBoolean(ALLOW_FLOW_KEY) : true),
                 (input.contains(HAD_POWER_KEY) ? input.getBoolean(HAD_POWER_KEY) : false));

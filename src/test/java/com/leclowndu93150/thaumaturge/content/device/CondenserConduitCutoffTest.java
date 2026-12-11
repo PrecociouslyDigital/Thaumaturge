@@ -87,7 +87,7 @@ class CondenserConduitCutoffTest {
 
     private CompoundTag save(BlockEntityCondenser machine) {
         CompoundTag tag = new CompoundTag();
-        machine.saveAdditional(tag, registries);
+        machine.saveAdditional(tag);
         return tag;
     }
 
@@ -112,7 +112,7 @@ class CondenserConduitCutoffTest {
         CompoundTag stored = new CompoundTag();
         stored.putInt("essentia", 12);
         stored.putInt("flux", 6);
-        machine.loadAdditional(stored, registries);
+        machine.load(stored);
         assertEquals(stored, save(machine));
         assertEquals(vitium, machine.heldAspect(null));
         assertEquals(6, machine.heldAmount(null));
@@ -254,7 +254,7 @@ class CondenserConduitCutoffTest {
         CompoundTag full = new CompoundTag();
         full.putInt("essentia", 10);
         full.putInt("flux", 100);
-        machine.loadAdditional(full, registries);
+        machine.load(full);
         try (var aura = mockStatic(AuraHelper.class)) {
             tick(machine, 587, true);
             aura.verifyNoInteractions();
@@ -267,7 +267,7 @@ class CondenserConduitCutoffTest {
         var machine = machine();
         CompoundTag tag = new CompoundTag();
         tag.putInt("flux", 4);
-        machine.loadAdditional(tag, registries);
+        machine.load(tag);
         when(level.getBlockEntity(BlockPos.ZERO)).thenReturn(machine);
         var block = (BlockCondenser) machine.getBlockState().getBlock();
         try (var aura = mockStatic(AuraHelper.class)) {

@@ -3,12 +3,14 @@ package com.leclowndu93150.thaumaturge.content.world.tree;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.NodeHostBlock;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -56,7 +58,6 @@ public final class BlockSilverwoodNodeLog extends RotatedPillarBlock implements 
         return new ItemStack(TTItems.LOG_SILVERWOOD.get());
     }
 
-    @Override
     protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
@@ -66,7 +67,7 @@ public final class BlockSilverwoodNodeLog extends RotatedPillarBlock implements 
             InteractionHand hand,
             BlockHitResult hit) {
         ItemInteractionResult pearlResult = BlockNode.tryPrimordialPearl(stack, level, pos, player);
-        return pearlResult != null ? pearlResult : super.useItemOn(stack, state, level, pos, player, hand, hit);
+        return pearlResult != null ? pearlResult : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
@@ -79,5 +80,12 @@ public final class BlockSilverwoodNodeLog extends RotatedPillarBlock implements 
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         BlockNode.unindexNode(state, level, pos, newState);
         super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(
+                this::useItemOn, BlockInteractions.DEFAULT_NO_ITEM_USE, state, level, pos, player, hand, hit);
     }
 }

@@ -19,6 +19,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeResolver;
@@ -395,7 +396,7 @@ public final class TaintBiomeManager {
         Holder<Biome> get(int quartX, int quartY, int quartZ) {
             int x = quartX - QuartPos.fromSection(chunkPos.x);
             int z = quartZ - QuartPos.fromSection(chunkPos.z);
-            int y = Math.clamp(quartY - minQuartY, 0, quartHeight - 1);
+            int y = Mth.clamp(quartY - minQuartY, 0, quartHeight - 1);
             if (x < 0 || x >= QUARTS_PER_CHUNK || z < 0 || z >= QUARTS_PER_CHUNK) {
                 throw new IllegalArgumentException("Biome resolver asked for a quart outside chunk " + chunkPos);
             }

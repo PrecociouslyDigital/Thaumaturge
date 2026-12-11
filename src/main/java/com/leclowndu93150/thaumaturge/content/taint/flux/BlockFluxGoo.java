@@ -1,9 +1,9 @@
 package com.leclowndu93150.thaumaturge.content.taint.flux;
 
 import com.leclowndu93150.thaumaturge.content.particle.BubbleParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -49,7 +49,7 @@ public final class BlockFluxGoo extends LiquidBlock implements PhysicalFluxBlock
             float scale = 0.2F + random.nextFloat() * 0.3F;
             int maxAge = 2 + random.nextInt(3);
             BubbleParticleOptions data = new BubbleParticleOptions(
-                    ARGB32.colorFromFloat(1.0F, FUME_R, FUME_G, FUME_B), FUME_ALPHA, scale, maxAge, -0.01F, false);
+                    ColorMath.colorFromFloat(1.0F, FUME_R, FUME_G, FUME_B), FUME_ALPHA, scale, maxAge, -0.01F, false);
             level.addParticle(data, x, y, z, 0.0, 0.0, 0.0);
         }
     }

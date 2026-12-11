@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.wands;
 
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
+import net.minecraft.util.Mth;
 
 /** Exact centivis calculations for the int-backed wand storage format. */
 final class WandVisNumbers {
@@ -12,7 +13,7 @@ final class WandVisNumbers {
     }
 
     static int clampToStorage(long centivis) {
-        return (int) Math.clamp(centivis, 0L, Integer.MAX_VALUE);
+        return (int) Mth.clamp(centivis, 0L, Integer.MAX_VALUE);
     }
 
     /** Accept whole multiples of {@code step}, never more than the remaining room. */

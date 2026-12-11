@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.eldritch.lock;
 
 import com.leclowndu93150.thaumaturge.api.labyrinth.MazeId;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.Optional;
@@ -52,15 +53,17 @@ public final class BlockEntityEldritchLock extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         maze = TTNbt.read(input, MAZE, MazeId.CODEC, registries);
         chargedAt = (input.contains(CHARGED_AT) ? input.getLong(CHARGED_AT) : -1L);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         if (maze.orElse(null) != null) TTNbt.store(output, MAZE, MazeId.CODEC, registries, maze.orElse(null));
         output.putLong(CHARGED_AT, chargedAt);
     }

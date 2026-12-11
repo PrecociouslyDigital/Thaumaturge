@@ -59,7 +59,7 @@ public record ItemMatch(
             return contained(reference.getComponents(), candidate.getComponents());
         }
         if (!anyDamage) {
-            return ItemStack.isSameItemSameComponents(reference, candidate);
+            return ItemStack.isSameItemSameTags(reference, candidate);
         }
         return contained(reference.getComponents(), candidate.getComponents())
                 && contained(candidate.getComponents(), reference.getComponents());

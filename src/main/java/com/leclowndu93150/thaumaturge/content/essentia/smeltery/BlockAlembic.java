@@ -7,12 +7,14 @@ import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.content.essentia.storage.LabelledVesselActions;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -155,7 +157,6 @@ public class BlockAlembic extends BaseEntityBlock implements LabelTarget {
         return true;
     }
 
-    @Override
     protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof BlockEntityAlembic alembic)) {
@@ -211,5 +212,12 @@ public class BlockAlembic extends BaseEntityBlock implements LabelTarget {
             popResource(level, pos, new ItemStack(TTItems.LABEL.get()));
         }
         return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(
+                BlockInteractions.DEFAULT_ITEM_USE, this::useWithoutItem, state, level, pos, player, hand, hit);
     }
 }

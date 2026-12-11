@@ -50,7 +50,7 @@ public final class VoidseerCharmItem extends Item implements IVisDiscountGear, I
         attribute.removeModifier(DISCOUNT_MODIFIER_ID);
         if (contribution != 0.0) {
             attribute.addTransientModifier(
-                    new AttributeModifier(DISCOUNT_MODIFIER_ID, contribution, AttributeModifier.Operation.ADD_VALUE));
+                    new AttributeModifier(DISCOUNT_MODIFIER_ID, contribution, AttributeModifier.Operation.ADDITION));
         }
     }
 

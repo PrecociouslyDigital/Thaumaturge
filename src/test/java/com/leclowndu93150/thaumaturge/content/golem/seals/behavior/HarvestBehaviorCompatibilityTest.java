@@ -18,11 +18,11 @@ class HarvestBehaviorCompatibilityTest {
                 """.formatted(position));
 
         var behavior =
-                HarvestBehavior.CODEC.codec().parse(JsonOps.INSTANCE, legacy).getOrThrow();
+                HarvestBehavior.CODEC.codec().parse(JsonOps.INSTANCE, legacy).getOrThrow(false, message -> {});
         var encoded = HarvestBehavior.CODEC
                 .codec()
                 .encodeStart(JsonOps.INSTANCE, behavior)
-                .getOrThrow()
+                .getOrThrow(false, message -> {})
                 .getAsJsonObject();
         var site = encoded.getAsJsonArray("replant_sites").get(0).getAsJsonObject();
 
@@ -41,11 +41,11 @@ class HarvestBehaviorCompatibilityTest {
                 """.formatted(currentPosition, legacyPosition));
 
         var behavior =
-                HarvestBehavior.CODEC.codec().parse(JsonOps.INSTANCE, saved).getOrThrow();
+                HarvestBehavior.CODEC.codec().parse(JsonOps.INSTANCE, saved).getOrThrow(false, message -> {});
         var encoded = HarvestBehavior.CODEC
                 .codec()
                 .encodeStart(JsonOps.INSTANCE, behavior)
-                .getOrThrow()
+                .getOrThrow(false, message -> {})
                 .getAsJsonObject();
 
         assertEquals(
@@ -64,11 +64,11 @@ class HarvestBehaviorCompatibilityTest {
                 """);
 
         var behavior =
-                HarvestBehavior.CODEC.codec().parse(JsonOps.INSTANCE, legacy).getOrThrow();
+                HarvestBehavior.CODEC.codec().parse(JsonOps.INSTANCE, legacy).getOrThrow(false, message -> {});
         var encoded = HarvestBehavior.CODEC
                 .codec()
                 .encodeStart(JsonOps.INSTANCE, behavior)
-                .getOrThrow()
+                .getOrThrow(false, message -> {})
                 .getAsJsonObject();
 
         assertEquals(

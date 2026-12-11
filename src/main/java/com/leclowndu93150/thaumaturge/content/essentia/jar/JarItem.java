@@ -16,6 +16,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -45,7 +46,7 @@ public class JarItem extends BlockItem {
     public int getBarWidth(ItemStack stack) {
         EssentiaList contents = Components.get(stack, TTDataComponents.ESSENTIA_CONTENTS.get());
         int stored = contents == null ? 0 : contents.totalAmount();
-        return Math.clamp(Math.round((float) stored * BAR_MAX_WIDTH / IEssentiaJar.DEFAULT_CAPACITY), 0, BAR_MAX_WIDTH);
+        return Mth.clamp(Math.round((float) stored * BAR_MAX_WIDTH / IEssentiaJar.DEFAULT_CAPACITY), 0, BAR_MAX_WIDTH);
     }
 
     @Override
@@ -54,7 +55,7 @@ public class JarItem extends BlockItem {
         if (contents == null || contents.isEmpty()) {
             return 0;
         }
-        return contents.contents().entries().getFirst().aspect().value().color();
+        return contents.contents().entries().get(0).aspect().value().color();
     }
 
     @Override
@@ -75,8 +76,7 @@ public class JarItem extends BlockItem {
         AspectList contents = contentsOf(held);
         ResourceKey<IAspect> filter = Components.get(held, TTDataComponents.ASPECT_FILTER.get());
         if ((filter != null && !aspect.is(filter))
-                || (!contents.isEmpty()
-                        && !contents.entries().getFirst().aspect().equals(aspect))) {
+                || (!contents.isEmpty() && !contents.entries().get(0).aspect().equals(aspect))) {
             return super.useOn(context);
         }
         int scoop = Math.min(alembic.amount(), IEssentiaJar.DEFAULT_CAPACITY - contents.totalAmount());

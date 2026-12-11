@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.essentia.flow.EssentiaFlowHandler;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -163,7 +164,7 @@ public final class BlockEntityEssentiaReservoir extends BlockEntity implements I
         if (!isOutlet(face) || contents.isEmpty()) {
             return null;
         }
-        return contents.entries().getFirst();
+        return contents.entries().get(0);
     }
 
     private boolean isOutlet(@Nullable Direction face) {
@@ -233,7 +234,7 @@ public final class BlockEntityEssentiaReservoir extends BlockEntity implements I
     @Override
     public int insert(Holder<IAspect> aspect, int amount, Direction face, boolean simulate) {
         int room = isOutlet(face) ? roomFor(aspect, face) : 0;
-        int accepted = Math.clamp(amount, 0, room);
+        int accepted = Mth.clamp(amount, 0, room);
         if (accepted > 0 && !simulate) {
             store(aspect, accepted);
         }
@@ -262,22 +263,25 @@ public final class BlockEntityEssentiaReservoir extends BlockEntity implements I
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         AspectList loaded =
                 TTNbt.read(input, ESSENTIA_KEY, AspectList.CODEC, registries).orElse(AspectList.EMPTY);
         contents = keepWithinCapacity(loaded);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         TTNbt.store(output, ESSENTIA_KEY, AspectList.CODEC, registries, contents);
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        return saveWithoutMetadata();
     }
 
     @Override

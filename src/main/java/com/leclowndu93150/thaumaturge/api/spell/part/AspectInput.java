@@ -215,7 +215,7 @@ public sealed interface AspectInput
                 return new FromAffinities(affinity.get(), defaultKey.get());
             }
             if (choices.isPresent() && !choices.get().isEmpty()) {
-                return new Choice(choices.get(), defaultKey.orElse(choices.get().getFirst()));
+                return new Choice(choices.get(), defaultKey.orElse(choices.get().get(0)));
             }
             return NONE;
         }

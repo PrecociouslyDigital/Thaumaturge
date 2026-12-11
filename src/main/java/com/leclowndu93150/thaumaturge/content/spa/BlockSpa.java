@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.spa;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -45,7 +46,6 @@ public class BlockSpa extends BaseEntityBlock {
         return createTickerHelper(type, TTBlockEntities.SPA.get(), BlockEntitySpa::serverTick);
     }
 
-    @Override
     protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
@@ -69,7 +69,6 @@ public class BlockSpa extends BaseEntityBlock {
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
-    @Override
     protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) {
@@ -79,5 +78,11 @@ public class BlockSpa extends BaseEntityBlock {
             player.openMenu(be, buf -> buf.writeBlockPos(pos));
         }
         return InteractionResult.CONSUME;
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(this::useItemOn, this::useWithoutItem, state, level, pos, player, hand, hit);
     }
 }

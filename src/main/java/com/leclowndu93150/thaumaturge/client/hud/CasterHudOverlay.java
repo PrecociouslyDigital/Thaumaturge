@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.math.Axis;
 import java.text.DecimalFormat;
@@ -30,7 +31,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -142,9 +142,9 @@ public final class CasterHudOverlay implements LayeredDraw.Layer {
         boolean hasFocus = FocusItems.isFocus(focusStack);
         Map<ResourceKey<IAspect>, Integer> costSplit = null;
         Optional<SpellSummary> summary =
-                hasFocus ? FocusItems.summary(focusStack, player.registryAccess(), null) : Optional.empty();
+                hasFocus ? FocusItems.summary(focusStack, player.level().registryAccess(), null) : Optional.empty();
         if (summary.isPresent() && summary.get().vis() > 0.0F) {
-            costSplit = FocusItems.visSplit(summary.get(), 1.0F, player.registryAccess());
+            costSplit = FocusItems.visSplit(summary.get(), 1.0F, player.level().registryAccess());
         }
         float costModifier = wand.visCostFactor(casterStack, player, false);
         boolean sneak = player.isShiftKeyDown();
@@ -192,7 +192,7 @@ public final class CasterHudOverlay implements LayeredDraw.Layer {
                         loc,
                         TEX_SIZE,
                         TEX_SIZE,
-                        ARGB32.color(Math.round(BAR_FILL_ALPHA * 255.0F), color));
+                        ColorMath.color(Math.round(BAR_FILL_ALPHA * 255.0F), color));
             }
             graphics.blit(
                     HUD_WAND,
@@ -273,7 +273,7 @@ public final class CasterHudOverlay implements LayeredDraw.Layer {
         graphics.pose().popPose();
 
         if (hasFocus) {
-            BlockState picked = picksBlocks(focusStack, player.registryAccess())
+            BlockState picked = picksBlocks(focusStack, player.level().registryAccess())
                     ? wand.rememberedBlock(player.getMainHandItem())
                     : null;
             ItemStack pickedStack = picked == null

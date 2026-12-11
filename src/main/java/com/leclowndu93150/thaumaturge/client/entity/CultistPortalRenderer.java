@@ -4,12 +4,12 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.effect.OccludingEffectRenderer;
 import com.leclowndu93150.thaumaturge.content.entity.EntityCultistPortalLesser;
 import com.leclowndu93150.thaumaturge.content.entity.portal.CultistPortals;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.phys.Vec3;
 
 public final class CultistPortalRenderer extends EntityRenderer<EntityCultistPortalLesser> {
@@ -78,7 +78,7 @@ public final class CultistPortalRenderer extends EntityRenderer<EntityCultistPor
         int frame = Math.floorMod((int) time, FRAMES);
         float u0 = frame * FRAME_WIDTH;
         float u1 = u0 + FRAME_WIDTH;
-        int tint = ARGB32.colorFromFloat(PortalAppearance.opacity(damage, time), 1.0F, 1.0F, 1.0F);
+        int tint = ColorMath.colorFromFloat(PortalAppearance.opacity(damage, time), 1.0F, 1.0F, 1.0F);
         OccludingEffectRenderer.enqueuePortal(position.add(0.0, halfHeight, 0.0), scaleX, scaleY, u0, u1, tint, LIGHT);
     }
 }

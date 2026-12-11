@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.device.bore;
 
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -215,8 +216,9 @@ public final class BlockEntityArcaneBore extends AbstractSyncedBlockEntity imple
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         if (!tool.isEmpty()) {
             TTNbt.store(output, "Tool", ItemStack.CODEC, registries, tool);
         }
@@ -233,8 +235,9 @@ public final class BlockEntityArcaneBore extends AbstractSyncedBlockEntity imple
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         tool = TTNbt.read(input, "Tool", ItemStack.CODEC, registries).orElse(ItemStack.EMPTY);
         core.setCharge(input.getFloat("Charge"));
         digging = input.getBoolean("Digging");

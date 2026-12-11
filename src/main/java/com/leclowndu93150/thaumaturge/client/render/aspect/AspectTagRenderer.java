@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectKnowledge;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import java.text.DecimalFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -12,7 +13,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 
 public final class AspectTagRenderer {
     public static final int TAG_SIZE = 16;
@@ -84,7 +84,7 @@ public final class AspectTagRenderer {
     }
 
     private static void renderMaskedChip(GuiGraphics graphics, int x, int y, Holder<IAspect> aspect, float alpha) {
-        int tint = ARGB32.colorFromFloat(alpha, 1.0F, 1.0F, 1.0F);
+        int tint = ColorMath.colorFromFloat(alpha, 1.0F, 1.0F, 1.0F);
         int color = aspect != null && aspect.value() != null
                 ? (tint & 0xFF000000) | (aspect.value().color() & 0x00FFFFFF)
                 : tint;

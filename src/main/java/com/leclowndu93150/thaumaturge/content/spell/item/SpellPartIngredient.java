@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.spell.Spell;
 import com.leclowndu93150.thaumaturge.api.spell.SpellNode;
 import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
+import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.leclowndu93150.thaumaturge.registry.TTIngredientTypes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -23,17 +24,17 @@ import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import net.neoforged.neoforge.common.crafting.IngredientType;
 
 public record SpellPartIngredient(Set<ResourceKey<SpellPart>> parts) implements ICustomIngredient {
-    public static final MapCodec<SpellPartIngredient> CODEC =
-            RecordCodecBuilder.mapCodec(i -> i.group(Codec.withAlternative(
+    public static final MapCodec<SpellPartIngredient> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(Codecs.validate(
+                            Codec.withAlternative(
                                     ResourceKey.codec(SpellPart.REGISTRY_KEY).listOf(),
                                     ResourceKey.codec(SpellPart.REGISTRY_KEY),
-                                    List::of)
-                            .validate(list -> list.isEmpty()
+                                    List::of),
+                            list -> list.isEmpty()
                                     ? DataResult.error(() -> "Spell part ingredient needs at least one part")
                                     : DataResult.success(list))
-                            .fieldOf("parts")
-                            .forGetter(ingredient -> List.copyOf(ingredient.parts())))
-                    .apply(i, list -> new SpellPartIngredient(Set.copyOf(list))));
+                    .fieldOf("parts")
+                    .forGetter(ingredient -> List.copyOf(ingredient.parts())))
+            .apply(i, list -> new SpellPartIngredient(Set.copyOf(list))));
 
     public SpellPartIngredient {
         parts = Set.copyOf(parts);

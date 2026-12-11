@@ -2,7 +2,9 @@ package com.leclowndu93150.thaumaturge.content.aura;
 
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -65,13 +67,11 @@ public final class BlockRechargePedestal extends BaseEntityBlock {
         return SHAPE;
     }
 
-    @Override
     protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         return interact(level, pos, player, InteractionHand.MAIN_HAND);
     }
 
-    @Override
     protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
@@ -106,7 +106,7 @@ public final class BlockRechargePedestal extends BaseEntityBlock {
             playPop(level, pos, TAKE_PITCH);
         } else {
             pedestal.setItem(held.copyWithCount(1));
-            held.consume(1, player);
+            ItemStacks.consume(held, 1, player);
             playPop(level, pos, PLACE_PITCH);
         }
         return InteractionResult.SUCCESS;
@@ -139,5 +139,11 @@ public final class BlockRechargePedestal extends BaseEntityBlock {
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(this::useItemOn, this::useWithoutItem, state, level, pos, player, hand, hit);
     }
 }

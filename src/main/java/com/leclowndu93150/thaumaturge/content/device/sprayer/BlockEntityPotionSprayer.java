@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEnt
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import net.minecraft.core.BlockPos;
@@ -21,6 +22,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.effect.MobEffect;
@@ -345,19 +347,21 @@ public final class BlockEntityPotionSprayer extends AbstractSyncedBlockEntity im
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         potion = TTNbt.read(input, POTION_KEY, ItemStack.OPTIONAL_CODEC, registries)
                 .orElse(ItemStack.EMPTY);
         needed = TTNbt.read(input, RECIPE_KEY, AspectList.CODEC, registries).orElse(AspectList.EMPTY);
         stored = TTNbt.read(input, PROGRESS_KEY, AspectList.CODEC, registries).orElse(AspectList.EMPTY);
-        charges = Math.clamp(input.getInt(CHARGES_KEY), 0, MAX_CHARGES);
+        charges = Mth.clamp(input.getInt(CHARGES_KEY), 0, MAX_CHARGES);
         color = input.contains(COLOR_KEY) ? input.getInt(COLOR_KEY) : NO_POTION_COLOR;
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         if (!potion.isEmpty()) TTNbt.store(output, POTION_KEY, ItemStack.CODEC, registries, potion);
         TTNbt.store(output, RECIPE_KEY, AspectList.CODEC, registries, needed);
         TTNbt.store(output, PROGRESS_KEY, AspectList.CODEC, registries, stored);

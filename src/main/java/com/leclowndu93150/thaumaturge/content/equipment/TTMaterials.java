@@ -104,7 +104,7 @@ public final class TTMaterials {
             SoundEvents.ARMOR_EQUIP_LEATHER,
             1.0F,
             0.0F,
-            () -> Ingredient.of(Tags.Items.LEATHERS),
+            () -> Ingredient.of(Tags.Items.LEATHER),
             false);
     public static final Holder<ArmorMaterial> ARMOR_VOID = register(
             "void",

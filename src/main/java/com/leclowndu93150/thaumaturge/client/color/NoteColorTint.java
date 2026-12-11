@@ -2,9 +2,9 @@ package com.leclowndu93150.thaumaturge.client.color;
 
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNoteData;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.client.color.item.ItemColor;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.item.ItemStack;
 
 public final class NoteColorTint implements ItemColor {
@@ -17,6 +17,6 @@ public final class NoteColorTint implements ItemColor {
             return WHITE;
         }
         ResearchNoteData data = Components.get(stack, TTDataComponents.RESEARCH_NOTE.get());
-        return ARGB32.opaque(data == null ? FALLBACK : data.color());
+        return ColorMath.opaque(data == null ? FALLBACK : data.color());
     }
 }

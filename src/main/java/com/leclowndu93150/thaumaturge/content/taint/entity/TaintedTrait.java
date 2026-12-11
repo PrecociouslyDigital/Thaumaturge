@@ -17,7 +17,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -79,8 +78,8 @@ public final class TaintedTrait implements MobTrait {
         }
         TaintedProfile profile = TaintedProfile.of(mob.getType());
         if (profile == null || profile.attributes().isEmpty()) {
-            modifiers.add(Attributes.MAX_HEALTH, TAINTED_HEALTH, AttributeModifier.Operation.ADD_VALUE);
-            modifiers.add(Attributes.ATTACK_DAMAGE, TAINTED_DAMAGE, AttributeModifier.Operation.ADD_VALUE);
+            modifiers.add(Attributes.MAX_HEALTH, TAINTED_HEALTH, AttributeModifier.Operation.ADDITION);
+            modifiers.add(Attributes.ATTACK_DAMAGE, TAINTED_DAMAGE, AttributeModifier.Operation.ADDITION);
             return;
         }
         for (Map.Entry<Holder<Attribute>, Double> entry : profile.attributes().entrySet()) {
@@ -125,7 +124,7 @@ public final class TaintedTrait implements MobTrait {
     @Override
     public AspectList aspects(LivingEntity mob) {
         Holder<IAspect> vitium =
-                mob.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(TTAspects.VITIUM);
+                mob.level().registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(TTAspects.VITIUM);
         return AspectList.EMPTY.add(vitium, VITIUM);
     }
 

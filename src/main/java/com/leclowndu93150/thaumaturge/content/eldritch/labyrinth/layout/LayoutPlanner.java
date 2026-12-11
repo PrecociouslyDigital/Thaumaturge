@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.layout;
 
 import com.leclowndu93150.thaumaturge.Thaumaturge;
 import java.util.List;
+import net.minecraft.util.Mth;
 
 public final class LayoutPlanner {
     public static final int MIN_SIZE = 9;
@@ -46,7 +47,7 @@ public final class LayoutPlanner {
     }
 
     private static int normalize(int requested) {
-        int clamped = Math.clamp(requested, MIN_SIZE, MAX_SIZE);
+        int clamped = Mth.clamp(requested, MIN_SIZE, MAX_SIZE);
         return (clamped & 1) == 0 ? clamped - 1 : clamped;
     }
 }

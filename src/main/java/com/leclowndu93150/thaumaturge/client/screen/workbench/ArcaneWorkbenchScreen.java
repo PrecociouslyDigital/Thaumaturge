@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.content.wands.WandTooltips;
 import com.leclowndu93150.thaumaturge.content.workbench.MenuArcaneWorkbench;
 import com.leclowndu93150.thaumaturge.content.workbench.SlotCrystalEssentia;
 import com.leclowndu93150.thaumaturge.content.workbench.WorkbenchPayment;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.math.Axis;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -25,7 +26,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -128,7 +128,7 @@ public class ArcaneWorkbenchScreen extends AbstractTTContainerScreen<MenuArcaneW
                         64,
                         256,
                         256,
-                        ARGB32.color(128, color));
+                        ColorMath.color(128, color));
                 graphics.pose().popPose();
                 if (mouseX >= slotX && mouseX < slotX + SLOT_SIZE && mouseY >= slotY && mouseY < slotY + SLOT_SIZE) {
                     hoveredTooltip = List.of(TTTooltips.workbenchCrystalNeeded(WandEconomy.CRYSTAL_SUBSTITUTE_VIS));

@@ -5,6 +5,7 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.item.LabelItem;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -76,7 +77,7 @@ class LabelTargetTest {
         LabelTarget target = (LabelTarget) entity;
         when(target.attachLabel(level, BlockPos.ZERO, Direction.EAST, player, labels))
                 .thenReturn(true);
-        when(player.hasInfiniteMaterials()).thenReturn(creative);
+        when(ItemStacks.hasInfiniteMaterials(player)).thenReturn(creative);
         assertEquals(InteractionResult.SUCCESS, TTItems.LABEL.get().useOn(context));
         assertEquals(creative ? 2 : 1, labels.getCount());
         verify(target).attachLabel(level, BlockPos.ZERO, Direction.EAST, player, labels);

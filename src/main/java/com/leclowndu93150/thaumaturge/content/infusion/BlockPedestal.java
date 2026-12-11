@@ -1,7 +1,9 @@
 package com.leclowndu93150.thaumaturge.content.infusion;
 
 import com.leclowndu93150.thaumaturge.content.device.BlockInlay;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -68,13 +70,11 @@ public final class BlockPedestal extends BaseEntityBlock {
                 : SHAPE;
     }
 
-    @Override
     protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         return swap(level, pos, player, InteractionHand.MAIN_HAND);
     }
 
-    @Override
     protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
@@ -111,7 +111,7 @@ public final class BlockPedestal extends BaseEntityBlock {
         }
         if (!held.isEmpty()) {
             pedestal.setItem(held.copyWithCount(1));
-            held.consume(1, player);
+            ItemStacks.consume(held, 1, player);
         }
         float pitch = (level.random.nextFloat() - level.random.nextFloat()) * 0.7F + 1.0F;
         level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.2F, pitch * (wasEmpty ? 1.6F : 1.5F));
@@ -133,5 +133,11 @@ public final class BlockPedestal extends BaseEntityBlock {
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(this::useItemOn, this::useWithoutItem, state, level, pos, player, hand, hit);
     }
 }

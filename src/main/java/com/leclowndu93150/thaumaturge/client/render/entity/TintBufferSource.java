@@ -36,8 +36,8 @@ public final class TintBufferSource implements MultiBufferSource {
         }
 
         @Override
-        public VertexConsumer setColor(int red, int green, int blue, int alpha) {
-            return super.setColor(
+        public VertexConsumer color(int red, int green, int blue, int alpha) {
+            return super.color(
                     red * tintRed / 255, green * tintGreen / 255, blue * tintBlue / 255, alpha * tintAlpha / 255);
         }
     }

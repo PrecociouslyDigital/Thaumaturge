@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.api.research;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
+import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -23,17 +24,17 @@ import java.util.List;
  * @since 1.0.0
  */
 public record ResearchConstruct(int xSize, int ySize, int zSize, List<String> cells, AspectList cost) {
-    public static final Codec<ResearchConstruct> CODEC = RecordCodecBuilder.<ResearchConstruct>create(instance ->
-                    instance.group(
-                                    Codec.INT.fieldOf("x_size").forGetter(ResearchConstruct::xSize),
-                                    Codec.INT.fieldOf("y_size").forGetter(ResearchConstruct::ySize),
-                                    Codec.INT.fieldOf("z_size").forGetter(ResearchConstruct::zSize),
-                                    Codec.STRING.listOf().fieldOf("cells").forGetter(ResearchConstruct::cells),
-                                    AspectList.CODEC
-                                            .optionalFieldOf("cost", AspectList.EMPTY)
-                                            .forGetter(ResearchConstruct::cost))
-                            .apply(instance, ResearchConstruct::new))
-            .validate(construct -> construct.cells().size() == construct.xSize() * construct.ySize() * construct.zSize()
+    public static final Codec<ResearchConstruct> CODEC = Codecs.validate(
+            RecordCodecBuilder.<ResearchConstruct>create(instance -> instance.group(
+                            Codec.INT.fieldOf("x_size").forGetter(ResearchConstruct::xSize),
+                            Codec.INT.fieldOf("y_size").forGetter(ResearchConstruct::ySize),
+                            Codec.INT.fieldOf("z_size").forGetter(ResearchConstruct::zSize),
+                            Codec.STRING.listOf().fieldOf("cells").forGetter(ResearchConstruct::cells),
+                            AspectList.CODEC
+                                    .optionalFieldOf("cost", AspectList.EMPTY)
+                                    .forGetter(ResearchConstruct::cost))
+                    .apply(instance, ResearchConstruct::new)),
+            construct -> construct.cells().size() == construct.xSize() * construct.ySize() * construct.zSize()
                     ? DataResult.success(construct)
                     : DataResult.error(() -> "construct cells must contain exactly x_size * y_size * z_size entries"));
 }

@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.equipment;
 import com.leclowndu93150.thaumaturge.api.items.AreaPreviewer;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.ArrayList;
 import java.util.List;
@@ -111,7 +112,7 @@ public final class ElementalShovelItem extends ShovelItem implements AreaPreview
     }
 
     private static @Nullable BlockState pay(Player player, BlockState source) {
-        if (player.hasInfiniteMaterials()) {
+        if (ItemStacks.hasInfiniteMaterials(player)) {
             return source;
         }
         if (take(player, source.getBlock().asItem())) {

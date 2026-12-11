@@ -25,7 +25,6 @@ import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.core.Registry;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraftforge.eventbus.api.IEventBus;
 
@@ -45,7 +44,7 @@ public final class TTMobTraits {
     public static final DeferredHolder<MobTrait, ModifierChampionTrait> BOLD = TRAITS.register(
             "bold",
             () -> new ModifierChampionTrait(
-                    Attributes.MOVEMENT_SPEED, BOLD_SPEED, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+                    Attributes.MOVEMENT_SPEED, BOLD_SPEED, AttributeModifier.Operation.MULTIPLY_BASE));
     public static final DeferredHolder<MobTrait, SpinedChampionTrait> SPINED =
             TRAITS.register("spine", SpinedChampionTrait::new);
     public static final DeferredHolder<MobTrait, ArmoredChampionTrait> ARMORED =
@@ -53,7 +52,7 @@ public final class TTMobTraits {
     public static final DeferredHolder<MobTrait, ModifierChampionTrait> MIGHTY = TRAITS.register(
             "mighty",
             () -> new ModifierChampionTrait(
-                    Attributes.ATTACK_DAMAGE, MIGHTY_DAMAGE, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                    Attributes.ATTACK_DAMAGE, MIGHTY_DAMAGE, AttributeModifier.Operation.MULTIPLY_TOTAL));
     public static final DeferredHolder<MobTrait, EffectChampionTrait> GRIM =
             TRAITS.register("grim", () -> new EffectChampionTrait(MobEffects.WITHER, GRIM_WITHER_TICKS));
     public static final DeferredHolder<MobTrait, WardedChampionTrait> WARDED =

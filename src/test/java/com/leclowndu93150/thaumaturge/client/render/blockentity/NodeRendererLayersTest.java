@@ -75,9 +75,9 @@ class NodeRendererLayersTest {
                 state.visible = false;
                 List<Layer> layers = layers(state);
                 assertEquals(1, layers.size());
-                assertEquals(7, layers.getFirst().strip());
-                assertSame(TTRenderTypes.fxAdditive(TEXTURE), layers.getFirst().type());
-                assertEquals(shaders ? 0.4F : 0.0066F, layers.getFirst().alpha());
+                assertEquals(7, layers.get(0).strip());
+                assertSame(TTRenderTypes.fxAdditive(TEXTURE), layers.get(0).type());
+                assertEquals(shaders ? 0.4F : 0.0066F, layers.get(0).alpha());
             }
         }
     }
@@ -90,7 +90,7 @@ class NodeRendererLayersTest {
         List<Layer> layers = layers(state);
 
         assertEquals(1, layers.size());
-        assertSame(TTRenderTypes.fxAdditiveNoDepth(TEXTURE), layers.getFirst().type());
+        assertSame(TTRenderTypes.fxAdditiveNoDepth(TEXTURE), layers.get(0).type());
     }
 
     @Test

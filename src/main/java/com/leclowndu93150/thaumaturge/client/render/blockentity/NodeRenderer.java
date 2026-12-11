@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.compat.iris.IrisCompat;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityJarNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.item.ThaumometerItem;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -330,7 +331,7 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode> 
             int color,
             int strip,
             int frame) {
-        int tint = ARGB32.color((int) (Mth.clamp(alpha, 0.0F, 1.0F) * 255.0F), color);
+        int tint = ColorMath.color((int) (Mth.clamp(alpha, 0.0F, 1.0F) * 255.0F), color);
         poseStack.pushPose();
         if (angle != 0.0F) {
             poseStack.mulPose(Axis.ZP.rotation(angle));
@@ -350,9 +351,25 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode> 
         float u1 = (frame + 1) / (float) GRID;
         float v0 = strip / (float) GRID;
         float v1 = (strip + 1) / (float) GRID;
-        buffer.addVertex(mat, -half, -half, 0.0F).setUv(u1, v1).setColor(tint).setLight(EMISSIVE_LIGHT);
-        buffer.addVertex(mat, -half, half, 0.0F).setUv(u1, v0).setColor(tint).setLight(EMISSIVE_LIGHT);
-        buffer.addVertex(mat, half, half, 0.0F).setUv(u0, v0).setColor(tint).setLight(EMISSIVE_LIGHT);
-        buffer.addVertex(mat, half, -half, 0.0F).setUv(u0, v1).setColor(tint).setLight(EMISSIVE_LIGHT);
+        buffer.vertex(mat, -half, -half, 0.0F)
+                .uv(u1, v1)
+                .color(tint)
+                .uv2(EMISSIVE_LIGHT)
+                .endVertex();
+        buffer.vertex(mat, -half, half, 0.0F)
+                .uv(u1, v0)
+                .color(tint)
+                .uv2(EMISSIVE_LIGHT)
+                .endVertex();
+        buffer.vertex(mat, half, half, 0.0F)
+                .uv(u0, v0)
+                .color(tint)
+                .uv2(EMISSIVE_LIGHT)
+                .endVertex();
+        buffer.vertex(mat, half, -half, 0.0F)
+                .uv(u0, v1)
+                .color(tint)
+                .uv2(EMISSIVE_LIGHT)
+                .endVertex();
     }
 }

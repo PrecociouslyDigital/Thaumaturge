@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.content.particle.NitorCoreParticleOptions;
 import com.leclowndu93150.thaumaturge.content.particle.SmokeSpiralParticleOptions;
 import com.leclowndu93150.thaumaturge.content.particle.SparkleParticleOptions;
 import com.leclowndu93150.thaumaturge.content.particle.WispFlameParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,7 +27,7 @@ public final class ClientEffects {
     public static void essentiaDrop(Level level, double x, double y, double z, float r, float g, float b, float alpha) {
         RandomSource rand = level.getRandom();
         BubbleParticleOptions options = new BubbleParticleOptions(
-                ARGB32.colorFromFloat(1.0F, r, g, b),
+                ColorMath.colorFromFloat(1.0F, r, g, b),
                 alpha,
                 0.4F + rand.nextFloat() * 0.2F,
                 20 + rand.nextInt(10),
@@ -55,7 +56,7 @@ public final class ClientEffects {
     public static void followingBubble(Level level, double x, double y, double z) {
         RandomSource rand = level.getRandom();
         BubbleParticleOptions options = new BubbleParticleOptions(
-                ARGB32.colorFromFloat(1.0F, 0.33F, 0.33F, 1.0F),
+                ColorMath.colorFromFloat(1.0F, 0.33F, 0.33F, 1.0F),
                 1.0F,
                 rand.nextFloat() * 0.3F + 0.3F,
                 15 + rand.nextInt(10),
@@ -160,7 +161,7 @@ public final class ClientEffects {
             float gravity,
             int baseAge) {
         SparkleParticleOptions options = new SparkleParticleOptions(
-                ARGB32.colorFromFloat(1.0F, r, g, b), scale, delay, decay, gravity, baseAge, true);
+                ColorMath.colorFromFloat(1.0F, r, g, b), scale, delay, decay, gravity, baseAge, true);
         spawn(options, x, y, z, vx, vy, vz);
     }
 

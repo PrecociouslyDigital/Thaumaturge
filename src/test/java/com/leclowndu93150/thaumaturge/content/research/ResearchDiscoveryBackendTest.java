@@ -34,7 +34,7 @@ public final class ResearchDiscoveryBackendTest {
         ServerPlayer player = mock(ServerPlayer.class);
         RegistryAccess registries = mock(RegistryAccess.class);
         TestResearchLookup entries = mock(TestResearchLookup.class);
-        when(player.registryAccess()).thenReturn(registries);
+        when(player.level().registryAccess()).thenReturn(registries);
         when(registries.lookupOrThrow(IResearchEntry.REGISTRY_KEY)).thenReturn(entries);
         when(entries.get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, NON_ENTRY_SCAN)))
                 .thenReturn(Optional.empty());
@@ -57,7 +57,7 @@ public final class ResearchDiscoveryBackendTest {
     void craftReferenceDiscoveryLearnsTheItemKeyAndIgnoresIneligibleItems() {
         ServerPlayer player = mock(ServerPlayer.class);
         RegistryAccess registries = mock(RegistryAccess.class);
-        when(player.registryAccess()).thenReturn(registries);
+        when(player.level().registryAccess()).thenReturn(registries);
         PlayerKnowledge backend = new PlayerKnowledge();
         ResourceLocation craftedKey = ResearchManager.craftedKey(BuiltInRegistries.ITEM.getKey(Items.DIAMOND));
 

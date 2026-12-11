@@ -111,10 +111,10 @@ class BakedBlockEntityRenderTest {
                     .thenReturn(List.of(tinted, untinted, otherTint));
             fixture.render(Renderer.CRYSTALIZER);
             verify(fixture.consumer, atLeastOnce())
-                    .putBulkData(any(), eq(tinted), eq(0.2F), eq(0.4F), eq(0.6F), eq(1.0F), anyInt(), anyInt());
+                    .putBulkData(any(), eq(tinted), eq(0.2F), eq(0.4F), eq(0.6F), anyInt(), anyInt());
             for (BakedQuad quad : List.of(untinted, otherTint)) {
                 verify(fixture.consumer, atLeastOnce())
-                        .putBulkData(any(), eq(quad), eq(1.0F), eq(1.0F), eq(1.0F), eq(1.0F), anyInt(), anyInt());
+                        .putBulkData(any(), eq(quad), eq(1.0F), eq(1.0F), eq(1.0F), anyInt(), anyInt());
             }
         }
     }

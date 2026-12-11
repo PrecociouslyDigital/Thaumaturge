@@ -2,12 +2,12 @@ package com.leclowndu93150.thaumaturge.client.particle;
 
 import com.leclowndu93150.thaumaturge.client.particle.support.BoltLineShape;
 import com.leclowndu93150.thaumaturge.content.particle.BoltParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
@@ -58,7 +58,7 @@ public final class BoltParticle extends TTParticle {
         }
         Vec3 cam = camera.getPosition();
         float fade = Mth.clamp(1.0F - (this.age + partialTick) / this.lifetime, MIN_ALPHA, 1.0F);
-        int color = ARGB32.colorFromFloat(fade, this.rCol, this.gCol, this.bCol);
+        int color = ColorMath.colorFromFloat(fade, this.rCol, this.gCol, this.bCol);
         double amplitude = (this.age + partialTick) / SWAY_TIME_DIVISOR;
         Quaternionf rotation = camera.rotation();
         float u0 = getU0();
@@ -126,7 +126,11 @@ public final class BoltParticle extends TTParticle {
             int light) {
         Vector3f pos =
                 new Vector3f(cornerX, cornerY, 0.0F).rotate(rotation).mul(size).add(x, y, z);
-        buffer.addVertex(pos.x(), pos.y(), pos.z()).setUv(u, v).setColor(color).setLight(light);
+        buffer.vertex(pos.x(), pos.y(), pos.z())
+                .uv(u, v)
+                .color(color)
+                .uv2(light)
+                .endVertex();
     }
 
     @Override

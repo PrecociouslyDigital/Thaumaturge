@@ -14,6 +14,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor.ARGB32;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.material.Fluid;
@@ -96,7 +97,7 @@ public class SpaScreen extends AbstractTTContainerScreen<MenuSpa> {
             float g = ARGB32.green(tint) / 255.0F;
             float b = ARGB32.blue(tint) / 255.0F;
             float a = ARGB32.alpha(tint) / 255.0F;
-            int fluidHeight = (Math.clamp(amount, 0, BlockEntitySpa.TANK_CAPACITY) * FLUID_HEIGHT
+            int fluidHeight = (Mth.clamp(amount, 0, BlockEntitySpa.TANK_CAPACITY) * FLUID_HEIGHT
                             + BlockEntitySpa.TANK_CAPACITY / 2)
                     / BlockEntitySpa.TANK_CAPACITY;
             for (int remaining = fluidHeight; remaining > 0; ) {

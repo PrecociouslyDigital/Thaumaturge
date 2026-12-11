@@ -32,11 +32,11 @@ class EverfullUrnCutoffTest {
         oldSave.put("Tank", oldTank.writeToNBT(registries, new CompoundTag()));
         oldSave.putIntArray("Handlers", new int[] {0, OWN_CELL, 74});
 
-        urn.loadAdditional(oldSave, registries);
+        urn.load(oldSave);
 
         assertEquals(500, urn.waterAmount());
         CompoundTag newSave = new CompoundTag();
-        urn.saveAdditional(newSave, registries);
+        urn.saveAdditional(newSave);
         assertEquals(oldSave.getCompound("Tank"), newSave.getCompound("Tank"));
         assertArrayEquals(new int[] {0, 74}, newSave.getIntArray("Handlers"));
     }

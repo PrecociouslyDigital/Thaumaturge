@@ -79,12 +79,12 @@ final class ResearchProgressionDataParityTest {
         List<IResearchStage> auromancy = new ArrayList<>();
         for (int index = 0; index < auromancyStages.size(); index++) {
             auromancy.add(
-                    ResearchStage.CODEC.parse(ops, auromancyStages.get(index)).getOrThrow());
+                    ResearchStage.CODEC.parse(ops, auromancyStages.get(index)).getOrThrow(false, message -> {}));
         }
         List<ResearchEntryMeta> auromancyMeta = ResearchEntryMeta.CODEC
                 .listOf()
                 .parse(JsonOps.INSTANCE, auromancyJson.getAsJsonArray("meta"))
-                .getOrThrow();
+                .getOrThrow(false, message -> {});
         assertTrue(auromancy.get(1).craft().stream()
                 .anyMatch(requirement -> requirement.items().contains(TTItems.WAND.getDelegate())));
 
@@ -92,11 +92,11 @@ final class ResearchProgressionDataParityTest {
         List<ResearchEntryMeta> oreMeta = ResearchEntryMeta.CODEC
                 .listOf()
                 .parse(JsonOps.INSTANCE, oreJson.getAsJsonArray("meta"))
-                .getOrThrow();
+                .getOrThrow(false, message -> {});
         assertFalse(oreMeta.contains(ResearchEntryMeta.AUTOUNLOCK));
         IResearchStage oreStage = ResearchStage.CODEC
                 .parse(ops, oreJson.getAsJsonArray("stages").get(0))
-                .getOrThrow();
+                .getOrThrow(false, message -> {});
 
         IResearchEntry auromancyEntry = mock(IResearchEntry.class);
         when(auromancyEntry.stages()).thenReturn(List.copyOf(auromancy));
@@ -127,7 +127,7 @@ final class ResearchProgressionDataParityTest {
         Inventory inventory = mock(Inventory.class);
         Level level = mock(Level.class);
         when(player.getUUID()).thenReturn(new UUID(1L, 2L));
-        when(player.registryAccess()).thenReturn(registries);
+        when(player.level().registryAccess()).thenReturn(registries);
         when(Attachments.getData(player, TTAttachments.KNOWLEDGE)).thenReturn(knowledge);
         when(player.getInventory()).thenReturn(inventory);
         when(inventory.getContainerSize()).thenReturn(1);

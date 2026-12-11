@@ -274,7 +274,8 @@ public final class ResearchManager {
         if (parts.length != 2) return false;
         ResourceLocation aspect = ResourceLocation.tryBuild(parts[0], parts[1]);
         if (aspect == null) return false;
-        return player.registryAccess()
+        return player.level()
+                .registryAccess()
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .get(ResourceKey.create(IAspect.REGISTRY_KEY, aspect))
                 .map(holder -> AspectPoolAccess.isDiscovered(player, holder))
@@ -337,7 +338,8 @@ public final class ResearchManager {
     }
 
     private static @Nullable IResearchEntry entryOf(ServerPlayer player, ResourceLocation id) {
-        return player.registryAccess()
+        return player.level()
+                .registryAccess()
                 .lookup(IResearchEntry.REGISTRY_KEY)
                 .flatMap(lookup -> lookup.get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, id)))
                 .map(Holder.Reference::value)
@@ -422,7 +424,8 @@ public final class ResearchManager {
     }
 
     private static void notifyAddenda(ServerPlayer player, PlayerKnowledge knowledge, ResourceLocation completed) {
-        player.registryAccess()
+        player.level()
+                .registryAccess()
                 .lookup(IResearchEntry.REGISTRY_KEY)
                 .ifPresent(lookup -> lookup.listElements().forEach(holder -> {
                     ResourceLocation examinedId = holder.key().location();

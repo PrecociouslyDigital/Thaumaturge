@@ -118,8 +118,8 @@ public final class NodeLocationIndex extends SavedData {
                     "pos",
                     BlockPos.CODEC
                             .encodeStart(NbtOps.INSTANCE, BlockPos.of(pos))
-                            .getOrThrow());
-            node.put("type", NodeType.CODEC.encodeStart(NbtOps.INSTANCE, type).getOrThrow());
+                            .getOrThrow(false, message -> {}));
+            node.put("type", NodeType.CODEC.encodeStart(NbtOps.INSTANCE, type).getOrThrow(false, message -> {}));
             nodeList.add(node);
         }));
         tag.put("nodes", nodeList);

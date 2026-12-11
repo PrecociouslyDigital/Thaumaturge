@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.client.effect.rendertype.ArcRenderType;
 import com.leclowndu93150.thaumaturge.client.effect.rendertype.BeamRenderType;
 import com.leclowndu93150.thaumaturge.client.effect.rendertype.BoltRenderType;
 import com.leclowndu93150.thaumaturge.compat.iris.IrisCompat;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
@@ -18,7 +19,6 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.Vec3;
@@ -147,7 +147,7 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
                 yaw = (float) Math.toDegrees(Math.atan2(span.x, span.z));
                 pitch = (float) Math.toDegrees(Math.atan2(span.y, span.horizontalDistance()));
             }
-            int color = ARGB32.colorFromFloat(op, beam.colorR(), beam.colorG(), beam.colorB());
+            int color = ColorMath.colorFromFloat(op, beam.colorR(), beam.colorG(), beam.colorB());
 
             if (beam.isChannel()) {
                 renderChannel(poseStack, trunk, beam, source, target, camPos, size, texScroll, rot, color, partialTick);
@@ -182,12 +182,12 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
         if (beam.withSource()) {
             VertexConsumer node = bufSource.getBuffer(BeamRenderType.NODE_TYPE);
             float sourceOp = 2.0F * beam.computeOpacity(partialTick);
-            int sourceColor = ARGB32.colorFromFloat(sourceOp, beam.colorR(), beam.colorG(), beam.colorB());
+            int sourceColor = ColorMath.colorFromFloat(sourceOp, beam.colorR(), beam.colorG(), beam.colorB());
             drawNodeQuad(poseStack, node, camPos, source, beam.age(), SOURCE_QUAD_SIZE, sourceColor);
         }
         if (beam.hit()) {
             VertexConsumer node = bufSource.getBuffer(BeamRenderType.NODE_TYPE);
-            int flareColor = ARGB32.colorFromFloat(1.0F, beam.colorR(), beam.colorG(), beam.colorB());
+            int flareColor = ColorMath.colorFromFloat(1.0F, beam.colorR(), beam.colorG(), beam.colorB());
             float halfSize = HIT_QUAD_SIZE * beam.hitFactor(partialTick);
             drawNodeQuad(poseStack, node, camPos, target, beam.age(), halfSize, flareColor);
         }
@@ -258,16 +258,19 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
         Minecraft.getInstance().gameRenderer.getMainCamera().rotation().normalize(cameraRot);
         poseStack.mulPose(cameraRot);
         Matrix4f matrix = poseStack.last().pose();
-        node.addVertex(matrix, -halfSize, -halfSize, 0.0F).setColor(color).setUv(u1, v1);
-        node.addVertex(matrix, -halfSize, halfSize, 0.0F).setColor(color).setUv(u1, v0);
-        node.addVertex(matrix, halfSize, halfSize, 0.0F).setColor(color).setUv(u0, v0);
-        node.addVertex(matrix, halfSize, -halfSize, 0.0F).setColor(color).setUv(u0, v1);
+        node.vertex(matrix, -halfSize, -halfSize, 0.0F).color(color).uv(u1, v1).endVertex();
+        node.vertex(matrix, -halfSize, halfSize, 0.0F).color(color).uv(u1, v0).endVertex();
+        node.vertex(matrix, halfSize, halfSize, 0.0F).color(color).uv(u0, v0).endVertex();
+        node.vertex(matrix, halfSize, -halfSize, 0.0F).color(color).uv(u0, v1).endVertex();
         poseStack.popPose();
     }
 
     private static void beamVertex(
             VertexConsumer consumer, Matrix4f mat, double x, double y, double z, float u, float v, int color) {
-        consumer.addVertex(mat, (float) x, (float) y, (float) z).setColor(color).setUv(u, v);
+        consumer.vertex(mat, (float) x, (float) y, (float) z)
+                .color(color)
+                .uv(u, v)
+                .endVertex();
     }
 
     private static void renderArc(
@@ -279,7 +282,7 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
         poseStack.pushPose();
         poseStack.translate(arc.startX - camPos.x, arc.startY - camPos.y, arc.startZ - camPos.z);
         Matrix4f mat = poseStack.last().pose();
-        int color = ARGB32.colorFromFloat(alpha, arc.colorR, arc.colorG, arc.colorB);
+        int color = ColorMath.colorFromFloat(alpha, arc.colorR, arc.colorG, arc.colorB);
         int n = arc.points.size();
         if (n < 2) {
             poseStack.popPose();
@@ -347,7 +350,10 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
 
     private static void vertex(
             VertexConsumer consumer, Matrix4f mat, double x, double y, double z, float u, float v, int color) {
-        consumer.addVertex(mat, (float) x, (float) y, (float) z).setColor(color).setUv(u, v);
+        consumer.vertex(mat, (float) x, (float) y, (float) z)
+                .color(color)
+                .uv(u, v)
+                .endVertex();
     }
 
     private static void renderBolt(

@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -86,7 +87,7 @@ public final class PhysicalFlux {
     }
 
     private static boolean place(ServerLevel level, BlockPos pos, PhysicalFluxBlock kind, int amount) {
-        int incoming = Math.clamp(amount, 1, MAX_QUANTA);
+        int incoming = Mth.clamp(amount, 1, MAX_QUANTA);
         BlockState existing = level.getBlockState(pos);
         if (existing.getBlock() == kind) {
             int current = kind.fluxAmount(existing);

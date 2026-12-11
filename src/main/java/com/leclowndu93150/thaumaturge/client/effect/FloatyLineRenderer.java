@@ -2,13 +2,13 @@ package com.leclowndu93150.thaumaturge.client.effect;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.render.TTFlatRenderTypes;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
@@ -70,7 +70,7 @@ public final class FloatyLineRenderer {
         float radius = Math.min(0.36F, span * 0.08F);
         Vec3 previous = Vec3.ZERO;
         float previousU = span - time * speed;
-        int previousTint = ARGB32.color(0, color);
+        int previousTint = ColorMath.color(0, color);
         for (int sample = 1; sample <= visibleSegments; sample++) {
             float t = Math.min(progress, sample / (float) segments);
             float envelope = 4.0F * t * (1.0F - t);
@@ -83,7 +83,7 @@ public final class FloatyLineRenderer {
                     fromRelative.z * t + side.z * across + up.z * lift);
             float u = span * (1.0F - t) - time * speed;
             float opacity = Math.min(1.0F, t * 6.0F) * (1.0F - 0.2F * t * t);
-            int tint = ARGB32.color(Math.round(opacity * 255.0F), color);
+            int tint = ColorMath.color(Math.round(opacity * 255.0F), color);
             ribbon(pose, buffer, previous, point, sideWidth, previousU, u, previousTint, tint);
             ribbon(pose, buffer, previous, point, upWidth, previousU, u, previousTint, tint);
             previous = point;
@@ -117,13 +117,14 @@ public final class FloatyLineRenderer {
             float u,
             float v,
             int color) {
-        buffer.addVertex(pose, (float) (center.x + across.x * sign), (float) (center.y + across.y * sign), (float)
+        buffer.vertex(pose.pose(), (float) (center.x + across.x * sign), (float) (center.y + across.y * sign), (float)
                         (center.z + across.z * sign))
-                .setColor(color)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(EMISSIVE_LIGHT)
-                .setNormal(pose, 0, 1, 0);
+                .color(color)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(EMISSIVE_LIGHT)
+                .normal(pose.normal(), 0, 1, 0)
+                .endVertex();
     }
 
     public static float time(long gameTime, float partialTicks) {

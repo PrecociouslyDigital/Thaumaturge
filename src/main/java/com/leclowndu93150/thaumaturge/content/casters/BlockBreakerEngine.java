@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.content.entity.EntitySpecialItem;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.content.warding.WardHandler;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.ArrayList;
 import java.util.List;
@@ -126,7 +127,7 @@ public final class BlockBreakerEngine {
         if (!level.removeBlock(pos, false)) {
             return;
         }
-        if (!player.hasInfiniteMaterials()) {
+        if (!ItemStacks.hasInfiniteMaterials(player)) {
             Block.dropResources(state, level, pos, blockEntity, player, harvestTool(level, player, silk, fortune));
         }
     }
@@ -162,13 +163,13 @@ public final class BlockBreakerEngine {
             int slot = 1;
             ItemStack targetItem =
                     task.target() != null ? new ItemStack(task.target().getBlock()) : ItemStack.EMPTY;
-            if (task.consumeTarget() && !targetItem.isEmpty() && !player.hasInfiniteMaterials()) {
+            if (task.consumeTarget() && !targetItem.isEmpty() && !ItemStacks.hasInfiniteMaterials(player)) {
                 slot = findInventorySlot(player, targetItem);
             }
             if (slot < 0) {
                 continue;
             }
-            if (!player.hasInfiniteMaterials()) {
+            if (!ItemStacks.hasInfiniteMaterials(player)) {
                 if (task.consumeTarget() && !targetItem.isEmpty()) {
                     player.getInventory().removeItem(slot, 1);
                 }

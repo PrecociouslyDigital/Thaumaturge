@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.leclowndu93150.thaumaturge.content.research.KnowledgeGrant;
 import com.leclowndu93150.thaumaturge.content.research.ResearchManager;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -50,7 +51,7 @@ public final class PechWandItem extends Item {
             }
             return new InteractionResultHolder<>(InteractionResult.PASS, player.getItemInHand(hand));
         }
-        player.getItemInHand(hand).consume(1, player);
+        ItemStacks.consume(player.getItemInHand(hand), 1, player);
         if (player instanceof ServerPlayer scholar) {
             study(scholar);
         }

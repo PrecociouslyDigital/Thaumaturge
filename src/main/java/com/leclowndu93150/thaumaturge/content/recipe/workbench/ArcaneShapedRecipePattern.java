@@ -101,7 +101,7 @@ public final class ArcaneShapedRecipePattern {
 
     public static ArcaneShapedRecipePattern of(Map<Character, Ingredient> key, List<String> pattern) {
         Data data = new Data(key, pattern);
-        return unpack(data).getOrThrow();
+        return unpack(data).getOrThrow(false, message -> {});
     }
 
     private static DataResult<ArcaneShapedRecipePattern> unpack(Data data) {
@@ -243,7 +243,7 @@ public final class ArcaneShapedRecipePattern {
                             } else if (strings.isEmpty()) {
                                 return DataResult.error(() -> "Invalid pattern: empty pattern not allowed");
                             } else {
-                                int firstLength = strings.getFirst().length();
+                                int firstLength = strings.get(0).length();
 
                                 for (String line : strings) {
                                     if (line.length() > ArcaneShapedRecipePattern.maxWidth) {

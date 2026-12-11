@@ -129,7 +129,6 @@ public final class EssentiaCrystalizerRenderer implements BlockEntityRenderer<Bl
                     tinted ? red : 1.0F,
                     tinted ? green : 1.0F,
                     tinted ? blue : 1.0F,
-                    1.0F,
                     light,
                     overlay);
         }

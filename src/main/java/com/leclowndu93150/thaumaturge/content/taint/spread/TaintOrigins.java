@@ -131,7 +131,7 @@ public final class TaintOrigins {
         }
         List<Entity> found = level.getEntities(
                 (Entity) null, new AABB(anchor).inflate(ENTITY_SEARCH_INFLATE), TaintOrigins::isLiveEntity);
-        return found.isEmpty() ? null : (ITaintOrigin) found.getFirst();
+        return found.isEmpty() ? null : (ITaintOrigin) found.get(0);
     }
 
     private static boolean isLiveEntity(Entity entity) {

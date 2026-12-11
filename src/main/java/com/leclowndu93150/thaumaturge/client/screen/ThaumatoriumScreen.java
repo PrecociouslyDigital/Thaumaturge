@@ -9,11 +9,11 @@ import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.MenuThaumato
 import com.leclowndu93150.thaumaturge.network.ClientboundThaumatoriumRecipesPayload;
 import com.leclowndu93150.thaumaturge.network.ServerboundThaumatoriumTogglePayload;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
@@ -144,7 +144,7 @@ public final class ThaumatoriumScreen extends AbstractTTContainerScreen<MenuThau
             graphics.blit(TEXTURE, x, y, BAR_U, BAR_BACK_V, BAR_WIDTH, BAR_HEIGHT, 256, 256);
             int fill = (int) (machine.essentia().amountOf(entry.aspect()) / (float) entry.amount() * BAR_WIDTH);
             if (fill > 0) {
-                int color = ARGB32.opaque(entry.aspect().value().color());
+                int color = ColorMath.opaque(entry.aspect().value().color());
                 GuiBlend.blitTinted(
                         graphics,
                         TEXTURE,

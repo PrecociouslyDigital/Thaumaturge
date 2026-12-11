@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.content.aura.relay.VisRelayNetwork;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -22,6 +23,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -292,8 +294,9 @@ public final class BlockEntityAdvancedAlchemicalFurnace extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         TTNbt.store(output, ASPECTS_KEY, AspectList.CODEC, registries, aspects);
         if (!input.isEmpty()) {
             TTNbt.store(output, INPUT_KEY, ItemStack.CODEC, registries, input);
@@ -307,8 +310,9 @@ public final class BlockEntityAdvancedAlchemicalFurnace extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag stored, HolderLookup.Provider registries) {
-        super.loadAdditional(stored, registries);
+    public void load(CompoundTag stored) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(stored);
         assembled = stored.getBoolean(ASSEMBLED_KEY);
         inputAspects = null;
         input = TTNbt.read(stored, INPUT_KEY, ItemStack.CODEC, registries).orElse(ItemStack.EMPTY);
@@ -321,12 +325,13 @@ public final class BlockEntityAdvancedAlchemicalFurnace extends BlockEntity {
     }
 
     private static int readReserve(CompoundTag stored, String key) {
-        return Math.clamp(stored.getInt(key), 0, MAX_POWER);
+        return Mth.clamp(stored.getInt(key), 0, MAX_POWER);
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        return saveWithoutMetadata();
     }
 
     @Override

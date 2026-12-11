@@ -70,7 +70,7 @@ class AdvancedFurnaceCutoffTest {
         saved.putInt("Heat", heat);
         saved.putInt("Perditio", perditio);
         saved.putInt("Aqua", aqua);
-        furnace.loadAdditional(saved, registries);
+        furnace.load(saved);
         return furnace;
     }
 
@@ -131,10 +131,10 @@ class AdvancedFurnaceCutoffTest {
     void completedCooldownRetainsCycleDurationAndDoesNotSyncProgressEveryTick() {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace(500, 500, 500);
         assertTrue(furnace.isAssembled());
-        CompoundTag saved = furnace.getUpdateTag(registries);
+        CompoundTag saved = furnace.getUpdateTag();
         saved.putInt("Cooldown", 1);
         saved.putInt("CycleDuration", 17);
-        furnace.loadAdditional(saved, registries);
+        furnace.load(saved);
         clearInvocations(furnace, level);
         tick(furnace);
         assertEquals(0, furnace.cooldown());
@@ -150,10 +150,10 @@ class AdvancedFurnaceCutoffTest {
     @Test
     void waitingInputProcessesOnTickThatCooldownReachesZero() {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace(500, 500, 500);
-        CompoundTag saved = furnace.getUpdateTag(registries);
+        CompoundTag saved = furnace.getUpdateTag();
         saved.putInt("Cooldown", 1);
         saved.putInt("CycleDuration", 17);
-        furnace.loadAdditional(saved, registries);
+        furnace.load(saved);
         offer(furnace, 3);
         clearInvocations(furnace, level);
         tick(furnace);
@@ -168,9 +168,9 @@ class AdvancedFurnaceCutoffTest {
     @Test
     void loadedInputThatNowHasNoAspectsIsNotSilentlyConsumedOrGivenCooldown() {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace(500, 500, 500);
-        CompoundTag saved = furnace.getUpdateTag(registries);
+        CompoundTag saved = furnace.getUpdateTag();
         TTNbt.store(saved, "Input", ItemStack.CODEC, registries, new ItemStack(Items.DIRT));
-        furnace.loadAdditional(saved, registries);
+        furnace.load(saved);
         clearInvocations(furnace, level);
         try (var index = mockStatic(AspectIndexAccess.class)) {
             index.when(() -> AspectIndexAccess.of(any(ItemStack.class))).thenReturn(AspectList.EMPTY);
@@ -239,7 +239,7 @@ class AdvancedFurnaceCutoffTest {
     void nativeLoadPreservesSchemaClampsBadCountersAndClearsAspectLookupCache() {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace(500, 500, 500);
         offer(furnace, 2);
-        CompoundTag saved = furnace.getUpdateTag(registries);
+        CompoundTag saved = furnace.getUpdateTag();
         assertEquals(
                 Set.of("Aspects", "Input", "Heat", "Perditio", "Aqua", "Cooldown", "CycleDuration", "Assembled"),
                 saved.getAllKeys());
@@ -248,7 +248,7 @@ class AdvancedFurnaceCutoffTest {
         saved.putInt("Aqua", 501);
         saved.putInt("Cooldown", 7);
         saved.putInt("CycleDuration", -10);
-        furnace.loadAdditional(saved, registries);
+        furnace.load(saved);
         try (var index = mockStatic(AspectIndexAccess.class)) {
             index.when(() -> AspectIndexAccess.of(any(ItemStack.class))).thenReturn(AspectList.EMPTY.add(order, 3));
             assertEquals(3, furnace.inputCost());
@@ -260,11 +260,11 @@ class AdvancedFurnaceCutoffTest {
         assertEquals(500, furnace.aqua());
         assertEquals(7, furnace.cooldown());
         assertEquals(7, furnace.cycleDuration());
-        CompoundTag roundTrip = furnace.getUpdateTag(registries);
+        CompoundTag roundTrip = furnace.getUpdateTag();
         BlockEntityAdvancedAlchemicalFurnace loaded = furnace(0, 0, 0);
-        loaded.loadAdditional(roundTrip, registries);
-        assertEquals(roundTrip, loaded.getUpdateTag(registries));
-        loaded.loadAdditional(new CompoundTag(), registries);
+        loaded.load(roundTrip);
+        assertEquals(roundTrip, loaded.getUpdateTag());
+        loaded.load(new CompoundTag());
         assertFalse(loaded.isAssembled());
         assertTrue(loaded.input().isEmpty());
         assertTrue(loaded.aspects().isEmpty());
@@ -273,10 +273,10 @@ class AdvancedFurnaceCutoffTest {
     @Test
     void nativeRemovalDropsCopiedInputAndPollutesStoredEssentiaOnlyOnce() {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace(500, 500, 500);
-        CompoundTag saved = furnace.getUpdateTag(registries);
+        CompoundTag saved = furnace.getUpdateTag();
         TTNbt.store(saved, "Input", ItemStack.CODEC, registries, new ItemStack(Items.DIRT));
         TTNbt.store(saved, "Aspects", AspectList.CODEC, registries, AspectList.EMPTY.add(order, 9));
-        furnace.loadAdditional(saved, registries);
+        furnace.load(saved);
         ItemStack original = furnace.input();
         when(level.getBlockEntity(BlockPos.ZERO)).thenReturn(furnace);
         BlockAdvancedAlchemicalFurnace block =
@@ -299,9 +299,9 @@ class AdvancedFurnaceCutoffTest {
             block.onRemove(furnace.getBlockState(), level, BlockPos.ZERO, Blocks.AIR.defaultBlockState(), false);
             furnace.dropContents(BlockPos.ZERO);
             assertEquals(1, drops.constructed().size());
-            ItemEntity drop = drops.constructed().getFirst();
+            ItemEntity drop = drops.constructed().get(0);
             assertNotSame(original, drop.getItem());
-            assertTrue(ItemStack.isSameItemSameComponents(original, drop.getItem()));
+            assertTrue(ItemStack.isSameItemSameTags(original, drop.getItem()));
             verify(level).addFreshEntity(drop);
             aura.verify(() -> AuraHelper.polluteAura(level, BlockPos.ZERO, 9, true), times(1));
             structure.verify(() -> AdvancedAlchemicalFurnaceStructure.restore(level, BlockPos.ZERO), times(1));
@@ -314,9 +314,9 @@ class AdvancedFurnaceCutoffTest {
     void realStructureRefreshInvalidatesAllFourNozzlesAndKeepsPassiveSimulationPure() {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace(500, 500, 500);
         assertTrue(furnace.isAssembled());
-        CompoundTag saved = furnace.getUpdateTag(registries);
+        CompoundTag saved = furnace.getUpdateTag();
         TTNbt.store(saved, "Aspects", AspectList.CODEC, registries, AspectList.EMPTY.add(order, 9));
-        furnace.loadAdditional(saved, registries);
+        furnace.load(saved);
         when(level.getBlockEntity(BlockPos.ZERO)).thenReturn(furnace);
         clearInvocations(furnace, level);
         try (var tubes = mockStatic(BlockEssentiaTransport.class)) {

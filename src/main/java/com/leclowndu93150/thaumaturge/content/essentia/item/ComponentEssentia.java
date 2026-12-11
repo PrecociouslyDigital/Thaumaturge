@@ -31,7 +31,7 @@ public record ComponentEssentia<T>(
                 stack,
                 TTDataComponents.CRYSTAL_ASPECT,
                 AspectList::of,
-                aspects -> aspects.entries().getFirst().withAmount(1));
+                aspects -> aspects.entries().get(0).withAmount(1));
     }
 
     @Override

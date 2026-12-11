@@ -14,13 +14,13 @@ import com.leclowndu93150.thaumaturge.client.screen.widget.TTHoverButton;
 import com.leclowndu93150.thaumaturge.client.screen.widget.TTImageButton;
 import com.leclowndu93150.thaumaturge.client.screen.widget.TTPlusMinusButton;
 import com.leclowndu93150.thaumaturge.content.golem.seals.MenuSealBase;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTGolemTraits;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -329,7 +329,7 @@ public final class SealScreen extends AbstractTTContainerScreen<MenuSealBase> {
                             6,
                             ATLAS,
                             ATLAS,
-                            ARGB32.opaque(dye));
+                            ColorMath.opaque(dye));
                 }
                 int mx = mouseX - leftPos;
                 int my = mouseY - topPos;
@@ -397,7 +397,7 @@ public final class SealScreen extends AbstractTTContainerScreen<MenuSealBase> {
                                         text,
                                         leftPos + slot.x + 17 - font.width(text),
                                         topPos + slot.y + 9,
-                                        ARGB32.opaque(limit == 0 ? 0xFFAA00 : WHITE),
+                                        ColorMath.opaque(limit == 0 ? 0xFFAA00 : WHITE),
                                         true);
                             }
                         }
@@ -453,7 +453,7 @@ public final class SealScreen extends AbstractTTContainerScreen<MenuSealBase> {
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {}
 
     private void drawCentered(GuiGraphics graphics, String text, int x, int y, int color) {
-        graphics.drawString(font, text, x - font.width(text) / 2, y, ARGB32.opaque(color), true);
+        graphics.drawString(font, text, x - font.width(text) / 2, y, ColorMath.opaque(color), true);
     }
 
     interface UvSupplier {

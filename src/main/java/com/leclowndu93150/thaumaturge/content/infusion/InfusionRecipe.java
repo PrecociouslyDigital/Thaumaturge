@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
+import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -24,7 +25,8 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 public final class InfusionRecipe implements InfusionJobRecipe {
-    public static final MapCodec<InfusionRecipe> MAP_CODEC = RecordCodecBuilder.<InfusionRecipe>mapCodec(i -> i.group(
+    public static final MapCodec<InfusionRecipe> MAP_CODEC = Codecs.validate(
+            RecordCodecBuilder.<InfusionRecipe>mapCodec(i -> i.group(
                             Ingredient.CODEC.fieldOf("catalyst").forGetter(r -> r.catalyst),
                             Ingredient.CODEC.listOf(1, 64).fieldOf("components").forGetter(r -> r.components),
                             AspectList.NON_EMPTY_CODEC.fieldOf("aspects").forGetter(r -> r.aspects),
@@ -36,8 +38,8 @@ public final class InfusionRecipe implements InfusionJobRecipe {
                                     .optionalFieldOf("catalyst_patch")
                                     .forGetter(r -> r.catalystPatch),
                             ResearchGate.CODEC.optionalFieldOf("research").forGetter(r -> r.research))
-                    .apply(i, InfusionRecipe::new))
-            .validate(recipe -> recipe.result.isPresent() == recipe.catalystPatch.isPresent()
+                    .apply(i, InfusionRecipe::new)),
+            recipe -> recipe.result.isPresent() == recipe.catalystPatch.isPresent()
                     ? DataResult.error(() -> "Infusion recipe needs exactly one of result or catalyst_patch")
                     : DataResult.success(recipe));
 

@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.LabyrinthServic
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeRecord;
 import com.leclowndu93150.thaumaturge.content.misc.TTActionBar;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.Optional;
@@ -53,7 +54,7 @@ final class LockActivation {
             TTActionBar.sendPurple(player, "gui.thaumaturge.labyrinth.lock.wrong_key");
             return;
         }
-        stack.consume(1, player);
+        ItemStacks.consume(stack, 1, player);
         EncounterPhases.charge(level, record.get());
     }
 

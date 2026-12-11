@@ -9,6 +9,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.core.component.DataComponents;
@@ -99,7 +100,7 @@ class ItemMagnetTest {
         Player attacker = mock(Player.class);
         LivingEntity target = mock(LivingEntity.class);
         when(attacker.level()).thenReturn(level);
-        when(attacker.hasInfiniteMaterials()).thenReturn(false);
+        when(ItemStacks.hasInfiniteMaterials(attacker)).thenReturn(false);
 
         assertTrue(stack.hurtEnemy(target, attacker));
         stack.postHurtEnemy(target, attacker);

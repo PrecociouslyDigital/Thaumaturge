@@ -78,6 +78,9 @@ public final class EldritchAltarRenderer implements BlockEntityRenderer<BlockEnt
 
     private static void vertex(
             VertexConsumer buffer, PoseStack.Pose pose, float x, float y, float u, float v, int alpha) {
-        buffer.addVertex(pose.pose(), x, y, 0.0F).setUv(u, v).setColor(176, 71, 238, alpha);
+        buffer.vertex(pose.pose(), x, y, 0.0F)
+                .uv(u, v)
+                .color(176, 71, 238, alpha)
+                .endVertex();
     }
 }

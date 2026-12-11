@@ -104,13 +104,11 @@ class CentrifugeCompatibilityTest {
         CompoundTag tag = new CompoundTag();
         TTNbt.store(tag, "AspectIn", LegacyIds.ASPECT_KEY_CODEC, registries, TTAspects.PRAECANTATIO);
         TTNbt.store(tag, "AspectOut", LegacyIds.ASPECT_KEY_CODEC, registries, TTAspects.ORDO);
-        machine.loadAdditional(tag, registries);
+        machine.load(tag);
         assertTrue(machine.isSpinning());
         assertEquals(primal, machine.heldAspect(Direction.UP));
-        assertEquals(
-                Set.of("AspectIn", "AspectOut"),
-                machine.getUpdateTag(registries).getAllKeys());
-        assertEquals(tag, machine.getUpdateTag(registries));
+        assertEquals(Set.of("AspectIn", "AspectOut"), machine.getUpdateTag().getAllKeys());
+        assertEquals(tag, machine.getUpdateTag());
         tick(machine, 50);
         assertTrue(machine.isSpinning());
         assertEquals(1, machine.heldAmount(Direction.UP));
@@ -169,7 +167,7 @@ class CentrifugeCompatibilityTest {
         var machine = machine();
         CompoundTag tag = new CompoundTag();
         TTNbt.store(tag, "AspectIn", LegacyIds.ASPECT_KEY_CODEC, registries, TTAspects.IGNIS);
-        machine.loadAdditional(tag, registries);
+        machine.load(tag);
         tick(machine, 40);
         assertFalse(machine.isSpinning());
         assertEquals(0, machine.heldAmount(Direction.UP));
@@ -208,7 +206,7 @@ class CentrifugeCompatibilityTest {
         var machine = machine();
         CompoundTag tag = new CompoundTag();
         TTNbt.store(tag, "AspectIn", LegacyIds.ASPECT_KEY_CODEC, registries, TTAspects.PRAECANTATIO);
-        machine.loadAdditional(tag, registries);
+        machine.load(tag);
         tick(machine, 39);
         assertEquals(0, machine.heldAmount(Direction.UP));
         tick(machine, 1);

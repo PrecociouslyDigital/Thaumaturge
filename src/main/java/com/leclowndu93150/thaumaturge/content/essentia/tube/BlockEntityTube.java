@@ -20,6 +20,7 @@ import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
 import com.leclowndu93150.thaumaturge.content.particle.VentParticleOptions;
 import com.leclowndu93150.thaumaturge.network.ClientboundTubeCreakPayload;
 import com.leclowndu93150.thaumaturge.network.ClientboundTubeVentPayload;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -442,8 +443,9 @@ public class BlockEntityTube extends AbstractSyncedBlockEntity implements IEssen
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         if (cell.aspect() != null) TTNbt.store(output, ESSENTIA_TYPE_KEY, ASPECT_KEY_CODEC, registries, cell.aspect());
         output.putInt(ESSENTIA_AMOUNT_KEY, cell.amount());
         if (suction.aspect() != null)
@@ -454,8 +456,9 @@ public class BlockEntityTube extends AbstractSyncedBlockEntity implements IEssen
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         cell = new TubeCell(
                 TTNbt.read(input, ESSENTIA_TYPE_KEY, ASPECT_KEY_CODEC, registries)
                         .orElse(null),

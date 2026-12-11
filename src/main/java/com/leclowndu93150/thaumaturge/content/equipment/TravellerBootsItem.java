@@ -38,11 +38,11 @@ public final class TravellerBootsItem extends ArmorItem {
     private static final AttributeModifier STEP_MODIFIER = new AttributeModifier(
             ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "traveller_step"),
             STEP_HEIGHT_BONUS,
-            AttributeModifier.Operation.ADD_VALUE);
+            AttributeModifier.Operation.ADDITION);
     private static final AttributeModifier JUMP_MODIFIER = new AttributeModifier(
             ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "traveller_jump"),
             JUMP_BOOST,
-            AttributeModifier.Operation.ADD_VALUE);
+            AttributeModifier.Operation.ADDITION);
 
     public TravellerBootsItem(Properties properties) {
         super(

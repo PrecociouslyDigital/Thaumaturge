@@ -209,7 +209,8 @@ public final class AspectPools {
 
     public static int grantAllForCommand(ServerPlayer player, int amount) {
         AspectPoolData data = data(player);
-        List<Holder.Reference<IAspect>> aspects = player.registryAccess()
+        List<Holder.Reference<IAspect>> aspects = player.level()
+                .registryAccess()
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .listElements()
                 .toList();
@@ -220,8 +221,7 @@ public final class AspectPools {
         }
         sync(player);
         PacketDistributor.sendToPlayer(
-                player,
-                new ClientboundAspectGainPayload(aspects.getFirst().key().location(), 0));
+                player, new ClientboundAspectGainPayload(aspects.get(0).key().location(), 0));
         player.level()
                 .playSound(
                         null,

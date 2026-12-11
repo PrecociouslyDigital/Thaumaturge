@@ -93,7 +93,7 @@ public final class RoomShapeRules {
         int sz = voxels.sizeZ();
         boolean[] seen = new boolean[sx * sy * sz];
         IntArrayFIFOQueue queue = new IntArrayFIFOQueue();
-        RoomSocket first = sockets.getFirst();
+        RoomSocket first = sockets.get(0);
         BlockPos start = SocketProfile.planePos(
                 first.cellX(), first.cellZ(), first.side(), SocketProfile.MIN_U, SocketProfile.BOTTOM);
         int startIndex = RoomVoxels.index(start.getX(), start.getY(), start.getZ(), sy, sz);

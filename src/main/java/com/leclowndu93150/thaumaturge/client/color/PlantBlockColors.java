@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.manabean.BlockEntityManaPod;
 import com.leclowndu93150.thaumaturge.content.manabean.BlockManaPod;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.renderer.BiomeColors;
@@ -49,14 +50,14 @@ public final class PlantBlockColors {
                     }
                     Holder<IAspect> aspect = pod.aspect();
                     if (aspect == null) {
-                        return ARGB32.colorFromFloat(1.0F, MANA_POD_HERBA_R, MANA_POD_HERBA_G, MANA_POD_HERBA_B);
+                        return ColorMath.colorFromFloat(1.0F, MANA_POD_HERBA_R, MANA_POD_HERBA_G, MANA_POD_HERBA_B);
                     }
                     int color = aspect.value().color();
                     float progress = Mth.clamp(
                             (state.getValue(BlockManaPod.AGE) - MANA_POD_TINT_START_AGE) / MANA_POD_TINT_SPAN,
                             0.0F,
                             1.0F);
-                    return ARGB32.colorFromFloat(
+                    return ColorMath.colorFromFloat(
                             1.0F,
                             Mth.lerp(progress, MANA_POD_HERBA_R, ARGB32.red(color) / 255.0F),
                             Mth.lerp(progress, MANA_POD_HERBA_G, ARGB32.green(color) / 255.0F),

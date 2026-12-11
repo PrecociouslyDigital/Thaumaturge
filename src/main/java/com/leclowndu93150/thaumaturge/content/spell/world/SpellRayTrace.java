@@ -50,7 +50,7 @@ public final class SpellRayTrace {
         Vec3 reach = block.getType() == HitResult.Type.MISS ? to : LevelSpaces.toWorld(level, block.getLocation());
         List<EntityHitResult> entities = entitiesAlongWorld(level, source, LevelSpaces.toWorld(level, from), reach);
         if (!entities.isEmpty()) {
-            return entities.getFirst();
+            return entities.get(0);
         }
         return block;
     }

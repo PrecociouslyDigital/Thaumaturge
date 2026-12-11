@@ -3,7 +3,9 @@ package com.leclowndu93150.thaumaturge.content.eldritch.altar;
 import com.leclowndu93150.thaumaturge.api.casters.IInteractWithCaster;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.eldritch.block.BlockEldritchStructure;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -73,7 +75,6 @@ public final class BlockEldritchAltar extends BlockEldritchStructure implements 
         return (tickLevel, pos, tickState, altar) -> ((BlockEntityEldritchAltar) altar).serverTick(tickLevel, pos);
     }
 
-    @Override
     protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
@@ -92,13 +93,12 @@ public final class BlockEldritchAltar extends BlockEldritchStructure implements 
         }
         if (!level.isClientSide()) {
             altar.setEyes(altar.getEyes() + 1);
-            stack.consume(1, player);
+            ItemStacks.consume(stack, 1, player);
             level.playSound(null, pos, TTSounds.CRYSTAL.get(), SoundSource.BLOCKS, EYE_VOLUME, 1.0F);
         }
         return ItemInteractionResult.SUCCESS;
     }
 
-    @Override
     protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isShiftKeyDown()
@@ -136,5 +136,11 @@ public final class BlockEldritchAltar extends BlockEldritchStructure implements 
             altar.removePortal();
         }
         super.onRemove(state, level, pos, next, moving);
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(this::useItemOn, this::useWithoutItem, state, level, pos, player, hand, hit);
     }
 }

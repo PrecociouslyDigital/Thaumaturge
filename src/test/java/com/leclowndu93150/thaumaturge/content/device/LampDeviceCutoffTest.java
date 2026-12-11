@@ -71,7 +71,7 @@ class LampDeviceCutoffTest {
         lamp.setLevel(level);
         CompoundTag stored = new CompoundTag();
         stored.putInt("charges", charges);
-        lamp.loadAdditional(stored, registries);
+        lamp.load(stored);
         return lamp;
     }
 
@@ -83,13 +83,13 @@ class LampDeviceCutoffTest {
         CompoundTag stored = new CompoundTag();
         stored.putInt("charges", charges);
         stored.putBoolean("reserve", reserve);
-        lamp.loadAdditional(stored, registries);
+        lamp.load(stored);
         return lamp;
     }
 
     private CompoundTag save(BlockEntityLampFertility lamp) {
         CompoundTag stored = new CompoundTag();
-        lamp.saveAdditional(stored, registries);
+        lamp.saveAdditional(stored);
         return stored;
     }
 
@@ -121,7 +121,7 @@ class LampDeviceCutoffTest {
         for (int charges = 0; charges <= 10; charges++) {
             CompoundTag stored = new CompoundTag();
             stored.putInt("charges", charges);
-            lamp.loadAdditional(stored, registries);
+            lamp.load(stored);
             assertEquals(charges < 10, lamp.wantsEssentia());
             assertEquals(128 - 10 * charges, lamp.intakeSuction(128));
             assertEquals(
@@ -130,7 +130,7 @@ class LampDeviceCutoffTest {
             assertEquals(EssentiaPull.NONE, lamp.intake().pull(Direction.WEST));
             assertEquals(stored, save(lamp));
         }
-        lamp.loadAdditional(new CompoundTag(), registries);
+        lamp.load(new CompoundTag());
         assertEquals(0, save(lamp).getInt("charges"));
     }
 
@@ -177,7 +177,7 @@ class LampDeviceCutoffTest {
     void fertilityAbsorbsAtMostOnePerTickAndStopsAtTenEvenWhilePowered() {
         try (var intakes = mockConstruction(EssentiaIntake.class)) {
             var lamp = fertility(8);
-            var intake = intakes.constructed().getFirst();
+            var intake = intakes.constructed().get(0);
             when(intake.pullOne()).thenReturn(true);
             when(level.hasNeighborSignal(BlockPos.ZERO)).thenReturn(true);
             tick(lamp, 3);
@@ -275,7 +275,7 @@ class LampDeviceCutoffTest {
             tick(lamp, 1);
             CompoundTag recharged = new CompoundTag();
             recharged.putInt("charges", 10);
-            lamp.loadAdditional(recharged, registries);
+            lamp.load(recharged);
             when(level.hasNeighborSignal(BlockPos.ZERO)).thenReturn(true);
             tick(lamp, 100);
             assertEquals(10, save(lamp).getInt("charges"));
@@ -299,14 +299,14 @@ class LampDeviceCutoffTest {
     void growthPullsOnePointPerTickToChargeThenReserveAndStopsUntilNeeded() {
         try (var intakes = mockConstruction(EssentiaIntake.class)) {
             var lamp = growth(-1, false);
-            var intake = intakes.constructed().getFirst();
+            var intake = intakes.constructed().get(0);
             when(intake.pullOne()).thenReturn(true);
             when(level.hasNeighborSignal(BlockPos.ZERO)).thenReturn(true);
             tick(lamp, 1);
-            assertEquals(20, lamp.getUpdateTag(registries).getInt("charges"));
-            assertFalse(lamp.getUpdateTag(registries).getBoolean("reserve"));
+            assertEquals(20, lamp.getUpdateTag().getInt("charges"));
+            assertFalse(lamp.getUpdateTag().getBoolean("reserve"));
             tick(lamp, 1);
-            assertTrue(lamp.getUpdateTag(registries).getBoolean("reserve"));
+            assertTrue(lamp.getUpdateTag().getBoolean("reserve"));
             tick(lamp, 1);
             verify(intake, times(2)).pullOne();
             assertFalse(lamp.wantsEssentia());
@@ -320,20 +320,20 @@ class LampDeviceCutoffTest {
             var lamp = growth(0, true);
             when(level.hasNeighborSignal(BlockPos.ZERO)).thenReturn(true);
             tick(lamp, 1);
-            var stored = lamp.getUpdateTag(registries);
+            var stored = lamp.getUpdateTag();
             assertEquals(Set.of("reserve", "charges"), stored.getAllKeys());
             assertEquals(20, stored.getInt("charges"));
             assertFalse(stored.getBoolean("reserve"));
             var loaded = growth(-1, false);
-            loaded.loadAdditional(stored, registries);
-            assertEquals(stored, loaded.getUpdateTag(registries));
+            loaded.load(stored);
+            assertEquals(stored, loaded.getUpdateTag());
             CompoundTag empty = new CompoundTag();
-            loaded.loadAdditional(empty, registries);
-            assertEquals(-1, loaded.getUpdateTag(registries).getInt("charges"));
+            loaded.load(empty);
+            assertEquals(-1, loaded.getUpdateTag().getInt("charges"));
             empty.putInt("charges", 0);
-            loaded.loadAdditional(empty, registries);
+            loaded.load(empty);
             tick(loaded, 1);
-            assertEquals(-1, loaded.getUpdateTag(registries).getInt("charges"));
+            assertEquals(-1, loaded.getUpdateTag().getInt("charges"));
         }
     }
 
@@ -359,7 +359,7 @@ class LampDeviceCutoffTest {
             assertEquals(169, columns.size());
             assertEquals(169, new HashSet<>(columns).size());
             assertTrue(cells.stream().allMatch(cell -> cell.distSqr(BlockPos.ZERO) < 36));
-            assertEquals(1000, first.getUpdateTag(registries).getInt("charges"));
+            assertEquals(1000, first.getUpdateTag().getInt("charges"));
             List<BlockPos> initialOrder = List.copyOf(columns);
             columns.clear();
             cells.clear();
@@ -376,7 +376,7 @@ class LampDeviceCutoffTest {
         when(level.hasChunk(anyInt(), anyInt())).thenReturn(false);
         tick(lamp, 1);
         verify(level, never()).getBlockState(any());
-        assertEquals(7, lamp.getUpdateTag(registries).getInt("charges"));
+        assertEquals(7, lamp.getUpdateTag().getInt("charges"));
     }
 
     @Test
@@ -411,7 +411,7 @@ class LampDeviceCutoffTest {
         when(level.getBlockState(any()))
                 .thenAnswer(call -> cells.getOrDefault(call.getArgument(0), Blocks.AIR.defaultBlockState()));
         tick(lamp, 1);
-        assertEquals(6, lamp.getUpdateTag(registries).getInt("charges"));
+        assertEquals(6, lamp.getUpdateTag().getInt("charges"));
         verify(plant).randomTick(level, BlockPos.ZERO.below(), random);
         for (BlockState rejected : List.of(mature, blacklisted, grass, stone, wart, invalid))
             verify(rejected, never()).randomTick(any(), any(), any());
@@ -426,7 +426,7 @@ class LampDeviceCutoffTest {
             when(plant.getValue(StemBlock.AGE)).thenReturn(7);
             when(level.getBlockState(any())).thenReturn(plant);
             tick(lamp, 1);
-            assertEquals(1, lamp.getUpdateTag(registries).getInt("charges"));
+            assertEquals(1, lamp.getUpdateTag().getInt("charges"));
             verify(plant, never()).randomTick(any(), any(), any());
         }
     }
@@ -455,6 +455,6 @@ class LampDeviceCutoffTest {
         when(level.getBlockState(any())).thenReturn(Blocks.AIR.defaultBlockState());
         tick(lamp, 2);
         verify(level, times(1)).sendParticles(ParticleTypes.HAPPY_VILLAGER, 0.5, 5.5, 0.5, 6, 0.3, 0.3, 0.3, 0.0);
-        assertEquals(1, lamp.getUpdateTag(registries).getInt("charges"));
+        assertEquals(1, lamp.getUpdateTag().getInt("charges"));
     }
 }

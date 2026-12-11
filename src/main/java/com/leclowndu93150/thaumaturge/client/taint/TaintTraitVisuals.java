@@ -4,8 +4,8 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
 import com.leclowndu93150.thaumaturge.client.trait.MobTraitVisuals;
 import com.leclowndu93150.thaumaturge.content.particle.FluxSwirlParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTMobTraits;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -47,7 +47,7 @@ public final class TaintTraitVisuals {
         float shade = random.nextFloat();
         float scale = SCALE_BASE + random.nextFloat() * SCALE_SPREAD;
         return new FluxSwirlParticleOptions(
-                ARGB32.colorFromFloat(
+                ColorMath.colorFromFloat(
                         ALPHA, RED_BASE + RED_SPREAD * shade, GREEN, BLUE_BASE + BLUE_SPREAD * (1.0F - shade)),
                 scale,
                 scale * END_GROWTH);

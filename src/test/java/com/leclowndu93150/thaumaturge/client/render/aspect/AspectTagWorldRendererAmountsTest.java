@@ -80,7 +80,8 @@ final class AspectTagWorldRendererAmountsTest {
                     return consumer;
                 })
                 .when(consumer)
-                .addVertex(any(PoseStack.Pose.class), anyFloat(), anyFloat(), anyFloat());
+                .vertex(any(PoseStack.Pose.class).pose(), anyFloat(), anyFloat(), anyFloat())
+                .endVertex();
         doAnswer(invocation -> {
                     amounts.add(new Vector3f().mulPosition(invocation.getArgument(5, Matrix4f.class)));
                     return 0;

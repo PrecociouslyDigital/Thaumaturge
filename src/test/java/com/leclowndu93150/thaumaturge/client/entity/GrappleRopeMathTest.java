@@ -16,12 +16,12 @@ class GrappleRopeMathTest {
         Vec3 end = new Vec3(3.0, 4.0, -2.0);
         List<Vec3> points = GrappleRopeMath.points(end, 1.0F, 20.0F);
 
-        assertEquals(0.0, points.getFirst().x, TOLERANCE);
-        assertEquals(0.0, points.getFirst().y, TOLERANCE);
-        assertEquals(0.0, points.getFirst().z, TOLERANCE);
-        assertEquals(end.x, points.getLast().x, TOLERANCE);
-        assertEquals(end.y, points.getLast().y, TOLERANCE);
-        assertEquals(end.z, points.getLast().z, TOLERANCE);
+        assertEquals(0.0, points.get(0).x, TOLERANCE);
+        assertEquals(0.0, points.get(0).y, TOLERANCE);
+        assertEquals(0.0, points.get(0).z, TOLERANCE);
+        assertEquals(end.x, points.get(points.size() - 1).x, TOLERANCE);
+        assertEquals(end.y, points.get(points.size() - 1).y, TOLERANCE);
+        assertEquals(end.z, points.get(points.size() - 1).z, TOLERANCE);
     }
 
     @Test
@@ -45,8 +45,8 @@ class GrappleRopeMathTest {
         int middle = first.size() / 2;
 
         assertNotEquals(first.get(middle), later.get(middle));
-        assertEquals(end.z, first.getLast().z, TOLERANCE);
-        assertEquals(0.0, first.getLast().x, TOLERANCE);
-        assertEquals(0.0, first.getLast().y, TOLERANCE);
+        assertEquals(end.z, first.get(first.size() - 1).z, TOLERANCE);
+        assertEquals(0.0, first.get(first.size() - 1).x, TOLERANCE);
+        assertEquals(0.0, first.get(first.size() - 1).y, TOLERANCE);
     }
 }

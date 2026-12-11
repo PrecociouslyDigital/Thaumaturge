@@ -10,7 +10,6 @@ import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -230,15 +229,15 @@ public final class BlockEntityLampGrowth extends AbstractSyncedBlockEntity imple
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         reserve = input.getBoolean(RESERVE_KEY);
         charges = input.contains(CHARGES_KEY) ? input.getInt(CHARGES_KEY) : IDLE_CHARGES;
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
         output.putBoolean(RESERVE_KEY, reserve);
         output.putInt(CHARGES_KEY, charges);
     }

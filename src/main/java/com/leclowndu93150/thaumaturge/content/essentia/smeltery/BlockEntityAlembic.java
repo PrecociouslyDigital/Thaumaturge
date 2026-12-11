@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.storage.SingleAspectEssen
 import com.leclowndu93150.thaumaturge.content.essentia.storage.SingleAspectStorage;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -24,6 +25,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
@@ -259,19 +261,21 @@ public class BlockEntityAlembic extends AbstractSyncedBlockEntity
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         aspect = TTNbt.read(input, ASPECT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries)
                 .orElse(null);
         filter = TTNbt.read(input, FILTER_KEY, LegacyIds.ASPECT_KEY_CODEC, registries)
                 .orElse(null);
-        amount = Math.clamp(input.getInt(AMOUNT_KEY), 0, CAPACITY);
+        amount = Mth.clamp(input.getInt(AMOUNT_KEY), 0, CAPACITY);
         spout = TTNbt.read(input, FACING_KEY, Direction.CODEC, registries).orElse(Direction.DOWN);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         if (aspect != null) TTNbt.store(output, ASPECT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries, aspect);
         if (filter != null) TTNbt.store(output, FILTER_KEY, LegacyIds.ASPECT_KEY_CODEC, registries, filter);
         output.putInt(AMOUNT_KEY, amount);
@@ -295,7 +299,7 @@ public class BlockEntityAlembic extends AbstractSyncedBlockEntity
         super.applyImplicitComponents(components);
         EssentiaList stored = components.get(TTDataComponents.ESSENTIA_CONTENTS.get());
         if (stored != null && !stored.isEmpty()) {
-            AspectInstance first = stored.contents().entries().getFirst();
+            AspectInstance first = stored.contents().entries().get(0);
             aspect = first.aspect().unwrapKey().orElse(null);
             amount = Math.min(first.amount(), CAPACITY);
         }
@@ -321,7 +325,7 @@ public class BlockEntityAlembic extends AbstractSyncedBlockEntity
         if (aspects.isEmpty()) {
             return;
         }
-        AspectInstance first = aspects.entries().getFirst();
+        AspectInstance first = aspects.entries().get(0);
         aspect = first.aspect().unwrapKey().orElse(null);
         amount = Math.min(first.amount(), CAPACITY);
         storage.markChanged();

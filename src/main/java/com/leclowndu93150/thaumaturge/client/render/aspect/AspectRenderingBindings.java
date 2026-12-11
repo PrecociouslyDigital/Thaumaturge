@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectKnowledge;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.client.AspectRendering;
 import com.leclowndu93150.thaumaturge.client.render.TTFlatRenderTypes;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.gui.Font;
@@ -11,7 +12,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
@@ -56,7 +56,7 @@ public final class AspectRenderingBindings implements AspectRendering.Bindings {
             boolean monochrome,
             int packedLight) {
         int color = aspect == null
-                ? FastColor.ARGB32.colorFromFloat(Mth.clamp(alpha, 0.0F, 1.0F), 1.0F, 1.0F, 1.0F)
+                ? ColorMath.colorFromFloat(Mth.clamp(alpha, 0.0F, 1.0F), 1.0F, 1.0F, 1.0F)
                 : AspectTagRenderer.colorOf(aspect.value(), alpha, monochrome || !knowledge.isKnown());
         AspectTagWorldRenderer.renderQuad(pose, buffer, color, packedLight);
     }

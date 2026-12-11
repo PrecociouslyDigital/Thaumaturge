@@ -62,7 +62,7 @@ public final class FortressArmorEvents {
         }
         attribute.removeModifier(id);
         if (amount > 0) {
-            attribute.addTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_VALUE));
+            attribute.addTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADDITION));
         }
     }
 

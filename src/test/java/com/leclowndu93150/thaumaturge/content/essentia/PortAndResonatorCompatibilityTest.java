@@ -102,7 +102,7 @@ class PortAndResonatorCompatibilityTest {
     void inputSimulatesWithdrawalBeforeRemoteInsertionOnFiveTickCadence() {
         try (var intercepted = interceptSources()) {
             var port = port(true);
-            var sources = intercepted.constructed().getFirst();
+            var sources = intercepted.constructed().get(0);
             verify(sources).facing(Direction.EAST);
             verify(sources).drainEffectTarget(Vec3.atCenterOf(BlockPos.ZERO));
             offerInput();
@@ -123,7 +123,7 @@ class PortAndResonatorCompatibilityTest {
         try (var intercepted = interceptSources();
                 var aura = mockStatic(AuraHelper.class)) {
             var port = port(true);
-            var sources = intercepted.constructed().getFirst();
+            var sources = intercepted.constructed().get(0);
             offerInput();
             tick(port, 5);
             var order = inOrder(tube, sources);
@@ -146,7 +146,7 @@ class PortAndResonatorCompatibilityTest {
         try (var intercepted = interceptSources();
                 var aura = mockStatic(AuraHelper.class)) {
             var port = port(true);
-            var sources = intercepted.constructed().getFirst();
+            var sources = intercepted.constructed().get(0);
             offerInput();
             when(tube.extract(aspect, 1, Direction.EAST, true)).thenReturn(0);
             tick(port, 5);
@@ -164,7 +164,7 @@ class PortAndResonatorCompatibilityTest {
         try (var intercepted = interceptSources();
                 var aura = mockStatic(AuraHelper.class)) {
             var port = port(false);
-            var sources = intercepted.constructed().getFirst();
+            var sources = intercepted.constructed().get(0);
             when(tube.receivesOn(Direction.EAST)).thenReturn(true);
             when(tube.pull(Direction.EAST)).thenReturn(EssentiaPull.any(64));
             tick(port, 5);
@@ -191,7 +191,7 @@ class PortAndResonatorCompatibilityTest {
         try (var intercepted = interceptSources();
                 var aura = mockStatic(AuraHelper.class)) {
             var port = port(false);
-            var sources = intercepted.constructed().getFirst();
+            var sources = intercepted.constructed().get(0);
             requestOutput();
             when(sources.drain(level, aspect, 10)).thenReturn(true);
             tick(port, 5);
@@ -213,7 +213,7 @@ class PortAndResonatorCompatibilityTest {
     void connectionStockPullThresholdAndSimulationGateTransfers() {
         try (var intercepted = interceptSources()) {
             var input = port(true);
-            var sources = intercepted.constructed().getFirst();
+            var sources = intercepted.constructed().get(0);
             offerInput();
             when(tube.connectsOn(Direction.EAST)).thenReturn(false);
             tick(input, 5);
@@ -241,7 +241,7 @@ class PortAndResonatorCompatibilityTest {
     void portFaceCapacitySimulationAndServerContractsMatchFinal() {
         try (var intercepted = interceptSources()) {
             var port = port(true);
-            var sources = intercepted.constructed().getFirst();
+            var sources = intercepted.constructed().get(0);
             when(sources.insert(level, aspect, 10)).thenReturn(true);
             assertEquals(128, port.pull(Direction.WEST).strength());
             assertEquals(EssentiaPull.NONE, port.pull(Direction.EAST));
@@ -283,7 +283,7 @@ class PortAndResonatorCompatibilityTest {
     void unloadedTubeDoesNotTriggerCapabilityOrRemoteSourceQueries() {
         try (var intercepted = interceptSources()) {
             var port = port(true);
-            var sources = intercepted.constructed().getFirst();
+            var sources = intercepted.constructed().get(0);
             clearInvocations(tube, sources);
             when(level.hasChunk(-1, 0)).thenReturn(false);
             tick(port, 5);
@@ -316,7 +316,7 @@ class PortAndResonatorCompatibilityTest {
         verify(level).getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO, Direction.UP);
         var messages = ArgumentCaptor.forClass(Component.class);
         verify(player, times(2)).sendSystemMessage(messages.capture());
-        var contents = (TranslatableContents) messages.getAllValues().getFirst().getContents();
+        var contents = (TranslatableContents) messages.getAllValues().get(0).getContents();
         var suction = (TranslatableContents) messages.getAllValues().getLast().getContents();
         assertEquals("message.thaumaturge.resonator.contents", contents.getKey());
         assertEquals("7", contents.getArgs()[0]);

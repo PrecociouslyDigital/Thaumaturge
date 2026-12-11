@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.client.render.TTRenderTypes;
 import com.leclowndu93150.thaumaturge.content.golem.EntityThaumaturgeGolem;
 import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
 import com.leclowndu93150.thaumaturge.content.golem.GolemTrace;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -38,7 +39,7 @@ import net.minecraft.world.phys.Vec3;
 public final class GolemRenderer extends EntityRenderer<EntityThaumaturgeGolem> {
     private static final ResourceLocation FALLBACK_TEXTURE = GolemSkins.COPPER;
     private static final float GHOST_ALPHA = 0.15F;
-    private static final int XRAY_COLOR = ARGB32.colorFromFloat(0.25F, 0.25F, 0.25F, 0.25F);
+    private static final int XRAY_COLOR = ColorMath.colorFromFloat(0.25F, 0.25F, 0.25F, 0.25F);
 
     private final GolemAccessoryRenderTable accessoryRenderers;
     private final CopperGolemRig model;
@@ -88,7 +89,7 @@ public final class GolemRenderer extends EntityRenderer<EntityThaumaturgeGolem> 
                         poseStack,
                         buffers,
                         false,
-                        ARGB32.colorFromFloat(GHOST_ALPHA, 1.0F, 1.0F, 1.0F));
+                        ColorMath.colorFromFloat(GHOST_ALPHA, 1.0F, 1.0F, 1.0F));
             }
             if (state.xray) {
                 renderParts(model, accessoryRenderers, state, poseStack, buffers, true, XRAY_COLOR);

@@ -130,14 +130,14 @@ class SmelteryCompatibilityTest {
         original.fill(order, 9);
         original.setAspectFilter(TTAspects.ORDO);
         original.aimSpout(Direction.EAST);
-        CompoundTag tag = original.getUpdateTag(registries);
+        CompoundTag tag = original.getUpdateTag();
         assertEquals(Set.of("Aspect", "AspectFilter", "Amount", "Facing"), tag.getAllKeys());
         BlockEntityAlembic loaded = alembic(BlockPos.ZERO);
-        loaded.loadAdditional(tag, registries);
-        assertEquals(tag, loaded.getUpdateTag(registries));
+        loaded.load(tag);
+        assertEquals(tag, loaded.getUpdateTag());
         assertEquals(0, loaded.storage(Direction.UP).contentRevision());
         tag.putInt("Amount", Integer.MAX_VALUE);
-        loaded.loadAdditional(tag, registries);
+        loaded.load(tag);
         assertEquals(BlockEntityAlembic.CAPACITY, loaded.amount());
     }
 
@@ -151,7 +151,7 @@ class SmelteryCompatibilityTest {
         original.essentiaStock = AspectList.EMPTY.add(order, 11);
         original.itemSlots().setStackInSlot(0, new ItemStack(Items.DIRT, 3));
         original.itemSlots().setStackInSlot(1, new ItemStack(Items.COAL, 4));
-        CompoundTag tag = original.getUpdateTag(registries);
+        CompoundTag tag = original.getUpdateTag();
         assertEquals(
                 Set.of(
                         "Aspects",
@@ -163,8 +163,8 @@ class SmelteryCompatibilityTest {
                         "inventory"),
                 tag.getAllKeys());
         BlockEntitySmelter loaded = smelter();
-        loaded.loadAdditional(tag, registries);
-        assertEquals(tag, loaded.getUpdateTag(registries));
+        loaded.load(tag);
+        assertEquals(tag, loaded.getUpdateTag());
         assertEquals(11, loaded.vis);
         assertEquals(3, loaded.itemSlots().getStackInSlot(0).getCount());
         assertEquals(Items.COAL, loaded.itemSlots().getStackInSlot(1).getItem());

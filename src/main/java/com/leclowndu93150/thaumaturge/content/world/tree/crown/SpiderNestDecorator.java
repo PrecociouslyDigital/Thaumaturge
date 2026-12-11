@@ -55,7 +55,7 @@ public final class SpiderNestDecorator extends TreeDecorator {
         if (context.logs().isEmpty() || random.nextFloat() >= probability) {
             return;
         }
-        int lowest = context.logs().getFirst().getY();
+        int lowest = context.logs().get(0).getY();
         BlockPos foot = context.logs().stream()
                 .filter(pos -> pos.getY() == lowest)
                 .min(Comparator.comparingInt(Vec3i::getX).thenComparingInt(Vec3i::getZ))

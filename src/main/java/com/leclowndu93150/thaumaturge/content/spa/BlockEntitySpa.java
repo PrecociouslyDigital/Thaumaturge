@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.spa;
 
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -158,22 +159,24 @@ public class BlockEntitySpa extends AbstractSyncedBlockEntity implements MenuPro
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         output.putBoolean("Mix", mix);
         output.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
-        output.put("Items", items.serializeNBT(registries));
+        output.put("Items", items.serializeNBT());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         mix = (input.contains("Mix") ? input.getBoolean("Mix") : true);
         if (input.contains("Tank")) {
             tank.readFromNBT(registries, input.getCompound("Tank"));
         }
         if (input.contains("Items")) {
-            items.deserializeNBT(registries, input.getCompound("Items"));
+            items.deserializeNBT(input.getCompound("Items"));
         }
     }
 

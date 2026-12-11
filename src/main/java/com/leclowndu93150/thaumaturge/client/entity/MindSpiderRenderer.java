@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.client.entity;
 
 import com.leclowndu93150.thaumaturge.client.render.entity.TintBufferSource;
 import com.leclowndu93150.thaumaturge.content.entity.EntityMindSpider;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.SpiderModel;
@@ -14,7 +15,6 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import org.jspecify.annotations.Nullable;
 
 public final class MindSpiderRenderer extends MobRenderer<EntityMindSpider, SpiderModel<EntityMindSpider>> {
@@ -42,7 +42,7 @@ public final class MindSpiderRenderer extends MobRenderer<EntityMindSpider, Spid
             return;
         }
         float alpha = Math.min(MAX_ALPHA, (entity.tickCount + partialTick) / FADE_IN_TICKS);
-        MultiBufferSource tinted = new TintBufferSource(buffers, ARGB32.colorFromFloat(alpha, 1.0F, 1.0F, 1.0F));
+        MultiBufferSource tinted = new TintBufferSource(buffers, ColorMath.colorFromFloat(alpha, 1.0F, 1.0F, 1.0F));
         super.render(entity, entityYaw, partialTick, poseStack, tinted, light);
     }
 

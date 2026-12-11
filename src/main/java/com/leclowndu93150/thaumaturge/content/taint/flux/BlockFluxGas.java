@@ -11,6 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.FastColor.ARGB32;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -69,7 +70,7 @@ public final class BlockFluxGas extends Block implements PhysicalFluxBlock, Liqu
         return TTBlocks.FLUX_GAS
                 .get()
                 .defaultBlockState()
-                .setValue(AMOUNT, Math.clamp(amount, 1, PhysicalFlux.MAX_QUANTA));
+                .setValue(AMOUNT, Mth.clamp(amount, 1, PhysicalFlux.MAX_QUANTA));
     }
 
     @Override

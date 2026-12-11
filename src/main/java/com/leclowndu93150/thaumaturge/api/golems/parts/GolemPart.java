@@ -87,7 +87,7 @@ public abstract class GolemPart {
      * @return the first model rendered for this part, or null when it has no visual
      */
     public @Nullable GolemPartModel model() {
-        return models.isEmpty() ? null : models.getFirst();
+        return models.isEmpty() ? null : models.get(0);
     }
 
     /**

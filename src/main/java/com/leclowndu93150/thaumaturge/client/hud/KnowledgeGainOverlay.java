@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.capability.KnowledgeType;
 import com.leclowndu93150.thaumaturge.api.research.IResearchCategory;
 import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
 import com.leclowndu93150.thaumaturge.client.render.aspect.ParticleTextures;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.math.Axis;
 import java.util.ArrayList;
 import java.util.List;
@@ -112,7 +113,7 @@ public final class KnowledgeGainOverlay implements LayeredDraw.Layer {
                         graphics,
                         current.aspect.value().texture(),
                         s,
-                        ARGB32.color(ICON_ALPHA, current.aspect.value().color()),
+                        ColorMath.color(ICON_ALPHA, current.aspect.value().color()),
                         false);
             } else {
                 ResourceLocation typeIcon = current.type == KnowledgeType.THEORY ? KNOW_THEORY : KNOW_OBSERVATION;
@@ -172,7 +173,7 @@ public final class KnowledgeGainOverlay implements LayeredDraw.Layer {
             }
             float size = 0.2F * SPARK_SCALE * (1.0F + life);
             int frame = spark.age % BURST_FRAME_SPREAD;
-            int tint = ARGB32.colorFromFloat(alpha, 1.0F, spark.g, spark.b);
+            int tint = ColorMath.colorFromFloat(alpha, 1.0F, spark.g, spark.b);
             float x = spark.xo + (spark.x - spark.xo) * partial;
             float y = spark.yo + (spark.y - spark.yo) * partial;
             graphics.pose().pushPose();
@@ -207,7 +208,7 @@ public final class KnowledgeGainOverlay implements LayeredDraw.Layer {
         graphics.pose().mulPose(Axis.ZP.rotationDegrees(-rand.nextInt(360)));
         float g = Mth.nextInt(mc.level.getRandom(), 189, 255) / 255.0F;
         float b = Mth.nextInt(mc.level.getRandom(), 64, 255) / 255.0F;
-        int tint = ARGB32.colorFromFloat(ICON_ALPHA / 255.0F, 1.0F, g, b);
+        int tint = ColorMath.colorFromFloat(ICON_ALPHA / 255.0F, 1.0F, g, b);
         int frame = rand.nextInt(BURST_FRAME_SPREAD);
         graphics.pose().pushPose();
         graphics.pose().translate(-size / 2.0F, -size / 2.0F, 0.0F);

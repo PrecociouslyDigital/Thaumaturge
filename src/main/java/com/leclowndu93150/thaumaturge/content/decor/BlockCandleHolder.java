@@ -1,7 +1,9 @@
 package com.leclowndu93150.thaumaturge.content.decor;
 
 import com.leclowndu93150.thaumaturge.api.research.IResearchTableAid;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -71,7 +73,6 @@ public final class BlockCandleHolder extends AbstractCandleBlock implements IRes
         return state.getValue(CANDLE).isPresent();
     }
 
-    @Override
     protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
@@ -90,13 +91,12 @@ public final class BlockCandleHolder extends AbstractCandleBlock implements IRes
             return ItemInteractionResult.SUCCESS;
         }
         level.setBlock(pos, state.setValue(CANDLE, candle.get()), Block.UPDATE_ALL);
-        stack.consume(1, player);
+        ItemStacks.consume(stack, 1, player);
         level.playSound(null, pos, SoundEvents.CANDLE_PLACE, SoundSource.BLOCKS, PLACE_VOLUME, 1.0F);
         level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
         return ItemInteractionResult.SUCCESS;
     }
 
-    @Override
     protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         HeldCandle held = state.getValue(CANDLE);
@@ -148,5 +148,11 @@ public final class BlockCandleHolder extends AbstractCandleBlock implements IRes
                 .candle()
                 .<Block>map(candle -> candle)
                 .orElse(this);
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(this::useItemOn, this::useWithoutItem, state, level, pos, player, hand, hit);
     }
 }

@@ -74,16 +74,16 @@ class AdvancedFurnaceCompatibilityTest {
         tag.putInt("CycleDuration", 15);
         TTNbt.store(tag, "Input", ItemStack.CODEC, registries, new ItemStack(Items.DIRT));
         TTNbt.store(tag, "Aspects", AspectList.CODEC, registries, AspectList.EMPTY.add(order, 12));
-        furnace.loadAdditional(tag, registries);
+        furnace.load(tag);
         assertEquals(
                 Set.of("Aspects", "Input", "Heat", "Perditio", "Aqua", "Cooldown", "CycleDuration", "Assembled"),
-                furnace.getUpdateTag(registries).getAllKeys());
-        assertEquals(tag, furnace.getUpdateTag(registries));
+                furnace.getUpdateTag().getAllKeys());
+        assertEquals(tag, furnace.getUpdateTag());
         tag.putInt("Heat", Integer.MAX_VALUE);
         tag.putInt("Perditio", -1);
         tag.putInt("Cooldown", -10);
         tag.putInt("CycleDuration", -3);
-        furnace.loadAdditional(tag, registries);
+        furnace.load(tag);
         assertEquals(500, furnace.heat());
         assertEquals(0, furnace.perditio());
         assertEquals(0, furnace.cooldown());
@@ -95,7 +95,7 @@ class AdvancedFurnaceCompatibilityTest {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace();
         ItemStack input = new ItemStack(Items.DIRT, 8);
         assertFalse(furnace.insertInput(input));
-        furnace.loadAdditional(reserves(true, 500), registries);
+        furnace.load(reserves(true, 500));
         Level client = mock(Level.class);
         when(client.isClientSide()).thenReturn(true);
         furnace.setLevel(client);
@@ -116,7 +116,7 @@ class AdvancedFurnaceCompatibilityTest {
     @Test
     void cycleConsumesCachedInputAndMatchingPrimalReserves() {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace();
-        furnace.loadAdditional(reserves(true, 500), registries);
+        furnace.load(reserves(true, 500));
         ItemStack input = new ItemStack(Items.DIRT);
         try (var index = mockStatic(AspectIndexAccess.class);
                 var structure = mockStatic(AdvancedAlchemicalFurnaceStructure.class)) {
@@ -145,7 +145,7 @@ class AdvancedFurnaceCompatibilityTest {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace();
         CompoundTag tag = reserves(true, 500);
         TTNbt.store(tag, "Aspects", AspectList.CODEC, registries, AspectList.EMPTY.add(order, 499));
-        furnace.loadAdditional(tag, registries);
+        furnace.load(tag);
         ItemStack input = new ItemStack(Items.DIRT);
         try (var index = mockStatic(AspectIndexAccess.class);
                 var structure = mockStatic(AdvancedAlchemicalFurnaceStructure.class)) {
@@ -170,7 +170,7 @@ class AdvancedFurnaceCompatibilityTest {
     @Test
     void rechargingUsesRelaysBeforeNodesAndTheExactRemainingHeadroom() {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace();
-        furnace.loadAdditional(reserves(true, 490), registries);
+        furnace.load(reserves(true, 490));
         when(level.getGameTime()).thenReturn(5L);
         try (var relay = mockStatic(VisRelayNetwork.class);
                 var structure = mockStatic(AdvancedAlchemicalFurnaceStructure.class)) {
@@ -200,7 +200,7 @@ class AdvancedFurnaceCompatibilityTest {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace();
         CompoundTag tag = reserves(true, 500);
         TTNbt.store(tag, "Aspects", AspectList.CODEC, registries, AspectList.EMPTY.add(order, 9));
-        furnace.loadAdditional(tag, registries);
+        furnace.load(tag);
         for (Direction side : Direction.Plane.HORIZONTAL) {
             AdvancedFurnaceNozzle nozzle = furnace.nozzle(side);
             assertSame(nozzle, furnace.nozzle(side));
@@ -216,7 +216,7 @@ class AdvancedFurnaceCompatibilityTest {
         assertThrows(IllegalArgumentException.class, () -> furnace.nozzle(Direction.UP));
         assertEquals(4, furnace.nozzle(Direction.EAST).extract(order, 4, Direction.EAST, false));
         assertEquals(5, furnace.aspects().totalAmount());
-        furnace.loadAdditional(reserves(false, 500), registries);
+        furnace.load(reserves(false, 500));
         assertFalse(furnace.nozzle(Direction.EAST).connectsOn(Direction.EAST));
     }
 
@@ -225,7 +225,7 @@ class AdvancedFurnaceCompatibilityTest {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace();
         CompoundTag tag = reserves(false, 500);
         tag.putInt("Cooldown", 7);
-        furnace.loadAdditional(tag, registries);
+        furnace.load(tag);
         try (var relay = mockStatic(VisRelayNetwork.class);
                 var structure = mockStatic(AdvancedAlchemicalFurnaceStructure.class)) {
             BlockEntityAdvancedAlchemicalFurnace.serverTick(level, BlockPos.ZERO, furnace.getBlockState(), furnace);
@@ -251,7 +251,7 @@ class AdvancedFurnaceCompatibilityTest {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace();
         CompoundTag tag = reserves(true, 500);
         TTNbt.store(tag, "Aspects", AspectList.CODEC, registries, AspectList.EMPTY.add(order, 9));
-        furnace.loadAdditional(tag, registries);
+        furnace.load(tag);
         try (var aura = mockStatic(AuraHelper.class)) {
             furnace.setRemoved();
             aura.verifyNoInteractions();

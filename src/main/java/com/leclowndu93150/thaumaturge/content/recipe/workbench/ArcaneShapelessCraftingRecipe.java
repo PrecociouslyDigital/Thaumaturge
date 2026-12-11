@@ -34,7 +34,7 @@ public class ArcaneShapelessCraftingRecipe extends ArcaneCraftingRecipe {
                             .fieldOf("crystals")
                             .forGetter(o -> o.aspects),
                     ItemStack.CODEC.fieldOf("result").forGetter((o) -> o.result),
-                    Codec.lazyInitialized(() -> Ingredient.CODEC.listOf(
+                    ExtraCodecs.lazyInitializedCodec(() -> Ingredient.CODEC.listOf(
                                     1, ArcaneShapedRecipePattern.maxHeight * ArcaneShapedRecipePattern.maxWidth))
                             .fieldOf("ingredients")
                             .forGetter((o) -> o.ingredients))
@@ -96,7 +96,7 @@ public class ArcaneShapelessCraftingRecipe extends ArcaneCraftingRecipe {
             return RecipeMatcher.findMatches(nonEmptyItems, this.ingredients) != null;
         } else {
             return input.size() == 1 && this.ingredients.size() == 1
-                    ? this.ingredients.getFirst().test(input.getItem(0))
+                    ? this.ingredients.get(0).test(input.getItem(0))
                     : input.stackedContents().canCraft(this, null);
         }
     }

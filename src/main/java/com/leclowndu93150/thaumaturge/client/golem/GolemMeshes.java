@@ -52,12 +52,13 @@ public final class GolemMeshes {
             float nx = normals[vertex * 3];
             float ny = normals[vertex * 3 + 1];
             float nz = normals[vertex * 3 + 2];
-            buffer.addVertex(pose, positions[vertex * 3], positions[vertex * 3 + 1], positions[vertex * 3 + 2])
-                    .setColor(color)
-                    .setUv(u, v)
-                    .setOverlay(OverlayTexture.NO_OVERLAY)
-                    .setLight(light)
-                    .setNormal(pose, nx, ny, nz);
+            buffer.vertex(pose.pose(), positions[vertex * 3], positions[vertex * 3 + 1], positions[vertex * 3 + 2])
+                    .color(color)
+                    .uv(u, v)
+                    .overlayCoords(OverlayTexture.NO_OVERLAY)
+                    .uv2(light)
+                    .normal(pose.normal(), nx, ny, nz)
+                    .endVertex();
         }
     }
 }

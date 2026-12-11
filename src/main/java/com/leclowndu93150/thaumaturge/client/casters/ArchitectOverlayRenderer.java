@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.client.render.aspect.ParticleTextures;
 import com.leclowndu93150.thaumaturge.client.space.ClientSpaces;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.content.world.space.SpaceFrame;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
@@ -23,7 +24,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -264,25 +264,29 @@ public final class ArchitectOverlayRenderer {
     }
 
     private static void drawQuad(PoseStack poseStack, VertexConsumer buffer, float r, float g, float b, float alpha) {
-        int color = ARGB32.colorFromFloat(alpha, Math.min(r, 1.0F), Math.min(g, 1.0F), Math.min(b, 1.0F));
+        int color = ColorMath.colorFromFloat(alpha, Math.min(r, 1.0F), Math.min(g, 1.0F), Math.min(b, 1.0F));
         PoseStack.Pose pose = poseStack.last();
         // The particle format used by the arrows requires a lightmap value.
-        buffer.addVertex(pose, -HALF, HALF, 0.0F)
-                .setUv(1.0F, 1.0F)
-                .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
-        buffer.addVertex(pose, HALF, HALF, 0.0F)
-                .setUv(1.0F, 0.0F)
-                .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
-        buffer.addVertex(pose, HALF, -HALF, 0.0F)
-                .setUv(0.0F, 0.0F)
-                .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
-        buffer.addVertex(pose, -HALF, -HALF, 0.0F)
-                .setUv(0.0F, 1.0F)
-                .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
+        buffer.vertex(pose.pose(), -HALF, HALF, 0.0F)
+                .uv(1.0F, 1.0F)
+                .color(color)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
+        buffer.vertex(pose.pose(), HALF, HALF, 0.0F)
+                .uv(1.0F, 0.0F)
+                .color(color)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
+        buffer.vertex(pose.pose(), HALF, -HALF, 0.0F)
+                .uv(0.0F, 0.0F)
+                .color(color)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
+        buffer.vertex(pose.pose(), -HALF, -HALF, 0.0F)
+                .uv(0.0F, 1.0F)
+                .color(color)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
     }
 
     static final class PreviewCache {

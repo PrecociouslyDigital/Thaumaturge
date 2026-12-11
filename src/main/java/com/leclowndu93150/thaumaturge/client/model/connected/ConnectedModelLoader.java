@@ -16,6 +16,6 @@ public final class ConnectedModelLoader<T extends IUnbakedGeometry<T>> implement
 
     @Override
     public T read(JsonObject json, JsonDeserializationContext context) {
-        return codec.codec().parse(JsonOps.INSTANCE, json).getOrThrow();
+        return codec.codec().parse(JsonOps.INSTANCE, json).getOrThrow(false, message -> {});
     }
 }

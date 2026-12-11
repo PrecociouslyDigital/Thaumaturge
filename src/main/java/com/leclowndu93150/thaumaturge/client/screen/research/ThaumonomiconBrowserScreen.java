@@ -217,6 +217,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
         ResourceLocation entryId = persistedEntryId;
         return minecraft
                 .player
+                .level()
                 .registryAccess()
                 .lookup(IResearchEntry.REGISTRY_KEY)
                 .flatMap(lookup -> lookup.get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, entryId)))
@@ -305,6 +306,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
         allEntries.clear();
         minecraft
                 .player
+                .level()
                 .registryAccess()
                 .lookup(IResearchCategory.REGISTRY_KEY)
                 .ifPresent(lookup -> lookup.listElements()
@@ -318,6 +320,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
         categoriesTT.sort(Comparator.comparingInt(ref -> ref.value().index()));
         minecraft
                 .player
+                .level()
                 .registryAccess()
                 .lookup(IResearchEntry.REGISTRY_KEY)
                 .ifPresent(lookup -> lookup.listElements()

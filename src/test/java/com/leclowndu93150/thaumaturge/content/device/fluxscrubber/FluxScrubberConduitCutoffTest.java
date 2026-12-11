@@ -68,7 +68,7 @@ class FluxScrubberConduitCutoffTest {
         input.putInt("Essentia", essentia);
         input.putInt("Charges", charges);
         input.putInt("Power", power);
-        machine.loadAdditional(input, registries);
+        machine.load(input);
         return machine;
     }
 
@@ -113,13 +113,13 @@ class FluxScrubberConduitCutoffTest {
         assertEquals(BlockEntityFluxScrubber.essentiaCapacity(), machine.storedEssentia());
         assertEquals(0, machine.charges());
         assertEquals(0, machine.power());
-        CompoundTag saved = machine.getUpdateTag(registries);
+        CompoundTag saved = machine.getUpdateTag();
         assertEquals(Set.of("Essentia", "Charges", "Power"), saved.getAllKeys());
         var loaded = machine(0, 0, 0);
-        loaded.loadAdditional(saved, registries);
-        assertEquals(saved, loaded.getUpdateTag(registries));
+        loaded.load(saved);
+        assertEquals(saved, loaded.getUpdateTag());
         assertNotNull(loaded.getUpdatePacket());
-        loaded.loadAdditional(new CompoundTag(), registries);
+        loaded.load(new CompoundTag());
         assertEquals(0, loaded.storedEssentia());
         assertEquals(0, loaded.charges());
         assertEquals(0, loaded.power());

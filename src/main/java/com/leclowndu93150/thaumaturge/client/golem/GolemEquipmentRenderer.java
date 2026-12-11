@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.client.golems.GolemAccessoryRenderContext;
 import com.leclowndu93150.thaumaturge.client.model.mesh.TTMeshPart;
 import com.leclowndu93150.thaumaturge.client.render.TTRenderTypes;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -30,7 +31,7 @@ public final class GolemEquipmentRenderer {
                     pose,
                     buffers,
                     state.lightCoords,
-                    ARGB32.color(
+                    ColorMath.color(
                             ARGB32.alpha(color), DyeColor.byId(state.color - 1).getTextureDiffuseColor()));
         }
     }

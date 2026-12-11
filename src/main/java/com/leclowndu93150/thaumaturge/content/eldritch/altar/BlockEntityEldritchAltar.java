@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEnt
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.LabyrinthService;
 import com.leclowndu93150.thaumaturge.content.eldritch.site.ObeliskSite;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -134,8 +135,9 @@ public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         eyes = (input.contains(EYES) ? input.getInt(EYES) : 0);
         site = TTNbt.read(input, SITE, ResourceKey.codec(ObeliskSite.REGISTRY_KEY), registries);
         garrison = TTNbt.read(input, GARRISON, GarrisonState.CODEC, registries).orElse(GarrisonState.FRESH);
@@ -145,8 +147,9 @@ public final class BlockEntityEldritchAltar extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         output.putInt(EYES, eyes);
         site.ifPresent(
                 value -> TTNbt.store(output, SITE, ResourceKey.codec(ObeliskSite.REGISTRY_KEY), registries, value));

@@ -119,7 +119,7 @@ public final class HoverManager {
         AttributeInstance flight = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         if (flight != null && !flight.hasModifier(FLIGHT_MODIFIER_ID)) {
             flight.addTransientModifier(new AttributeModifier(
-                    FLIGHT_MODIFIER_ID, FLIGHT_MODIFIER_VALUE, AttributeModifier.Operation.ADD_VALUE));
+                    FLIGHT_MODIFIER_ID, FLIGHT_MODIFIER_VALUE, AttributeModifier.Operation.ADDITION));
         }
         Abilities abilities = player.getAbilities();
         if (!abilities.flying && !player.onGround()) {

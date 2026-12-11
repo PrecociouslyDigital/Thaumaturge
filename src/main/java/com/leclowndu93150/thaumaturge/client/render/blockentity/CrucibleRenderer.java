@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
 import com.leclowndu93150.thaumaturge.content.crucible.BlockEntityCrucible;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -48,7 +49,7 @@ public final class CrucibleRenderer implements BlockEntityRenderer<BlockEntityCr
         float r = Mth.lerp(recolor, ARGB32.red(color) / 255.0F, 0.25F);
         float g = Mth.lerp(recolor, ARGB32.green(color) / 255.0F, 0.0F);
         float b = Mth.lerp(recolor, ARGB32.blue(color) / 255.0F, 0.75F);
-        color = ARGB32.colorFromFloat(1F, r, g, b);
+        color = ColorMath.colorFromFloat(1F, r, g, b);
 
         float min = 0 / 16F;
         float max = 16 / 16F;

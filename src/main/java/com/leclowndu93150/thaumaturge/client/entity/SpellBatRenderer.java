@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.model.entity.FireBatModel;
 import com.leclowndu93150.thaumaturge.client.render.entity.TintBufferSource;
 import com.leclowndu93150.thaumaturge.content.spell.carrier.SpellBat;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -11,7 +12,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 
 public final class SpellBatRenderer extends MobRenderer<SpellBat, FireBatModel<SpellBat>> {
     private static final ResourceLocation TEXTURE = TTIds.rl("textures/entity/spellbat.png");
@@ -36,7 +36,7 @@ public final class SpellBatRenderer extends MobRenderer<SpellBat, FireBatModel<S
             PoseStack poseStack,
             MultiBufferSource buffers,
             int light) {
-        MultiBufferSource tinted = new TintBufferSource(buffers, ARGB32.color(TINT_ALPHA, entity.color()));
+        MultiBufferSource tinted = new TintBufferSource(buffers, ColorMath.color(TINT_ALPHA, entity.color()));
         super.render(entity, entityYaw, partialTick, poseStack, tinted, light);
     }
 
