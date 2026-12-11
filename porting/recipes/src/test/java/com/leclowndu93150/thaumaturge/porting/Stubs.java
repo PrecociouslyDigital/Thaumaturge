@@ -39,6 +39,61 @@ final class Stubs {
         """
     };
 
+    static final String[] BLOCK_ENTITY_1_21 = {
+        "package net.minecraft.nbt; public class CompoundTag {}",
+        "package net.minecraft.core; public interface HolderLookup { interface Provider {} }",
+        """
+        package net.minecraft.world.level.block.entity;
+        import net.minecraft.core.HolderLookup;
+        import net.minecraft.nbt.CompoundTag;
+        public abstract class BlockEntity {
+            protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {}
+            protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {}
+            public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return null; }
+        }
+        """
+    };
+
+    static final String[] BLOCK_USE_1_21 = {
+        "package net.minecraft.world; public enum InteractionResult { PASS, SUCCESS }",
+        "package net.minecraft.world; public enum ItemInteractionResult { PASS_TO_DEFAULT_BLOCK_INTERACTION, SUCCESS }",
+        "package net.minecraft.world; public enum InteractionHand { MAIN_HAND }",
+        """
+        package net.minecraft.world.level.block.state;
+        import net.minecraft.world.*;
+        public abstract class BlockBehaviour {
+            protected ItemInteractionResult useItemOn(Object stack, Object state, Object level, Object pos, Object player, InteractionHand hand, Object hit) { return null; }
+            protected InteractionResult useWithoutItem(Object state, Object level, Object pos, Object player, Object hit) { return null; }
+        }
+        """,
+        "package net.minecraft.world.level.block; public class Block extends net.minecraft.world.level.block.state.BlockBehaviour {}"
+    };
+
+    static final String[] VERTEX_1_21 = {
+        "package org.joml; public class Matrix4f {} ",
+        "package org.joml; public class Matrix3f {} ",
+        """
+        package com.mojang.blaze3d.vertex;
+        public class PoseStack {
+            public static final class Pose {
+                public org.joml.Matrix4f pose() { return null; }
+                public org.joml.Matrix3f normal() { return null; }
+            }
+        }
+        """,
+        """
+        package com.mojang.blaze3d.vertex;
+        public interface VertexConsumer {
+            VertexConsumer addVertex(float x, float y, float z);
+            VertexConsumer addVertex(PoseStack.Pose pose, float x, float y, float z);
+            VertexConsumer setColor(int r, int g, int b, int a);
+            VertexConsumer setUv(float u, float v);
+            VertexConsumer setLight(int light);
+            VertexConsumer setNormal(PoseStack.Pose pose, float x, float y, float z);
+        }
+        """
+    };
+
     static final String[] BLOCK_1_21 = {
         "package com.mojang.serialization; public interface MapCodec<A> {}",
         """

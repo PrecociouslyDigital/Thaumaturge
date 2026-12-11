@@ -22,6 +22,10 @@ recipeList:
       keyType: net.neoforged.neoforge.attachment.AttachmentType
       staticClass: com.leclowndu93150.thaumaturge.platform.attachment.Attachments
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
+  - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
+  - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
+  - com.leclowndu93150.thaumaturge.porting.BlockUseDispatch
+  - com.leclowndu93150.thaumaturge.porting.VertexChains
   - com.leclowndu93150.thaumaturge.porting.PlatformShims
   - com.leclowndu93150.thaumaturge.porting.ForgeTypeRenames
   - com.leclowndu93150.thaumaturge.porting.ForgeImports
@@ -158,3 +162,213 @@ recipeList:
       oldPackageName: net.neoforged.fml
       newPackageName: net.minecraftforge.fml
       recursive: true
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
+displayName: Replace vanilla and JDK calls that 1.20.1 lacks
+description: One-to-one replacements for methods and constants that 1.21.1 or Java 21 added. The patterns name 1.21.1 types, so this runs before the type renames.
+recipeList:
+  - org.openrewrite.java.ChangeMethodTargetToStatic:
+      methodPattern: net.minecraft.util.FastColor$ARGB32 colorFromFloat(float, float, float, float)
+      fullyQualifiedTargetTypeName: com.leclowndu93150.thaumaturge.platform.util.ColorMath
+  - org.openrewrite.java.ChangeMethodTargetToStatic:
+      methodPattern: net.minecraft.util.FastColor$ARGB32 color(int, int)
+      fullyQualifiedTargetTypeName: com.leclowndu93150.thaumaturge.platform.util.ColorMath
+  - org.openrewrite.java.ChangeMethodTargetToStatic:
+      methodPattern: net.minecraft.util.FastColor$ARGB32 opaque(int)
+      fullyQualifiedTargetTypeName: com.leclowndu93150.thaumaturge.platform.util.ColorMath
+  - org.openrewrite.java.ChangeMethodTargetToStatic:
+      methodPattern: java.lang.Math clamp(..)
+      fullyQualifiedTargetTypeName: net.minecraft.util.Mth
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: net.minecraft.world.item.ItemStack isSameItemSameComponents(..)
+      newMethodName: isSameItemSameTags
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: java.util.List getFirst()
+      template: "{select}.get(0)"
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: java.util.List removeFirst()
+      template: "{select}.remove(0)"
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: java.util.List getLast()
+      template: "{select}.get({select}.size() - 1)"
+      simpleReceiverOnly: true
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: java.util.List removeLast()
+      template: "{select}.remove({select}.size() - 1)"
+      simpleReceiverOnly: true
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.item.ArmorItem$Type getDurability(int)
+      template: "ArmorDurability.of({select}, {0})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.ArmorDurability]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.item.ItemStack consume(int, net.minecraft.world.entity.LivingEntity)
+      template: "ItemStacks.consume({select}, {0}, {1})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.ItemStacks]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.entity.LivingEntity hasInfiniteMaterials()
+      template: "ItemStacks.hasInfiniteMaterials({select})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.ItemStacks]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.entity.Entity registryAccess()
+      template: "{select}.level().registryAccess()"
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: com.mojang.serialization.Codec validate(..)
+      template: "Codecs.validate({select}, {0})"
+      imports: [com.leclowndu93150.thaumaturge.platform.util.Codecs]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: com.mojang.serialization.MapCodec validate(..)
+      template: "Codecs.validate({select}, {0})"
+      imports: [com.leclowndu93150.thaumaturge.platform.util.Codecs]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: com.mojang.serialization.DataResult getOrThrow()
+      template: "{select}.getOrThrow(false, message -> {})"
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: com.mojang.serialization.Codec lazyInitialized(..)
+      template: "ExtraCodecs.lazyInitializedCodec({0})"
+      imports: [net.minecraft.util.ExtraCodecs]
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.data.worldgen.BootstrapContext
+      newFullyQualifiedTypeName: net.minecraft.data.worldgen.BootstapContext
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.neoforged.neoforge.common.Tags$Items.LEATHERS
+      fullyQualifiedConstantName: net.minecraftforge.common.Tags$Items.LEATHER
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.neoforged.neoforge.common.Tags$Items.STRINGS
+      fullyQualifiedConstantName: net.minecraftforge.common.Tags$Items.STRING
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.neoforged.neoforge.common.Tags$Blocks.GLASS_BLOCKS
+      fullyQualifiedConstantName: net.minecraftforge.common.Tags$Blocks.GLASS
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.world.level.block.Blocks.SHORT_GRASS
+      fullyQualifiedConstantName: net.minecraft.world.level.block.Blocks.GRASS
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.world.item.Items.SHORT_GRASS
+      fullyQualifiedConstantName: net.minecraft.world.item.Items.GRASS
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.ADD_VALUE
+      fullyQualifiedConstantName: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.ADDITION
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.ADD_MULTIPLIED_BASE
+      fullyQualifiedConstantName: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.MULTIPLY_BASE
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.ADD_MULTIPLIED_TOTAL
+      fullyQualifiedConstantName: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.MULTIPLY_TOTAL
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
+displayName: Drop the HolderLookup.Provider from NBT methods
+description: 1.21 passes a HolderLookup.Provider to block entity and INBTSerializable NBT methods. 1.20.1 does not. Bodies that still use it read the current registries.
+recipeList:
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.minecraft.world.level.block.entity.BlockEntity saveAdditional(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 1
+      replacement: CurrentRegistries.get()
+      imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.minecraft.world.level.block.entity.BlockEntity loadAdditional(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 1
+      newMethodName: load
+      makePublic: true
+      replacement: CurrentRegistries.get()
+      imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.minecraft.world.level.block.entity.BlockEntity getUpdateTag(net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 0
+      replacement: CurrentRegistries.get()
+      imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.minecraft.world.level.block.entity.BlockEntity saveWithoutMetadata(net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 0
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.minecraft.world.level.block.entity.BlockEntity saveWithFullMetadata(net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 0
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.minecraft.world.level.block.entity.BlockEntity saveWithId(net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 0
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.minecraft.world.level.block.entity.BlockEntity saveCustomOnly(net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 0
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.minecraft.world.level.block.entity.BlockEntity loadWithComponents(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 1
+      newMethodName: load
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.minecraft.world.level.block.entity.BlockEntity loadCustomOnly(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 1
+      newMethodName: load
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.neoforged.neoforge.common.extensions.IBlockEntityExtension handleUpdateTag(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 1
+      replacement: CurrentRegistries.get()
+      imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.neoforged.neoforge.common.extensions.IBlockEntityExtension onDataPacket(net.minecraft.network.Connection, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket, net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 2
+      replacement: CurrentRegistries.get()
+      imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.neoforged.neoforge.common.util.INBTSerializable serializeNBT(net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 0
+      replacement: CurrentRegistries.get()
+      imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.neoforged.neoforge.common.util.INBTSerializable deserializeNBT(net.minecraft.core.HolderLookup$Provider, *)
+      parameterIndex: 0
+      replacement: CurrentRegistries.get()
+      imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.leclowndu93150.thaumaturge.porting.VertexChains
+displayName: Use the 1.20.1 vertex builder
+description: 1.21 renamed the VertexConsumer methods and dropped endVertex(). Chains get the old names and end with endVertex().
+recipeList:
+  - com.leclowndu93150.thaumaturge.porting.VertexChainEnd
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer addVertex(com.mojang.blaze3d.vertex.PoseStack$Pose, float, float, float)
+      template: "{select}.vertex({0}.pose(), {1}, {2}, {3})"
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer setNormal(com.mojang.blaze3d.vertex.PoseStack$Pose, float, float, float)
+      template: "{select}.normal({0}.normal(), {1}, {2}, {3})"
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer setWhiteAlpha(int)
+      template: "{select}.color(255, 255, 255, {0})"
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer addVertex(float, float, float)
+      newMethodName: vertex
+      matchOverrides: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer addVertex(org.joml.Matrix4f, float, float, float)
+      newMethodName: vertex
+      matchOverrides: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer setColor(..)
+      newMethodName: color
+      matchOverrides: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer setUv(float, float)
+      newMethodName: uv
+      matchOverrides: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer setUv1(int, int)
+      newMethodName: overlayCoords
+      matchOverrides: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer setOverlay(int)
+      newMethodName: overlayCoords
+      matchOverrides: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer setUv2(int, int)
+      newMethodName: uv2
+      matchOverrides: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer setLight(int)
+      newMethodName: uv2
+      matchOverrides: true
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer setNormal(float, float, float)
+      newMethodName: normal
+      matchOverrides: true
+  - org.openrewrite.java.DeleteMethodArgument:
+      methodPattern: com.mojang.blaze3d.vertex.VertexConsumer putBulkData(com.mojang.blaze3d.vertex.PoseStack$Pose, net.minecraft.client.renderer.block.model.BakedQuad, float, float, float, float, int, int)
+      argumentIndex: 5

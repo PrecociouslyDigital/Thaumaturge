@@ -4,6 +4,7 @@ Usage:
   errors.py parse <javac.log> <repo root>     prints one TSV row per error
   errors.py summary <errors.tsv> [top N]      prints counts by package, file and pattern
   errors.py batches <errors.tsv> <out dir>    writes one task file per batch of files (see burndown.sh)
+  errors.py samples <errors.tsv> <regex> [N]  prints the source line of up to N errors whose "message | symbol" matches
 
 TSV columns: file (relative to repo root), line, message, symbol, location.
 """
@@ -150,12 +151,26 @@ def batches(tsv_path, out_dir):
     print(f"{len(groups)} batches, {sum(len(g) for g in groups)} files, {sum(len(by_file[p]) for g in groups for p in g)} errors")
 
 
+def samples(tsv_path, regex, limit):
+    pattern = re.compile(regex)
+    rows = [line.split("\t") for line in pathlib.Path(tsv_path).read_text().splitlines() if line]
+    shown = 0
+    for row in rows:
+        if shown >= limit or not pattern.search(f"{row[2]} | {row[3]}"):
+            continue
+        source = pathlib.Path(row[0]).read_text(errors="replace").splitlines()
+        print(f"{row[0].removeprefix(JAVA_ROOT)}:{row[1]}: {source[int(row[1]) - 1].strip()}")
+        shown += 1
+
+
 if __name__ == "__main__":
     command = sys.argv[1]
     if command == "parse":
         parse(sys.argv[2], sys.argv[3])
     elif command == "batches":
         batches(sys.argv[2], sys.argv[3])
+    elif command == "samples":
+        samples(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 5)
     elif command == "summary":
         summary(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 40)
     else:
