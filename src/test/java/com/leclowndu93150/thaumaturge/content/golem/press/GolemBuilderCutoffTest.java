@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.api.golems.parts.*;
 import com.leclowndu93150.thaumaturge.api.items.InvHelper;
 import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
 import com.leclowndu93150.thaumaturge.content.particle.VentParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.*;
 import com.mojang.serialization.Lifecycle;
@@ -85,7 +86,8 @@ class GolemBuilderCutoffTest {
         when(random.nextDouble()).thenReturn(0.5D);
         when(random.nextInt(anyInt())).thenReturn(1);
         when(player.level()).thenReturn(level);
-        when(level.getCapability(eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class)))
+        when(CapabilityLookups.getCapability(
+                        level, eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class)))
                 .thenAnswer(call -> peers.get(call.getArgument(1)));
     }
 
@@ -289,7 +291,8 @@ class GolemBuilderCutoffTest {
         tick(builder, 1);
         assertEquals(before, builder.cost());
         verifyNoInteractions(down);
-        verify(level, never()).getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.below(), Direction.UP);
+        CapabilityLookups.getCapability(
+                verify(level, never()), EssentiaCapabilities.CONDUIT, BlockPos.ZERO.below(), Direction.UP);
         verify(north, never()).extract(any(), anyInt(), any(), anyBoolean());
     }
 

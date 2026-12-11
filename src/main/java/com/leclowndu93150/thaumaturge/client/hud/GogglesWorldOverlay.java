@@ -17,6 +17,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.reservoir.BlockEntityEsse
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeBuffer;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityInfusionMatrix;
 import com.leclowndu93150.thaumaturge.content.research.scan.ScanNode;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -151,11 +152,11 @@ public final class GogglesWorldOverlay {
         if (blockEntity instanceof BlockEntityInfusionMatrix matrix) {
             return new AspectReadout(matrix.remainingEssentia(), true);
         }
-        IAspectContainer container = level.getCapability(AspectCapabilities.CONTAINER, pos, side);
+        IAspectContainer container = CapabilityLookups.getCapability(level, AspectCapabilities.CONTAINER, pos, side);
         if (container != null) {
             return new AspectReadout(container.getAspects(), true);
         }
-        IAspectQuery query = level.getCapability(EssentiaCapabilities.ASPECT_QUERY, pos, side);
+        IAspectQuery query = CapabilityLookups.getCapability(level, EssentiaCapabilities.ASPECT_QUERY, pos, side);
         return query == null
                 ? new AspectReadout(AspectList.EMPTY, false)
                 : new AspectReadout(query.queryAspects(), false);

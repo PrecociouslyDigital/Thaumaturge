@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.api.essentia;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import java.util.function.Supplier;
@@ -45,8 +46,10 @@ public final class EssentiaAccess {
      */
     @SuppressWarnings("removal")
     public static @Nullable IEssentiaConduit conduit(Level level, BlockPos pos, @Nullable Direction face) {
-        IEssentiaConduit conduit = level.getCapability(EssentiaCapabilities.CONDUIT, pos, face);
-        return conduit != null ? conduit : level.getCapability(EssentiaCapabilities.TRANSPORT, pos, face);
+        IEssentiaConduit conduit = CapabilityLookups.getCapability(level, EssentiaCapabilities.CONDUIT, pos, face);
+        return conduit != null
+                ? conduit
+                : CapabilityLookups.getCapability(level, EssentiaCapabilities.TRANSPORT, pos, face);
     }
 
     /**
@@ -74,7 +77,7 @@ public final class EssentiaAccess {
     @Deprecated(since = "1.1.0", forRemoval = true)
     @SuppressWarnings("removal")
     public static @Nullable IEssentiaTransport transport(Level level, BlockPos pos, Direction face) {
-        return level.getCapability(EssentiaCapabilities.TRANSPORT, pos, face);
+        return CapabilityLookups.getCapability(level, EssentiaCapabilities.TRANSPORT, pos, face);
     }
 
     /**

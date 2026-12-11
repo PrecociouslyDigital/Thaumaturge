@@ -17,6 +17,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.work.RecipeQ
 import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.work.RequirementTracker;
 import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.work.ThaumatoriumScheduler;
 import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipe;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
@@ -82,7 +83,8 @@ class ThaumatoriumCompatibilityTest {
         BlockState heat = mock(BlockState.class);
         when(heat.is(TTBlockTags.CRUCIBLE_HEAT_SOURCES)).thenReturn(true);
         when(level.getBlockState(BlockPos.ZERO.below(2))).thenReturn(heat);
-        when(level.getCapability(eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class)))
+        when(CapabilityLookups.getCapability(
+                        level, eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class)))
                 .thenAnswer(call -> peers.get(call.getArgument(1)));
     }
 
@@ -202,8 +204,8 @@ class ThaumatoriumCompatibilityTest {
         clearInvocations(level);
         when(level.hasChunk(anyInt(), anyInt())).thenReturn(false);
         assertEquals(0, puller.drawOne(level, BlockPos.ZERO, Direction.NORTH, order));
-        verify(level, never())
-                .getCapability(eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class));
+        CapabilityLookups.getCapability(
+                verify(level, never()), eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class));
     }
 
     @Test

@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
 import com.leclowndu93150.thaumaturge.content.item.LabelItem;
 import com.leclowndu93150.thaumaturge.content.recipe.SimpleRecipeSerializer;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -49,7 +50,7 @@ public final class LabelFilterRecipe extends CustomRecipe {
 
             if (stack.is(TTItems.PHIAL)) {
                 if (aspect != null) return null;
-                IItemEssentia essentia = stack.getCapability(EssentiaCapabilities.CONTAINER);
+                IItemEssentia essentia = CapabilityLookups.getCapability(stack, EssentiaCapabilities.CONTAINER);
                 if (essentia == null || essentia.getAspects().isEmpty()) return null;
                 aspect = essentia.getAspects().entries().get(0).aspect();
             } else if (!stack.isEmpty()) {

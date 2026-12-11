@@ -5,6 +5,8 @@ import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEnt
 import com.leclowndu93150.thaumaturge.content.effect.EffectDispatch;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.capabilities.Capabilities;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -25,7 +27,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
-import net.neoforged.neoforge.capabilities.Capabilities;
 
 public final class BlockEntityEverfullUrn extends AbstractSyncedBlockEntity {
     public static final int CAPACITY = 1000;
@@ -115,7 +116,7 @@ public final class BlockEntityEverfullUrn extends AbstractSyncedBlockEntity {
 
     private static boolean acceptsWater(Level level, BlockPos pos) {
         return isCauldron(level.getBlockState(pos))
-                || level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.UP) != null;
+                || CapabilityLookups.getCapability(level, Capabilities.FluidHandler.BLOCK, pos, Direction.UP) != null;
     }
 
     private void distribute(ServerLevel level) {
@@ -135,7 +136,8 @@ public final class BlockEntityEverfullUrn extends AbstractSyncedBlockEntity {
                 }
                 continue;
             }
-            IFluidHandler receiver = level.getCapability(Capabilities.FluidHandler.BLOCK, target, Direction.UP);
+            IFluidHandler receiver =
+                    CapabilityLookups.getCapability(level, Capabilities.FluidHandler.BLOCK, target, Direction.UP);
             if (receiver == null) {
                 walk.remove();
                 setChanged();

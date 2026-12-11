@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.storage.SingleAspectStora
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -84,7 +85,7 @@ public class BlockEntityAlembic extends AbstractSyncedBlockEntity
         }
         spout = newFacing;
         if (level != null) {
-            level.invalidateCapabilities(worldPosition);
+            CapabilityLookups.invalidate(level);
         }
         setChangedAndSync();
     }

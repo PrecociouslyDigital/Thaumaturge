@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaTransfer;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.mojang.serialization.Lifecycle;
 import java.util.HashMap;
@@ -190,7 +191,8 @@ class CondenserConduitCutoffTest {
         verify(level, never()).getBlockState(unloaded);
         assertEquals(587, machine.interval());
         var source = mock(IEssentiaConduit.class);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.north(), Direction.SOUTH))
+        when(CapabilityLookups.getCapability(
+                        level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.north(), Direction.SOUTH))
                 .thenReturn(source);
         when(source.releasesOn(Direction.SOUTH)).thenReturn(true);
         when(source.heldAmount(Direction.SOUTH)).thenReturn(1);
@@ -208,9 +210,11 @@ class CondenserConduitCutoffTest {
         lattice(BlockPos.ZERO.above());
         var willing = mock(IEssentiaConduit.class);
         var blocked = mock(IEssentiaConduit.class);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.north(), Direction.SOUTH))
+        when(CapabilityLookups.getCapability(
+                        level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.north(), Direction.SOUTH))
                 .thenReturn(willing);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.south(), Direction.NORTH))
+        when(CapabilityLookups.getCapability(
+                        level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.south(), Direction.NORTH))
                 .thenReturn(blocked);
         when(willing.releasesOn(Direction.SOUTH)).thenReturn(true);
         when(willing.heldAmount(Direction.SOUTH)).thenReturn(1);

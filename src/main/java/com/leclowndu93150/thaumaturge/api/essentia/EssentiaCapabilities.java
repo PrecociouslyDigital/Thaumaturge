@@ -1,15 +1,15 @@
 package com.leclowndu93150.thaumaturge.api.essentia;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.capabilities.BlockCapability;
+import com.leclowndu93150.thaumaturge.platform.capabilities.IBlockCapabilityProvider;
+import com.leclowndu93150.thaumaturge.platform.capabilities.ICapabilityProvider;
+import com.leclowndu93150.thaumaturge.platform.capabilities.ItemCapability;
+import com.leclowndu93150.thaumaturge.platform.capabilities.RegisterCapabilitiesEvent;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.IBlockCapabilityProvider;
-import net.neoforged.neoforge.capabilities.ItemCapability;
 import org.jspecify.annotations.Nullable;
 
 /**

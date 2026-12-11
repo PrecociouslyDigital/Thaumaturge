@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.essentia.flow.EssentiaFlowHandler;
 import com.leclowndu93150.thaumaturge.content.particle.VentParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.mojang.serialization.Lifecycle;
@@ -50,7 +51,8 @@ class TubeConduitCutoffTest {
         when(level.hasChunk(anyInt(), anyInt())).thenReturn(true);
         when(level.getBlockState(any())).thenReturn(Blocks.AIR.defaultBlockState());
         when(level.getRandom()).thenReturn(RandomSource.create(0));
-        when(level.getCapability(eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class)))
+        when(CapabilityLookups.getCapability(
+                        level, eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class)))
                 .thenAnswer(call -> peers.get(call.getArgument(1)));
     }
 
@@ -95,10 +97,10 @@ class TubeConduitCutoffTest {
     void unloadedLookupNeverQueriesEitherCapability() {
         when(level.hasChunk(anyInt(), anyInt())).thenReturn(false);
         assertNull(EssentiaFlowHandler.conduit(level, BlockPos.ZERO.above(), Direction.DOWN));
-        verify(level, never())
-                .getCapability(eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class));
-        verify(level, never())
-                .getCapability(eq(EssentiaCapabilities.TRANSPORT), any(BlockPos.class), any(Direction.class));
+        CapabilityLookups.getCapability(
+                verify(level, never()), eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class));
+        CapabilityLookups.getCapability(
+                verify(level, never()), eq(EssentiaCapabilities.TRANSPORT), any(BlockPos.class), any(Direction.class));
     }
 
     @Test

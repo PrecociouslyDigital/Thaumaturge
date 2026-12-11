@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
 import com.leclowndu93150.thaumaturge.api.items.ILabel;
 import com.leclowndu93150.thaumaturge.content.essentia.EssentiaTransportHelper;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
@@ -37,7 +38,7 @@ public final class AspectContainerTooltipHandler {
         if (stack.isEmpty()) {
             return;
         }
-        IItemEssentia essentia = stack.getCapability(EssentiaCapabilities.CONTAINER);
+        IItemEssentia essentia = CapabilityLookups.getCapability(stack, EssentiaCapabilities.CONTAINER);
         int filterLine = 1;
         if (essentia != null) {
             filterLine = renderAspectList(essentia.getAspects(), event.getToolTip());

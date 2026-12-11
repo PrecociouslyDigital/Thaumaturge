@@ -1,6 +1,8 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
+import com.leclowndu93150.thaumaturge.platform.capabilities.Capabilities;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,7 +12,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.energy.IEnergyStorage;
-import net.neoforged.neoforge.capabilities.Capabilities;
 
 public final class BlockEntityVisGenerator extends BlockEntity implements IEnergyStorage {
     private static final int CAPACITY = 1000;
@@ -34,8 +35,8 @@ public final class BlockEntityVisGenerator extends BlockEntity implements IEnerg
             generator.setChanged();
         }
         Direction facing = state.getValue(BlockStateProperties.FACING);
-        IEnergyStorage target =
-                level.getCapability(Capabilities.EnergyStorage.BLOCK, pos.relative(facing), facing.getOpposite());
+        IEnergyStorage target = CapabilityLookups.getCapability(
+                level, Capabilities.EnergyStorage.BLOCK, pos.relative(facing), facing.getOpposite());
         if (target != null) {
             int pushed = target.receiveEnergy(Math.min(generator.energy, MAX_PUSH), false);
             if (pushed > 0) {

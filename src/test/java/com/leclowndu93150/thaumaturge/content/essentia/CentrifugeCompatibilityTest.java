@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -118,7 +119,7 @@ class CentrifugeCompatibilityTest {
     void pullsOnlyCompoundStockFromLoadedLowerNeighborsWithWeakerSuction() {
         var machine = machine();
         var source = mock(IEssentiaConduit.class);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.below(), Direction.UP))
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.below(), Direction.UP))
                 .thenReturn(source);
         when(source.connectsOn(Direction.UP)).thenReturn(true);
         when(source.releasesOn(Direction.UP)).thenReturn(true);
@@ -249,7 +250,7 @@ class CentrifugeCompatibilityTest {
     void sourceConnectionRegistrationAndPullThresholdPreventExtraction() {
         var machine = machine();
         var source = mock(IEssentiaConduit.class);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO.below(), Direction.UP))
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.below(), Direction.UP))
                 .thenReturn(source);
         when(source.releasesOn(Direction.UP)).thenReturn(true);
         when(source.heldAspect(Direction.UP)).thenReturn(compound);

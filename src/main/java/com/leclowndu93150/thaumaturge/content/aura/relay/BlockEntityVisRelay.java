@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEnt
 import com.leclowndu93150.thaumaturge.content.world.space.BlockSightline;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.Objects;
@@ -220,7 +221,7 @@ public final class BlockEntityVisRelay extends AbstractSyncedBlockEntity {
     }
 
     private static @Nullable IVisRelaySource usableSource(ServerLevel level, BlockPos pos) {
-        IVisRelaySource source = level.getCapability(VisRelayCapabilities.SOURCE, pos, null);
+        IVisRelaySource source = CapabilityLookups.getCapability(level, VisRelayCapabilities.SOURCE, pos, null);
         return source != null && source.canSupply() ? source : null;
     }
 

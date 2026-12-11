@@ -12,6 +12,10 @@ import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaTransport;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
+import com.leclowndu93150.thaumaturge.platform.capabilities.BlockCapability;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
+import com.leclowndu93150.thaumaturge.platform.capabilities.ICapabilityProvider;
+import com.leclowndu93150.thaumaturge.platform.capabilities.RegisterCapabilitiesEvent;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTCapabilities;
@@ -26,9 +30,6 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.capabilities.BlockCapability;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -272,9 +273,9 @@ class JarConduitCutoffTest {
         IEssentiaTransport legacy = provider(event, EssentiaCapabilities.TRANSPORT, TTBlockEntities.JAR.get())
                 .getCapability(jar, Direction.UP);
         jar.setAspectFilter(TTAspects.ORDO);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO, Direction.UP))
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO, Direction.UP))
                 .thenReturn(direct);
-        when(level.getCapability(EssentiaCapabilities.TRANSPORT, BlockPos.ZERO, Direction.UP))
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.TRANSPORT, BlockPos.ZERO, Direction.UP))
                 .thenReturn(legacy);
         assertSame(jar, EssentiaAccess.conduit(level, BlockPos.ZERO, Direction.UP));
         assertSame(legacy, EssentiaAccess.transport(level, BlockPos.ZERO, Direction.UP));

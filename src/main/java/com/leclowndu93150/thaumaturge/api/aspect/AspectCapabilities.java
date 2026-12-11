@@ -1,8 +1,8 @@
 package com.leclowndu93150.thaumaturge.api.aspect;
 
+import com.leclowndu93150.thaumaturge.platform.capabilities.BlockCapability;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.capabilities.BlockCapability;
 
 /**
  * Registry-style holder for the aspect capability types.

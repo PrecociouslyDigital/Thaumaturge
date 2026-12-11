@@ -3,6 +3,8 @@ package com.leclowndu93150.thaumaturge.api.items;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+import com.leclowndu93150.thaumaturge.platform.capabilities.Capabilities;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Inventory;
@@ -12,7 +14,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -30,7 +31,8 @@ class InvHelperConsumptionCutoffTest {
         inventory = new Inventory(player);
         when(player.getInventory()).thenReturn(inventory);
         chest = new ItemStackHandler(1);
-        when(level.getCapability(Capabilities.ItemHandler.BLOCK, BlockPos.ZERO.below(), Direction.UP))
+        when(CapabilityLookups.getCapability(
+                        level, Capabilities.ItemHandler.BLOCK, BlockPos.ZERO.below(), Direction.UP))
                 .thenReturn(chest);
     }
 
@@ -74,7 +76,8 @@ class InvHelperConsumptionCutoffTest {
         when(refusing.getSlots()).thenReturn(1);
         when(refusing.getStackInSlot(0)).thenReturn(new ItemStack(Items.IRON_INGOT, 4));
         when(refusing.extractItem(anyInt(), anyInt(), anyBoolean())).thenReturn(ItemStack.EMPTY);
-        when(level.getCapability(Capabilities.ItemHandler.BLOCK, BlockPos.ZERO.below(), Direction.UP))
+        when(CapabilityLookups.getCapability(
+                        level, Capabilities.ItemHandler.BLOCK, BlockPos.ZERO.below(), Direction.UP))
                 .thenReturn(refusing);
         assertFalse(InvHelper.takeFromNeighboursOrPlayer(
                 level, BlockPos.ZERO, player, false, new ItemStack(Items.IRON_INGOT, 4)));
@@ -108,7 +111,8 @@ class InvHelperConsumptionCutoffTest {
         };
         shortExtracting.setStackInSlot(0, new ItemStack(Items.IRON_INGOT, 3));
         inventory.setItem(0, new ItemStack(Items.IRON_INGOT, 4));
-        when(level.getCapability(Capabilities.ItemHandler.BLOCK, BlockPos.ZERO.below(), Direction.UP))
+        when(CapabilityLookups.getCapability(
+                        level, Capabilities.ItemHandler.BLOCK, BlockPos.ZERO.below(), Direction.UP))
                 .thenReturn(shortExtracting);
 
         assertFalse(InvHelper.takeFromNeighboursOrPlayer(

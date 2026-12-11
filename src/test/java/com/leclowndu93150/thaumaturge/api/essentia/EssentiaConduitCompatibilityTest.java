@@ -5,6 +5,10 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
+import com.leclowndu93150.thaumaturge.platform.capabilities.IBlockCapabilityProvider;
+import com.leclowndu93150.thaumaturge.platform.capabilities.ICapabilityProvider;
+import com.leclowndu93150.thaumaturge.platform.capabilities.RegisterCapabilitiesEvent;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
@@ -16,9 +20,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.capabilities.IBlockCapabilityProvider;
 import org.junit.jupiter.api.Test;
 import org.mockito.invocation.Invocation;
 
@@ -119,12 +120,13 @@ class EssentiaConduitCompatibilityTest {
         Level level = mock(Level.class);
         IEssentiaConduit conduit = mock(IEssentiaConduit.class);
         IEssentiaTransport legacy = mock(IEssentiaTransport.class);
-        when(level.getCapability(EssentiaCapabilities.CONDUIT, BlockPos.ZERO, Direction.UP))
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO, Direction.UP))
                 .thenReturn(conduit);
         assertSame(conduit, EssentiaAccess.conduit(level, BlockPos.ZERO, Direction.UP));
-        verify(level, never()).getCapability(EssentiaCapabilities.TRANSPORT, BlockPos.ZERO, Direction.UP);
+        CapabilityLookups.getCapability(
+                verify(level, never()), EssentiaCapabilities.TRANSPORT, BlockPos.ZERO, Direction.UP);
 
-        when(level.getCapability(EssentiaCapabilities.TRANSPORT, BlockPos.ZERO, null))
+        when(CapabilityLookups.getCapability(level, EssentiaCapabilities.TRANSPORT, BlockPos.ZERO, null))
                 .thenReturn(legacy);
         assertSame(legacy, EssentiaAccess.conduit(level, BlockPos.ZERO, null));
         assertFalse(EssentiaAccess.hasConduit(level, BlockPos.ZERO, Direction.DOWN));

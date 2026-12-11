@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -62,7 +63,7 @@ public final class BlockItemGrate extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         level.setBlock(pos, state.cycle(OPEN), UPDATE_CLIENTS);
-        level.invalidateCapabilities(pos);
+        CapabilityLookups.invalidate(level);
         playToggleSound(level, pos, !state.getValue(OPEN));
         if (!level.isClientSide()
                 && !state.getValue(OPEN)
@@ -98,7 +99,7 @@ public final class BlockItemGrate extends BaseEntityBlock {
         boolean powered = level.hasNeighborSignal(pos);
         if (powered != state.getValue(POWERED)) {
             level.setBlock(pos, state.setValue(OPEN, powered).setValue(POWERED, powered), UPDATE_CLIENTS);
-            level.invalidateCapabilities(pos);
+            CapabilityLookups.invalidate(level);
             if (powered != state.getValue(OPEN)) playToggleSound(level, pos, powered);
         }
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BlockEntityItemGrate grate) grate.eject();

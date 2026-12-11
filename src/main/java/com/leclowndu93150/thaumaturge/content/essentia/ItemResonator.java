@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.device.BlockEntityCondenser;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeBuffer;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.TubeGeometry;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -85,7 +86,7 @@ public final class ItemResonator extends Item {
     private static void reportContents(
             Player player, Level level, BlockPos pos, Direction face, IEssentiaConduit conduit) {
         IAspectContainer container = level.getBlockEntity(pos) instanceof BlockEntityTubeBuffer
-                ? level.getCapability(AspectCapabilities.CONTAINER, pos, face)
+                ? CapabilityLookups.getCapability(level, AspectCapabilities.CONTAINER, pos, face)
                 : null;
         if (container != null) {
             for (AspectInstance entry : container.getAspects().sortedByTag()) {

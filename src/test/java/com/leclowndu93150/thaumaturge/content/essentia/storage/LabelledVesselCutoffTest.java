@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.jar.BlockJar;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockAlembic;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
 import com.leclowndu93150.thaumaturge.content.item.LabelItem;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -103,7 +104,7 @@ class LabelledVesselCutoffTest {
         assertEquals(Direction.EAST, alembic.spoutSide());
         assertEquals(TTAspects.ORDO, alembic.aspectKey());
         assertEquals(7, alembic.amount());
-        verify(level).invalidateCapabilities(BlockPos.ZERO);
+        CapabilityLookups.invalidate(verify(level));
         verify(level, atLeastOnce()).sendBlockUpdated(any(), any(), any(), anyInt());
     }
 
@@ -129,7 +130,7 @@ class LabelledVesselCutoffTest {
         assertEquals(TTAspects.ORDO, alembic.aspectKey());
         assertEquals(7, alembic.amount());
         assertEquals(1, label.getCount());
-        verify(level, never()).invalidateCapabilities(BlockPos.ZERO);
+        CapabilityLookups.invalidate(verify(level, never()));
         verify(level, never()).sendBlockUpdated(any(), any(), any(), anyInt());
         verify(level, never()).playSound(null, BlockPos.ZERO, TTSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
     }

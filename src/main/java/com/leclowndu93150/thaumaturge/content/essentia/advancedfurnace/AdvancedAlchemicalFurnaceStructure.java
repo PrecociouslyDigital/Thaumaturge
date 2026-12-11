@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.essentia.advancedfurnace;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEssentiaTransport;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,18 +37,18 @@ public final class AdvancedAlchemicalFurnaceStructure {
                 boolean corner = x != 0 && z != 0;
                 cursor.setWithOffset(controller, x, 0, z);
                 if (!level.getBlockState(cursor)
-                        .is(
-                                corner
+                        .is((corner
                                         ? TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ADVANCED_CONSTRUCT_PLACEHOLDER
-                                        : TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE)) {
+                                        : TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE)
+                                .value())) {
                     return false;
                 }
                 cursor.move(Direction.UP);
                 if (!level.getBlockState(cursor)
-                        .is(
-                                corner
+                        .is((corner
                                         ? TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER
-                                        : TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER)) {
+                                        : TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER)
+                                .value())) {
                     return false;
                 }
             }
@@ -56,10 +57,10 @@ public final class AdvancedAlchemicalFurnaceStructure {
     }
 
     public static boolean isPart(BlockState state) {
-        return state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER)
-                || state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER)
-                || state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ADVANCED_CONSTRUCT_PLACEHOLDER)
-                || state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE);
+        return state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.value())
+                || state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER.value())
+                || state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ADVANCED_CONSTRUCT_PLACEHOLDER.value())
+                || state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE.value());
     }
 
     public static void restore(LevelAccessor level, BlockPos controller) {
@@ -83,7 +84,7 @@ public final class AdvancedAlchemicalFurnaceStructure {
             for (int y = 1 - HEIGHT; y <= 0; y++) {
                 for (int z = -RADIUS; z <= RADIUS; z++) {
                     cursor.setWithOffset(part, x, y, z);
-                    if (level.getBlockState(cursor).is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE)) {
+                    if (level.getBlockState(cursor).is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE.value())) {
                         level.setBlock(
                                 cursor.immutable(), TTBlocks.SMELTER_BASIC.get().defaultBlockState(), Block.UPDATE_ALL);
                         return;
@@ -96,7 +97,7 @@ public final class AdvancedAlchemicalFurnaceStructure {
     public static void refreshNozzles(Level level, BlockPos controller) {
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             BlockPos nozzle = controller.relative(direction);
-            level.invalidateCapabilities(nozzle);
+            CapabilityLookups.invalidate(level);
             BlockEssentiaTransport.refreshConnectionsAround(level, nozzle);
         }
     }
@@ -113,14 +114,14 @@ public final class AdvancedAlchemicalFurnaceStructure {
     }
 
     private static @Nullable BlockState originalOf(BlockState state) {
-        if (state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER)) {
+        if (state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ALEMBIC_PLACEHOLDER.value())) {
             return TTBlocks.ALEMBIC.get().defaultBlockState();
         }
-        if (state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER)) {
+        if (state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_CONSTRUCT_PLACEHOLDER.value())) {
             return TTBlocks.ALCHEMICAL_CONSTRUCT.get().defaultBlockState();
         }
-        if (state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ADVANCED_CONSTRUCT_PLACEHOLDER)
-                || state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE)) {
+        if (state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_ADVANCED_CONSTRUCT_PLACEHOLDER.value())
+                || state.is(TTBlocks.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE.value())) {
             return TTBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get().defaultBlockState();
         }
         return null;

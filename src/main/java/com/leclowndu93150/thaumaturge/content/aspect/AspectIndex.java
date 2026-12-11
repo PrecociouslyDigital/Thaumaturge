@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectIndex;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
@@ -123,7 +124,7 @@ public final class AspectIndex implements IAspectIndex {
             return AspectList.EMPTY;
         }
 
-        IItemEssentia essentia = stack.getCapability(EssentiaCapabilities.CONTAINER);
+        IItemEssentia essentia = CapabilityLookups.getCapability(stack, EssentiaCapabilities.CONTAINER);
         if (essentia != null && essentia.countsTowardItemAspects()) {
             return essentia.getAspects();
         }
