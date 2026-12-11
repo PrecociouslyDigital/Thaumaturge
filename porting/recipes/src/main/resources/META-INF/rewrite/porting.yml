@@ -26,11 +26,18 @@ recipeList:
       methodNames: [getData]
       keyType: net.neoforged.neoforge.registries.datamaps.DataMapType
       staticClass: com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps
+  - com.leclowndu93150.thaumaturge.porting.UnwrapHolder:
+      elementType: net.minecraft.world.effect.MobEffect
+  - com.leclowndu93150.thaumaturge.porting.UnwrapHolder:
+      elementType: net.minecraft.world.entity.ai.attributes.Attribute
+  - com.leclowndu93150.thaumaturge.porting.UnwrapHolder:
+      elementType: net.minecraft.world.item.ArmorMaterial
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
   - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
   - com.leclowndu93150.thaumaturge.porting.BlockUseDispatch
   - com.leclowndu93150.thaumaturge.porting.VertexChains
+  - com.leclowndu93150.thaumaturge.porting.TooltipLevel
   - com.leclowndu93150.thaumaturge.porting.PlatformShims
   - com.leclowndu93150.thaumaturge.porting.ForgeTypeRenames
   - com.leclowndu93150.thaumaturge.porting.ForgeImports
@@ -109,6 +116,9 @@ recipeList:
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: net.neoforged.neoforge.registries.NeoForgeRegistries$Keys.ATTACHMENT_TYPES
       fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.attachment.AttachmentType.REGISTRY_KEY
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.item.Item$TooltipContext
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.TooltipContext
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.ItemInteractionResult
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult
@@ -388,3 +398,27 @@ recipeList:
   - org.openrewrite.java.DeleteMethodArgument:
       methodPattern: com.mojang.blaze3d.vertex.VertexConsumer putBulkData(com.mojang.blaze3d.vertex.PoseStack$Pose, net.minecraft.client.renderer.block.model.BakedQuad, float, float, float, float, int, int)
       argumentIndex: 5
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.leclowndu93150.thaumaturge.porting.TooltipLevel
+displayName: Give tooltips a Level again
+description: 1.21 tooltips take an Item.TooltipContext. 1.20.1 item tooltips take a nullable Level, and block tooltips a BlockGetter. Bodies keep their context through the TooltipContext shim.
+recipeList:
+  - com.leclowndu93150.thaumaturge.porting.ChangeParameterType:
+      methodPattern: net.minecraft.world.item.Item appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, java.util.List, net.minecraft.world.item.TooltipFlag)
+      parameterIndex: 1
+      newType: net.minecraft.world.level.Level
+      newName: tooltipLevel
+      toOld: "TooltipContext.of({param})"
+      toNew: "{arg}.level()"
+      localType: TooltipContext
+      imports: [com.leclowndu93150.thaumaturge.platform.world.TooltipContext]
+  - com.leclowndu93150.thaumaturge.porting.ChangeParameterType:
+      methodPattern: net.minecraft.world.level.block.Block appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, java.util.List, net.minecraft.world.item.TooltipFlag)
+      parameterIndex: 1
+      newType: net.minecraft.world.level.BlockGetter
+      newName: tooltipLevel
+      toOld: "TooltipContext.of({param})"
+      toNew: "{arg}.level()"
+      localType: TooltipContext
+      imports: [com.leclowndu93150.thaumaturge.platform.world.TooltipContext]
