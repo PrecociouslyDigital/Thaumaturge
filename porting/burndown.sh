@@ -3,7 +3,8 @@
 #
 # Usage: porting/burndown.sh <round dir> [path prefix...]
 #   With prefixes, only files under them are batched. Writes <round dir>/batch-NNN.md (the task)
-#   and batch-NNN.files (the files the batch may edit).
+#   and batch-NNN.files (the files the batch may edit). Files listed in mainline.txt are skipped unless
+#   PORTING_MAINLINE points elsewhere, for example PORTING_MAINLINE=/dev/null for a compat round.
 set -euo pipefail
 
 porting_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

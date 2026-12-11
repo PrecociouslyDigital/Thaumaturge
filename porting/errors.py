@@ -10,6 +10,7 @@ TSV columns: file (relative to repo root), line, message, symbol, location.
 """
 
 import collections
+import os
 import pathlib
 import re
 import sys
@@ -85,7 +86,8 @@ def summary(tsv_path, top):
 
 
 COOKBOOK = pathlib.Path(__file__).with_name("cookbook.md")
-MAINLINE = pathlib.Path(__file__).with_name("mainline.txt")
+# PORTING_MAINLINE=/dev/null lets a round batch files that are normally left to the mainline model, such as compat.
+MAINLINE = pathlib.Path(os.environ.get("PORTING_MAINLINE", pathlib.Path(__file__).with_name("mainline.txt")))
 BATCH_SIZE = 20
 
 
