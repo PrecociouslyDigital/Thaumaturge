@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.network.NetworkHooks;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockGolemBuilder extends BaseEntityBlock {
@@ -74,8 +76,9 @@ public final class BlockGolemBuilder extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
         if (DeviceGate.passes(player, RESEARCH)
-                && level.getBlockEntity(core) instanceof BlockEntityGolemBuilder builder) {
-            player.openMenu(builder, buf -> buf.writeBlockPos(core));
+                && level.getBlockEntity(core) instanceof BlockEntityGolemBuilder builder
+                && player instanceof ServerPlayer serverPlayer) {
+            NetworkHooks.openScreen(serverPlayer, builder, buf -> buf.writeBlockPos(core));
         }
         return InteractionResult.CONSUME;
     }

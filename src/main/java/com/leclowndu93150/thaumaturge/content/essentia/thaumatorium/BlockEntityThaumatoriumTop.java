@@ -51,11 +51,13 @@ public final class BlockEntityThaumatoriumTop extends BlockEntity implements Sin
 
     @Override
     public boolean connectsOn(Direction face) {
-        return lowerFor(face) instanceof BlockEntityThaumatorium machine && machine.connectsOn(face);
+        BlockEntityThaumatorium machine = lowerFor(face);
+        return machine != null && machine.connectsOn(face);
     }
 
     @Override
     public boolean receivesOn(Direction face) {
-        return lowerFor(face) instanceof BlockEntityThaumatorium machine && machine.receivesOn(face);
+        BlockEntityThaumatorium machine = lowerFor(face);
+        return machine != null && machine.receivesOn(face);
     }
 }

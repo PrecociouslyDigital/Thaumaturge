@@ -51,8 +51,9 @@ public final class GolemWorldEvents {
     }
 
     @SubscribeEvent
-    public static void onChunkWatch(ChunkWatchEvent.Sent event) {
-        for (SealEntity seal : SealHandler.getSealsInChunk(event.getChunk())) {
+    public static void onChunkWatch(ChunkWatchEvent.Watch event) {
+        LevelChunk chunk = event.getLevel().getChunk(event.getPos().x, event.getPos().z);
+        for (SealEntity seal : SealHandler.getSealsInChunk(chunk)) {
             PacketDistributor.sendToPlayer(event.getPlayer(), ClientboundSealPayload.update(seal));
         }
     }

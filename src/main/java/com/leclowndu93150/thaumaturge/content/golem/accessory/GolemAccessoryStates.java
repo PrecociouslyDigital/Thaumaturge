@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.network.ConnectionType;
 
 public record GolemAccessoryStates(List<AccessoryStateSlot<?>> slots) implements GolemAccessoryStateView {
     public static final GolemAccessoryStates EMPTY = new GolemAccessoryStates(List.of());
@@ -37,8 +36,7 @@ public record GolemAccessoryStates(List<AccessoryStateSlot<?>> slots) implements
     }
 
     public int encodedSize(RegistryAccess registries) {
-        RegistryFriendlyByteBuf buf =
-                new RegistryFriendlyByteBuf(Unpooled.buffer(), registries, ConnectionType.NEOFORGE);
+        RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries);
         try {
             encode(buf, this);
             return buf.readableBytes();
