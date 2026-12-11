@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.content.taint.entity.EntityTaintSporeSwarm
 import com.leclowndu93150.thaumaturge.content.taint.spread.TaintOrigins;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +21,8 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 
 public final class BlockTaintCrust extends AbstractTaintBlock {
+    public static final MapCodec<BlockTaintCrust> CODEC = simpleCodec(BlockTaintCrust::new);
+
     private static final int CREEP_REACH = 4;
     private static final int GOO_BLOCKING_AMOUNT = 4;
     private static final int SWARMER_CHANCE = 200;
@@ -32,12 +35,17 @@ public final class BlockTaintCrust extends AbstractTaintBlock {
     }
 
     @Override
+    public MapCodec<BlockTaintCrust> codec() {
+        return CODEC;
+    }
+
+    @Override
     public void decay(Level level, BlockPos pos, BlockState state) {
         level.removeBlock(pos, false);
     }
 
     @Override
-    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!TaintOrigins.isSustained(level, pos) && random.nextInt(OUTSIDE_BIOME_GOO_CHANCE) == 0) {
             decay(level, pos, state);
             TaintBiomeManager.restoreIfCleared(level, pos);

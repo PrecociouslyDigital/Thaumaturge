@@ -2,8 +2,7 @@ package com.leclowndu93150.thaumaturge.content.eldritch.portal;
 
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import java.util.Map;
-import java.util.WeakHashMap;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,26 +21,31 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-public final class BlockEldritchPortal extends BaseEntityBlock {
-    private static final Map<ServerPlayer, Integer> INSIDE_TICKS = new WeakHashMap<>();
+public final class BlockEldritchPortal extends BaseEntityBlock implements Portal {
+    public static final MapCodec<BlockEldritchPortal> CODEC = simpleCodec(BlockEldritchPortal::new);
 
     public BlockEldritchPortal(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
     @Override
-    public RenderShape getRenderShape(BlockState state) {
+    protected MapCodec<BlockEldritchPortal> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.INVISIBLE;
     }
 
     @Override
-    public VoxelShape getCollisionShape(
+    protected VoxelShape getCollisionShape(
             BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return Shapes.empty();
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return Shapes.block();
     }
 

@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.eldritch.block;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -23,6 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 public final class BlockEldritchObelisk extends BlockEldritchStructure implements EntityBlock {
+    public static final MapCodec<BlockEldritchObelisk> CODEC = simpleCodec(BlockEldritchObelisk::new);
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 5);
     public static final int PART_COUNT = 6;
 
@@ -47,6 +49,11 @@ public final class BlockEldritchObelisk extends BlockEldritchStructure implement
     public BlockEldritchObelisk(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(PART, 0));
+    }
+
+    @Override
+    protected MapCodec<BlockEldritchObelisk> codec() {
+        return CODEC;
     }
 
     @Override
@@ -102,7 +109,7 @@ public final class BlockEldritchObelisk extends BlockEldritchStructure implement
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return interactionShape(state.getValue(PART));
     }
 
@@ -125,7 +132,7 @@ public final class BlockEldritchObelisk extends BlockEldritchStructure implement
     }
 
     @Override
-    public VoxelShape getCollisionShape(
+    protected VoxelShape getCollisionShape(
             BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return collisionShape(state.getValue(PART));
     }

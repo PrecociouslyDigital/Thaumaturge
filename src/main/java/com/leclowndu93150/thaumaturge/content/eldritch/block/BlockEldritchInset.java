@@ -43,7 +43,7 @@ public class BlockEldritchInset extends DropExperienceBlock {
     }
 
     @Override
-    public BlockState updateShape(
+    protected BlockState updateShape(
             BlockState state,
             Direction directionToNeighbour,
             BlockState neighbourState,
