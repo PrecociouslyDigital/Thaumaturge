@@ -23,7 +23,6 @@ import com.leclowndu93150.thaumaturge.api.taint.TaintApi;
 import com.leclowndu93150.thaumaturge.api.wands.WandAccess;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
-import com.leclowndu93150.thaumaturge.compat.sable.SableLevelSpaces;
 import com.leclowndu93150.thaumaturge.config.BiomeGenerationCondition;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
@@ -49,7 +48,6 @@ import com.leclowndu93150.thaumaturge.content.wands.WandAccessBindings;
 import com.leclowndu93150.thaumaturge.content.warp.WarpManager;
 import com.leclowndu93150.thaumaturge.content.workbench.ArcaneCraftingTransactions;
 import com.leclowndu93150.thaumaturge.content.workbench.WorkbenchPayment;
-import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.*;
 import com.leclowndu93150.thaumaturge.registry.TTIngredientTypes;
@@ -62,7 +60,12 @@ import com.leclowndu93150.thaumaturge.registry.TTSpellFx;
 import com.leclowndu93150.thaumaturge.registry.TTTreePlacers;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModContainer;
+import com.leclowndu93150.thaumaturge.client.ThaumaturgeClient;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
+import com.leclowndu93150.thaumaturge.platform.Platform;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -73,7 +76,11 @@ import org.slf4j.LoggerFactory;
 public final class Thaumaturge {
     public static final Logger LOGGER = LoggerFactory.getLogger(TTIds.MODID);
 
-    public Thaumaturge(IEventBus modBus, ModContainer container) {
+    public Thaumaturge() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModLoadingContext container = ModLoadingContext.get();
+        Platform.init(modBus);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ThaumaturgeClient.init(modBus));
         MinecraftForge.EVENT_BUS.addListener(BathSaltsEvents::onItemExpire);
         MinecraftForge.EVENT_BUS.addListener(BathSaltsEvents::onEntityTick);
         BiomeGenerationCondition.register(modBus);
@@ -127,8 +134,8 @@ public final class Thaumaturge {
         PlayerResearchAccess.bind(player -> Attachments.getData(player, TTAttachments.KNOWLEDGE));
         AspectIndexAccess.bind(AspectIndexHolder::get);
         WandAccess.bind(new WandAccessBindings());
-        EssentiaCrystalAccess.bind(TTItems.ESSENTIA_CRYSTAL, TTDataComponents.CRYSTAL_ASPECT);
-        EssentiaAccess.bind(TTDataComponents.ASPECT_FILTER);
+        EssentiaCrystalAccess.bind(TTItems.ESSENTIA_CRYSTAL, TTDataComponents.CRYSTAL_ASPECT::get);
+        EssentiaAccess.bind(TTDataComponents.ASPECT_FILTER::get);
         ArcaneCraftCost.bind(WorkbenchPayment::cost);
         ArcaneCraftingTransaction.bind(new ArcaneCraftingTransactions());
         InfusionCraftingTransaction.bind(new InfusionCraftingTransactions());
@@ -148,6 +155,5 @@ public final class Thaumaturge {
 
         LabyrinthHelper.bind(new LabyrinthBindings());
         if (ModList.get().isLoaded(TTIds.CURIOS)) ThaumaturgeCuriosCompat.init(modBus);
-        if (ModList.get().isLoaded(TTIds.SABLE)) LevelSpaces.install(new SableLevelSpaces());
     }
 }
