@@ -62,6 +62,7 @@ recipeList:
   - com.leclowndu93150.thaumaturge.porting.BlockUseDispatch
   - com.leclowndu93150.thaumaturge.porting.VertexChains
   - com.leclowndu93150.thaumaturge.porting.TooltipLevel
+  - com.leclowndu93150.thaumaturge.porting.DamageEvents
   - com.leclowndu93150.thaumaturge.porting.PlatformShims
   - com.leclowndu93150.thaumaturge.porting.ForgeTypeRenames
   - com.leclowndu93150.thaumaturge.porting.ForgeImports
@@ -472,3 +473,27 @@ recipeList:
       toNew: "{arg}.level()"
       localType: TooltipContext
       imports: [com.leclowndu93150.thaumaturge.platform.world.TooltipContext]
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.leclowndu93150.thaumaturge.porting.DamageEvents
+displayName: Use Forge 47's damage events
+description: Maps NeoForge's damage events onto the Forge events at the same point of the damage calculation, following Thaumcraft 6 (see breadcrumbs/porting/decisions.md). LivingIncomingDamageEvent listeners change damage before armor, which is LivingHurtEvent. LivingDamageEvent.Pre and .Post both become LivingDamageEvent, after armor and absorption.
+recipeList:
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: net.neoforged.neoforge.event.entity.living.LivingDamageEvent$Pre getNewDamage()
+      newMethodName: getAmount
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: net.neoforged.neoforge.event.entity.living.LivingDamageEvent$Pre setNewDamage(float)
+      newMethodName: setAmount
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: net.neoforged.neoforge.event.entity.living.LivingDamageEvent$Post getNewDamage()
+      newMethodName: getAmount
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
+      newFullyQualifiedTypeName: net.minecraftforge.event.entity.living.LivingHurtEvent
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.event.entity.living.LivingDamageEvent$Pre
+      newFullyQualifiedTypeName: net.minecraftforge.event.entity.living.LivingDamageEvent
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.event.entity.living.LivingDamageEvent$Post
+      newFullyQualifiedTypeName: net.minecraftforge.event.entity.living.LivingDamageEvent
