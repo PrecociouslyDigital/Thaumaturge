@@ -6,6 +6,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.event.ForgeEventFactory;
 
 public class EntityBrainyHusk extends Husk {
     public EntityBrainyHusk(EntityType<? extends EntityBrainyHusk> type, Level level) {
@@ -22,7 +23,7 @@ public class EntityBrainyHusk extends Husk {
 
     @Override
     protected void doUnderWaterConversion() {
-        if (!net.neoforged.neoforge.event.EventHooks.canLivingConvert(
+        if (!ForgeEventFactory.canLivingConvert(
                 this, TTEntities.BRAINY_ZOMBIE.get(), timer -> this.conversionTime = timer)) {
             return;
         }

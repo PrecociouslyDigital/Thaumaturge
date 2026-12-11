@@ -6,6 +6,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.event.ForgeEventFactory;
 
 public class EntityBrainyZombie extends Zombie {
     public EntityBrainyZombie(EntityType<? extends EntityBrainyZombie> type, Level level) {
@@ -27,7 +28,7 @@ public class EntityBrainyZombie extends Zombie {
 
     @Override
     protected void doUnderWaterConversion() {
-        if (!net.neoforged.neoforge.event.EventHooks.canLivingConvert(
+        if (!ForgeEventFactory.canLivingConvert(
                 this, TTEntities.BRAINY_DROWNED.get(), timer -> this.conversionTime = timer)) {
             return;
         }
