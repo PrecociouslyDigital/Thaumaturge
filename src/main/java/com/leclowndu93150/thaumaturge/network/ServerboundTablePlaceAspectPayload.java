@@ -5,17 +5,18 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.research.note.HexGrid;
 import com.leclowndu93150.thaumaturge.content.research.table.BlockEntityResearchTable;
 import com.leclowndu93150.thaumaturge.content.research.table.MenuResearchTable;
+import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
+import com.leclowndu93150.thaumaturge.platform.network.CustomPacketPayload;
+import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record ServerboundTablePlaceAspectPayload(BlockPos pos, int q, int r, Optional<ResourceLocation> aspect)
         implements CustomPacketPayload {
@@ -24,13 +25,13 @@ public record ServerboundTablePlaceAspectPayload(BlockPos pos, int q, int r, Opt
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundTablePlaceAspectPayload> STREAM_CODEC =
             StreamCodec.composite(
-                    BlockPos.STREAM_CODEC,
+                    VanillaStreamCodecs.BLOCK_POS,
                     ServerboundTablePlaceAspectPayload::pos,
                     ByteBufCodecs.VAR_INT,
                     ServerboundTablePlaceAspectPayload::q,
                     ByteBufCodecs.VAR_INT,
                     ServerboundTablePlaceAspectPayload::r,
-                    ByteBufCodecs.optional(ResourceLocation.STREAM_CODEC),
+                    ByteBufCodecs.optional(VanillaStreamCodecs.RESOURCE_LOCATION),
                     ServerboundTablePlaceAspectPayload::aspect,
                     ServerboundTablePlaceAspectPayload::new);
 

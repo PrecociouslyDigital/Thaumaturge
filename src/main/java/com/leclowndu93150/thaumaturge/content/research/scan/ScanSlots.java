@@ -4,7 +4,7 @@ import com.leclowndu93150.thaumaturge.compat.scout.ScoutBagSlots;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 import org.jspecify.annotations.Nullable;
 
 public final class ScanSlots {

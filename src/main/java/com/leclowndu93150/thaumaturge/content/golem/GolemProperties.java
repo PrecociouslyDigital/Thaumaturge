@@ -10,6 +10,9 @@ import com.leclowndu93150.thaumaturge.api.golems.parts.GolemHead;
 import com.leclowndu93150.thaumaturge.api.golems.parts.GolemLeg;
 import com.leclowndu93150.thaumaturge.api.golems.parts.GolemMaterial;
 import com.leclowndu93150.thaumaturge.api.golems.parts.GolemPart;
+import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.leclowndu93150.thaumaturge.registry.TTGolemParts;
 import com.leclowndu93150.thaumaturge.registry.TTGolemTraits;
 import com.mojang.serialization.Codec;
@@ -27,8 +30,6 @@ import java.util.stream.Stream;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -98,7 +99,7 @@ public final class GolemProperties implements IGolemProperties {
     }
 
     private static <T> StreamCodec<ByteBuf, T> byId(Supplier<Registry<T>> registry) {
-        return ResourceLocation.STREAM_CODEC.map(
+        return VanillaStreamCodecs.RESOURCE_LOCATION.map(
                 id -> {
                     T value = registry.get().get(id);
                     if (value == null) {

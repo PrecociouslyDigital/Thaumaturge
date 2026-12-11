@@ -2,11 +2,11 @@ package com.leclowndu93150.thaumaturge.network;
 
 import com.leclowndu93150.thaumaturge.content.aura.AuraData;
 import com.leclowndu93150.thaumaturge.content.aura.AuraManager;
+import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public final class ServerboundRequestAuraChunkHandler {
     private ServerboundRequestAuraChunkHandler() {}

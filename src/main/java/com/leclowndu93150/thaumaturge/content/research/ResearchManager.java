@@ -24,6 +24,7 @@ import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNoteData;
 import com.leclowndu93150.thaumaturge.network.ClientboundKnowledgeGainPayload;
+import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.List;
 import java.util.Optional;
@@ -41,8 +42,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.common.MinecraftForge;
 import org.jspecify.annotations.Nullable;
 
 public final class ResearchManager {
@@ -348,7 +348,7 @@ public final class ResearchManager {
     }
 
     private static boolean vetoed(ResearchEvent event) {
-        return NeoForge.EVENT_BUS.post(event).isCanceled();
+        return MinecraftForge.EVENT_BUS.post(event).isCanceled();
     }
 
     private static boolean hasRequirements(IResearchStage stage) {

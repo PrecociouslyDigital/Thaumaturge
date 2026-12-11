@@ -2,13 +2,14 @@ package com.leclowndu93150.thaumaturge.content.research.share;
 
 import com.leclowndu93150.thaumaturge.content.research.PlayerKnowledge;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPoolData;
+import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.UUID;
 import net.minecraft.core.UUIDUtil;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 
 public record ShareBinding(UUID player, String name, AspectPoolData discoveredAspects, PlayerKnowledge knowledge) {
     public static final Codec<ShareBinding> CODEC = RecordCodecBuilder.create(builder -> builder.group(
@@ -22,7 +23,7 @@ public record ShareBinding(UUID player, String name, AspectPoolData discoveredAs
             .apply(builder, ShareBinding::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ShareBinding> STREAM_CODEC = StreamCodec.composite(
-            UUIDUtil.STREAM_CODEC,
+            VanillaStreamCodecs.UUID_CODEC,
             ShareBinding::player,
             ByteBufCodecs.STRING_UTF8,
             ShareBinding::name,

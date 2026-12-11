@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.content.spell.manipulator.BlockEntityFocal
 import com.leclowndu93150.thaumaturge.content.spell.manipulator.InscriptionCheck;
 import com.leclowndu93150.thaumaturge.content.spell.manipulator.MenuFocalManipulator;
 import com.leclowndu93150.thaumaturge.network.ServerboundSpellDraftPayload;
+import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +33,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 

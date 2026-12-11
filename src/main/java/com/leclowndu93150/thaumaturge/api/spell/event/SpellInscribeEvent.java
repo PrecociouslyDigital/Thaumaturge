@@ -5,8 +5,8 @@ import com.leclowndu93150.thaumaturge.api.spell.SpellSummary;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.Event;
-import net.neoforged.bus.api.ICancellableEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.ICancellableEvent;
 
 /**
  * Fired on the game bus when a player asks a focal manipulator to inscribe a spell, after the

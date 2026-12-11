@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.client.network;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTube;
 import com.leclowndu93150.thaumaturge.network.ClientboundTubeCreakPayload;
 import com.leclowndu93150.thaumaturge.network.ClientboundTubeVentPayload;
+import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -12,7 +13,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public final class TubeEventClientHandler {
     private static final float HISS_VOLUME = 0.25F;

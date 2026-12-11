@@ -2,13 +2,14 @@ package com.leclowndu93150.thaumaturge.network;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNotes;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
+import com.leclowndu93150.thaumaturge.platform.network.CustomPacketPayload;
+import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record ServerboundObtainNotePayload(ResourceLocation entry, int ordinal) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<ServerboundObtainNotePayload> TYPE =
@@ -16,7 +17,7 @@ public record ServerboundObtainNotePayload(ResourceLocation entry, int ordinal) 
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundObtainNotePayload> STREAM_CODEC =
             StreamCodec.composite(
-                    ResourceLocation.STREAM_CODEC,
+                    VanillaStreamCodecs.RESOURCE_LOCATION,
                     ServerboundObtainNotePayload::entry,
                     ByteBufCodecs.VAR_INT,
                     ServerboundObtainNotePayload::ordinal,

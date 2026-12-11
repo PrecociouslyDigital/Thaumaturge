@@ -6,6 +6,10 @@ import com.leclowndu93150.thaumaturge.api.items.InfusionEnchantment;
 import com.leclowndu93150.thaumaturge.api.recipe.ResearchGate;
 import com.leclowndu93150.thaumaturge.content.equipment.InfusionEnchantmentHelper;
 import com.leclowndu93150.thaumaturge.content.recipe.SimpleRecipeSerializer;
+import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import com.mojang.serialization.MapCodec;
@@ -14,9 +18,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -41,11 +42,11 @@ public final class InfusionEnchantmentRecipe implements InfusionJobRecipe {
             StreamCodec.composite(
                     InfusionEnchantment.STREAM_CODEC,
                     r -> r.enchantment,
-                    Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()),
+                    VanillaStreamCodecs.INGREDIENT.apply(ByteBufCodecs.list()),
                     r -> r.components,
                     AspectList.STREAM_CODEC,
                     r -> r.aspects,
-                    Ingredient.CONTENTS_STREAM_CODEC,
+                    VanillaStreamCodecs.INGREDIENT,
                     r -> r.displayCatalyst,
                     ByteBufCodecs.optional(ResearchGate.STREAM_CODEC),
                     r -> r.research,

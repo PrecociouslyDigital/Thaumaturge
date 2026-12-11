@@ -1,14 +1,14 @@
 package com.leclowndu93150.thaumaturge.network.effect;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
+import com.leclowndu93150.thaumaturge.platform.network.CustomPacketPayload;
 import io.netty.handler.codec.DecoderException;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
 public record ClientboundParticleBatchPayload(List<Spawn> particles, boolean followsSubLevel)
@@ -20,7 +20,7 @@ public record ClientboundParticleBatchPayload(List<Spawn> particles, boolean fol
 
     private static final StreamCodec<RegistryFriendlyByteBuf, Spawn> SPAWN_CODEC = StreamCodec.of(
             (buf, spawn) -> {
-                ParticleTypes.STREAM_CODEC.encode(buf, spawn.options());
+                VanillaStreamCodecs.PARTICLE.encode(buf, spawn.options());
                 buf.writeDouble(spawn.x());
                 buf.writeDouble(spawn.y());
                 buf.writeDouble(spawn.z());
@@ -29,7 +29,7 @@ public record ClientboundParticleBatchPayload(List<Spawn> particles, boolean fol
                 buf.writeDouble(spawn.vz());
             },
             buf -> new Spawn(
-                    ParticleTypes.STREAM_CODEC.decode(buf),
+                    VanillaStreamCodecs.PARTICLE.decode(buf),
                     buf.readDouble(),
                     buf.readDouble(),
                     buf.readDouble(),

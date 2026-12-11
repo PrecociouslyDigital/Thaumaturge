@@ -3,9 +3,9 @@ package com.leclowndu93150.thaumaturge.client.network;
 import com.leclowndu93150.thaumaturge.compat.jei.AspectJeiSync;
 import com.leclowndu93150.thaumaturge.content.aspect.AspectIndexHolder;
 import com.leclowndu93150.thaumaturge.network.ClientboundAspectIndexPayload;
+import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
 import net.minecraft.client.Minecraft;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraftforge.fml.ModList;
 
 public final class AspectIndexClientHandler {
     private static final String JEI_MOD_ID = "jei";

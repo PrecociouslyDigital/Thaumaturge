@@ -2,10 +2,10 @@ package com.leclowndu93150.thaumaturge.content.spell.carrier;
 
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.content.spell.delivery.SpellLook;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import org.jspecify.annotations.Nullable;
 

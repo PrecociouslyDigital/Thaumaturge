@@ -2,9 +2,9 @@ package com.leclowndu93150.thaumaturge.client.network;
 
 import com.leclowndu93150.thaumaturge.client.hud.KnowledgeGainOverlay;
 import com.leclowndu93150.thaumaturge.network.ClientboundKnowledgeGainPayload;
+import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public final class KnowledgeGainClientHandler {
     private static final int BASE_DURATION_TICKS = 40;

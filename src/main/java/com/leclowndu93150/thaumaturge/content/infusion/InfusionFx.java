@@ -2,9 +2,9 @@ package com.leclowndu93150.thaumaturge.content.infusion;
 
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundInfusionSourcePayload;
+import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class InfusionFx {
     private static final double ITEM_STREAM_RANGE = 32.0;

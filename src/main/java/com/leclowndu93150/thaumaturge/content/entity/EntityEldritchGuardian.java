@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.content.entity.eldritch.CastingArms;
 import com.leclowndu93150.thaumaturge.content.entity.eldritch.GuardianShield;
 import com.leclowndu93150.thaumaturge.content.entity.eldritch.GuardianWispTrail;
 import com.leclowndu93150.thaumaturge.network.ClientboundWarpFXPayload;
+import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -41,7 +42,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 public class EntityEldritchGuardian extends Monster implements RangedAttackMob {

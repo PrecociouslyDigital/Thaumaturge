@@ -1,8 +1,8 @@
 package com.leclowndu93150.thaumaturge.network;
 
 import com.leclowndu93150.thaumaturge.content.research.ResearchManager;
+import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public final class ServerboundAdvanceStageHandler {
     private ServerboundAdvanceStageHandler() {}

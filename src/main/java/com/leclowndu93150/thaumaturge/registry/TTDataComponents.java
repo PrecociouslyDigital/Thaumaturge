@@ -22,19 +22,20 @@ import com.leclowndu93150.thaumaturge.content.research.link.LinkBinding;
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNoteData;
 import com.leclowndu93150.thaumaturge.content.research.share.ShareBinding;
 import com.leclowndu93150.thaumaturge.content.wands.WandParts;
+import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.IEventBus;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -57,7 +58,7 @@ public final class TTDataComponents {
             DATA_COMPONENTS.registerComponentType(
                     "aspect_filter",
                     builder -> builder.persistent(LegacyIds.ASPECT_KEY_CODEC)
-                            .networkSynchronized(ResourceKey.streamCodec(IAspect.REGISTRY_KEY)));
+                            .networkSynchronized(VanillaStreamCodecs.resourceKey(IAspect.REGISTRY_KEY)));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CelestialBody>> CELESTIAL_BODY =
             DATA_COMPONENTS.registerComponentType(
@@ -183,7 +184,7 @@ public final class TTDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemStack>> HARNESS_JAR =
             DATA_COMPONENTS.registerComponentType(
                     "harness_jar",
-                    builder -> builder.persistent(ItemStack.CODEC).networkSynchronized(ItemStack.STREAM_CODEC));
+                    builder -> builder.persistent(ItemStack.CODEC).networkSynchronized(VanillaStreamCodecs.ITEM_STACK));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> POUCH_CONTENTS =
             DATA_COMPONENTS.registerComponentType(
                     "pouch_contents",
@@ -193,12 +194,12 @@ public final class TTDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> MIRROR_LINK =
             DATA_COMPONENTS.registerComponentType(
                     "mirror_link",
-                    builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
+                    builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(VanillaStreamCodecs.GLOBAL_POS));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> ARCANE_KEY_LINK =
             DATA_COMPONENTS.registerComponentType(
                     "arcane_key_link",
-                    builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
+                    builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(VanillaStreamCodecs.GLOBAL_POS));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> NOTE_COMPLETE =
             DATA_COMPONENTS.registerComponentType(

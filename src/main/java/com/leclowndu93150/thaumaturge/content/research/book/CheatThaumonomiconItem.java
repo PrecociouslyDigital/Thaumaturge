@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.research.book;
 import com.leclowndu93150.thaumaturge.content.misc.TTActionBar;
 import com.leclowndu93150.thaumaturge.content.research.ResearchGrants;
 import com.leclowndu93150.thaumaturge.network.ClientboundOpenThaumonomiconPayload;
+import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -14,7 +15,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class CheatThaumonomiconItem extends ThaumonomiconItem {
     public CheatThaumonomiconItem(Properties properties) {

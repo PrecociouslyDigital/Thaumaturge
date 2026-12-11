@@ -13,7 +13,7 @@ import net.minecraft.stats.Stats;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;

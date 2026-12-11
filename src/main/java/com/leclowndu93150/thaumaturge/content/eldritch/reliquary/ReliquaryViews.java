@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.content.eldritch.guardian.GuardianPosts;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.LabyrinthService;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeRecord;
 import com.leclowndu93150.thaumaturge.network.ClientboundReliquaryViewPayload;
+import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
@@ -13,7 +14,6 @@ import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 final class ReliquaryViews {
     private static final double VIEW_RANGE = 24.0;

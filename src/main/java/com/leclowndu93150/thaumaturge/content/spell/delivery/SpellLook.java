@@ -8,6 +8,9 @@ import com.leclowndu93150.thaumaturge.api.spell.affinity.AspectAffinity;
 import com.leclowndu93150.thaumaturge.api.spell.cast.CastContext;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPartKind;
+import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
@@ -16,8 +19,6 @@ import java.util.Deque;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 
@@ -31,7 +32,7 @@ public record SpellLook(ResourceLocation fx, int color) {
             .apply(i, SpellLook::new));
 
     public static final StreamCodec<ByteBuf, SpellLook> STREAM_CODEC = StreamCodec.composite(
-            ResourceLocation.STREAM_CODEC, SpellLook::fx, ByteBufCodecs.INT, SpellLook::color, SpellLook::new);
+            VanillaStreamCodecs.RESOURCE_LOCATION, SpellLook::fx, ByteBufCodecs.INT, SpellLook::color, SpellLook::new);
 
     public static SpellLook downstream(CastContext ctx) {
         return downstream(

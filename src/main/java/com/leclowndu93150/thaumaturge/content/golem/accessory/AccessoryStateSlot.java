@@ -3,14 +3,14 @@ package com.leclowndu93150.thaumaturge.content.golem.accessory;
 import com.leclowndu93150.thaumaturge.api.golems.accessory.GolemAccessory;
 import com.leclowndu93150.thaumaturge.api.golems.accessory.GolemAccessoryBehavior;
 import com.leclowndu93150.thaumaturge.api.golems.accessory.GolemAccessoryContext;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 
 public record AccessoryStateSlot<S>(GolemAccessory accessory, GolemAccessoryBehavior<S> behavior, S state) {

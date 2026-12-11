@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.BlockEntityT
 import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.MenuThaumatorium;
 import com.leclowndu93150.thaumaturge.network.ClientboundThaumatoriumRecipesPayload;
 import com.leclowndu93150.thaumaturge.network.ServerboundThaumatoriumTogglePayload;
+import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -15,7 +16,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class ThaumatoriumScreen extends AbstractTTContainerScreen<MenuThaumatorium> {
     private static final ResourceLocation TEXTURE = TTIds.rl("textures/gui/gui_thaumatorium.png");

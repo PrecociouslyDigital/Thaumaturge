@@ -17,7 +17,7 @@ import com.leclowndu93150.thaumaturge.content.golem.seals.behavior.StockBehavior
 import com.leclowndu93150.thaumaturge.content.golem.seals.behavior.StoreBehavior;
 import com.leclowndu93150.thaumaturge.content.golem.seals.behavior.UseBehavior;
 import net.minecraft.core.Registry;
-import net.neoforged.bus.api.IEventBus;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
