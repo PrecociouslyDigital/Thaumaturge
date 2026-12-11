@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.IItemEssentia;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -57,7 +58,6 @@ public final class BlockTubeFilter extends BlockTube {
         return InteractionResult.SUCCESS;
     }
 
-    @Override
     protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
@@ -77,8 +77,7 @@ public final class BlockTubeFilter extends BlockTube {
         if (aspects.isEmpty()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        ResourceKey<IAspect> key =
-                aspects.entries().getFirst().aspect().unwrapKey().orElse(null);
+        ResourceKey<IAspect> key = aspects.entries().get(0).aspect().unwrapKey().orElse(null);
         if (key == null) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
@@ -91,5 +90,11 @@ public final class BlockTubeFilter extends BlockTube {
 
     private static void playKey(Level level, BlockPos pos) {
         level.playSound(null, pos, TTSounds.KEY.get(), SoundSource.BLOCKS, KEY_VOLUME, KEY_PITCH);
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(this::useItemOn, this::useWithoutItem, state, level, pos, player, hand, hit);
     }
 }

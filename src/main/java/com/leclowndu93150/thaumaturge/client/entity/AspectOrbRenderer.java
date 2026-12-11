@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.client.render.TTRenderTypes;
 import com.leclowndu93150.thaumaturge.client.render.aspect.ParticleTextures;
 import com.leclowndu93150.thaumaturge.client.render.aspect.StripUv;
 import com.leclowndu93150.thaumaturge.content.wands.EntityAspectOrb;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -16,7 +17,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
@@ -52,7 +52,7 @@ public final class AspectOrbRenderer extends EntityRenderer<EntityAspectOrb> {
         int frame = entity.tickCount * FRAMES_PER_TICK % ParticleTextures.ORB_GLOW_FRAMES;
         float u0 = StripUv.u0(frame, ParticleTextures.ORB_GLOW_FRAMES);
         float u1 = StripUv.u1(frame, ParticleTextures.ORB_GLOW_FRAMES);
-        int tint = ARGB32.color((int) (ALPHA * 255.0F), entity.getAspectColor());
+        int tint = ColorMath.color((int) (ALPHA * 255.0F), entity.getAspectColor());
         ResourceKey<IAspect> aspectKey = entity.getAspect();
         Holder<IAspect> aspect = aspectKey == null ? null : Aspects.resolve(entity.level(), aspectKey);
         RenderType renderType =
@@ -70,22 +70,26 @@ public final class AspectOrbRenderer extends EntityRenderer<EntityAspectOrb> {
     }
 
     private static void writeOrb(VertexConsumer buffer, Matrix4f mat, float u0, float u1, int tint) {
-        buffer.addVertex(mat, -HALF, -Y_OFFSET, 0.0F)
-                .setUv(u0, StripUv.V1)
-                .setColor(tint)
-                .setLight(EMISSIVE_LIGHT);
-        buffer.addVertex(mat, HALF, -Y_OFFSET, 0.0F)
-                .setUv(u1, StripUv.V1)
-                .setColor(tint)
-                .setLight(EMISSIVE_LIGHT);
-        buffer.addVertex(mat, HALF, 1.0F - Y_OFFSET, 0.0F)
-                .setUv(u1, StripUv.V0)
-                .setColor(tint)
-                .setLight(EMISSIVE_LIGHT);
-        buffer.addVertex(mat, -HALF, 1.0F - Y_OFFSET, 0.0F)
-                .setUv(u0, StripUv.V0)
-                .setColor(tint)
-                .setLight(EMISSIVE_LIGHT);
+        buffer.vertex(mat, -HALF, -Y_OFFSET, 0.0F)
+                .uv(u0, StripUv.V1)
+                .color(tint)
+                .uv2(EMISSIVE_LIGHT)
+                .endVertex();
+        buffer.vertex(mat, HALF, -Y_OFFSET, 0.0F)
+                .uv(u1, StripUv.V1)
+                .color(tint)
+                .uv2(EMISSIVE_LIGHT)
+                .endVertex();
+        buffer.vertex(mat, HALF, 1.0F - Y_OFFSET, 0.0F)
+                .uv(u1, StripUv.V0)
+                .color(tint)
+                .uv2(EMISSIVE_LIGHT)
+                .endVertex();
+        buffer.vertex(mat, -HALF, 1.0F - Y_OFFSET, 0.0F)
+                .uv(u0, StripUv.V0)
+                .color(tint)
+                .uv2(EMISSIVE_LIGHT)
+                .endVertex();
     }
 
     @Override

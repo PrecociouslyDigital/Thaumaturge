@@ -87,7 +87,7 @@ public final class WandHandRenderer {
             boolean aimingBeam = spell != null
                     && spell.style() == CastStyle.CHANNELED
                     && spell.nodes().stream()
-                            .anyMatch(node -> Spells.part(player.registryAccess(), node.part())
+                            .anyMatch(node -> Spells.part(player.level().registryAccess(), node.part())
                                     .filter(part -> part.behavior() instanceof RayDelivery ray
                                             && ray.visual() == RayDelivery.Visual.BEAM)
                                     .isPresent());

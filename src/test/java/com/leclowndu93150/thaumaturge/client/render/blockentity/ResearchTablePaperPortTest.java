@@ -84,7 +84,9 @@ class ResearchTablePaperPortTest {
 
         renderer.render(table, 0.0F, new PoseStack(), buffers, 15728880, 0);
 
-        verify(buffer, times(20)).addVertex(any(PoseStack.Pose.class), anyFloat(), anyFloat(), anyFloat());
+        verify(buffer, times(20))
+                .vertex(any(PoseStack.Pose.class).pose(), anyFloat(), anyFloat(), anyFloat())
+                .endVertex();
     }
 
     @Test

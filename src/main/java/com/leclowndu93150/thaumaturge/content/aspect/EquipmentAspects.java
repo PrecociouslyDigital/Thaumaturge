@@ -11,7 +11,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
@@ -84,7 +83,7 @@ final class EquipmentAspects {
         double total = 0.0;
         for (ItemAttributeModifiers.Entry entry : modifiers.modifiers()) {
             if (entry.attribute().equals(attribute)
-                    && entry.modifier().operation() == AttributeModifier.Operation.ADD_VALUE) {
+                    && entry.modifier().operation() == AttributeModifier.Operation.ADDITION) {
                 total += entry.modifier().amount();
             }
         }

@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.essentia.flow.EssentiaFlowHandler;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -258,15 +259,17 @@ public final class BlockEntityCentrifuge extends AbstractSyncedBlockEntity imple
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         if (intake != null) TTNbt.store(output, INPUT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries, intake);
         if (product != null) TTNbt.store(output, OUTPUT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries, product);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         intake = TTNbt.read(input, INPUT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries)
                 .orElse(null);
         product = TTNbt.read(input, OUTPUT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries)

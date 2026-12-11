@@ -17,6 +17,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.Tags;
+import net.minecraftforge.common.Tags.Blocks;
 import net.minecraftforge.common.data.BlockTagsProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 
@@ -30,7 +31,7 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
-        tag(Tags.Blocks.GLASS_BLOCKS).add(TTBlocks.WARDED_GLASS.get());
+        tag(Tags.Blocks.GLASS).add(TTBlocks.WARDED_GLASS.get());
         tag(TTBlockTags.CONNECTED_ELDRITCH_STONE)
                 .add(TTBlocks.ELDRITCH_STONE.get())
                 .add(TTBlocks.ELDRITCH_STONE_INERT.get())

@@ -20,7 +20,7 @@ class BlockEntityStabilizerTest {
         CompoundTag saved = new CompoundTag();
         saved.putInt("energy", 4);
 
-        stabilizer.loadAdditional(saved, registries);
+        stabilizer.load(saved);
 
         assertTrue(stabilizer.spendForShield(0));
         assertTrue(stabilizer.spendForShield(-2));
@@ -30,7 +30,7 @@ class BlockEntityStabilizerTest {
         assertEquals(1, stabilizer.charge());
 
         CompoundTag resaved = new CompoundTag();
-        stabilizer.saveAdditional(resaved, registries);
+        stabilizer.saveAdditional(resaved);
         assertEquals(1, resaved.getInt("energy"));
     }
 }

@@ -50,7 +50,7 @@ public final class TaintOriginRegistry extends SavedData {
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.put(DATA_KEY, CODEC.encodeStart(NbtOps.INSTANCE, this).getOrThrow());
+        tag.put(DATA_KEY, CODEC.encodeStart(NbtOps.INSTANCE, this).getOrThrow(false, message -> {}));
         return tag;
     }
 

@@ -26,6 +26,7 @@ import com.leclowndu93150.thaumaturge.network.effect.ClientboundParticleBatchPay
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundSpawnParticlePayload;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundStreamEffectPayload;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.ArrayList;
@@ -362,7 +363,7 @@ public final class Effects {
         float red = Mth.lerp(blend, DUST_GOLD_RED, DUST_CREAM_RED);
         float green = Mth.lerp(blend, DUST_GOLD_GREEN, DUST_CREAM_GREEN);
         float blue = Mth.lerp(blend, DUST_GOLD_BLUE, DUST_CREAM_BLUE);
-        return ARGB32.colorFromFloat(1.0F, red, green, blue);
+        return ColorMath.colorFromFloat(1.0F, red, green, blue);
     }
 
     public static void scanGlyph(ServerPlayer viewer, double x, double y, double z, int color, int delay) {
@@ -486,7 +487,7 @@ public final class Effects {
                                 candidates,
                                 new ClientboundParticleBatchPayload.Spawn(
                                         new WispyMoteParticleOptions(
-                                                ARGB32.colorFromFloat(1.0F, cr, cg, cb),
+                                                ColorMath.colorFromFloat(1.0F, cr, cg, cb),
                                                 30,
                                                 -0.012F,
                                                 WispyMoteParticleOptions.NO_ENTITY),
@@ -532,7 +533,7 @@ public final class Effects {
                             candidates,
                             new ClientboundParticleBatchPayload.Spawn(
                                     new CurlyWispParticleOptions(
-                                            ARGB32.colorFromFloat(1.0F, wr, wg, wb), 0.65F, 0.55F, 0, a),
+                                            ColorMath.colorFromFloat(1.0F, wr, wg, wb), 0.65F, 0.55F, 0, a),
                                     pos.x + dx * 5.0,
                                     pos.y + dy * 5.0,
                                     pos.z + dz * 5.0,
@@ -542,7 +543,7 @@ public final class Effects {
                             rand);
                 }
             }
-            spawnBatch(level, BlockPos.containing(positions.getFirst()), particles);
+            spawnBatch(level, BlockPos.containing(positions.get(0)), particles);
         }
 
         private static double signedSpeed(RandomSource random, double base, double spread) {
@@ -572,7 +573,7 @@ public final class Effects {
             RandomSource rand = level.getRandom();
             if (rand.nextInt(6) >= 4) return;
             SparkleParticleOptions options = new SparkleParticleOptions(
-                    ARGB32.colorFromFloat(1.0F, r, g, b), 0.6F + rand.nextFloat() * 0.2F, 0, 1.0F, 0.0F, 2, false);
+                    ColorMath.colorFromFloat(1.0F, r, g, b), 0.6F + rand.nextFloat() * 0.2F, 0, 1.0F, 0.0F, 2, false);
             spawn(level, options, pos.x, pos.y, pos.z);
         }
     }
@@ -634,7 +635,7 @@ public final class Effects {
 
         public void send() {
             SparkleParticleOptions options = new SparkleParticleOptions(
-                    ARGB32.colorFromFloat(1.0F, r, g, b), scale, delay, decay, gravity, baseAge, true);
+                    ColorMath.colorFromFloat(1.0F, r, g, b), scale, delay, decay, gravity, baseAge, true);
             spawn(level, options, pos.x, pos.y, pos.z, vx, vy, vz);
         }
     }
@@ -689,7 +690,7 @@ public final class Effects {
             float cg = randomColor ? 0.25F + rand.nextFloat() * 0.75F : g;
             float cb = randomColor ? 0.25F + rand.nextFloat() * 0.75F : b;
             WispyMoteParticleOptions options = new WispyMoteParticleOptions(
-                    ARGB32.colorFromFloat(1.0F, cr, cg, cb), age, gravity, WispyMoteParticleOptions.NO_ENTITY);
+                    ColorMath.colorFromFloat(1.0F, cr, cg, cb), age, gravity, WispyMoteParticleOptions.NO_ENTITY);
             spawn(level, options, pos.x, pos.y, pos.z, vx, vy, vz);
         }
     }
@@ -760,7 +761,7 @@ public final class Effects {
                 dz += side.getStepZ() * 0.025F;
             }
             CurlyWispParticleOptions options =
-                    new CurlyWispParticleOptions(ARGB32.colorFromFloat(1.0F, r, g, b), alpha, scale, delay, seed);
+                    new CurlyWispParticleOptions(ColorMath.colorFromFloat(1.0F, r, g, b), alpha, scale, delay, seed);
             spawn(level, options, pos.x + dx * 5.0, pos.y + dy * 5.0, pos.z + dz * 5.0, dx, dy, dz);
         }
     }
@@ -807,7 +808,11 @@ public final class Effects {
             RandomSource rand = level.getRandom();
             if (spawnFlame && rand.nextInt(6) < 2) {
                 WispFlameParticleOptions flame = new WispFlameParticleOptions(
-                        ARGB32.colorFromFloat(1.0F, 1.0F, 0.7F, 0.2F), 0.9F, 0.25F + rand.nextFloat() * 0.1F, 0.25F, 0);
+                        ColorMath.colorFromFloat(1.0F, 1.0F, 0.7F, 0.2F),
+                        0.9F,
+                        0.25F + rand.nextFloat() * 0.1F,
+                        0.25F,
+                        0);
                 spawn(level, flame, pos.x, pos.y, pos.z, vx / 2.0, vy / 2.0, vz / 2.0);
             }
         }
@@ -1262,7 +1267,7 @@ public final class Effects {
         public void send() {
             spawn(
                     level,
-                    new LightningFlashParticleOptions(ARGB32.colorFromFloat(1.0F, r, g, b), alpha, scale),
+                    new LightningFlashParticleOptions(ColorMath.colorFromFloat(1.0F, r, g, b), alpha, scale),
                     pos.x,
                     pos.y,
                     pos.z);
@@ -1547,7 +1552,7 @@ public final class Effects {
         public void send() {
             RandomSource rand = level.getRandom();
             BubbleParticleOptions options = new BubbleParticleOptions(
-                    ARGB32.colorFromFloat(1.0F, r, g, b), 0.8F, 1.0F, 18 + rand.nextInt(5), -0.01F, false);
+                    ColorMath.colorFromFloat(1.0F, r, g, b), 0.8F, 1.0F, 18 + rand.nextInt(5), -0.01F, false);
             spawn(level, options, pos.x, pos.y, pos.z);
         }
     }
@@ -1582,7 +1587,7 @@ public final class Effects {
             for (int a = 0; a < 2; a++) {
                 float skew = rand.nextFloat();
                 BubbleParticleOptions options = new BubbleParticleOptions(
-                        ARGB32.colorFromFloat(1.0F, r, g, b),
+                        ColorMath.colorFromFloat(1.0F, r, g, b),
                         0.8F,
                         0.9F,
                         7 + (int) (skew * skew * 24.0F),
@@ -1667,7 +1672,7 @@ public final class Effects {
         public void send() {
             spawn(
                     level,
-                    new SparkParticleOptions(ARGB32.colorFromFloat(1.0F, r, g, b), alpha, size),
+                    new SparkParticleOptions(ColorMath.colorFromFloat(1.0F, r, g, b), alpha, size),
                     pos.x,
                     pos.y,
                     pos.z);
@@ -1720,7 +1725,7 @@ public final class Effects {
         public void send() {
             spawn(
                     level,
-                    new EssentiaDropParticleOptions(ARGB32.colorFromFloat(1.0F, r, g, b), alpha),
+                    new EssentiaDropParticleOptions(ColorMath.colorFromFloat(1.0F, r, g, b), alpha),
                     pos.x,
                     pos.y,
                     pos.z);
@@ -1810,7 +1815,7 @@ public final class Effects {
 
         public void send() {
             SparkleParticleOptions options = new SparkleParticleOptions(
-                    ARGB32.colorFromFloat(1.0F, r, g, b), scale, delay, decay, gravity, baseAge, false);
+                    ColorMath.colorFromFloat(1.0F, r, g, b), scale, delay, decay, gravity, baseAge, false);
             spawn(level, options, pos.x, pos.y, pos.z, vx, vy, vz);
         }
     }
@@ -1873,7 +1878,7 @@ public final class Effects {
                         float green = Mth.lerp(blend, DUST_GOLD_GREEN, DUST_CREAM_GREEN);
                         float blue = Mth.lerp(blend, DUST_GOLD_BLUE, DUST_CREAM_BLUE);
                         SparkleParticleOptions options = new SparkleParticleOptions(
-                                ARGB32.colorFromFloat(
+                                ColorMath.colorFromFloat(
                                         1.0F, Mth.lerp(blend, DUST_GOLD_RED, DUST_CREAM_RED), green, blue),
                                 SPARKLE_SCALE,
                                 delay,
@@ -1888,7 +1893,7 @@ public final class Effects {
                     }
                 }
             }
-            spawnBatch(level, positions.getFirst(), particles);
+            spawnBatch(level, positions.get(0), particles);
         }
 
         static boolean isFaceVisible(ServerLevel level, BlockPos pos, Direction face) {
@@ -1983,7 +1988,7 @@ public final class Effects {
 
         public void send() {
             WispyMoteParticleOptions options =
-                    new WispyMoteParticleOptions(ARGB32.colorFromFloat(1.0F, r, g, b), 30, 0.2F, targetEntityId);
+                    new WispyMoteParticleOptions(ColorMath.colorFromFloat(1.0F, r, g, b), 30, 0.2F, targetEntityId);
             spawn(level, options, origin.x, origin.y, origin.z);
         }
     }
@@ -2184,8 +2189,8 @@ public final class Effects {
         }
 
         public void send() {
-            BubbleParticleOptions options =
-                    new BubbleParticleOptions(ARGB32.colorFromFloat(1.0F, r, g, b), 0.3F, scale, maxAge, -0.05F, false);
+            BubbleParticleOptions options = new BubbleParticleOptions(
+                    ColorMath.colorFromFloat(1.0F, r, g, b), 0.3F, scale, maxAge, -0.05F, false);
             spawn(level, options, pos.x, pos.y, pos.z, 0.0, 0.012, 0.0);
         }
     }

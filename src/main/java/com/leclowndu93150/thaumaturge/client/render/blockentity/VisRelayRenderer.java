@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.client.render.aspect.StripUv;
 import com.leclowndu93150.thaumaturge.client.space.ClientSpaces;
 import com.leclowndu93150.thaumaturge.content.aura.relay.BlockEntityVisRelay;
 import com.leclowndu93150.thaumaturge.content.aura.relay.BlockVisRelay;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -81,8 +82,9 @@ public final class VisRelayRenderer implements BlockEntityRenderer<BlockEntityVi
         float slide = player.tickCount + partialTick;
         float scroll = -slide * SCROLL_FAST - Mth.floor(-slide * SCROLL_SLOW);
         boolean revealing = GogglesAccess.wearsRevealingGear(player);
-        int beamColor = ARGB32.colorFromFloat(opacity * (revealing ? REVEALED_ALPHA : BEAM_ALPHA), red, green, blue);
-        int flareColor = ARGB32.colorFromFloat(opacity * (revealing ? REVEALED_ALPHA : FLARE_ALPHA), red, green, blue);
+        int beamColor = ColorMath.colorFromFloat(opacity * (revealing ? REVEALED_ALPHA : BEAM_ALPHA), red, green, blue);
+        int flareColor =
+                ColorMath.colorFromFloat(opacity * (revealing ? REVEALED_ALPHA : FLARE_ALPHA), red, green, blue);
         float flareHalf = FLARE_SIZE * opacity;
         int frame = (int) (now % ParticleTextures.STAR_GLINT_FRAMES);
         LateWorldRenderQueue.enqueueBlockEntity(own, (latePose, lateBuffers) -> {
@@ -112,19 +114,26 @@ public final class VisRelayRenderer implements BlockEntityRenderer<BlockEntityVi
             float wz = side.z * BEAM_HALF_WIDTH;
             float v0 = -1.0F + scroll + quad * QUAD_SCROLL_STEP;
             float v1 = length + v0;
-            buffer.addVertex(pose, -wx, -wy, -wz)
-                    .setUv(1.0F, v1)
-                    .setColor(color)
-                    .setLight(LIGHT);
-            buffer.addVertex(pose, sx - wx, sy - wy, sz - wz)
-                    .setUv(1.0F, v0)
-                    .setColor(color)
-                    .setLight(LIGHT);
-            buffer.addVertex(pose, sx + wx, sy + wy, sz + wz)
-                    .setUv(0.0F, v0)
-                    .setColor(color)
-                    .setLight(LIGHT);
-            buffer.addVertex(pose, wx, wy, wz).setUv(0.0F, v1).setColor(color).setLight(LIGHT);
+            buffer.vertex(pose.pose(), -wx, -wy, -wz)
+                    .uv(1.0F, v1)
+                    .color(color)
+                    .uv2(LIGHT)
+                    .endVertex();
+            buffer.vertex(pose.pose(), sx - wx, sy - wy, sz - wz)
+                    .uv(1.0F, v0)
+                    .color(color)
+                    .uv2(LIGHT)
+                    .endVertex();
+            buffer.vertex(pose.pose(), sx + wx, sy + wy, sz + wz)
+                    .uv(0.0F, v0)
+                    .color(color)
+                    .uv2(LIGHT)
+                    .endVertex();
+            buffer.vertex(pose.pose(), wx, wy, wz)
+                    .uv(0.0F, v1)
+                    .color(color)
+                    .uv2(LIGHT)
+                    .endVertex();
         }
     }
 
@@ -137,10 +146,26 @@ public final class VisRelayRenderer implements BlockEntityRenderer<BlockEntityVi
         poseStack.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
         PoseStack.Pose pose = poseStack.last();
         VertexConsumer buffer = buffers.getBuffer(VisRelayBeamRenderTypes.FLARE);
-        buffer.addVertex(pose, -half, -half, 0.0F).setUv(u1, v1).setColor(color).setLight(LIGHT);
-        buffer.addVertex(pose, -half, half, 0.0F).setUv(u1, v0).setColor(color).setLight(LIGHT);
-        buffer.addVertex(pose, half, half, 0.0F).setUv(u0, v0).setColor(color).setLight(LIGHT);
-        buffer.addVertex(pose, half, -half, 0.0F).setUv(u0, v1).setColor(color).setLight(LIGHT);
+        buffer.vertex(pose.pose(), -half, -half, 0.0F)
+                .uv(u1, v1)
+                .color(color)
+                .uv2(LIGHT)
+                .endVertex();
+        buffer.vertex(pose.pose(), -half, half, 0.0F)
+                .uv(u1, v0)
+                .color(color)
+                .uv2(LIGHT)
+                .endVertex();
+        buffer.vertex(pose.pose(), half, half, 0.0F)
+                .uv(u0, v0)
+                .color(color)
+                .uv2(LIGHT)
+                .endVertex();
+        buffer.vertex(pose.pose(), half, -half, 0.0F)
+                .uv(u0, v1)
+                .color(color)
+                .uv2(LIGHT)
+                .endVertex();
         poseStack.popPose();
     }
 

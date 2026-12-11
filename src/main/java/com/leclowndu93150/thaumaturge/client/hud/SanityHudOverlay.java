@@ -5,13 +5,13 @@ import com.leclowndu93150.thaumaturge.api.warp.IPlayerWarp;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.entity.player.Player;
 
 public final class SanityHudOverlay implements LeftHudStack.Gauge {
@@ -30,9 +30,9 @@ public final class SanityHudOverlay implements LeftHudStack.Gauge {
     private static final int FILL_W = 8;
     private static final int FILL_RANGE = 48;
     private static final float WARP_CAP = 100.0F;
-    private static final int TEMPORARY_TINT = ARGB32.colorFromFloat(1.0F, 1.0F, 0.5F, 1.0F);
-    private static final int NORMAL_TINT = ARGB32.colorFromFloat(1.0F, 0.75F, 0.0F, 0.75F);
-    private static final int PERMANENT_TINT = ARGB32.colorFromFloat(1.0F, 0.5F, 0.0F, 0.5F);
+    private static final int TEMPORARY_TINT = ColorMath.colorFromFloat(1.0F, 1.0F, 0.5F, 1.0F);
+    private static final int NORMAL_TINT = ColorMath.colorFromFloat(1.0F, 0.75F, 0.0F, 0.75F);
+    private static final int PERMANENT_TINT = ColorMath.colorFromFloat(1.0F, 0.5F, 0.0F, 0.5F);
     private static final int STACK_HEIGHT = 78;
 
     @Override

@@ -12,6 +12,7 @@ import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 public final class SpellCanvas {
@@ -351,7 +352,7 @@ public final class SpellCanvas {
     }
 
     private void zoomBy(int steps) {
-        int next = Math.clamp(zoom + steps, 0, ZOOMS.length - 1);
+        int next = Mth.clamp(zoom + steps, 0, ZOOMS.length - 1);
         if (next != zoom) {
             panX = panX * ZOOMS[next] / ZOOMS[zoom];
             panY = panY * ZOOMS[next] / ZOOMS[zoom];

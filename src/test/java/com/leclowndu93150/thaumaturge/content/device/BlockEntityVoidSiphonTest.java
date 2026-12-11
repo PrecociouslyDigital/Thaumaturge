@@ -11,7 +11,6 @@ import com.leclowndu93150.thaumaturge.content.entity.EntityFluxRift;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,7 +27,7 @@ class BlockEntityVoidSiphonTest {
         BlockEntityVoidSiphon siphon = new BlockEntityVoidSiphon(BlockPos.ZERO, disabled);
         CompoundTag saved = new CompoundTag();
         saved.putInt("progress", BlockEntityVoidSiphon.PROGRESS_REQUIRED);
-        siphon.loadAdditional(saved, mock(HolderLookup.Provider.class));
+        siphon.load(saved);
 
         for (int tick = 0; tick < 20; tick++) {
             BlockEntityVoidSiphon.serverTick(level, BlockPos.ZERO, disabled, siphon);

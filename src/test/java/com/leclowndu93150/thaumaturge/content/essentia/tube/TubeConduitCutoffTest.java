@@ -188,10 +188,10 @@ class TubeConduitCutoffTest {
         tube.assignPull(fire, 16);
         assertEquals(EssentiaPull.of(fire, 16), tube.pull(null));
         assertNotSame(first, tube.pull(null));
-        CompoundTag saved = tube.getUpdateTag(registries);
+        CompoundTag saved = tube.getUpdateTag();
         tube.clearSuction();
         assertSame(EssentiaPull.NONE, tube.pull(null));
-        tube.loadAdditional(saved, registries);
+        tube.load(saved);
         assertEquals(EssentiaPull.of(fire, 16), tube.pull(null));
         assertSame(tube.pull(null), tube.pull(Direction.DOWN));
     }
@@ -236,7 +236,7 @@ class TubeConduitCutoffTest {
         }
         ArgumentCaptor<VentParticleOptions> particles = ArgumentCaptor.forClass(VentParticleOptions.class);
         verify(level, times(50)).addParticle(particles.capture(), eq(0.5), eq(0.5), eq(0.5), eq(0.0), eq(0.0), eq(0.0));
-        VentParticleOptions first = particles.getAllValues().getFirst();
+        VentParticleOptions first = particles.getAllValues().get(0);
         assertEquals(0x123456, first.color());
         assertEquals(1.5F, first.scale());
         assertEquals(1.0, first.vx() * first.vx() + first.vy() * first.vy() + first.vz() * first.vz(), 1.0E-9);

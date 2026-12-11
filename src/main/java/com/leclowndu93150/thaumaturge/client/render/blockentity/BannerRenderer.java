@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.content.decor.banner.AbstractBannerBlock;
 import com.leclowndu93150.thaumaturge.content.decor.banner.BannerStandingBlock;
 import com.leclowndu93150.thaumaturge.content.decor.banner.BannerWallBlock;
 import com.leclowndu93150.thaumaturge.content.decor.banner.BlockEntityBanner;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -22,7 +23,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -126,7 +126,7 @@ public final class BannerRenderer implements BlockEntityRenderer<BlockEntityBann
     private void submitAspect(
             PoseStack poseStack, MultiBufferSource buffers, ResourceLocation aspectTexture, int light) {
         VertexConsumer buffer = buffers.getBuffer(RenderType.entityTranslucentCull(aspectTexture));
-        int color = ARGB32.colorFromFloat(0.75F, 1.0F, 1.0F, 1.0F);
+        int color = ColorMath.colorFromFloat(0.75F, 1.0F, 1.0F, 1.0F);
         // The symbol crosses the upper/middle seam, so each part must follow its own cloth bend.
         for (int segment = 0; segment < 2; segment++) {
             float offset = segment * CLOTH_SEGMENT_HEIGHT;
@@ -147,11 +147,12 @@ public final class BannerRenderer implements BlockEntityRenderer<BlockEntityBann
 
     private static void addVertex(
             VertexConsumer buffer, PoseStack.Pose pose, float x, float y, float u, float v, int color, int light) {
-        buffer.addVertex(pose, x, y, ASPECT_Z)
-                .setUv(u, v)
-                .setColor(color)
-                .setLight(light)
-                .setNormal(pose, 0.0F, 0.0F, -1.0F)
-                .setOverlay(OverlayTexture.NO_OVERLAY);
+        buffer.vertex(pose.pose(), x, y, ASPECT_Z)
+                .uv(u, v)
+                .color(color)
+                .uv2(light)
+                .normal(pose.normal(), 0.0F, 0.0F, -1.0F)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .endVertex();
     }
 }

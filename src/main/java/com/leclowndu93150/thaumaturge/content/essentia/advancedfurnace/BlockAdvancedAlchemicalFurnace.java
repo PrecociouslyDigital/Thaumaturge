@@ -2,11 +2,14 @@ package com.leclowndu93150.thaumaturge.content.essentia.advancedfurnace;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -54,7 +57,6 @@ public final class BlockAdvancedAlchemicalFurnace extends BaseEntityBlock {
         return INPUT_COLLISION;
     }
 
-    @Override
     protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
@@ -76,7 +78,7 @@ public final class BlockAdvancedAlchemicalFurnace extends BaseEntityBlock {
                 || !furnace.insertInput(stack)) {
             return ItemInteractionResult.FAIL;
         }
-        stack.consume(1, player);
+        ItemStacks.consume(stack, 1, player);
         return ItemInteractionResult.CONSUME;
     }
 
@@ -125,5 +127,12 @@ public final class BlockAdvancedAlchemicalFurnace extends BaseEntityBlock {
                         type,
                         TTBlockEntities.ADVANCED_ALCHEMICAL_FURNACE.get(),
                         BlockEntityAdvancedAlchemicalFurnace::serverTick);
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(
+                this::useItemOn, BlockInteractions.DEFAULT_NO_ITEM_USE, state, level, pos, player, hand, hit);
     }
 }

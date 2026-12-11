@@ -137,7 +137,7 @@ final class JadeEssentiaDetails {
                 tube,
                 filter.isEmpty()
                         ? null
-                        : filter.entries().getFirst().aspect().unwrapKey().orElse(null));
+                        : filter.entries().get(0).aspect().unwrapKey().orElse(null));
     }
 
     static void oneway(BlockEntityTubeOneway tube, JadeDetailBuilder data) {

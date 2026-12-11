@@ -46,7 +46,7 @@ final class AspectReadoutPlacement {
     }
 
     static boolean isGlassHost(BlockState state) {
-        return state.is(Tags.Blocks.GLASS_BLOCKS) || state.is(Tags.Blocks.GLASS_PANES);
+        return state.is(Tags.Blocks.GLASS) || state.is(Tags.Blocks.GLASS_PANES);
     }
 
     static float topReadoutVerticalAdjustment(BlockEntity blockEntity, @Nullable Direction side) {

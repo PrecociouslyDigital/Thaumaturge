@@ -1,8 +1,10 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -39,7 +41,6 @@ public final class BlockDioptra extends BaseEntityBlock {
         return new BlockEntityDioptra(pos, state);
     }
 
-    @Override
     protected InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         boolean enabled = state.getValue(BlockStateProperties.ENABLED);
@@ -73,5 +74,12 @@ public final class BlockDioptra extends BaseEntityBlock {
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(
+                BlockInteractions.DEFAULT_ITEM_USE, this::useWithoutItem, state, level, pos, player, hand, hit);
     }
 }

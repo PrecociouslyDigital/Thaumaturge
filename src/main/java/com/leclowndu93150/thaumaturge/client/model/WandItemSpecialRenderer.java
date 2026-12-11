@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.wands.WandParts;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -25,7 +26,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -172,7 +172,7 @@ public final class WandItemSpecialRenderer extends BlockEntityWithoutLevelRender
         } else {
             poseStack.scale(FOCUS_SCALE, FOCUS_SCALE, FOCUS_SCALE);
         }
-        int tint = ARGB32.color((int) (FOCUS_ALPHA * 255.0F), arg.focusColor());
+        int tint = ColorMath.color((int) (FOCUS_ALPHA * 255.0F), arg.focusColor());
         int focusLight = WandLightMath.focus(ticks);
         box(
                 poseStack.last(),
@@ -237,7 +237,7 @@ public final class WandItemSpecialRenderer extends BlockEntityWithoutLevelRender
         float half = rune.halfSize() * RUNE_HALF_BASE * (1.0F + swell * RUNE_SIZE_PULSE);
         float green = Mth.clamp(RUNE_GREEN_BASE + pulse * RUNE_GREEN_PULSE, 0.0F, 1.0F);
         float alpha = Mth.clamp(RUNE_ALPHA_BASE + pulse * RUNE_ALPHA_PULSE, 0.0F, 1.0F);
-        int tint = ARGB32.colorFromFloat(alpha, 1.0F, green, 0.18F);
+        int tint = ColorMath.colorFromFloat(alpha, 1.0F, green, 0.18F);
         float centerX = outX * rune.radius();
         float centerZ = outZ * rune.radius();
         float glyphU = rune.glyph() / (float) SCRIPT_GLYPHS;
@@ -250,12 +250,13 @@ public final class WandItemSpecialRenderer extends BlockEntityWithoutLevelRender
             float z = centerZ + rightZ * cornerX * half;
             float u = glyphU + (cornerX + 1.0F) * HALF_UV * glyphWidth;
             float v = (cornerY + 1.0F) * HALF_UV;
-            buffer.addVertex(pose.pose(), x, y, z)
-                    .setColor(tint)
-                    .setUv(u, v)
-                    .setOverlay(OverlayTexture.NO_OVERLAY)
-                    .setLight(RUNE_LIGHT)
-                    .setNormal(pose, outX, 0.0F, outZ);
+            buffer.vertex(pose.pose(), x, y, z)
+                    .color(tint)
+                    .uv(u, v)
+                    .overlayCoords(OverlayTexture.NO_OVERLAY)
+                    .uv2(RUNE_LIGHT)
+                    .normal(pose.normal(), outX, 0.0F, outZ)
+                    .endVertex();
         }
     }
 

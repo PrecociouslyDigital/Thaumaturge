@@ -114,11 +114,12 @@ public final class TTMeshQuadBaker {
         consumer.setHasAmbientOcclusion(shade);
         for (int i = 0; i < CORNERS_PER_QUAD; i++) {
             Vector3f vertexNormal = normals[i].lengthSquared() < NORMAL_EPS ? normal : normals[i].normalize();
-            consumer.addVertex(positions[i].x, positions[i].y, positions[i].z)
-                    .setColor(255, 255, 255, 255)
-                    .setUv(us[i], vs[i])
-                    .setUv2(blockLight, skyLight)
-                    .setNormal(vertexNormal.x, vertexNormal.y, vertexNormal.z);
+            consumer.vertex(positions[i].x, positions[i].y, positions[i].z)
+                    .color(255, 255, 255, 255)
+                    .uv(us[i], vs[i])
+                    .uv2(blockLight, skyLight)
+                    .normal(vertexNormal.x, vertexNormal.y, vertexNormal.z)
+                    .endVertex();
         }
         return consumer.bakeQuad();
     }

@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.recipe.IArcaneCraftingInput;
 import com.leclowndu93150.thaumaturge.api.recipe.IArcaneRecipe;
 import com.leclowndu93150.thaumaturge.api.recipe.ResearchGate;
 import com.leclowndu93150.thaumaturge.content.wands.assembly.WandAssemblyHook;
+import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import com.mojang.serialization.Codec;
@@ -18,8 +19,9 @@ import net.minecraft.world.item.crafting.RecipeType;
 
 public abstract class ArcaneCraftingRecipe implements IArcaneRecipe {
 
-    public static Codec<AspectInstance> LIMITED_ASPECTS =
-            AspectInstance.CODEC.validate(instance -> instance.amount() > 64
+    public static Codec<AspectInstance> LIMITED_ASPECTS = Codecs.validate(
+            AspectInstance.CODEC,
+            instance -> instance.amount() > 64
                     ? DataResult.error(() ->
                             "The amount for '" + instance.aspect().getKey().location() + "' aspect must not exceed 64.")
                     : DataResult.success(instance));

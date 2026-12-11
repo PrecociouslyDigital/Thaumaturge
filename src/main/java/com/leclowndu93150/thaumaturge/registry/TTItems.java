@@ -83,6 +83,7 @@ import com.leclowndu93150.thaumaturge.content.warp.ItemSanitySoap;
 import com.leclowndu93150.thaumaturge.content.world.mound.LootBagItem;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredItem;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
+import com.leclowndu93150.thaumaturge.platform.world.ArmorDurability;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.BiFunction;
@@ -308,25 +309,25 @@ public final class TTItems {
             props -> new ArmorItem(
                     TTMaterials.ARMOR_THAUMIUM,
                     ArmorItem.Type.HELMET,
-                    props.durability(ArmorItem.Type.HELMET.getDurability(TTMaterials.DURABILITY_THAUMIUM))));
+                    props.durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_THAUMIUM))));
     public static final DeferredItem<Item> THAUMIUM_CHEST = ITEMS.registerItem(
             "thaumium_chest",
             props -> new ArmorItem(
                     TTMaterials.ARMOR_THAUMIUM,
                     ArmorItem.Type.CHESTPLATE,
-                    props.durability(ArmorItem.Type.CHESTPLATE.getDurability(TTMaterials.DURABILITY_THAUMIUM))));
+                    props.durability(ArmorDurability.of(ArmorItem.Type.CHESTPLATE, TTMaterials.DURABILITY_THAUMIUM))));
     public static final DeferredItem<Item> THAUMIUM_LEGS = ITEMS.registerItem(
             "thaumium_legs",
             props -> new ArmorItem(
                     TTMaterials.ARMOR_THAUMIUM,
                     ArmorItem.Type.LEGGINGS,
-                    props.durability(ArmorItem.Type.LEGGINGS.getDurability(TTMaterials.DURABILITY_THAUMIUM))));
+                    props.durability(ArmorDurability.of(ArmorItem.Type.LEGGINGS, TTMaterials.DURABILITY_THAUMIUM))));
     public static final DeferredItem<Item> THAUMIUM_BOOTS = ITEMS.registerItem(
             "thaumium_boots",
             props -> new ArmorItem(
                     TTMaterials.ARMOR_THAUMIUM,
                     ArmorItem.Type.BOOTS,
-                    props.durability(ArmorItem.Type.BOOTS.getDurability(TTMaterials.DURABILITY_THAUMIUM))));
+                    props.durability(ArmorDurability.of(ArmorItem.Type.BOOTS, TTMaterials.DURABILITY_THAUMIUM))));
     public static final DeferredItem<ThaumicShieldItem> THAUMIUM_SHIELD = ITEMS.registerItem(
             "thaumium_shield",
             props -> new ThaumicShieldItem(
@@ -361,25 +362,25 @@ public final class TTItems {
             props -> new VoidGearItem(
                     TTMaterials.ARMOR_VOID,
                     ArmorItem.Type.HELMET,
-                    props.durability(ArmorItem.Type.HELMET.getDurability(TTMaterials.DURABILITY_VOID))));
+                    props.durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_VOID))));
     public static final DeferredItem<VoidGearItem> VOID_CHEST = ITEMS.registerItem(
             "void_chest",
             props -> new VoidGearItem(
                     TTMaterials.ARMOR_VOID,
                     ArmorItem.Type.CHESTPLATE,
-                    props.durability(ArmorItem.Type.CHESTPLATE.getDurability(TTMaterials.DURABILITY_VOID))));
+                    props.durability(ArmorDurability.of(ArmorItem.Type.CHESTPLATE, TTMaterials.DURABILITY_VOID))));
     public static final DeferredItem<VoidGearItem> VOID_LEGS = ITEMS.registerItem(
             "void_legs",
             props -> new VoidGearItem(
                     TTMaterials.ARMOR_VOID,
                     ArmorItem.Type.LEGGINGS,
-                    props.durability(ArmorItem.Type.LEGGINGS.getDurability(TTMaterials.DURABILITY_VOID))));
+                    props.durability(ArmorDurability.of(ArmorItem.Type.LEGGINGS, TTMaterials.DURABILITY_VOID))));
     public static final DeferredItem<VoidGearItem> VOID_BOOTS = ITEMS.registerItem(
             "void_boots",
             props -> new VoidGearItem(
                     TTMaterials.ARMOR_VOID,
                     ArmorItem.Type.BOOTS,
-                    props.durability(ArmorItem.Type.BOOTS.getDurability(TTMaterials.DURABILITY_VOID))));
+                    props.durability(ArmorDurability.of(ArmorItem.Type.BOOTS, TTMaterials.DURABILITY_VOID))));
     public static final DeferredItem<VoidShieldItem> VOID_SHIELD =
             ITEMS.registerItem("void_shield", VoidShieldItem::new, new Item.Properties().durability(512));
 
@@ -424,84 +425,87 @@ public final class TTItems {
             props -> new CultistPlateItem(
                     TTMaterials.ARMOR_CULTIST_PLATE,
                     ArmorItem.Type.HELMET,
-                    props.durability(ArmorItem.Type.HELMET.getDurability(TTMaterials.DURABILITY_CULTIST_PLATE))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_CULTIST_PLATE))
                             .rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<Item> CRIMSON_PLATE_CHEST = ITEMS.registerItem(
             "crimson_plate_chest",
             props -> new CultistPlateItem(
                     TTMaterials.ARMOR_CULTIST_PLATE,
                     ArmorItem.Type.CHESTPLATE,
-                    props.durability(ArmorItem.Type.CHESTPLATE.getDurability(TTMaterials.DURABILITY_CULTIST_PLATE))
+                    props.durability(
+                                    ArmorDurability.of(ArmorItem.Type.CHESTPLATE, TTMaterials.DURABILITY_CULTIST_PLATE))
                             .rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<Item> CRIMSON_PLATE_LEGS = ITEMS.registerItem(
             "crimson_plate_legs",
             props -> new CultistPlateItem(
                     TTMaterials.ARMOR_CULTIST_PLATE,
                     ArmorItem.Type.LEGGINGS,
-                    props.durability(ArmorItem.Type.LEGGINGS.getDurability(TTMaterials.DURABILITY_CULTIST_PLATE))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.LEGGINGS, TTMaterials.DURABILITY_CULTIST_PLATE))
                             .rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<ArmorItem> CRIMSON_RANGER_HELM = ITEMS.registerItem(
             "crimson_ranger_helm",
             props -> new ArmorItem(
                     TTMaterials.ARMOR_CULTIST_RANGER,
                     ArmorItem.Type.HELMET,
-                    props.durability(ArmorItem.Type.HELMET.getDurability(TTMaterials.DURABILITY_CULTIST_RANGER))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_CULTIST_RANGER))
                             .rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<ArmorItem> CRIMSON_RANGER_CHEST = ITEMS.registerItem(
             "crimson_ranger_chest",
             props -> new ArmorItem(
                     TTMaterials.ARMOR_CULTIST_RANGER,
                     ArmorItem.Type.CHESTPLATE,
-                    props.durability(ArmorItem.Type.CHESTPLATE.getDurability(TTMaterials.DURABILITY_CULTIST_RANGER))
+                    props.durability(ArmorDurability.of(
+                                    ArmorItem.Type.CHESTPLATE, TTMaterials.DURABILITY_CULTIST_RANGER))
                             .rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<ArmorItem> CRIMSON_RANGER_LEGS = ITEMS.registerItem(
             "crimson_ranger_legs",
             props -> new ArmorItem(
                     TTMaterials.ARMOR_CULTIST_RANGER,
                     ArmorItem.Type.LEGGINGS,
-                    props.durability(ArmorItem.Type.LEGGINGS.getDurability(TTMaterials.DURABILITY_CULTIST_RANGER))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.LEGGINGS, TTMaterials.DURABILITY_CULTIST_RANGER))
                             .rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<ArmorItem> CRIMSON_CAPTAIN_HELM = ITEMS.registerItem(
             "crimson_captain_helm",
             props -> new ArmorItem(
                     TTMaterials.ARMOR_CULTIST_CAPTAIN,
                     ArmorItem.Type.HELMET,
-                    props.durability(ArmorItem.Type.HELMET.getDurability(TTMaterials.DURABILITY_CULTIST_CAPTAIN))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_CULTIST_CAPTAIN))
                             .rarity(Rarity.RARE)));
     public static final DeferredItem<ArmorItem> CRIMSON_CAPTAIN_CHEST = ITEMS.registerItem(
             "crimson_captain_chest",
             props -> new ArmorItem(
                     TTMaterials.ARMOR_CULTIST_CAPTAIN,
                     ArmorItem.Type.CHESTPLATE,
-                    props.durability(ArmorItem.Type.CHESTPLATE.getDurability(TTMaterials.DURABILITY_CULTIST_CAPTAIN))
+                    props.durability(ArmorDurability.of(
+                                    ArmorItem.Type.CHESTPLATE, TTMaterials.DURABILITY_CULTIST_CAPTAIN))
                             .rarity(Rarity.RARE)));
     public static final DeferredItem<CultistRobeItem> CRIMSON_BOOTS = ITEMS.registerItem(
             "crimson_boots",
             props -> new CultistRobeItem(
                     TTMaterials.ARMOR_CULTIST_BOOTS,
                     ArmorItem.Type.BOOTS,
-                    props.durability(ArmorItem.Type.BOOTS.getDurability(TTMaterials.DURABILITY_CULTIST_BOOTS))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.BOOTS, TTMaterials.DURABILITY_CULTIST_BOOTS))
                             .rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<CultistRobeItem> CRIMSON_ROBE_HELM = ITEMS.registerItem(
             "crimson_robe_helm",
             props -> new CultistRobeItem(
                     TTMaterials.ARMOR_CULTIST_ROBE,
                     ArmorItem.Type.HELMET,
-                    props.durability(ArmorItem.Type.HELMET.getDurability(TTMaterials.DURABILITY_CULTIST_ROBE))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_CULTIST_ROBE))
                             .rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<CultistRobeItem> CRIMSON_ROBE_CHEST = ITEMS.registerItem(
             "crimson_robe_chest",
             props -> new CultistRobeItem(
                     TTMaterials.ARMOR_CULTIST_ROBE,
                     ArmorItem.Type.CHESTPLATE,
-                    props.durability(ArmorItem.Type.CHESTPLATE.getDurability(TTMaterials.DURABILITY_CULTIST_ROBE))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.CHESTPLATE, TTMaterials.DURABILITY_CULTIST_ROBE))
                             .rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<CultistRobeItem> CRIMSON_ROBE_LEGS = ITEMS.registerItem(
             "crimson_robe_legs",
             props -> new CultistRobeItem(
                     TTMaterials.ARMOR_CULTIST_ROBE,
                     ArmorItem.Type.LEGGINGS,
-                    props.durability(ArmorItem.Type.LEGGINGS.getDurability(TTMaterials.DURABILITY_CULTIST_ROBE))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.LEGGINGS, TTMaterials.DURABILITY_CULTIST_ROBE))
                             .rarity(Rarity.UNCOMMON)));
 
     public static final DeferredItem<BlockItem> RECHARGE_PEDESTAL =
@@ -566,19 +570,19 @@ public final class TTItems {
             props -> new RobeArmorItem(
                     3,
                     ArmorItem.Type.CHESTPLATE,
-                    props.durability(ArmorItem.Type.CHESTPLATE.getDurability(TTMaterials.DURABILITY_ROBES))));
+                    props.durability(ArmorDurability.of(ArmorItem.Type.CHESTPLATE, TTMaterials.DURABILITY_ROBES))));
     public static final DeferredItem<RobeArmorItem> CLOTH_LEGS = ITEMS.registerItem(
             "cloth_legs",
             props -> new RobeArmorItem(
                     3,
                     ArmorItem.Type.LEGGINGS,
-                    props.durability(ArmorItem.Type.LEGGINGS.getDurability(TTMaterials.DURABILITY_ROBES))));
+                    props.durability(ArmorDurability.of(ArmorItem.Type.LEGGINGS, TTMaterials.DURABILITY_ROBES))));
     public static final DeferredItem<RobeArmorItem> CLOTH_BOOTS = ITEMS.registerItem(
             "cloth_boots",
             props -> new RobeArmorItem(
                     2,
                     ArmorItem.Type.BOOTS,
-                    props.durability(ArmorItem.Type.BOOTS.getDurability(TTMaterials.DURABILITY_ROBES))));
+                    props.durability(ArmorDurability.of(ArmorItem.Type.BOOTS, TTMaterials.DURABILITY_ROBES))));
 
     public static final DeferredItem<ItemManaBean> MANA_BEAN = ITEMS.registerItem(
             "mana_bean",
@@ -1082,12 +1086,12 @@ public final class TTItems {
                             .add(
                                     Attributes.ARMOR,
                                     new AttributeModifier(
-                                            GOGGLES_REVEALING_ID, 1, AttributeModifier.Operation.ADD_VALUE),
+                                            GOGGLES_REVEALING_ID, 1, AttributeModifier.Operation.ADDITION),
                                     EquipmentSlotGroup.HEAD)
                             .add(
                                     Attributes.ARMOR_TOUGHNESS,
                                     new AttributeModifier(
-                                            GOGGLES_REVEALING_ID, 1, AttributeModifier.Operation.ADD_VALUE),
+                                            GOGGLES_REVEALING_ID, 1, AttributeModifier.Operation.ADDITION),
                                     EquipmentSlotGroup.HEAD)
                             .build()));
 
@@ -1096,21 +1100,21 @@ public final class TTItems {
             props -> new FortressArmorItem(
                     TTMaterials.ARMOR_FORTRESS,
                     ArmorItem.Type.HELMET,
-                    props.durability(ArmorItem.Type.HELMET.getDurability(TTMaterials.DURABILITY_FORTRESS))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_FORTRESS))
                             .rarity(Rarity.RARE)));
     public static final DeferredItem<FortressArmorItem> FORTRESS_CHEST = ITEMS.registerItem(
             "fortress_chest",
             props -> new FortressArmorItem(
                     TTMaterials.ARMOR_FORTRESS,
                     ArmorItem.Type.CHESTPLATE,
-                    props.durability(ArmorItem.Type.CHESTPLATE.getDurability(TTMaterials.DURABILITY_FORTRESS))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.CHESTPLATE, TTMaterials.DURABILITY_FORTRESS))
                             .rarity(Rarity.RARE)));
     public static final DeferredItem<FortressArmorItem> FORTRESS_LEGS = ITEMS.registerItem(
             "fortress_legs",
             props -> new FortressArmorItem(
                     TTMaterials.ARMOR_FORTRESS,
                     ArmorItem.Type.LEGGINGS,
-                    props.durability(ArmorItem.Type.LEGGINGS.getDurability(TTMaterials.DURABILITY_FORTRESS))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.LEGGINGS, TTMaterials.DURABILITY_FORTRESS))
                             .rarity(Rarity.RARE)));
 
     public static final DeferredItem<VoidRobeArmorItem> VOID_ROBE_HELM = ITEMS.registerItem(
@@ -1119,21 +1123,21 @@ public final class TTItems {
                     TTMaterials.ARMOR_VOID_ROBE,
                     ArmorItem.Type.HELMET,
                     props.component(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE)
-                            .durability(ArmorItem.Type.HELMET.getDurability(TTMaterials.DURABILITY_VOID_ROBE))
+                            .durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_VOID_ROBE))
                             .rarity(Rarity.EPIC)));
     public static final DeferredItem<VoidRobeArmorItem> VOID_ROBE_CHEST = ITEMS.registerItem(
             "void_robe_chest",
             props -> new VoidRobeArmorItem(
                     TTMaterials.ARMOR_VOID_ROBE,
                     ArmorItem.Type.CHESTPLATE,
-                    props.durability(ArmorItem.Type.CHESTPLATE.getDurability(TTMaterials.DURABILITY_VOID_ROBE))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.CHESTPLATE, TTMaterials.DURABILITY_VOID_ROBE))
                             .rarity(Rarity.EPIC)));
     public static final DeferredItem<VoidRobeArmorItem> VOID_ROBE_LEGS = ITEMS.registerItem(
             "void_robe_legs",
             props -> new VoidRobeArmorItem(
                     TTMaterials.ARMOR_VOID_ROBE,
                     ArmorItem.Type.LEGGINGS,
-                    props.durability(ArmorItem.Type.LEGGINGS.getDurability(TTMaterials.DURABILITY_VOID_ROBE))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.LEGGINGS, TTMaterials.DURABILITY_VOID_ROBE))
                             .rarity(Rarity.EPIC)));
 
     public static final DeferredItem<Item> CRIMSON_PRAETOR_HELM = ITEMS.registerItem(
@@ -1141,21 +1145,22 @@ public final class TTItems {
             props -> new ArmorItem(
                     TTMaterials.ARMOR_CULTIST_LEADER,
                     ArmorItem.Type.HELMET,
-                    props.durability(ArmorItem.Type.HELMET.getDurability(TTMaterials.DURABILITY_CULTIST_LEADER))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_CULTIST_LEADER))
                             .rarity(Rarity.RARE)));
     public static final DeferredItem<Item> CRIMSON_PRAETOR_CHEST = ITEMS.registerItem(
             "crimson_praetor_chest",
             props -> new ArmorItem(
                     TTMaterials.ARMOR_CULTIST_LEADER,
                     ArmorItem.Type.CHESTPLATE,
-                    props.durability(ArmorItem.Type.CHESTPLATE.getDurability(TTMaterials.DURABILITY_CULTIST_LEADER))
+                    props.durability(ArmorDurability.of(
+                                    ArmorItem.Type.CHESTPLATE, TTMaterials.DURABILITY_CULTIST_LEADER))
                             .rarity(Rarity.RARE)));
     public static final DeferredItem<Item> CRIMSON_PRAETOR_LEGS = ITEMS.registerItem(
             "crimson_praetor_legs",
             props -> new ArmorItem(
                     TTMaterials.ARMOR_CULTIST_LEADER,
                     ArmorItem.Type.LEGGINGS,
-                    props.durability(ArmorItem.Type.LEGGINGS.getDurability(TTMaterials.DURABILITY_CULTIST_LEADER))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.LEGGINGS, TTMaterials.DURABILITY_CULTIST_LEADER))
                             .rarity(Rarity.RARE)));
 
     public static final int TRINKET_APPRENTICE_DISCOUNT = 5;

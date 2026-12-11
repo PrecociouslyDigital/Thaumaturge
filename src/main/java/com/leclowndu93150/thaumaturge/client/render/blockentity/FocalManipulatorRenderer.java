@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.client.render.aspect.StripUv;
 import com.leclowndu93150.thaumaturge.client.space.ClientSpaces;
 import com.leclowndu93150.thaumaturge.content.spell.manipulator.BlockEntityFocalManipulator;
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -19,7 +20,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -145,7 +145,7 @@ public final class FocalManipulatorRenderer implements BlockEntityRenderer<Block
                 (int) (ticks / GLINT_TICKS_PER_FRAME) + index * GLINT_FRAME_STEP, ParticleTextures.ORB_GLOW_FRAMES);
         float u0 = StripUv.u0(frame, ParticleTextures.ORB_GLOW_FRAMES);
         float u1 = StripUv.u1(frame, ParticleTextures.ORB_GLOW_FRAMES);
-        int tint = ARGB32.color((int) (GLINT_ALPHA * 255.0F), color);
+        int tint = ColorMath.color((int) (GLINT_ALPHA * 255.0F), color);
         poseStack.pushPose();
         poseStack.translate(x, y, z);
         poseStack.mulPose(facing);
@@ -155,22 +155,26 @@ public final class FocalManipulatorRenderer implements BlockEntityRenderer<Block
     }
 
     private static void writeGlint(VertexConsumer buffer, Matrix4f matrix, float u0, float u1, int tint) {
-        buffer.addVertex(matrix, -GLINT_HALF, -GLINT_HALF, 0.0F)
-                .setUv(u0, StripUv.V1)
-                .setColor(tint)
-                .setLight(LightTexture.FULL_BRIGHT);
-        buffer.addVertex(matrix, GLINT_HALF, -GLINT_HALF, 0.0F)
-                .setUv(u1, StripUv.V1)
-                .setColor(tint)
-                .setLight(LightTexture.FULL_BRIGHT);
-        buffer.addVertex(matrix, GLINT_HALF, GLINT_HALF, 0.0F)
-                .setUv(u1, StripUv.V0)
-                .setColor(tint)
-                .setLight(LightTexture.FULL_BRIGHT);
-        buffer.addVertex(matrix, -GLINT_HALF, GLINT_HALF, 0.0F)
-                .setUv(u0, StripUv.V0)
-                .setColor(tint)
-                .setLight(LightTexture.FULL_BRIGHT);
+        buffer.vertex(matrix, -GLINT_HALF, -GLINT_HALF, 0.0F)
+                .uv(u0, StripUv.V1)
+                .color(tint)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
+        buffer.vertex(matrix, GLINT_HALF, -GLINT_HALF, 0.0F)
+                .uv(u1, StripUv.V1)
+                .color(tint)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
+        buffer.vertex(matrix, GLINT_HALF, GLINT_HALF, 0.0F)
+                .uv(u1, StripUv.V0)
+                .color(tint)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
+        buffer.vertex(matrix, -GLINT_HALF, GLINT_HALF, 0.0F)
+                .uv(u0, StripUv.V0)
+                .color(tint)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
     }
 
     private static void drawBeam(
@@ -182,7 +186,7 @@ public final class FocalManipulatorRenderer implements BlockEntityRenderer<Block
             PoseStack poseStack,
             MultiBufferSource buffers) {
         FocalManipulatorRenderMath.Beam profile = FocalManipulatorRenderMath.beam(seed, crystal, beam, ticks);
-        int baseColor = ARGB32.color((int) (BEAM_ALPHA * 255.0F), aspectColor);
+        int baseColor = ColorMath.color((int) (BEAM_ALPHA * 255.0F), aspectColor);
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(profile.yawDegrees()));
         poseStack.mulPose(Axis.ZP.rotationDegrees(profile.tiltDegrees()));
@@ -209,10 +213,11 @@ public final class FocalManipulatorRenderer implements BlockEntityRenderer<Block
     }
 
     private static void beamVertex(VertexConsumer buffer, Matrix4f matrix, float x, float y, float z, int color) {
-        buffer.addVertex(matrix, x, y, z)
-                .setUv(FLAT_UV, FLAT_UV)
-                .setColor(color)
-                .setLight(LightTexture.FULL_BRIGHT);
+        buffer.vertex(matrix, x, y, z)
+                .uv(FLAT_UV, FLAT_UV)
+                .color(color)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
     }
 
     @Override

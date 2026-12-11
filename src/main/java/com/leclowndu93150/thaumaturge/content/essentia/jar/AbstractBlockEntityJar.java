@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.flow.EssentiaFlowHandler;
 import com.leclowndu93150.thaumaturge.content.essentia.storage.SingleAspectEssentiaHost;
 import com.leclowndu93150.thaumaturge.content.essentia.storage.SingleAspectStorage;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.Optional;
@@ -354,8 +355,9 @@ public abstract class AbstractBlockEntityJar extends AbstractSyncedBlockEntity
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         aspect = TTNbt.read(input, ASPECT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries)
                 .orElse(null);
         aspectFilter = TTNbt.read(input, FILTER_KEY, LegacyIds.ASPECT_KEY_CODEC, registries)
@@ -366,8 +368,9 @@ public abstract class AbstractBlockEntityJar extends AbstractSyncedBlockEntity
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         if (aspect != null) TTNbt.store(output, ASPECT_KEY, LegacyIds.ASPECT_KEY_CODEC, registries, aspect);
         if (aspectFilter != null) TTNbt.store(output, FILTER_KEY, LegacyIds.ASPECT_KEY_CODEC, registries, aspectFilter);
         output.putInt(AMOUNT_KEY, amount);
@@ -394,7 +397,7 @@ public abstract class AbstractBlockEntityJar extends AbstractSyncedBlockEntity
         super.applyImplicitComponents(components);
         EssentiaList stored = components.get(TTDataComponents.ESSENTIA_CONTENTS.get());
         if (stored != null && !stored.isEmpty()) {
-            AspectInstance first = stored.contents().entries().getFirst();
+            AspectInstance first = stored.contents().entries().get(0);
             aspect = first.aspect().unwrapKey().orElse(null);
             amount = Math.min(first.amount(), capacity());
         }
@@ -417,7 +420,7 @@ public abstract class AbstractBlockEntityJar extends AbstractSyncedBlockEntity
         if (aspects.isEmpty()) {
             return;
         }
-        AspectInstance first = aspects.entries().getFirst();
+        AspectInstance first = aspects.entries().get(0);
         aspect = first.aspect().unwrapKey().orElse(null);
         amount = Math.min(first.amount(), capacity());
         storage.markChanged();

@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.golems.ISealDisplayer;
 import com.leclowndu93150.thaumaturge.api.golems.seals.SealPos;
 import com.leclowndu93150.thaumaturge.api.golems.seals.SealType;
 import com.leclowndu93150.thaumaturge.content.golem.seals.SealHandler;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -52,7 +53,7 @@ public final class ItemSealPlacer extends Item implements ISealDisplayer {
             return InteractionResult.SUCCESS;
         }
         if (SealHandler.place((ServerLevel) level, new SealPos(pos, context.getClickedFace()), sealKey, type, player)
-                && !player.hasInfiniteMaterials()) {
+                && !ItemStacks.hasInfiniteMaterials(player)) {
             stack.shrink(1);
         }
         return InteractionResult.CONSUME;

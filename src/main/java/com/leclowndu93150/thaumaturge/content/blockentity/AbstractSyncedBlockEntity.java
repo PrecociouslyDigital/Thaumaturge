@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.blockentity;
 
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -17,11 +18,12 @@ public abstract class AbstractSyncedBlockEntity extends BlockEntity {
     }
 
     protected void writeClientData(CompoundTag output, HolderLookup.Provider registries) {
-        saveAdditional(output, registries);
+        saveAdditional(output);
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag() {
+        HolderLookup.Provider registries = CurrentRegistries.get();
         CompoundTag output = new CompoundTag();
         writeClientData(output, registries);
         return output;

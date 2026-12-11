@@ -101,15 +101,15 @@ class ReservoirCompatibilityTest {
         var original = reservoir();
         original.insert(order, 7, Direction.EAST, false);
         original.insert(fire, 9, Direction.EAST, false);
-        CompoundTag tag = original.getUpdateTag(registries);
+        CompoundTag tag = original.getUpdateTag();
         assertEquals(Set.of("Essentia"), tag.getAllKeys());
         var loaded = reservoir();
-        loaded.loadAdditional(tag, registries);
+        loaded.load(tag);
         assertEquals(7, loaded.contents().amountOf(order));
         assertEquals(9, loaded.contents().amountOf(fire));
-        assertEquals(tag, loaded.getUpdateTag(registries));
+        assertEquals(tag, loaded.getUpdateTag());
         TTNbt.store(tag, "Essentia", AspectList.CODEC, registries, AspectList.EMPTY.add(order, 257));
-        loaded.loadAdditional(tag, registries);
+        loaded.load(tag);
         assertEquals(256, loaded.contents().amountOf(order));
     }
 

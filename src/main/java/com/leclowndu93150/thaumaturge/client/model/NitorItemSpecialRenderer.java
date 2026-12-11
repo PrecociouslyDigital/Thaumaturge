@@ -95,11 +95,12 @@ public final class NitorItemSpecialRenderer extends BlockEntityWithoutLevelRende
 
     private static void vertex(
             PoseStack.Pose pose, VertexConsumer buffer, float x, float y, float u, float v, int tint) {
-        buffer.addVertex(pose.pose(), x, y, 0.0F)
-                .setColor(tint)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(LightTexture.FULL_BRIGHT)
-                .setNormal(pose, 0.0F, 0.0F, 1.0F);
+        buffer.vertex(pose.pose(), x, y, 0.0F)
+                .color(tint)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .normal(pose.normal(), 0.0F, 0.0F, 1.0F)
+                .endVertex();
     }
 }

@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.client.space.ClientSpaces;
 import com.leclowndu93150.thaumaturge.compat.iris.IrisCompat;
 import com.leclowndu93150.thaumaturge.content.golem.seals.ClientSealHolder;
 import com.leclowndu93150.thaumaturge.content.golem.seals.SealEntity;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -156,7 +157,7 @@ public final class SealWorldRenderer {
         poseStack.mulPose(new Quaternionf(orientation).mul(iconFaceRotation(face)));
         poseStack.translate(0.0, 0.0, 0.55);
         float shade = inactive ? 0.5F : 1.0F;
-        int color = ARGB32.colorFromFloat(alpha, shade, shade, shade);
+        int color = ColorMath.colorFromFloat(alpha, shade, shade, shade);
         TextureAtlasSprite sprite = iconSprite(seal.type().icon().orElseGet(() -> defaultIcon(seal.typeId())));
         drawExtrudedIcon(poseStack, buffers.getBuffer(seeThrough ? ICON_NO_DEPTH_TYPE : ICON_TYPE), sprite, color);
         poseStack.popPose();
@@ -286,10 +287,10 @@ public final class SealWorldRenderer {
             float z3,
             float u3,
             float v3) {
-        buffer.addVertex(pose, x0, y0, z0).setUv(u0, v0).setColor(color);
-        buffer.addVertex(pose, x1, y1, z1).setUv(u1, v1).setColor(color);
-        buffer.addVertex(pose, x2, y2, z2).setUv(u2, v2).setColor(color);
-        buffer.addVertex(pose, x3, y3, z3).setUv(u3, v3).setColor(color);
+        buffer.vertex(pose.pose(), x0, y0, z0).uv(u0, v0).color(color).endVertex();
+        buffer.vertex(pose.pose(), x1, y1, z1).uv(u1, v1).color(color).endVertex();
+        buffer.vertex(pose.pose(), x2, y2, z2).uv(u2, v2).color(color).endVertex();
+        buffer.vertex(pose.pose(), x3, y3, z3).uv(u3, v3).color(color).endVertex();
     }
 
     private static ResourceLocation defaultIcon(ResourceLocation typeId) {
@@ -346,7 +347,7 @@ public final class SealWorldRenderer {
                 poseStack,
                 buffers.getBuffer(typeFor(AREA_RING, seeThrough)),
                 RING_SCALE / 2.0F,
-                ARGB32.colorFromFloat(alpha * RING_ALPHA, r, g, b));
+                ColorMath.colorFromFloat(alpha * RING_ALPHA, r, g, b));
         poseStack.popPose();
     }
 
@@ -375,7 +376,7 @@ public final class SealWorldRenderer {
             {area.minX, area.minY, area.maxZ - 1.0},
             {area.minX, area.maxY - 1.0, area.maxZ - 1.0}
         };
-        int color = ARGB32.colorFromFloat(alpha * CORNER_ALPHA, r, g, b);
+        int color = ColorMath.colorFromFloat(alpha * CORNER_ALPHA, r, g, b);
         VertexConsumer buffer = buffers.getBuffer(typeFor(CORNER_FRAME, seeThrough));
         Vec3 anchor = Vec3.atCenterOf(pos);
         for (int q = 0; q < corners.length; q++) {
@@ -432,9 +433,9 @@ public final class SealWorldRenderer {
     private static void drawQuad(
             PoseStack poseStack, VertexConsumer buffer, float half, int color, float u0, float v0, float u1, float v1) {
         PoseStack.Pose pose = poseStack.last();
-        buffer.addVertex(pose, -half, half, 0.0F).setUv(u1, v1).setColor(color);
-        buffer.addVertex(pose, half, half, 0.0F).setUv(u1, v0).setColor(color);
-        buffer.addVertex(pose, half, -half, 0.0F).setUv(u0, v0).setColor(color);
-        buffer.addVertex(pose, -half, -half, 0.0F).setUv(u0, v1).setColor(color);
+        buffer.vertex(pose.pose(), -half, half, 0.0F).uv(u1, v1).color(color).endVertex();
+        buffer.vertex(pose.pose(), half, half, 0.0F).uv(u1, v0).color(color).endVertex();
+        buffer.vertex(pose.pose(), half, -half, 0.0F).uv(u0, v0).color(color).endVertex();
+        buffer.vertex(pose.pose(), -half, -half, 0.0F).uv(u0, v1).color(color).endVertex();
     }
 }

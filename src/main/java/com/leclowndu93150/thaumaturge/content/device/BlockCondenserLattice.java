@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -19,6 +20,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -166,7 +168,6 @@ public final class BlockCondenserLattice extends Block {
         return shapes[maskOf(state)];
     }
 
-    @Override
     protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
@@ -176,7 +177,7 @@ public final class BlockCondenserLattice extends Block {
             InteractionHand hand,
             BlockHitResult hit) {
         if (!dirty || !stack.is(TTItems.FILTER.get())) {
-            return super.useItemOn(stack, state, level, pos, player, hand, hit);
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (level instanceof ServerLevel serverLevel) {
             consumeFilter(player, stack);
@@ -211,5 +212,12 @@ public final class BlockCondenserLattice extends Block {
         Vec3 drop = Vec3.atCenterOf(pos)
                 .add(face.getStepX() / FACE_SHIFT_DIVISOR, 0.0, face.getStepZ() / FACE_SHIFT_DIVISOR);
         level.addFreshEntity(new ItemEntity(level, drop.x, drop.y, drop.z, crystal));
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(
+                this::useItemOn, BlockInteractions.DEFAULT_NO_ITEM_USE, state, level, pos, player, hand, hit);
     }
 }

@@ -91,7 +91,7 @@ public final class GolemSpaceNavigation extends PathNavigation {
         long now = level.getGameTime();
         failedAscents.removeIf(failed -> failed.expiresAt() <= now
                 || sameFailedAscent(failed.frame(), failed.localFeet(), landing.frame(), landing.localFeet()));
-        if (failedAscents.size() >= MAX_FAILED_ASCENTS) failedAscents.removeFirst();
+        if (failedAscents.size() >= MAX_FAILED_ASCENTS) failedAscents.remove(0);
         failedAscents.add(new FailedAscent(landing.frame(), landing.localFeet(), now + FAILED_ASCENT_TTL_TICKS));
         if (GolemTrace.DEBUG_TRACE) {
             GolemTrace.log(
@@ -1028,7 +1028,7 @@ public final class GolemSpaceNavigation extends PathNavigation {
             }
             previous = next;
         }
-        Vec3 endpoint = route.points.getLast().worldFeet();
+        Vec3 endpoint = route.points.get(route.points.size() - 1).worldFeet();
         Vec3 goal = route.anchor != null
                 ? route.anchor.worldFeet()
                 : route.targetEntity == null
@@ -1068,7 +1068,7 @@ public final class GolemSpaceNavigation extends PathNavigation {
         Node end = candidate.getEndNode();
         if (end == null) return Vec3.ZERO;
         return candidate instanceof SpacePath route
-                ? route.points.getLast().worldFeet()
+                ? route.points.get(route.points.size() - 1).worldFeet()
                 : LevelSpaces.worldCenter(level, end.asBlockPos());
     }
 

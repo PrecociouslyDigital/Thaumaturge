@@ -1,11 +1,11 @@
 package com.leclowndu93150.thaumaturge.content.decor;
 
 import com.leclowndu93150.thaumaturge.content.particle.SparkParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -86,7 +86,7 @@ public final class BlockEffectShock extends Block {
         float scale = SPARK_BASE_SCALE + (float) lift * SPARK_SCALE_PER_HEIGHT;
         float red = SPARK_RED_BASE + random.nextFloat() * SPARK_RED_SPREAD;
         float green = SPARK_GREEN_BASE + random.nextFloat() * SPARK_GREEN_SPREAD;
-        int color = ARGB32.colorFromFloat(SPARK_OPAQUE, red, green, SPARK_BLUE);
+        int color = ColorMath.colorFromFloat(SPARK_OPAQUE, red, green, SPARK_BLUE);
         level.addParticle(
                 new SparkParticleOptions(color, SPARK_ALPHA, scale),
                 pos.getX() + random.nextDouble(),

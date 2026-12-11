@@ -28,11 +28,11 @@ class InfusionCraftingTransactionTest {
         ItemStack returnedOutput = inspection.output();
         List<ItemStack> returnedRemainders = inspection.componentRemainders();
         assertEquals(2, returnedOutput.getCount());
-        assertEquals(1, returnedRemainders.getFirst().getCount());
+        assertEquals(1, returnedRemainders.get(0).getCount());
 
         returnedOutput.setCount(1);
-        returnedRemainders.getFirst().setCount(2);
+        returnedRemainders.get(0).setCount(2);
         assertEquals(2, inspection.output().getCount());
-        assertEquals(1, inspection.componentRemainders().getFirst().getCount());
+        assertEquals(1, inspection.componentRemainders().get(0).getCount());
     }
 }

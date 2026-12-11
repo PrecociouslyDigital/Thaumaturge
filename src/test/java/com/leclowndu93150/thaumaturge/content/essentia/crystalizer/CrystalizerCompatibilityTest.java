@@ -108,22 +108,22 @@ class CrystalizerCompatibilityTest {
     @Test
     void nativeAspectFlagAndProgressRoundTripAndClamp() {
         var machine = machine();
-        assertEquals(Set.of("HasAspect"), machine.getUpdateTag(registries).getAllKeys());
+        assertEquals(Set.of("HasAspect"), machine.getUpdateTag().getAllKeys());
         machine.insert(fire, 1, Direction.EAST, false);
-        CompoundTag tag = machine.getUpdateTag(registries);
+        CompoundTag tag = machine.getUpdateTag();
         assertEquals(Set.of("HasAspect", "Aspect", "Progress"), tag.getAllKeys());
         tag.putInt("Progress", 500);
         var loaded = machine();
-        loaded.loadAdditional(tag, registries);
+        loaded.load(tag);
         assertEquals(TTAspects.IGNIS, loaded.aspectKey());
         assertEquals(200, loaded.progress());
         tag.putBoolean("HasAspect", false);
-        loaded.loadAdditional(tag, registries);
+        loaded.load(tag);
         assertNull(loaded.aspectKey());
         assertEquals(0, loaded.progress());
         tag.remove("HasAspect");
         tag.putInt("Progress", -3);
-        loaded.loadAdditional(tag, registries);
+        loaded.load(tag);
         assertEquals(TTAspects.IGNIS, loaded.aspectKey());
         assertEquals(0, loaded.progress());
     }
@@ -202,7 +202,7 @@ class CrystalizerCompatibilityTest {
         CompoundTag tag = new CompoundTag();
         TTNbt.store(tag, "Aspect", LegacyIds.ASPECT_KEY_CODEC, registries, TTAspects.IGNIS);
         tag.putInt("Progress", 199);
-        machine.loadAdditional(tag, registries);
+        machine.load(tag);
         ItemStack crystal = new ItemStack(Items.AMETHYST_SHARD);
         try (var aura = mockStatic(AuraHelper.class);
                 var crystals = mockStatic(EssentiaCrystalAccess.class);
@@ -224,7 +224,7 @@ class CrystalizerCompatibilityTest {
             assertEquals(0, machine.progress());
             assertEquals(1, drops.constructed().size());
             verify(level).playSound(null, BlockPos.ZERO, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.2F, 1.75F);
-            var drop = drops.constructed().getFirst();
+            var drop = drops.constructed().get(0);
             verify(level).addFreshEntity(drop);
             verify(drop).setDeltaMovement(-0.04, 0.0, 0.0);
             Effects.Vent puff = mock(Effects.Vent.class, RETURNS_SELF);
@@ -237,7 +237,7 @@ class CrystalizerCompatibilityTest {
             inventory
                     .when(() -> InvHelper.insertAt(level, BlockPos.ZERO.west(), Direction.EAST, crystal, false))
                     .thenReturn(ItemStack.EMPTY);
-            machine.loadAdditional(tag, registries);
+            machine.load(tag);
             tick(machine);
             assertEquals(1, drops.constructed().size());
             assertNull(machine.aspectKey());
@@ -254,7 +254,7 @@ class CrystalizerCompatibilityTest {
         CompoundTag tag = new CompoundTag();
         TTNbt.store(tag, "Aspect", LegacyIds.ASPECT_KEY_CODEC, registries, TTAspects.ORDO);
         tag.putInt("Progress", 199);
-        machine.loadAdditional(tag, registries);
+        machine.load(tag);
         try (var aura = mockStatic(AuraHelper.class);
                 var crystals = mockStatic(EssentiaCrystalAccess.class)) {
             tick(machine);

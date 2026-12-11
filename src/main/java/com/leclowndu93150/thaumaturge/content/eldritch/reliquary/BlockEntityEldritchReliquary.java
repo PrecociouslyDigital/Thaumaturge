@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.eldritch.reliquary;
 
 import com.leclowndu93150.thaumaturge.api.labyrinth.MazeId;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.HashMap;
@@ -68,16 +69,18 @@ public final class BlockEntityEldritchReliquary extends AbstractSyncedBlockEntit
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         maze = TTNbt.read(input, MAZE, MazeId.CODEC, registries);
         role = TTNbt.read(input, ROLE, ReliquaryRole.CODEC, registries).orElse(ReliquaryRole.CACHE);
         loot = TTNbt.read(input, LOOT, ResourceKey.codec(Registries.LOOT_TABLE), registries);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         if (maze.orElse(null) != null) TTNbt.store(output, MAZE, MazeId.CODEC, registries, maze.orElse(null));
         TTNbt.store(output, ROLE, ReliquaryRole.CODEC, registries, role);
         if (loot.orElse(null) != null)

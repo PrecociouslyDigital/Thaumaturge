@@ -87,7 +87,7 @@ public final class HilltopStonesFeature extends Feature<NoneFeatureConfiguration
 
     private static boolean isCover(BlockState state) {
         return state.is(Blocks.SNOW)
-                || state.is(Blocks.SHORT_GRASS)
+                || state.is(Blocks.GRASS)
                 || state.is(Blocks.TALL_GRASS)
                 || state.is(Blocks.FERN)
                 || state.is(Blocks.LARGE_FERN);

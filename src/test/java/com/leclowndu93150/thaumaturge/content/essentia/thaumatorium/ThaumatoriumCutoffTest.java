@@ -270,13 +270,13 @@ class ThaumatoriumCutoffTest {
         original.toggleRecipe(level, owner, RECIPE);
         tick(original, 5);
         original.insert(order, 2, Direction.EAST, false);
-        CompoundTag saved = original.getUpdateTag(registries);
+        CompoundTag saved = original.getUpdateTag();
         assertEquals(java.util.Set.of("Catalyst", "Queue", "MaxRecipes", "Essentia"), saved.getAllKeys());
         BlockEntityThaumatorium loaded = new BlockEntityThaumatorium(
                 BlockPos.ZERO, TTBlocks.THAUMATORIUM.get().defaultBlockState());
         loaded.setLevel(level);
-        loaded.loadAdditional(saved, registries);
-        assertEquals(saved, loaded.getUpdateTag(registries));
+        loaded.load(saved);
+        assertEquals(saved, loaded.getUpdateTag());
         clearInvocations(level);
         try (var output = mockStatic(InvHelper.class);
                 var research = mockStatic(ResearchProgressionEvents.class)) {

@@ -77,7 +77,7 @@ final class KnowledgeSubcommand implements AdminSubcommand {
         }
         Component where = all
                 ? Component.translatable("commands.thaumaturge.knowledge.all_categories")
-                : CategoryComponents.name(categories.getFirst().key());
+                : CategoryComponents.name(categories.get(0).key());
         ctx.getSource()
                 .sendSuccess(
                         () -> Component.translatable(

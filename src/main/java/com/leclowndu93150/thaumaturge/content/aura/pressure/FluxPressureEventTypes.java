@@ -37,6 +37,6 @@ public final class FluxPressureEventTypes {
                 return event;
             }
         }
-        return ALL.getFirst();
+        return ALL.get(0);
     }
 }

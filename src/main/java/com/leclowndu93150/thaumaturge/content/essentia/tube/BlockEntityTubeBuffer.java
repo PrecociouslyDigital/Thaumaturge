@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.tube.buffer.PullCandidate
 import com.leclowndu93150.thaumaturge.content.essentia.tube.buffer.PullSelector;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.buffer.StrongerPullCheck;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.buffer.TakeVerdict;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -315,8 +316,9 @@ public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         TTNbt.store(output, CONTENTS_KEY, AspectList.CODEC, registries, contents);
         TTNbt.store(output, CHOKED_KEY, Codec.INT.listOf(), registries, sides.chokeOrdinals());
         TTNbt.store(output, OPEN_KEY, Codec.BOOL.listOf(), registries, sides.openList());
@@ -324,8 +326,9 @@ public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         List<Integer> chokes =
                 TTNbt.read(input, CHOKED_KEY, Codec.INT.listOf(), registries).orElse(List.of());
         List<Boolean> opens =

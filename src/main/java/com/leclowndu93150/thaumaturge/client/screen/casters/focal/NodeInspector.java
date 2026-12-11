@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.client.screen.casters.SpellPartIcons;
 import com.leclowndu93150.thaumaturge.content.spell.SpellText;
 import com.leclowndu93150.thaumaturge.content.spell.delivery.ArchitectDelivery;
 import com.leclowndu93150.thaumaturge.content.spell.engine.SpellAnalyzer;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -18,7 +19,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.FastColor.ARGB32;
 
 public final class NodeInspector {
     public static final int LABEL_STEP = 11;
@@ -149,7 +149,7 @@ public final class NodeInspector {
                     ASPECT_TEXTURE,
                     ASPECT_TEXTURE,
                     ASPECT_TEXTURE,
-                    ARGB32.color(255, aspect.value().color()));
+                    ColorMath.color(255, aspect.value().color()));
             if (chosen.isPresent() && chosen.get().equals(aspect.key())) {
                 FocalDraw.sprite(
                         graphics,

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ExtraCodecs;
 
 /**
  * A data point inside a labyrinth room template.
@@ -19,7 +20,7 @@ public interface LabyrinthMarker {
     /**
      * Dispatches on the {@code type} field through the {@link LabyrinthMarkerType} registry.
      */
-    Codec<LabyrinthMarker> CODEC = Codec.lazyInitialized(() -> LabyrinthHelper.markerTypes()
+    Codec<LabyrinthMarker> CODEC = ExtraCodecs.lazyInitializedCodec(() -> LabyrinthHelper.markerTypes()
             .byNameCodec()
             .dispatch("type", LabyrinthMarker::type, LabyrinthMarkerType::codec));
 

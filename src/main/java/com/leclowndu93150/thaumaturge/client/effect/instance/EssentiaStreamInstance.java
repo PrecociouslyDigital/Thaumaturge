@@ -67,7 +67,7 @@ public final class EssentiaStreamInstance extends StreamInstance {
     }
 
     private Vec3 destination() {
-        return this.route.getLast();
+        return this.route.get(this.route.size() - 1);
     }
 
     private boolean finalLeg() {

@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.List;
@@ -119,7 +120,8 @@ public final class BlockEntityDeconstructionTable extends AbstractSyncedBlockEnt
         if (resultAspect == null || getLevel() == null) {
             return;
         }
-        HolderLookup.RegistryLookup<IAspect> lookup = player.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY);
+        HolderLookup.RegistryLookup<IAspect> lookup =
+                player.level().registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY);
         ResourceLocation collected = resultAspect;
         lookup.get(ResourceKey.create(IAspect.REGISTRY_KEY, collected)).ifPresent(holder -> {
             AspectPools.grant(player, holder, 1);
@@ -139,18 +141,20 @@ public final class BlockEntityDeconstructionTable extends AbstractSyncedBlockEnt
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
-        inventory.deserializeNBT(registries, input.getCompound("inventory"));
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
+        inventory.deserializeNBT(input.getCompound("inventory"));
         resultAspect = TTNbt.read(input, "result_aspect", LegacyIds.IDENTIFIER_CODEC, registries)
                 .orElse(null);
         breakTime = input.contains("break_time") ? input.getInt("break_time") : BREAK_TIME_TICKS;
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
-        output.put("inventory", inventory.serializeNBT(registries));
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
+        output.put("inventory", inventory.serializeNBT());
         if (resultAspect != null) {
             TTNbt.store(output, "result_aspect", ResourceLocation.CODEC, registries, resultAspect);
         }

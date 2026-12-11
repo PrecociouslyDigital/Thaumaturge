@@ -5,7 +5,6 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import org.junit.jupiter.api.Test;
@@ -61,7 +60,7 @@ class NodeTransducerAnimationTest {
         update(transducer, 30);
         assertEquals(30.0F, transducer.getRenderCount(0.5F));
         CompoundTag saved = new CompoundTag();
-        transducer.saveAdditional(saved, mock(HolderLookup.Provider.class));
+        transducer.saveAdditional(saved);
         assertEquals(30, saved.getInt("Count"));
         assertEquals(1, saved.getInt("Status"));
         assertEquals(2, saved.getAllKeys().size());
@@ -78,6 +77,6 @@ class NodeTransducerAnimationTest {
         CompoundTag tag = new CompoundTag();
         tag.putInt("Count", count);
         tag.putInt("Status", 1);
-        transducer.loadAdditional(tag, mock(HolderLookup.Provider.class));
+        transducer.load(tag);
     }
 }

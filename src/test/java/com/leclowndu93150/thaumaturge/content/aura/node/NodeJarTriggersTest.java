@@ -20,7 +20,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.Tags;
 import org.junit.jupiter.api.Test;
 
 class NodeJarTriggersTest {
@@ -32,7 +31,7 @@ class NodeJarTriggersTest {
         Player player = mock(Player.class);
         var wardedGlass = TTBlocks.WARDED_GLASS.get().defaultBlockState();
         var ordinaryGlass = mock(BlockState.class);
-        when(ordinaryGlass.is(Tags.Blocks.GLASS_BLOCKS)).thenReturn(true);
+        when(ordinaryGlass.is(Tags.Blocks.GLASS)).thenReturn(true);
         mockEnclosure(level);
 
         assertTrue(CasterBlockActions.dispatch(

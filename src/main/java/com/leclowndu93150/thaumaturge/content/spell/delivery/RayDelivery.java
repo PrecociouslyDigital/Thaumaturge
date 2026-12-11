@@ -50,7 +50,7 @@ public record RayDelivery(double range, boolean reach, Visual visual, float widt
                     ctx.level(), source, origin.position(), origin.direction(), distance, pierce + 1);
             Vec3 end = hits.isEmpty()
                     ? origin.position().add(origin.direction().scale(distance))
-                    : hits.getLast().getLocation();
+                    : hits.get(hits.size() - 1).getLocation();
             show(ctx, look, origin, end, !hits.isEmpty());
             for (HitResult hit : hits) {
                 out.add(SpellTarget.of(hit, origin.direction()));

@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.math.Axis;
 import java.util.EnumMap;
 import java.util.Map;
@@ -17,7 +18,6 @@ import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
@@ -111,7 +111,7 @@ public final class RechargeHudOverlay implements LayeredDraw.Layer {
                     loc,
                     TEX_SIZE,
                     TEX_SIZE,
-                    ARGB32.color(Math.round(BAR_FILL_ALPHA * 255.0F), energyColor(mc)));
+                    ColorMath.color(Math.round(BAR_FILL_ALPHA * 255.0F), energyColor(mc)));
         }
         graphics.blit(HUD, BAR_FRAME_X, BAR_FRAME_Y, BAR_FRAME_U, 0.0F, BAR_FRAME_W, BAR_FRAME_H, TEX_SIZE, TEX_SIZE);
         if (showAmount) {

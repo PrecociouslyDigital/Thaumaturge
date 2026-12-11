@@ -8,9 +8,9 @@ import com.leclowndu93150.thaumaturge.content.particle.FluxSwirlParticleOptions;
 import com.leclowndu93150.thaumaturge.content.particle.ShieldSparkParticleOptions;
 import com.leclowndu93150.thaumaturge.content.particle.SparkParticleOptions;
 import com.leclowndu93150.thaumaturge.content.particle.WispFlameParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTMobTraits;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -134,7 +134,7 @@ public final class ChampionTraitVisuals {
         MobTraitVisuals.registerParticles(TTMobTraits.MIGHTY.getKey(), ChampionTraitVisuals::mighty);
         MobTraitVisuals.registerParticles(TTMobTraits.GRIM.getKey(), ChampionTraitVisuals::grim);
         MobTraitVisuals.registerTint(
-                TTMobTraits.GRIM.getKey(), ARGB32.colorFromFloat(OPAQUE, GRIM_TINT, GRIM_TINT, GRIM_TINT));
+                TTMobTraits.GRIM.getKey(), ColorMath.colorFromFloat(OPAQUE, GRIM_TINT, GRIM_TINT, GRIM_TINT));
         MobTraitVisuals.registerParticles(TTMobTraits.WARDED.getKey(), ChampionTraitVisuals::warded);
         MobTraitVisuals.registerParticles(TTMobTraits.WARP.getKey(), ChampionTraitVisuals::warp);
         MobTraitVisuals.registerParticles(TTMobTraits.UNDYING.getKey(), ChampionTraitVisuals::undying);
@@ -161,7 +161,7 @@ public final class ChampionTraitVisuals {
             return;
         }
         double low = mob.getBoundingBox().minY + random.nextFloat() * mob.getBbHeight() * BOLD_HEIGHT_FRACTION;
-        int color = ARGB32.colorFromFloat(
+        int color = ColorMath.colorFromFloat(
                 OPAQUE,
                 BOLD_RED_BASE - random.nextFloat() * BOLD_RED_DROP,
                 0.0F,
@@ -173,7 +173,7 @@ public final class ChampionTraitVisuals {
         if (!passes(random, HALF_GATE)) {
             return;
         }
-        int color = ARGB32.colorFromFloat(
+        int color = ColorMath.colorFromFloat(
                 OPAQUE,
                 spread(random, SPINE_RED_BASE, SPINE_SPREAD),
                 spread(random, SPINE_GREEN_BASE, SPINE_SPREAD),
@@ -187,7 +187,7 @@ public final class ChampionTraitVisuals {
         if (!passes(random, ARMOR_GATE)) {
             return;
         }
-        int color = ARGB32.colorFromFloat(
+        int color = ColorMath.colorFromFloat(
                 OPAQUE, ARMOR_RED_GREEN, ARMOR_RED_GREEN, spread(random, ARMOR_BLUE_BASE, ARMOR_BLUE_SPREAD));
         float scale = spread(random, ARMOR_SCALE_BASE, ARMOR_SCALE_SPREAD);
         int age = ARMOR_AGE_BASE + random.nextInt(ARMOR_AGE_SPREAD);
@@ -199,7 +199,7 @@ public final class ChampionTraitVisuals {
         if (!passes(random, MIGHTY_GATE)) {
             return;
         }
-        int color = ARGB32.colorFromFloat(
+        int color = ColorMath.colorFromFloat(
                 OPAQUE,
                 spread(random, MIGHTY_COLOR_BASE, MIGHTY_COLOR_SPREAD),
                 spread(random, MIGHTY_COLOR_BASE, MIGHTY_COLOR_SPREAD),
@@ -246,7 +246,7 @@ public final class ChampionTraitVisuals {
         if (!passes(random, HALF_GATE)) {
             return;
         }
-        int color = ARGB32.colorFromFloat(
+        int color = ColorMath.colorFromFloat(
                 OPAQUE,
                 spread(random, WARP_RED_BASE, WARP_RED_SPREAD),
                 0.0F,
@@ -261,7 +261,7 @@ public final class ChampionTraitVisuals {
         if (!passes(random, HALF_GATE)) {
             return;
         }
-        int color = ARGB32.colorFromFloat(
+        int color = ColorMath.colorFromFloat(
                 OPAQUE,
                 spread(random, UNDYING_LOW_BASE, UNDYING_LOW_SPREAD),
                 spread(random, UNDYING_GREEN_BASE, UNDYING_GREEN_SPREAD),
@@ -287,7 +287,7 @@ public final class ChampionTraitVisuals {
         if (!passes(random, HALF_GATE)) {
             return;
         }
-        int color = ARGB32.colorFromFloat(
+        int color = ColorMath.colorFromFloat(
                 OPAQUE,
                 SICKLY_RED,
                 spread(random, SICKLY_GREEN_BASE, SICKLY_GREEN_SPREAD),

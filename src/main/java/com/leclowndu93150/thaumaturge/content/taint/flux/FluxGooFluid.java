@@ -19,6 +19,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -301,7 +302,7 @@ public abstract class FluxGooFluid extends BaseFlowingFluid {
         return TTBlocks.FLUX_GOO
                 .get()
                 .defaultBlockState()
-                .setValue(LiquidBlock.LEVEL, PhysicalFlux.MAX_QUANTA - Math.clamp(quanta, 1, PhysicalFlux.MAX_QUANTA));
+                .setValue(LiquidBlock.LEVEL, PhysicalFlux.MAX_QUANTA - Mth.clamp(quanta, 1, PhysicalFlux.MAX_QUANTA));
     }
 
     private static void scheduleFluidTick(ServerLevel level, BlockPos pos) {

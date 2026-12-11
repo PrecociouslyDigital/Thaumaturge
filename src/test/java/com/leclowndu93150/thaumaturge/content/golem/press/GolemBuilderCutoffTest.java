@@ -128,9 +128,9 @@ class GolemBuilderCutoffTest {
 
     private BlockEntityGolemBuilder lastUnit() {
         BlockEntityGolemBuilder builder = working();
-        CompoundTag saved = builder.getUpdateTag(registries);
+        CompoundTag saved = builder.getUpdateTag();
         saved.putInt("cost", 1);
-        builder.loadAdditional(saved, registries);
+        builder.load(saved);
         return builder;
     }
 
@@ -337,11 +337,11 @@ class GolemBuilderCutoffTest {
         BlockEntityGolemBuilder original = working();
         original.outputHandler().setStackInSlot(0, placer(GolemProperties.createDefault(), 2));
         original.insert(machina, 1, null, false);
-        CompoundTag saved = original.getUpdateTag(registries);
+        CompoundTag saved = original.getUpdateTag();
         assertEquals(Set.of("inventory", "golem", "cost", "mcost"), saved.getAllKeys());
         BlockEntityGolemBuilder loaded = builder();
-        loaded.loadAdditional(saved, registries);
-        assertEquals(saved, loaded.getUpdateTag(registries));
+        loaded.load(saved);
+        assertEquals(saved, loaded.getUpdateTag());
         assertEquals(original.pendingGolem(), loaded.pendingGolem());
         assertEquals(original.cost(), loaded.cost());
         assertEquals(1, loaded.roomFor(machina, null));

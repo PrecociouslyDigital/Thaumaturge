@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.client.entity.TTModelLayers;
 import com.leclowndu93150.thaumaturge.client.model.entity.MatrixCubeModel;
 import com.leclowndu93150.thaumaturge.client.render.TTRenderTypes;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityInfusionMatrix;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -19,7 +20,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -154,7 +154,7 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
                     buffers.getBuffer(glowType),
                     LightTexture.FULL_BRIGHT,
                     OverlayTexture.NO_OVERLAY,
-                    ARGB32.color(Math.round(Math.clamp(glowAlpha, 0.0F, 1.0F) * 255.0F), 0xC54CFF));
+                    ColorMath.color(Math.round(Mth.clamp(glowAlpha, 0.0F, 1.0F) * 255.0F), 0xC54CFF));
         }
     }
 
@@ -203,8 +203,8 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
         }
         int spikes = fancyGraphics ? HALO_FANCY_SPIKES : HALO_FAST_SPIKES;
         float reach = 1.6F * grow;
-        int coreColor = ARGB32.colorFromFloat(coreAlpha, 1.0F, 1.0F, 1.0F);
-        int tipColor = ARGB32.color(0, HALO_TIP_RGB);
+        int coreColor = ColorMath.colorFromFloat(coreAlpha, 1.0F, 1.0F, 1.0F);
+        int tipColor = ColorMath.color(0, HALO_TIP_RGB);
         poseStack.pushPose();
         poseStack.translate(0.5F, matrixY, 0.5F);
         poseStack.mulPose(Axis.YP.rotationDegrees(craftTicks / HALO_TURN_TICKS * 360.0F));
@@ -216,19 +216,17 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
                 int from = base + corner * HALO_AXES;
                 int to = base + (corner + 1) % HALO_SPIKE_CORNERS * HALO_AXES;
                 Matrix4f matrix = poseStack.last().pose();
-                buffer.addVertex(matrix, 0.0F, 0.0F, 0.0F).setColor(coreColor);
-                buffer.addVertex(
-                                matrix,
-                                HALO_SPIKES[to] * reach,
-                                HALO_SPIKES[to + 1] * reach,
-                                HALO_SPIKES[to + 2] * reach)
-                        .setColor(tipColor);
-                buffer.addVertex(
+                buffer.vertex(matrix, 0.0F, 0.0F, 0.0F).color(coreColor).endVertex();
+                buffer.vertex(matrix, HALO_SPIKES[to] * reach, HALO_SPIKES[to + 1] * reach, HALO_SPIKES[to + 2] * reach)
+                        .color(tipColor)
+                        .endVertex();
+                buffer.vertex(
                                 matrix,
                                 HALO_SPIKES[from] * reach,
                                 HALO_SPIKES[from + 1] * reach,
                                 HALO_SPIKES[from + 2] * reach)
-                        .setColor(tipColor);
+                        .color(tipColor)
+                        .endVertex();
             }
         }
         poseStack.popPose();

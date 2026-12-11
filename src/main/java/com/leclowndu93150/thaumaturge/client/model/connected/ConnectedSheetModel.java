@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.model.connected;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
@@ -37,19 +38,17 @@ public record ConnectedSheetModel(
         Optional<ResourceLocation> model, Map<Direction, ConnectedTexture> faces, Optional<TagKey<Block>> group)
         implements IUnbakedGeometry<ConnectedSheetModel> {
     public static final ResourceLocation TYPE = TTIds.rl("connected");
-    public static final MapCodec<ConnectedSheetModel> CODEC = RecordCodecBuilder.<ConnectedSheetModel>mapCodec(
-                    instance -> instance.group(
-                                    ResourceLocation.CODEC
-                                            .optionalFieldOf("model")
-                                            .forGetter(ConnectedSheetModel::model),
-                                    Codec.unboundedMap(Direction.CODEC, ConnectedTexture.CODEC)
-                                            .fieldOf("faces")
-                                            .forGetter(ConnectedSheetModel::faces),
-                                    TagKey.hashedCodec(Registries.BLOCK)
-                                            .optionalFieldOf("connects_with")
-                                            .forGetter(ConnectedSheetModel::group))
-                            .apply(instance, ConnectedSheetModel::new))
-            .validate(ConnectedSheetModel::validate);
+    public static final MapCodec<ConnectedSheetModel> CODEC = Codecs.validate(
+            RecordCodecBuilder.<ConnectedSheetModel>mapCodec(instance -> instance.group(
+                            ResourceLocation.CODEC.optionalFieldOf("model").forGetter(ConnectedSheetModel::model),
+                            Codec.unboundedMap(Direction.CODEC, ConnectedTexture.CODEC)
+                                    .fieldOf("faces")
+                                    .forGetter(ConnectedSheetModel::faces),
+                            TagKey.hashedCodec(Registries.BLOCK)
+                                    .optionalFieldOf("connects_with")
+                                    .forGetter(ConnectedSheetModel::group))
+                    .apply(instance, ConnectedSheetModel::new)),
+            ConnectedSheetModel::validate);
 
     private static final Direction[] DIRECTIONS = Direction.values();
     private static final float BLOCK_PIXELS = 16.0F;

@@ -20,6 +20,7 @@ import com.leclowndu93150.thaumaturge.content.wands.EntityAspectOrb;
 import com.leclowndu93150.thaumaturge.content.wands.WandChargingEvents;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.data.worldgen.biome.TTBiomes;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -905,8 +906,9 @@ public class BlockEntityNode extends AbstractSyncedBlockEntity implements IAspec
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         TTNbt.store(output, "Type", NodeType.CODEC, registries, nodeType);
         if (nodeModifier != null) {
             TTNbt.store(output, "Modifier", NodeModifier.CODEC, registries, nodeModifier);
@@ -935,8 +937,9 @@ public class BlockEntityNode extends AbstractSyncedBlockEntity implements IAspec
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         nodeType = TTNbt.read(input, "Type", NodeType.CODEC, registries).orElse(NodeType.NORMAL);
         energized = input.getBoolean("Energized");
         nodeModifier =

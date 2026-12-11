@@ -345,11 +345,12 @@ public final class AspectTagWorldRenderer {
             float v,
             int color,
             int packedLight) {
-        buffer.addVertex(pose, x, y, 0.0F)
-                .setColor(color)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(packedLight)
-                .setNormal(pose, 0.0F, 0.0F, -1.0F);
+        buffer.vertex(pose.pose(), x, y, 0.0F)
+                .color(color)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(packedLight)
+                .normal(pose.normal(), 0.0F, 0.0F, -1.0F)
+                .endVertex();
     }
 }

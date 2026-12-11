@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.EssentiaTransportHelper;
 import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
 import com.leclowndu93150.thaumaturge.content.particle.VentParticleOptions;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
@@ -256,7 +257,7 @@ public final class BlockEntityGolemBuilder extends AbstractSyncedBlockEntity imp
     private boolean outputAccepts(ItemStack placer) {
         ItemStack held = outputHandler.getStackInSlot(SLOT_OUTPUT);
         return held.isEmpty()
-                || ItemStack.isSameItemSameComponents(held, placer) && held.getCount() < placer.getMaxStackSize();
+                || ItemStack.isSameItemSameTags(held, placer) && held.getCount() < placer.getMaxStackSize();
     }
 
     public boolean[] stockedComponents(GolemProperties props) {
@@ -329,21 +330,23 @@ public final class BlockEntityGolemBuilder extends AbstractSyncedBlockEntity imp
     }
 
     @Override
-    protected void saveAdditional(CompoundTag out, HolderLookup.Provider registries) {
-        super.saveAdditional(out, registries);
+    protected void saveAdditional(CompoundTag out) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(out);
         out.putInt(KEY_MAX_COST, totalCost);
         out.putInt(KEY_COST, cost);
         if (pending != null) TTNbt.store(out, KEY_GOLEM, GolemProperties.CODEC, registries, pending);
-        out.put("inventory", outputHandler.serializeNBT(registries));
+        out.put("inventory", outputHandler.serializeNBT());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag in, HolderLookup.Provider registries) {
-        super.loadAdditional(in, registries);
+    public void load(CompoundTag in) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(in);
         totalCost = in.getInt(KEY_MAX_COST);
         cost = in.getInt(KEY_COST);
         pending = TTNbt.read(in, KEY_GOLEM, GolemProperties.CODEC, registries).orElse(null);
-        outputHandler.deserializeNBT(registries, in.getCompound("inventory"));
+        outputHandler.deserializeNBT(in.getCompound("inventory"));
     }
 
     @Override

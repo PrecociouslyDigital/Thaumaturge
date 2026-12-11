@@ -41,7 +41,7 @@ class TaskBoardWorldSpaceTest {
         try (var spaces = mockStatic(LevelSpaces.class)) {
             List<Task> ordered = board.openEntityTasks(null, golem);
             assertEquals(2, ordered.size());
-            assertSame(nearTask, ordered.getFirst());
+            assertSame(nearTask, ordered.get(0));
             spaces.verifyNoInteractions();
         }
     }
@@ -62,7 +62,7 @@ class TaskBoardWorldSpaceTest {
         try (var spaces = mockStatic(LevelSpaces.class)) {
             spaces.when(() -> LevelSpaces.worldCenter(level, worldBlock)).thenReturn(new Vec3(30, 0, 0));
             spaces.when(() -> LevelSpaces.worldCenter(level, deckLocalBlock)).thenReturn(new Vec3(3, 0, 0));
-            assertSame(deckTask, board.openBlockTasks(null, golem).getFirst());
+            assertSame(deckTask, board.openBlockTasks(null, golem).get(0));
         }
     }
 }

@@ -42,6 +42,7 @@ public final class ResearchToastEvents {
                 continue;
             }
             mc.player
+                    .level()
                     .registryAccess()
                     .lookup(IResearchEntry.REGISTRY_KEY)
                     .flatMap(lookup -> lookup.get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, research)))

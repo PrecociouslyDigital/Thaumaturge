@@ -313,14 +313,14 @@ class TubeCompatibilityTest {
         tube.insert(order, 1, Direction.UP, false);
         tube.assignPull(fire, 23);
         tube.setOpenSide(Direction.EAST, false);
-        CompoundTag saved = tube.getUpdateTag(registries);
+        CompoundTag saved = tube.getUpdateTag();
         assertEquals(
                 Set.of("EssentiaType", "EssentiaAmount", "SuctionType", "Suction", "Facing", "OpenSides"),
                 saved.getAllKeys());
         assertArrayEquals(new byte[] {1, 1, 1, 1, 1, 0}, saved.getByteArray("OpenSides"));
         BlockEntityTube restored = tube(BlockPos.ZERO);
-        restored.loadAdditional(saved, registries);
-        assertEquals(saved, restored.getUpdateTag(registries));
+        restored.load(saved);
+        assertEquals(saved, restored.getUpdateTag());
     }
 
     @Test
@@ -329,14 +329,14 @@ class TubeCompatibilityTest {
         buffer.fill(TTAspects.ORDO, 1);
         buffer.cycleChokedSide(Direction.NORTH);
         buffer.setOpenSide(Direction.WEST, false);
-        CompoundTag saved = buffer.getUpdateTag(registries);
+        CompoundTag saved = buffer.getUpdateTag();
         assertEquals(Set.of("Contents", "Choked", "Open", "Facing"), saved.getAllKeys());
         assertEquals(
                 List.of(0, 0, 1, 0, 0, 0),
                 TTNbt.read(saved, "Choked", Codec.INT.listOf(), registries).orElseThrow());
         BlockEntityTubeBuffer restored = buffer();
-        restored.loadAdditional(saved, registries);
-        assertEquals(saved, restored.getUpdateTag(registries));
+        restored.load(saved);
+        assertEquals(saved, restored.getUpdateTag());
         assertEquals(1, restored.heldAspects().amountOf(order));
     }
 

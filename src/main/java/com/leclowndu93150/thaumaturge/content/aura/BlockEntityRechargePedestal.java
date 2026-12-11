@@ -18,6 +18,7 @@ import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.content.wands.WandParts;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTWandParts;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -200,8 +201,9 @@ public final class BlockEntityRechargePedestal extends BlockEntityPedestal imple
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         if (drainPos != null) {
             TTNbt.store(output, "DrainPos", BlockPos.CODEC, registries, drainPos);
             output.putInt("DrainColor", drainColor);
@@ -209,8 +211,9 @@ public final class BlockEntityRechargePedestal extends BlockEntityPedestal imple
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         drainPos = TTNbt.read(input, "DrainPos", BlockPos.CODEC, registries).orElse(null);
         drainColor = input.contains("DrainColor") ? input.getInt("DrainColor") : 0xFFFFFF;
     }

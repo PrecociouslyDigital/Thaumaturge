@@ -84,14 +84,14 @@ class WandVisCutoffTest {
         int after = simulate ? 100 : exact ? 80 : 90;
         TTAspects.PRIMALS.forEach(aspect -> assertEquals(after, storage.charge.amount(aspect)));
         if (simulate) assertSame(before, storage.charge);
-        else assertSame(storage.charge, storage.writes.getFirst());
+        else assertSame(storage.charge, storage.writes.get(0));
         assertSame(WandVis.EMPTY, Components.get(stack, TTDataComponents.WAND_VIS.get()));
     }
 
     @ParameterizedTest
     @CsvSource({"false,false", "false,true", "true,false", "true,true"})
     void lateUnaffordableCostNeverPublishesEarlierDeductions(boolean exact, boolean simulate) {
-        ResourceKey<IAspect> last = TTAspects.PRIMALS.getLast();
+        ResourceKey<IAspect> last = TTAspects.PRIMALS.get(TTAspects.PRIMALS.size() - 1);
         WandVis before = funded().with(last, 9);
         Storage storage = new Storage(before);
         ItemStack stack = customWand(storage);

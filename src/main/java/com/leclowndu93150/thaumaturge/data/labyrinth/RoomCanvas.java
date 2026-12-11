@@ -95,7 +95,7 @@ final class RoomCanvas extends AbstractTemplateCanvas implements RoomVoxels {
                 ? Optional.empty()
                 : Optional.of(LabyrinthMarker.CODEC
                         .encodeStart(JsonOps.INSTANCE, marker)
-                        .getOrThrow()
+                        .getOrThrow(false, message -> {})
                         .toString());
     }
 

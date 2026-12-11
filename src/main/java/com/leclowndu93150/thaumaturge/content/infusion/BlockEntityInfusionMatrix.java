@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.particle.BoreSparkleParticleOptions;
 import com.leclowndu93150.thaumaturge.content.particle.InfusionCrumbsParticleOptions;
 import com.leclowndu93150.thaumaturge.content.research.ResearchProgressionEvents;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -442,7 +443,7 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity
             return false;
         }
         ItemStack current = pedestalItem(level, centralPedestal());
-        return !current.isEmpty() && ItemStack.isSameItemSameComponents(current, job.catalyst());
+        return !current.isEmpty() && ItemStack.isSameItemSameTags(current, job.catalyst());
     }
 
     private void drainEssentiaCycle(ServerLevel level, int countDelay) {
@@ -468,7 +469,7 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity
                     continue;
                 }
                 ItemStack stack = pedestal.getItem();
-                if (stack.isEmpty() || !ItemStack.isSameItemSameComponents(stack, ingredients.get(a))) {
+                if (stack.isEmpty() || !ItemStack.isSameItemSameTags(stack, ingredients.get(a))) {
                     continue;
                 }
                 if (itemPullCountdown == 0) {
@@ -558,7 +559,7 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity
         long now = level.getGameTime();
         clientStartUp = !active ? 0.0F : activeSince < 0 ? 1.0F : InfusionClientAnimator.startUpAt(now - activeSince);
         if (isCrafting() && craftStartedAt >= 0) {
-            clientCraftTicks = (int) Math.clamp(now - craftStartedAt, 0L, Integer.MAX_VALUE - 1L);
+            clientCraftTicks = (int) Mth.clamp(now - craftStartedAt, 0L, Integer.MAX_VALUE - 1L);
         }
     }
 
@@ -642,8 +643,9 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         output.putBoolean("Active", active);
         if (active && activeSince >= 0) output.putLong("ActiveSince", activeSince);
         output.putFloat("Stability", stability);
@@ -655,8 +657,9 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         active = (input.contains("Active") ? input.getBoolean("Active") : false);
         activeSince = input.contains("ActiveSince") ? input.getLong("ActiveSince") : -1L;
         stability = (input.contains("Stability") ? input.getFloat("Stability") : 0.0F);

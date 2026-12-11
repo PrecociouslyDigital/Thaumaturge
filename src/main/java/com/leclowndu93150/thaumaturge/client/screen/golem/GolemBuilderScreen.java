@@ -25,6 +25,7 @@ import com.leclowndu93150.thaumaturge.content.golem.press.MenuGolemBuilder;
 import com.leclowndu93150.thaumaturge.network.ServerboundGolemPressPayload;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTGolemParts;
 import com.leclowndu93150.thaumaturge.registry.TTGolemTraits;
@@ -39,7 +40,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -414,7 +414,7 @@ public final class GolemBuilderScreen extends AbstractTTContainerScreen<MenuGole
         TTHoverButton button = TTHoverButton.centered(
                 leftPos + x, topPos + y, 16, icon, Component.translatable(GolemPart.nameKey(kind, id)), () -> {});
         button.setDescription(Component.translatable(GolemPart.descriptionKey(kind, id)));
-        button.setTintColor(ARGB32.opaque(color));
+        button.setTintColor(ColorMath.opaque(color));
         addRenderableWidget(button);
     }
 
@@ -589,7 +589,7 @@ public final class GolemBuilderScreen extends AbstractTTContainerScreen<MenuGole
                             16,
                             256,
                             256,
-                            ARGB32.color(128, 0xFFFFFF));
+                            ColorMath.color(128, 0xFFFFFF));
                 }
                 if (++row > 3) {
                     row = 0;
@@ -673,7 +673,7 @@ public final class GolemBuilderScreen extends AbstractTTContainerScreen<MenuGole
                     CRAFT_HEIGHT,
                     256,
                     256,
-                    ARGB32.color(alpha, 0xFFFFFF));
+                    ColorMath.color(alpha, 0xFFFFFF));
             if (!active) {
                 graphics.blit(TEXTURE, getX(), getY(), CRAFT_U, CRAFT_DISABLED_V, CRAFT_WIDTH, CRAFT_HEIGHT, 256, 256);
             }

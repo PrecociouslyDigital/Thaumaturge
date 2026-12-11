@@ -172,7 +172,7 @@ class NodeGeneratorPortTest {
         assertEquals(3, result.amountOf(positive));
         assertEquals(0, result.amountOf(zero));
         assertEquals(1, result.entries().size());
-        assertEquals(positive, result.entries().getFirst().aspect());
+        assertEquals(positive, result.entries().get(0).aspect());
     }
 
     @Test

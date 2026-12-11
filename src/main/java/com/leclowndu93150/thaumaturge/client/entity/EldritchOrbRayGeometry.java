@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.entity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 
 final class EldritchOrbRayGeometry {
@@ -25,7 +26,7 @@ final class EldritchOrbRayGeometry {
     private EldritchOrbRayGeometry() {}
 
     static void render(VertexConsumer buffer, Matrix4f matrix, int rayCount, float reach, int coreColor, int tipColor) {
-        int count = Math.clamp(rayCount, 0, MAX_RAYS);
+        int count = Mth.clamp(rayCount, 0, MAX_RAYS);
         if (count == 0 || reach <= 0.0F) {
             return;
         }
@@ -34,11 +35,13 @@ final class EldritchOrbRayGeometry {
             for (int corner = 0; corner < CORNERS_PER_TIP; corner++) {
                 int from = base + corner * COMPONENTS;
                 int to = base + (corner + 1) % CORNERS_PER_TIP * COMPONENTS;
-                buffer.addVertex(matrix, 0.0F, 0.0F, 0.0F).setColor(coreColor);
-                buffer.addVertex(matrix, TIPS[to] * reach, TIPS[to + 1] * reach, TIPS[to + 2] * reach)
-                        .setColor(tipColor);
-                buffer.addVertex(matrix, TIPS[from] * reach, TIPS[from + 1] * reach, TIPS[from + 2] * reach)
-                        .setColor(tipColor);
+                buffer.vertex(matrix, 0.0F, 0.0F, 0.0F).color(coreColor).endVertex();
+                buffer.vertex(matrix, TIPS[to] * reach, TIPS[to + 1] * reach, TIPS[to + 2] * reach)
+                        .color(tipColor)
+                        .endVertex();
+                buffer.vertex(matrix, TIPS[from] * reach, TIPS[from + 1] * reach, TIPS[from + 2] * reach)
+                        .color(tipColor)
+                        .endVertex();
             }
         }
     }

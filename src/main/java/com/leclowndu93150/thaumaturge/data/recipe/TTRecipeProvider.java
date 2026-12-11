@@ -82,6 +82,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.Tags;
+import net.minecraftforge.common.Tags.Items;
 import net.minecraftforge.common.crafting.conditions.NotCondition;
 import net.minecraftforge.common.crafting.conditions.TagEmptyCondition;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
@@ -312,7 +313,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern(" S ")
                 .pattern(" T ")
                 .pattern(" T ")
-                .define('S', Tags.Items.STRINGS)
+                .define('S', Tags.Items.STRING)
                 .define('T', TTItems.TALLOW.get())
                 .unlockedBy("has_tallow", has(TTItems.TALLOW.get()))
                 .save(output);
@@ -848,7 +849,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("SGS")
                 .pattern("SSS")
                 .define('G', TTItems.MECHANISM_SIMPLE)
-                .define('S', Tags.Items.STRINGS)
+                .define('S', Tags.Items.STRING)
                 .define('H', Items.TRIPWIRE_HOOK)
                 .gate(gate("grapple_gun"))
                 .unlockedBy("has", has(TTItems.MECHANISM_SIMPLE))
@@ -1397,10 +1398,10 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern(" S ")
                 .pattern("SCS")
                 .pattern(" S ")
-                .define('S', Tags.Items.STRINGS)
+                .define('S', Tags.Items.STRING)
                 .define('C', ItemTags.WOOL)
                 .gate(gate("unlock_infusion"))
-                .unlockedBy("has", has(Tags.Items.STRINGS))
+                .unlockedBy("has", has(Tags.Items.STRING))
                 .save(output);
 
         clothRecipe(TTItems.CLOTH_CHEST.get(), "I I", "III", "III");
@@ -1737,10 +1738,10 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .save(output, TTIds.MODID + ":crucible/string");
 
         new CrucibleRecipeBuilder(
-                        aspects, RecipeCategory.MISC, new ItemStack(Items.COBWEB), Ingredient.of(Tags.Items.STRINGS))
+                        aspects, RecipeCategory.MISC, new ItemStack(Items.COBWEB), Ingredient.of(Tags.Items.STRING))
                 .aspect(TTAspects.VINCULUM, 5)
                 .gate(gate("hedge_alchemy", 2))
-                .unlockedBy("has", has(Tags.Items.STRINGS))
+                .unlockedBy("has", has(Tags.Items.STRING))
                 .save(output, TTIds.MODID + ":crucible/cobweb");
 
         new CrucibleRecipeBuilder(
@@ -1954,7 +1955,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("LBL")
                 .pattern("L L")
                 .pattern("MBM")
-                .define('L', Tags.Items.LEATHERS)
+                .define('L', Tags.Items.LEATHER)
                 .define('B', TTItemTags.INGOTS_BRASS)
                 .define('M', TTItems.THAUMOMETER)
                 .gate(gate("unlock_artifice"))
@@ -2151,10 +2152,10 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("LLI")
                 .pattern("PP ")
                 .define('P', ItemTags.PLANKS)
-                .define('L', Tags.Items.LEATHERS)
+                .define('L', Tags.Items.LEATHER)
                 .define('I', Tags.Items.INGOTS_IRON)
                 .gate(gate("bellows"))
-                .unlockedBy("has", has(Tags.Items.LEATHERS))
+                .unlockedBy("has", has(Tags.Items.LEATHER))
                 .save(output);
 
         arcaneShaped(new ItemStack(TTItems.THAUMONOMICON_SHARING.get()), 500)
@@ -2204,7 +2205,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("CCS")
                 .pattern("  S")
                 .define('C', Items.RED_WOOL)
-                .define('S', Tags.Items.STRINGS)
+                .define('S', Tags.Items.STRING)
                 .gate(gate("golem_accessories"))
                 .unlockedBy("has", has(ItemTags.WOOL))
                 .save(output);
@@ -2215,7 +2216,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("CSC")
                 .pattern("C C")
                 .define('C', Items.BLACK_WOOL)
-                .define('S', Tags.Items.STRINGS)
+                .define('S', Tags.Items.STRING)
                 .gate(gate("golem_accessories"))
                 .unlockedBy("has", has(ItemTags.WOOL))
                 .save(output);
@@ -2425,7 +2426,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                         RecipeCategory.MISC,
                         new ItemStack(TTItems.SEAL_BUTCHER.get()),
                         Ingredient.of(TTItems.SEAL_GUARD.get()))
-                .component(Ingredient.of(Tags.Items.LEATHERS))
+                .component(Ingredient.of(Tags.Items.LEATHER))
                 .component(Ingredient.of(ItemTags.WOOL))
                 .component(Ingredient.of(Items.RABBIT_HIDE))
                 .component(Ingredient.of(Items.PORKCHOP))
@@ -3314,7 +3315,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern(" S ")
                 .pattern("S S")
                 .pattern(" I ")
-                .define('S', Tags.Items.STRINGS)
+                .define('S', Tags.Items.STRING)
                 .define('I', TTItemTags.INGOTS_BRASS)
                 .unlockedBy("has", has(TTItemTags.INGOTS_BRASS))
                 .save(output);
@@ -3329,7 +3330,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern(" L ")
                 .pattern("L L")
                 .pattern(" I ")
-                .define('L', Tags.Items.LEATHERS)
+                .define('L', Tags.Items.LEATHER)
                 .define('I', TTItemTags.INGOTS_BRASS)
                 .unlockedBy("has", has(TTItemTags.INGOTS_BRASS))
                 .save(output);
@@ -3337,7 +3338,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern(" S ")
                 .pattern("SGS")
                 .pattern(" I ")
-                .define('S', Tags.Items.STRINGS)
+                .define('S', Tags.Items.STRING)
                 .define('G', Tags.Items.GEMS_DIAMOND)
                 .define('I', Tags.Items.INGOTS_GOLD)
                 .unlockedBy("has", has(Tags.Items.GEMS_DIAMOND))
@@ -3354,7 +3355,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern(" L ")
                 .pattern("LGL")
                 .pattern(" I ")
-                .define('L', Tags.Items.LEATHERS)
+                .define('L', Tags.Items.LEATHER)
                 .define('G', Tags.Items.GEMS_DIAMOND)
                 .define('I', Tags.Items.INGOTS_GOLD)
                 .unlockedBy("has", has(Tags.Items.GEMS_DIAMOND))
@@ -3365,10 +3366,10 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("LBL")
                 .pattern("LLL")
                 .define('B', TTItems.GIRDLE_MUNDANE)
-                .define('L', Tags.Items.LEATHERS)
+                .define('L', Tags.Items.LEATHER)
                 .define('G', Tags.Items.INGOTS_GOLD)
                 .gate(gate("focus_pouch"))
-                .unlockedBy("has", has(Tags.Items.LEATHERS))
+                .unlockedBy("has", has(Tags.Items.LEATHER))
                 .save(output);
         arcaneShaped(new ItemStack(TTItems.SANITY_CHECKER.get()), 20)
                 .aspect(TTAspects.ORDO, 1)
@@ -3553,7 +3554,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .component(Ingredient.of(TTItemTags.PLATES_THAUMIUM))
                 .component(Ingredient.of(TTItemTags.PLATES_THAUMIUM))
                 .component(Ingredient.of(Tags.Items.INGOTS_GOLD))
-                .component(Ingredient.of(Tags.Items.LEATHERS))
+                .component(Ingredient.of(Tags.Items.LEATHER))
                 .aspect(TTAspects.METALLUM, 50)
                 .aspect(TTAspects.PRAEMUNIO, 30)
                 .aspect(TTAspects.POTENTIA, 25)
@@ -3570,7 +3571,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .component(Ingredient.of(TTItemTags.PLATES_THAUMIUM))
                 .component(Ingredient.of(TTItemTags.PLATES_THAUMIUM))
                 .component(Ingredient.of(Tags.Items.INGOTS_GOLD))
-                .component(Ingredient.of(Tags.Items.LEATHERS))
+                .component(Ingredient.of(Tags.Items.LEATHER))
                 .aspect(TTAspects.METALLUM, 50)
                 .aspect(TTAspects.PRAEMUNIO, 25)
                 .aspect(TTAspects.POTENTIA, 25)
@@ -3654,7 +3655,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .component(Ingredient.of(TTItemTags.PLATES_VOID_METAL))
                 .component(Ingredient.of(TTItems.SALIS_MUNDUS.get()))
                 .component(Ingredient.of(TTItems.FABRIC.get()))
-                .component(Ingredient.of(Tags.Items.LEATHERS))
+                .component(Ingredient.of(Tags.Items.LEATHER))
                 .aspect(TTAspects.METALLUM, 35)
                 .aspect(TTAspects.PRAEMUNIO, 35)
                 .aspect(TTAspects.POTENTIA, 25)
@@ -3674,7 +3675,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .component(Ingredient.of(TTItemTags.PLATES_VOID_METAL))
                 .component(Ingredient.of(TTItems.SALIS_MUNDUS.get()))
                 .component(Ingredient.of(TTItems.FABRIC.get()))
-                .component(Ingredient.of(Tags.Items.LEATHERS))
+                .component(Ingredient.of(Tags.Items.LEATHER))
                 .aspect(TTAspects.METALLUM, 30)
                 .aspect(TTAspects.PRAEMUNIO, 30)
                 .aspect(TTAspects.POTENTIA, 25)
@@ -3705,7 +3706,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                         .build())
                 .component(dye)
                 .component(Ingredient.of(TTItemTags.PLATES_IRON))
-                .component(Ingredient.of(Tags.Items.LEATHERS))
+                .component(Ingredient.of(Tags.Items.LEATHER))
                 .component(special1)
                 .component(special2)
                 .component(Ingredient.of(TTItemTags.PLATES_IRON))

@@ -1,9 +1,9 @@
 package com.leclowndu93150.thaumaturge.client.color;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.client.color.block.BlockColor;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
@@ -34,7 +34,7 @@ public final class CrystalBlockColors {
     }
 
     private static void register(RegisterColorHandlersEvent.Block event, Block block, int rgb) {
-        int argb = ARGB32.opaque(rgb);
+        int argb = ColorMath.opaque(rgb);
         BlockColor color = (state, level, pos, tintIndex) -> argb;
         event.register(color, block);
     }

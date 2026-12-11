@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -40,7 +41,7 @@ public final class SpellFxClientHandler {
             return;
         }
         RandomSource random = level.getRandom();
-        int each = Math.clamp(PARTICLE_BUDGET / payload.events().size(), MIN_PER_EVENT, MAX_PER_EVENT);
+        int each = Mth.clamp(PARTICLE_BUDGET / payload.events().size(), MIN_PER_EVENT, MAX_PER_EVENT);
         for (int index = 0; index < payload.events().size(); index++) {
             ClientboundSpellFxPayload.Event event = payload.events().get(index);
             Vec3 at = wandTip != null && index < Integer.SIZE && (wandEvents & (1 << index)) != 0

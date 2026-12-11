@@ -120,7 +120,7 @@ final class ResearchManagerIntegrationTest {
         MappedRegistry<IAspect> aspects = new MappedRegistry<>(IAspect.REGISTRY_KEY, Lifecycle.stable());
         Holder.Reference<IAspect> aspect = Registry.registerForHolder(aspects, id, mock(IAspect.class));
         ServerPlayer player = mock(ServerPlayer.class);
-        when(player.registryAccess()).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(aspects)));
+        when(player.level().registryAccess()).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(aspects)));
         PlayerKnowledge knowledge = new PlayerKnowledge();
         try (var pools = mockStatic(AspectPoolAccess.class)) {
             assertFalse(ResearchManager.requirementSatisfied(player, knowledge, requirement));
@@ -190,7 +190,7 @@ final class ResearchManagerIntegrationTest {
         Registry.register(entries, CHILD, child);
         ServerPlayer player = mock(ServerPlayer.class);
         when(player.getUUID()).thenReturn(new UUID(1L, 2L));
-        when(player.registryAccess()).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(entries)));
+        when(player.level().registryAccess()).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(entries)));
         when(Attachments.getData(player, TTAttachments.KNOWLEDGE)).thenReturn(knowledge);
         return player;
     }

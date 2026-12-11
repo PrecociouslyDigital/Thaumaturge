@@ -2310,7 +2310,7 @@ public final class TTModelProvider implements DataProvider {
                 .encodeStart(
                         JsonOps.INSTANCE,
                         new ConnectedCornersModel(TTIds.rl("block/ward"), blockTexture("warded_glass")))
-                .getOrThrow()
+                .getOrThrow(false, message -> {})
                 .getAsJsonObject();
         root.addProperty("loader", ConnectedCornersModel.TYPE.toString());
         root.addProperty("parent", BLOCK_PARENT.toString());
@@ -3204,7 +3204,7 @@ public final class TTModelProvider implements DataProvider {
         modelOutput.accept(model, () -> {
             JsonObject json = codec.codec()
                     .encodeStart(JsonOps.INSTANCE, spec)
-                    .getOrThrow()
+                    .getOrThrow(false, message -> {})
                     .getAsJsonObject();
             json.addProperty("loader", type.toString());
             json.addProperty("parent", BLOCK_PARENT.toString());

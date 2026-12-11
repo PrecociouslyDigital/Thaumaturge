@@ -30,6 +30,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -137,7 +138,7 @@ public record ArchitectDelivery(double range) implements SpellBehavior, AreaPrev
 
     public static int methodOf(ItemStack casterStack, Level level) {
         return planNode(casterStack, level)
-                .map(node -> Math.clamp(node.settings().getOrDefault(METHOD, FULL), 0, 1))
+                .map(node -> Mth.clamp(node.settings().getOrDefault(METHOD, FULL), 0, 1))
                 .orElse(FULL);
     }
 
@@ -146,7 +147,7 @@ public record ArchitectDelivery(double range) implements SpellBehavior, AreaPrev
     }
 
     public static int blockType(SpellNode node, int method) {
-        return Math.clamp(node.settings().getOrDefault(BLOCK_TYPE, method == FULL ? 0 : 1), 0, 1);
+        return Mth.clamp(node.settings().getOrDefault(BLOCK_TYPE, method == FULL ? 0 : 1), 0, 1);
     }
 
     private static Optional<SpellNode> planNode(ItemStack casterStack, Level level) {

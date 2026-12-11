@@ -117,7 +117,7 @@ class AuraCompatibilityTest {
         legacy.addProperty("base", 100);
         legacy.addProperty("vis", 20.5F);
         legacy.addProperty("flux", 3.5F);
-        AuraData loaded = AuraData.CODEC.codec().parse(JsonOps.INSTANCE, legacy).getOrThrow();
+        AuraData loaded = AuraData.CODEC.codec().parse(JsonOps.INSTANCE, legacy).getOrThrow(false, message -> {});
         assertEquals(100, loaded.getBase());
         assertEquals(20.5F, loaded.getVis());
         assertEquals(3.5F, loaded.getFlux());
@@ -125,12 +125,12 @@ class AuraCompatibilityTest {
         JsonObject saved = AuraData.CODEC
                 .codec()
                 .encodeStart(JsonOps.INSTANCE, loaded)
-                .getOrThrow()
+                .getOrThrow(false, message -> {})
                 .getAsJsonObject();
         assertEquals(Set.of("base", "vis", "flux", "initialized"), saved.keySet());
         legacy.addProperty("base", 0);
         legacy.addProperty("initialized", true);
-        loaded = AuraData.CODEC.codec().parse(JsonOps.INSTANCE, legacy).getOrThrow();
+        loaded = AuraData.CODEC.codec().parse(JsonOps.INSTANCE, legacy).getOrThrow(false, message -> {});
         assertTrue(loaded.isInitialized());
         assertEquals(0, loaded.getBase());
     }
@@ -490,15 +490,15 @@ class AuraCompatibilityTest {
         JsonObject oldSave = new JsonObject();
         oldSave.addProperty("base", 100);
         oldSave.addProperty("flux", 100);
-        AuraData data = AuraData.CODEC.codec().parse(JsonOps.INSTANCE, oldSave).getOrThrow();
+        AuraData data = AuraData.CODEC.codec().parse(JsonOps.INSTANCE, oldSave).getOrThrow(false, message -> {});
         assertFalse(data.hasRiftPressure());
         for (int second = 0; second < 89; second++) {
             assertTrue(data.updateRiftPressure(true, true));
         }
         assertFalse(data.hasRiftPressure());
-        var saved = AuraData.CODEC.codec().encodeStart(JsonOps.INSTANCE, data).getOrThrow();
+        var saved = AuraData.CODEC.codec().encodeStart(JsonOps.INSTANCE, data).getOrThrow(false, message -> {});
         AuraData reloaded =
-                AuraData.CODEC.codec().parse(JsonOps.INSTANCE, saved).getOrThrow();
+                AuraData.CODEC.codec().parse(JsonOps.INSTANCE, saved).getOrThrow(false, message -> {});
         assertTrue(reloaded.updateRiftPressure(true, true));
         assertTrue(reloaded.hasRiftPressure());
         assertFalse(reloaded.updateRiftPressure(true, true));

@@ -143,14 +143,14 @@ final class PlayerKnowledgeSavedPointsCutoffTest {
     }
 
     private static PlayerKnowledge decode(JsonObject saved) {
-        return PlayerKnowledge.CODEC.codec().parse(JsonOps.INSTANCE, saved).getOrThrow();
+        return PlayerKnowledge.CODEC.codec().parse(JsonOps.INSTANCE, saved).getOrThrow(false, message -> {});
     }
 
     private static JsonObject encode(PlayerKnowledge knowledge) {
         return PlayerKnowledge.CODEC
                 .codec()
                 .encodeStart(JsonOps.INSTANCE, knowledge)
-                .getOrThrow()
+                .getOrThrow(false, message -> {})
                 .getAsJsonObject();
     }
 

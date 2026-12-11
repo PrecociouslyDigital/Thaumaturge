@@ -8,8 +8,8 @@ import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -85,7 +85,7 @@ public final class BlockEntityStabilizer extends AbstractSyncedBlockEntity {
     }
 
     private void changeCharge(int next) {
-        int clamped = Math.clamp(next, 0, MAX_CHARGE);
+        int clamped = Mth.clamp(next, 0, MAX_CHARGE);
         if (clamped == charge) {
             return;
         }
@@ -107,14 +107,14 @@ public final class BlockEntityStabilizer extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
-        charge = Math.clamp(input.getInt(CHARGE_KEY), 0, MAX_CHARGE);
+    public void load(CompoundTag input) {
+        super.load(input);
+        charge = Mth.clamp(input.getInt(CHARGE_KEY), 0, MAX_CHARGE);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
         output.putInt(CHARGE_KEY, charge);
     }
 }

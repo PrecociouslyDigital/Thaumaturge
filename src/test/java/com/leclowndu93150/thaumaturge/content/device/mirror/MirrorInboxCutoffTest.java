@@ -98,8 +98,8 @@ class MirrorInboxCutoffTest {
         assertTrue(source.inbox().getStackInSlot(0).isEmpty());
         List<ItemStack> queued = savedStacks(target, "Items");
         assertEquals(1, queued.size());
-        assertEquals(Items.STONE, queued.getFirst().getItem());
-        assertEquals(12, queued.getFirst().getCount());
+        assertEquals(Items.STONE, queued.get(0).getItem());
+        assertEquals(12, queued.get(0).getCount());
         assertEquals(1, source.instability);
     }
 
@@ -115,9 +115,9 @@ class MirrorInboxCutoffTest {
         assertEquals(6, inbox.getStackInSlot(0).getCount());
 
         CompoundTag saved = new CompoundTag();
-        source.saveAdditional(saved, REGISTRIES);
+        source.saveAdditional(saved);
         BlockEntityMirror loaded = mirror(BlockPos.ZERO.south());
-        loaded.loadAdditional(saved, REGISTRIES);
+        loaded.load(saved);
 
         assertEquals(Items.STONE, loaded.inbox().getStackInSlot(0).getItem());
         assertEquals(6, loaded.inbox().getStackInSlot(0).getCount());
@@ -158,7 +158,7 @@ class MirrorInboxCutoffTest {
 
     private List<ItemStack> savedStacks(BlockEntityMirror mirror, String key) {
         CompoundTag saved = new CompoundTag();
-        mirror.saveAdditional(saved, REGISTRIES);
+        mirror.saveAdditional(saved);
         return TTNbt.read(saved, key, ItemStack.CODEC.listOf(), REGISTRIES).orElse(List.of());
     }
 

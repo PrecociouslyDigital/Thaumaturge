@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.api.labyrinth;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.util.ExtraCodecs;
 
 /**
  * What guards an overworld obelisk site before its portal is opened: a cult ritual, a guardian watch, or nothing.
@@ -14,7 +15,7 @@ public interface ObeliskSiteBehavior {
     /**
      * Dispatches on the {@code type} field through the {@link ObeliskSiteBehaviorType} registry.
      */
-    Codec<ObeliskSiteBehavior> CODEC = Codec.lazyInitialized(() -> LabyrinthHelper.siteBehaviorTypes()
+    Codec<ObeliskSiteBehavior> CODEC = ExtraCodecs.lazyInitializedCodec(() -> LabyrinthHelper.siteBehaviorTypes()
             .byNameCodec()
             .dispatch("type", ObeliskSiteBehavior::type, ObeliskSiteBehaviorType::codec));
 

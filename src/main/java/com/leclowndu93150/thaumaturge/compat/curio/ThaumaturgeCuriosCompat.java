@@ -221,7 +221,7 @@ public final class ThaumaturgeCuriosCompat {
                         new AttributeModifier(
                                 BuiltInRegistries.ITEM.getKey(stack.getItem()),
                                 contribution,
-                                AttributeModifier.Operation.ADD_VALUE));
+                                AttributeModifier.Operation.ADDITION));
             }
         }
     }

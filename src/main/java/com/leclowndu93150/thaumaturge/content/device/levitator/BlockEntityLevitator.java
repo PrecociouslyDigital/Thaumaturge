@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEnt
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.content.world.space.SpaceFrame;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.List;
@@ -172,9 +173,9 @@ public final class BlockEntityLevitator extends AbstractSyncedBlockEntity {
         if (facing == Direction.UP && rider.isShiftKeyDown()) {
             y = y < 0.0 ? y * HOVER_DAMPING : y;
         } else {
-            x = Math.clamp(x + thrust.x * THRUST, -SPEED_CAP, SPEED_CAP);
-            y = Math.clamp(y + thrust.y * THRUST, -SPEED_CAP, SPEED_CAP);
-            z = Math.clamp(z + thrust.z * THRUST, -SPEED_CAP, SPEED_CAP);
+            x = Mth.clamp(x + thrust.x * THRUST, -SPEED_CAP, SPEED_CAP);
+            y = Mth.clamp(y + thrust.y * THRUST, -SPEED_CAP, SPEED_CAP);
+            z = Mth.clamp(z + thrust.z * THRUST, -SPEED_CAP, SPEED_CAP);
             if (facing.getAxis() != Direction.Axis.Y && !rider.onGround()) {
                 y = (y < 0.0 ? y * HOVER_DAMPING : y) + LIFT;
             }
@@ -184,15 +185,17 @@ public final class BlockEntityLevitator extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         TTNbt.store(output, REACH_KEY, LevitatorReach.CODEC, registries, reach);
         output.putInt(CHARGE_KEY, charge);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         reach = TTNbt.read(input, REACH_KEY, LevitatorReach.CODEC, registries)
                 .orElseGet(() -> input.contains("range")
                         ? LevitatorReach.values()[

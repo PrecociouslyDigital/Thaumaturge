@@ -287,7 +287,7 @@ class SmelteryCutoffTest {
             tick(machine, 11);
             columns.verifyNoInteractions();
             assertEquals(200, machine.fuelCapacity);
-            assertTrue(machine.getUpdateTag(registries).getBoolean("SpeedBoost"));
+            assertTrue(machine.getUpdateTag().getBoolean("SpeedBoost"));
             assertTrue(machine.itemSlots().getStackInSlot(1).isEmpty());
             tick(machine, 1);
             columns.verify(() -> BlockEntityAlembic.feedColumn(level, BlockPos.ZERO, order));
@@ -305,7 +305,7 @@ class SmelteryCutoffTest {
         machine.cookElapsed = 2;
         machine.cookTarget = 8;
         machine.essentiaStock = AspectList.EMPTY.add(order, 11);
-        var tag = machine.getUpdateTag(registries);
+        var tag = machine.getUpdateTag();
         assertEquals(
                 Set.of(
                         "Aspects",
@@ -317,8 +317,8 @@ class SmelteryCutoffTest {
                         "inventory"),
                 tag.getAllKeys());
         var loaded = smelter();
-        loaded.loadAdditional(tag, registries);
-        assertEquals(tag, loaded.getUpdateTag(registries));
+        loaded.load(tag);
+        assertEquals(tag, loaded.getUpdateTag());
         assertEquals(11, loaded.vis);
         assertEquals(3, loaded.itemSlots().getStackInSlot(0).getCount());
         var client = mock(Level.class);

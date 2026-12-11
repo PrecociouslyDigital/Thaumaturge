@@ -229,16 +229,16 @@ class ThaumatoriumCompatibilityTest {
         machine.catalyst().setStackInSlot(0, new ItemStack(Items.DIRT, 4));
         tick(machine);
         assertEquals(2, machine.insert(order, 2, Direction.EAST, false));
-        CompoundTag tag = machine.getUpdateTag(registries);
+        CompoundTag tag = machine.getUpdateTag();
         assertEquals(Set.of("Catalyst", "Queue", "MaxRecipes", "Essentia"), tag.getAllKeys());
         BlockEntityThaumatorium loaded = machine();
-        loaded.loadAdditional(tag, registries);
-        assertEquals(tag, loaded.getUpdateTag(registries));
+        loaded.load(tag);
+        assertEquals(tag, loaded.getUpdateTag());
         assertEquals(4, loaded.catalystStack().getCount());
         assertEquals(List.of(RECIPE), loaded.queue());
         assertEquals(2, loaded.essentia().amountOf(order));
         BlockEntityThaumatorium empty = machine();
-        empty.loadAdditional(new CompoundTag(), registries);
+        empty.load(new CompoundTag());
         assertEquals(1, empty.maxRecipes());
         assertTrue(empty.queue().isEmpty());
     }

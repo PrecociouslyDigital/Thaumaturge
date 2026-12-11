@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IAspectQuery;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.behaviour.FilterTubeBehaviour;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.Objects;
@@ -66,15 +67,17 @@ public final class BlockEntityTubeFilter extends BlockEntityTube implements IAsp
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         if (filter.suctionFilter() != null)
             TTNbt.store(output, ASPECT_FILTER_KEY, ASPECT_KEY_CODEC, registries, filter.suctionFilter());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         ResourceKey<IAspect> previous = filter.suctionFilter();
         filter.setAspectFilter(TTNbt.read(input, ASPECT_FILTER_KEY, ASPECT_KEY_CODEC, registries)
                 .orElse(null));

@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.content.research.note.NoteRules;
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNoteData;
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNotes;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -276,7 +277,7 @@ public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity im
 
     private @Nullable Holder<IAspect> combinationResult(
             ServerPlayer player, Holder<IAspect> first, Holder<IAspect> second) {
-        return AspectCombinations.result(player.registryAccess(), first, second);
+        return AspectCombinations.result(player.level().registryAccess(), first, second);
     }
 
     public void duplicateNote(ServerPlayer player) {
@@ -309,7 +310,8 @@ public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity im
     }
 
     public @Nullable AspectList duplicationCost(Player player, ResearchNoteData data) {
-        IResearchEntry entry = player.registryAccess()
+        IResearchEntry entry = player.level()
+                .registryAccess()
                 .lookupOrThrow(IResearchEntry.REGISTRY_KEY)
                 .get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, data.entry()))
                 .map(Holder.Reference::value)
@@ -383,17 +385,19 @@ public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity im
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
-        inventory.deserializeNBT(registries, input.getCompound("inventory"));
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
+        inventory.deserializeNBT(input.getCompound("inventory"));
         bonusAspects =
                 TTNbt.read(input, "bonus_aspects", AspectList.CODEC, registries).orElse(AspectList.EMPTY);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
-        output.put("inventory", inventory.serializeNBT(registries));
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
+        output.put("inventory", inventory.serializeNBT());
         TTNbt.store(output, "bonus_aspects", AspectList.CODEC, registries, bonusAspects);
     }
 

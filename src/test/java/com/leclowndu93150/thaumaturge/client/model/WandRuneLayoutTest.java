@@ -23,7 +23,7 @@ class WandRuneLayoutTest {
         }
 
         List<WandRuneLayout.Rune> rotated = WandRuneLayout.create(true, false, false, 10.0F);
-        assertEquals(12.0F, rotated.getFirst().yawDegrees(), EPSILON);
+        assertEquals(12.0F, rotated.get(0).yawDegrees(), EPSILON);
     }
 
     @Test

@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.device.mirror;
 
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.ArrayList;
@@ -154,22 +155,24 @@ public final class BlockEntityMirror extends BlockEntityMirrorBase {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         outputStacks = new ArrayList<>(
                 TTNbt.read(input, "Items", ItemStack.CODEC.listOf(), registries).orElse(List.of()));
         if (input.contains(INBOX_KEY)) {
-            inbox.deserializeNBT(registries, input.getCompound(INBOX_KEY));
+            inbox.deserializeNBT(input.getCompound(INBOX_KEY));
         }
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         List<ItemStack> filtered =
                 outputStacks.stream().filter(stack -> !stack.isEmpty()).toList();
         TTNbt.store(output, "Items", ItemStack.CODEC.listOf(), registries, filtered);
-        output.put(INBOX_KEY, inbox.serializeNBT(registries));
+        output.put(INBOX_KEY, inbox.serializeNBT());
     }
 
     private boolean acceptsInboxItems() {

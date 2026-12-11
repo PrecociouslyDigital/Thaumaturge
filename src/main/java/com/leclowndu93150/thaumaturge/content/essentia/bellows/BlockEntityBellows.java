@@ -6,7 +6,6 @@ import com.leclowndu93150.thaumaturge.mixin.world.level.block.entity.AbstractFur
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -100,8 +99,8 @@ public final class BlockEntityBellows extends AbstractSyncedBlockEntity implemen
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
         tag.putLong("AnimationOffset", animationOffset);
         tag.putBoolean("AnimationClockInitialized", animationClockInitialized);
         if (pausedAt >= 0L) {
@@ -110,8 +109,8 @@ public final class BlockEntityBellows extends AbstractSyncedBlockEntity implemen
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void load(CompoundTag tag) {
+        super.load(tag);
         animationOffset = tag.getLong("AnimationOffset");
         pausedAt = tag.contains("AnimationPausedAt") ? tag.getLong("AnimationPausedAt") : -1L;
         animationClockInitialized = tag.getBoolean("AnimationClockInitialized");

@@ -1,11 +1,13 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.lock;
 
 import com.leclowndu93150.thaumaturge.content.eldritch.block.BlockEldritchSparkFX;
+import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -44,7 +46,6 @@ public final class BlockEldritchLock extends BaseEntityBlock {
         return new BlockEntityEldritchLock(pos, state);
     }
 
-    @Override
     protected ItemInteractionResult useItemOn(
             ItemStack stack,
             BlockState state,
@@ -61,5 +62,12 @@ public final class BlockEldritchLock extends BaseEntityBlock {
         if (level.getBlockEntity(pos) instanceof BlockEntityEldritchLock lock && !lock.isIdle()) {
             BlockEldritchSparkFX.spawnShockSpark(level, pos, random);
         }
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return BlockInteractions.use(
+                this::useItemOn, BlockInteractions.DEFAULT_NO_ITEM_USE, state, level, pos, player, hand, hit);
     }
 }

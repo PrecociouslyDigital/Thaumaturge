@@ -73,11 +73,12 @@ public final class HoverRingLayer extends RenderLayer<AbstractClientPlayer, Play
 
     private static void vertex(
             VertexConsumer buffer, PoseStack.Pose pose, float x, float y, float u, float v, int color) {
-        buffer.addVertex(pose.pose(), x, y, 0.0F)
-                .setColor(color)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(LightTexture.FULL_BRIGHT)
-                .setNormal(pose, 0.0F, 0.0F, 1.0F);
+        buffer.vertex(pose.pose(), x, y, 0.0F)
+                .color(color)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .normal(pose.normal(), 0.0F, 0.0F, 1.0F)
+                .endVertex();
     }
 }

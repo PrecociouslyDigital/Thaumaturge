@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.client.render.blockentity;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.content.essentia.reservoir.BlockEntityEssentiaReservoir;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.List;
 import net.minecraft.client.renderer.LightTexture;
@@ -65,7 +66,7 @@ public final class EssentiaReservoirRenderer implements BlockEntityRenderer<Bloc
                 .value()
                 .color();
         int to = entries.get(index).aspect().value().color();
-        return FastColor.ARGB32.color(FLUID_ALPHA, FastColor.ARGB32.lerp(cycle - step, from, to));
+        return ColorMath.color(FLUID_ALPHA, FastColor.ARGB32.lerp(cycle - step, from, to));
     }
 
     static int fluidLight(int light) {

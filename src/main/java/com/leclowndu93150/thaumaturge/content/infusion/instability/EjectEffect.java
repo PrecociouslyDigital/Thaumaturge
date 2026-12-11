@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.content.particle.ShieldSparkParticleOption
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFlux;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTInstabilityEffects;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -20,7 +21,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -45,7 +45,7 @@ public record EjectEffect(
     private static final int WARD_FLASH_COUNT = 6;
     private static final double WARD_FLASH_SPREAD = 0.35;
     private static final double WARD_FLASH_LIFT = 0.6;
-    private static final int WARD_FLASH_COLOR = ARGB32.colorFromFloat(1.0F, 0.7F, 0.6F, 1.0F);
+    private static final int WARD_FLASH_COLOR = ColorMath.colorFromFloat(1.0F, 0.7F, 0.6F, 1.0F);
     private static final float WARD_FLASH_ALPHA = 0.8F;
     private static final float WARD_FLASH_SCALE = 0.5F;
     private static final int WARD_FLASH_AGE = 10;

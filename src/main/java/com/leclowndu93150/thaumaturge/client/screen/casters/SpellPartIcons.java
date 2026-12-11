@@ -6,12 +6,12 @@ import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPartKind;
 import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 
 public final class SpellPartIcons {
     public static final ResourceLocation ROUND_BACK = TTIds.rl("textures/foci/_medium.png");
@@ -74,12 +74,12 @@ public final class SpellPartIcons {
             float alpha) {
         int alphaByte = Math.round(alpha * OPAQUE);
         if (part.kind() == SpellPartKind.FLOW) {
-            centred(graphics, part.icon(), centreX, centreY, flowGlyph, ARGB32.color(alphaByte, 0xFFFFFF));
+            centred(graphics, part.icon(), centreX, centreY, flowGlyph, ColorMath.color(alphaByte, 0xFFFFFF));
             return;
         }
         ResourceLocation backplate = part.kind() == SpellPartKind.EFFECT ? DIAMOND_BACK : ROUND_BACK;
-        centred(graphics, backplate, centreX, centreY, back, ARGB32.color(alphaByte, color));
-        centred(graphics, part.icon(), centreX, centreY, glyph, ARGB32.color(alphaByte, 0xFFFFFF));
+        centred(graphics, backplate, centreX, centreY, back, ColorMath.color(alphaByte, color));
+        centred(graphics, part.icon(), centreX, centreY, glyph, ColorMath.color(alphaByte, 0xFFFFFF));
     }
 
     private static void centred(

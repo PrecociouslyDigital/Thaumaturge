@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.client.render.TTRenderTypes;
 import com.leclowndu93150.thaumaturge.client.render.aspect.ParticleTextures;
 import com.leclowndu93150.thaumaturge.client.render.aspect.StripUv;
 import com.leclowndu93150.thaumaturge.content.entity.projectile.EntityGrapple;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -19,7 +20,6 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -82,7 +82,7 @@ public final class GrappleRenderer extends EntityRenderer<EntityGrapple> {
         float v0 = StripUv.V0;
         float v1 = StripUv.V1;
         float glowScale = GLOW_BASE_SCALE + GLOW_PULSE_SCALE * Mth.sin(age / GLOW_PULSE_TICKS * Mth.TWO_PI);
-        int glowTint = ARGB32.colorFromFloat(0.35F, 0.94F, 0.94F, 1.0F);
+        int glowTint = ColorMath.colorFromFloat(0.35F, 0.94F, 0.94F, 1.0F);
         Vec3 glowOrigin = entity.getPosition(partialTicks);
         LateWorldRenderQueue.enqueue(glowOrigin, (latePose, lateBuffers) -> {
             latePose.mulPose(this.entityRenderDispatcher.cameraOrientation());
@@ -104,25 +104,29 @@ public final class GrappleRenderer extends EntityRenderer<EntityGrapple> {
             float v1,
             int glowTint) {
         glowBuffer
-                .addVertex(glowMat, -half, -half, 0.0F)
-                .setUv(u0, v1)
-                .setColor(glowTint)
-                .setLight(EMISSIVE_LIGHT);
+                .vertex(glowMat, -half, -half, 0.0F)
+                .uv(u0, v1)
+                .color(glowTint)
+                .uv2(EMISSIVE_LIGHT)
+                .endVertex();
         glowBuffer
-                .addVertex(glowMat, half, -half, 0.0F)
-                .setUv(u1, v1)
-                .setColor(glowTint)
-                .setLight(EMISSIVE_LIGHT);
+                .vertex(glowMat, half, -half, 0.0F)
+                .uv(u1, v1)
+                .color(glowTint)
+                .uv2(EMISSIVE_LIGHT)
+                .endVertex();
         glowBuffer
-                .addVertex(glowMat, half, half, 0.0F)
-                .setUv(u1, v0)
-                .setColor(glowTint)
-                .setLight(EMISSIVE_LIGHT);
+                .vertex(glowMat, half, half, 0.0F)
+                .uv(u1, v0)
+                .color(glowTint)
+                .uv2(EMISSIVE_LIGHT)
+                .endVertex();
         glowBuffer
-                .addVertex(glowMat, -half, half, 0.0F)
-                .setUv(u0, v0)
-                .setColor(glowTint)
-                .setLight(EMISSIVE_LIGHT);
+                .vertex(glowMat, -half, half, 0.0F)
+                .uv(u0, v0)
+                .color(glowTint)
+                .uv2(EMISSIVE_LIGHT)
+                .endVertex();
     }
 
     @Override
@@ -148,10 +152,11 @@ public final class GrappleRenderer extends EntityRenderer<EntityGrapple> {
     }
 
     private static void addRopeVertex(VertexConsumer buffer, Matrix4f mat, Vector3f pos, float u, float v, int light) {
-        buffer.addVertex(mat, pos.x(), pos.y(), pos.z())
-                .setUv(u, v)
-                .setColor(-1)
-                .setLight(light);
+        buffer.vertex(mat, pos.x(), pos.y(), pos.z())
+                .uv(u, v)
+                .color(-1)
+                .uv2(light)
+                .endVertex();
     }
 
     static Vector3f[] buildRings(List<Vec3> points) {

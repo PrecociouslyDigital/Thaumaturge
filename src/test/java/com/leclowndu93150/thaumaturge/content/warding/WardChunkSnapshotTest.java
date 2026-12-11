@@ -30,8 +30,8 @@ class WardChunkSnapshotTest {
         wards.put(pos, owner);
         ClientboundWardChunkPayload payload = WardHandler.chunkPayload(chunk);
         assertNotNull(payload);
-        var group = payload.groups().getFirst();
+        var group = payload.groups().get(0);
         assertEquals(owner, group.owner());
-        assertEquals(pos, payload.unpack(group.positions().getFirst()));
+        assertEquals(pos, payload.unpack(group.positions().get(0)));
     }
 }

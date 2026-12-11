@@ -87,7 +87,7 @@ class GolemDispatchPortTest {
                 .orElseThrow();
 
         assertSame(first, duplicate);
-        assertSame(first, GolemDispatch.supplyQueue(level).getFirst());
+        assertSame(first, GolemDispatch.supplyQueue(level).get(0));
         assertEquals(2, first.wanted().getCount());
         assertEquals(4, GolemDispatch.supplyQueue(level).size());
         assertFalse(first.equals(separateBatch));

@@ -6,6 +6,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.ExtraCodecs;
 
 /**
  * A boss encounter fought in a labyrinth's boss hall.
@@ -28,7 +29,7 @@ public interface LabyrinthEncounter {
     /**
      * Inline encounter codec, dispatching on {@code type} through the {@link LabyrinthEncounterType} registry.
      */
-    Codec<LabyrinthEncounter> DIRECT_CODEC = Codec.lazyInitialized(() -> LabyrinthHelper.encounterTypes()
+    Codec<LabyrinthEncounter> DIRECT_CODEC = ExtraCodecs.lazyInitializedCodec(() -> LabyrinthHelper.encounterTypes()
             .byNameCodec()
             .dispatch("type", LabyrinthEncounter::type, LabyrinthEncounterType::codec));
 

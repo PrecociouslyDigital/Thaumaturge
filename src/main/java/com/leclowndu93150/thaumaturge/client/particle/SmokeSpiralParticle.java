@@ -1,12 +1,12 @@
 package com.leclowndu93150.thaumaturge.client.particle;
 
 import com.leclowndu93150.thaumaturge.content.particle.SmokeSpiralParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
@@ -71,7 +71,7 @@ public final class SmokeSpiralParticle extends TTParticle {
         float px = (float) (centerX - Math.sin(azimuth) * ring - cam.x());
         float py = (float) (centerY + clampedOffsetY - cam.y());
         float pz = (float) (centerZ + Math.cos(azimuth) * ring - cam.z());
-        int color = ARGB32.colorFromFloat(this.alpha, this.rCol, this.gCol, this.bCol);
+        int color = ColorMath.colorFromFloat(this.alpha, this.rCol, this.gCol, this.bCol);
         int light = getLightColor(partialTick);
         float size = getQuadSize(partialTick);
         emitVertex(buffer, rotation, px, py, pz, 1.0F, -1.0F, size, getU1(), getV1(), color, light);
@@ -95,7 +95,11 @@ public final class SmokeSpiralParticle extends TTParticle {
             int light) {
         Vector3f pos =
                 new Vector3f(cornerX, cornerY, 0.0F).rotate(rotation).mul(size).add(x, y, z);
-        buffer.addVertex(pos.x(), pos.y(), pos.z()).setUv(u, v).setColor(color).setLight(light);
+        buffer.vertex(pos.x(), pos.y(), pos.z())
+                .uv(u, v)
+                .color(color)
+                .uv2(light)
+                .endVertex();
     }
 
     public static final class Provider implements ParticleProvider<SmokeSpiralParticleOptions> {

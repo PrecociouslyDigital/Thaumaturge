@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEnt
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.entity.EntityFluxRift;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
@@ -141,18 +142,20 @@ public final class BlockEntityVoidSiphon extends AbstractSyncedBlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         progress = input.getInt("progress");
         if (input.contains("Output")) {
-            output.deserializeNBT(registries, input.getCompound("Output"));
+            output.deserializeNBT(input.getCompound("Output"));
         }
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output_, HolderLookup.Provider registries) {
-        super.saveAdditional(output_, registries);
+    protected void saveAdditional(CompoundTag output_) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output_);
         output_.putInt("progress", progress);
-        output_.put("Output", output.serializeNBT(registries));
+        output_.put("Output", output.serializeNBT());
     }
 }

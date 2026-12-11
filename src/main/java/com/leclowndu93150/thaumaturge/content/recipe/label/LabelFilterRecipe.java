@@ -51,7 +51,7 @@ public final class LabelFilterRecipe extends CustomRecipe {
                 if (aspect != null) return null;
                 IItemEssentia essentia = stack.getCapability(EssentiaCapabilities.CONTAINER);
                 if (essentia == null || essentia.getAspects().isEmpty()) return null;
-                aspect = essentia.getAspects().entries().getFirst().aspect();
+                aspect = essentia.getAspects().entries().get(0).aspect();
             } else if (!stack.isEmpty()) {
                 return null;
             }

@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.infusion;
 
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.device.BlockInlay;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import net.minecraft.core.BlockPos;
@@ -43,23 +44,24 @@ public class BlockEntityPedestal extends AbstractSyncedBlockEntity implements Cl
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         if (!item.isEmpty()) {
             TTNbt.store(output, "Item", ItemStack.CODEC, registries, item);
         }
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
         item = TTNbt.read(input, "Item", ItemStack.CODEC, registries).orElse(ItemStack.EMPTY);
     }
 
     @Override
-    public void onDataPacket(
-            Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
-        loadWithComponents(packet.getTag(), registries);
+    public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet) {
+        load(packet.getTag());
     }
 
     public @Nullable BlockPos findInstabilityMitigator() {

@@ -33,8 +33,8 @@ final class ResearchLinkDataTest {
                         NbtOps.INSTANCE,
                         ResearchLinkData.Link.CODEC
                                 .encodeStart(NbtOps.INSTANCE, link)
-                                .getOrThrow())
-                .getOrThrow();
+                                .getOrThrow(false, message -> {}))
+                .getOrThrow(false, message -> {});
 
         assertEquals(link.progress(), decoded.progress());
     }

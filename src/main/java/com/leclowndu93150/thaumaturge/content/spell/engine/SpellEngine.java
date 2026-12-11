@@ -77,7 +77,7 @@ public final class SpellEngine {
                     .setWandOrigin(
                             caster.getId(),
                             wandHand,
-                            LevelSpaces.toWorld(level, origin.getFirst().position()));
+                            LevelSpaces.toWorld(level, origin.get(0).position()));
         }
         playCastSounds(level, caster, spell);
         runNode(run, spell.root(), origin, SpellState.DEFAULT.with(SpellStats.POWER, power));

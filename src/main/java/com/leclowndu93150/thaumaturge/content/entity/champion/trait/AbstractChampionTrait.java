@@ -6,7 +6,6 @@ import com.leclowndu93150.thaumaturge.content.entity.trait.MobTraitNames;
 import com.leclowndu93150.thaumaturge.registry.TTMobTraits;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 public abstract class AbstractChampionTrait implements MobTrait {
@@ -21,8 +20,8 @@ public abstract class AbstractChampionTrait implements MobTrait {
 
     @Override
     public final void modifiers(LivingEntity mob, MobTraitModifiers modifiers) {
-        modifiers.add(Attributes.MAX_HEALTH, CHAMPION_HEALTH, AttributeModifier.Operation.ADD_VALUE);
-        modifiers.add(Attributes.ATTACK_DAMAGE, CHAMPION_DAMAGE, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        modifiers.add(Attributes.MAX_HEALTH, CHAMPION_HEALTH, AttributeModifier.Operation.ADDITION);
+        modifiers.add(Attributes.ATTACK_DAMAGE, CHAMPION_DAMAGE, AttributeModifier.Operation.MULTIPLY_TOTAL);
         championModifiers(mob, modifiers);
     }
 

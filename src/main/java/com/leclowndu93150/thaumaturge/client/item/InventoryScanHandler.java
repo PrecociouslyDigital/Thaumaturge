@@ -201,7 +201,7 @@ public final class InventoryScanHandler {
 
     private static boolean isScannable(LocalPlayer player, Slot slot) {
         Slot resolved = ScanSlots.find(player, slot.index);
-        return resolved != null && ItemStack.isSameItemSameComponents(resolved.getItem(), slot.getItem());
+        return resolved != null && ItemStack.isSameItemSameTags(resolved.getItem(), slot.getItem());
     }
 
     private static boolean overPlayerPanel(AbstractContainerScreen<?> screen, int mouseX, int mouseY) {

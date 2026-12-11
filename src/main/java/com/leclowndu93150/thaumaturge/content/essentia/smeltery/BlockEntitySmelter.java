@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.essentia.BellowsHelper;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -344,21 +345,23 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
         TTNbt.store(output, ASPECTS_KEY, AspectList.CODEC, registries, essentiaStock);
         output.putInt(BURN_TIME_KEY, fuelRemaining);
         output.putInt(COOK_TIME_KEY, cookElapsed);
         output.putInt(SMELT_TIME_KEY, cookTarget);
         output.putInt(CURRENT_BURN_TIME_KEY, fuelCapacity);
         output.putBoolean(SPEED_BOOST_KEY, speedBoost);
-        output.put("inventory", items.serializeNBT(registries));
+        output.put("inventory", items.serializeNBT());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
-        items.deserializeNBT(registries, input.getCompound("inventory"));
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
+        items.deserializeNBT(input.getCompound("inventory"));
         loadFurnaceState(input);
         essentiaStock =
                 TTNbt.read(input, ASPECTS_KEY, AspectList.CODEC, registries).orElse(AspectList.EMPTY);

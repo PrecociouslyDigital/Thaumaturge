@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.golems.GolemTrait;
 import com.leclowndu93150.thaumaturge.api.golems.ISealDisplayer;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.registry.TTGolemTraits;
@@ -108,7 +109,7 @@ public final class ItemGolemPlacer extends Item implements ISealDisplayer {
         if (!serverLevel.addFreshEntity(golem)) {
             return InteractionResult.FAIL;
         }
-        if (!player.hasInfiniteMaterials()) {
+        if (!ItemStacks.hasInfiniteMaterials(player)) {
             held.shrink(1);
         }
         return InteractionResult.CONSUME;

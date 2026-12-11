@@ -45,7 +45,7 @@ public final class SpellPaths {
         if (path.isEmpty()) {
             return change.apply(root);
         }
-        int index = path.getFirst();
+        int index = path.get(0);
         List<SpellNode> children = new ArrayList<>(root.children());
         children.set(index, update(children.get(index), path.subList(1, path.size()), change));
         return root.withChildren(children);
@@ -64,7 +64,7 @@ public final class SpellPaths {
             return root;
         }
         List<Integer> parentPath = parent(path);
-        int index = path.getLast();
+        int index = path.get(path.size() - 1);
         SpellNode removed = at(root, path);
         return update(root, parentPath, parent -> {
             List<SpellNode> children = new ArrayList<>(parent.children());

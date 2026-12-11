@@ -57,12 +57,13 @@ public class AlembicRenderer implements BlockEntityRenderer<BlockEntityAlembic> 
             float nx,
             float ny,
             float nz) {
-        buffer.addVertex(pose, x, y, z)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light)
-                .setNormal(pose, nx, ny, nz)
-                .setColor(color);
+        buffer.vertex(pose.pose(), x, y, z)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(light)
+                .normal(pose.normal(), nx, ny, nz)
+                .color(color)
+                .endVertex();
     }
 
     private void submitFilterLabel(

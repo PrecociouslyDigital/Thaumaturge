@@ -5,7 +5,6 @@ import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.SectionPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -167,16 +166,16 @@ public final class BlockEntityEtherealBloom extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         ticks = (input.contains("Ticks") ? input.getInt("Ticks") : 0);
         idleWork = (input.contains("IdleWork") ? input.getInt("IdleWork") : 0);
         sleeping = (input.contains("Sleeping") ? input.getBoolean("Sleeping") : false);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
         output.putInt("Ticks", ticks);
         output.putInt("IdleWork", idleWork);
         output.putBoolean("Sleeping", sleeping);

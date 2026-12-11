@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.client.render.aspect.ParticleTextures;
 import com.leclowndu93150.thaumaturge.client.render.aspect.StripUv;
 import com.leclowndu93150.thaumaturge.client.space.ClientSpaces;
 import com.leclowndu93150.thaumaturge.content.research.decon.BlockEntityDeconstructionTable;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -24,7 +25,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -128,7 +128,7 @@ public final class DeconstructionTableRenderer implements BlockEntityRenderer<Bl
                 Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
         poseStack.scale(GLOW_SIZE, GLOW_SIZE, GLOW_SIZE);
         float alpha = DeconstructionTableRenderMath.glowAlpha(ticks);
-        int tint = ARGB32.color(Math.round(alpha * 255.0F), GLOW_RGB);
+        int tint = ColorMath.color(Math.round(alpha * 255.0F), GLOW_RGB);
         writeGlow(
                 buffers.getBuffer(TTRenderTypes.fxAlphaAdditiveBlurred(ParticleTextures.ORB_GLOW)),
                 poseStack.last().pose(),
@@ -146,7 +146,7 @@ public final class DeconstructionTableRenderer implements BlockEntityRenderer<Bl
     }
 
     private float inputCenterLift(ItemStack input) {
-        if (cachedLiftItem.isEmpty() || !ItemStack.isSameItemSameComponents(cachedLiftItem, input)) {
+        if (cachedLiftItem.isEmpty() || !ItemStack.isSameItemSameTags(cachedLiftItem, input)) {
             cachedLiftItem = input.copy();
             cachedInputLift = LegacyItemLift.centerLift(input, ItemDisplayContext.GROUND);
         }
@@ -156,22 +156,26 @@ public final class DeconstructionTableRenderer implements BlockEntityRenderer<Bl
     private static void writeGlow(VertexConsumer buffer, Matrix4f matrix, int tint) {
         float u0 = StripUv.u0(GLOW_FRAME, ParticleTextures.ORB_GLOW_FRAMES);
         float u1 = StripUv.u1(GLOW_FRAME, ParticleTextures.ORB_GLOW_FRAMES);
-        buffer.addVertex(matrix, -GLOW_HALF, -GLOW_HALF, 0.0F)
-                .setUv(u0, StripUv.V1)
-                .setColor(tint)
-                .setLight(LightTexture.FULL_BRIGHT);
-        buffer.addVertex(matrix, GLOW_HALF, -GLOW_HALF, 0.0F)
-                .setUv(u1, StripUv.V1)
-                .setColor(tint)
-                .setLight(LightTexture.FULL_BRIGHT);
-        buffer.addVertex(matrix, GLOW_HALF, GLOW_HALF, 0.0F)
-                .setUv(u1, StripUv.V0)
-                .setColor(tint)
-                .setLight(LightTexture.FULL_BRIGHT);
-        buffer.addVertex(matrix, -GLOW_HALF, GLOW_HALF, 0.0F)
-                .setUv(u0, StripUv.V0)
-                .setColor(tint)
-                .setLight(LightTexture.FULL_BRIGHT);
+        buffer.vertex(matrix, -GLOW_HALF, -GLOW_HALF, 0.0F)
+                .uv(u0, StripUv.V1)
+                .color(tint)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
+        buffer.vertex(matrix, GLOW_HALF, -GLOW_HALF, 0.0F)
+                .uv(u1, StripUv.V1)
+                .color(tint)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
+        buffer.vertex(matrix, GLOW_HALF, GLOW_HALF, 0.0F)
+                .uv(u1, StripUv.V0)
+                .color(tint)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
+        buffer.vertex(matrix, -GLOW_HALF, GLOW_HALF, 0.0F)
+                .uv(u0, StripUv.V0)
+                .color(tint)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .endVertex();
     }
 
     private static @Nullable Holder<IAspect> resolveAspect(BlockEntityDeconstructionTable table) {

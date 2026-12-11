@@ -45,7 +45,7 @@ public final class EnchantingStatsProvider implements DataProvider {
                             output,
                             BlockEnchantingStats.CODEC
                                     .encodeStart(ops, entry.stats())
-                                    .getOrThrow(),
+                                    .getOrThrow(false, message -> {}),
                             this.path.json(TTIds.rl(entry.name()))))
                     .toArray(CompletableFuture[]::new);
             return CompletableFuture.allOf(writes);

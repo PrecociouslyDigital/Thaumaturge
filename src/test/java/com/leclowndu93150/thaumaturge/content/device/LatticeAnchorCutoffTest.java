@@ -305,7 +305,7 @@ class LatticeAnchorCutoffTest {
             dirty.useItemOn(
                     filter, dirty.defaultBlockState(), level, BlockPos.ZERO, player, InteractionHand.MAIN_HAND, hit);
             assertEquals(1, drops.constructed().size());
-            verify(level).addFreshEntity(drops.constructed().getFirst());
+            verify(level).addFreshEntity(drops.constructed().get(0));
             assertEquals(1, filter.getCount());
         }
     }

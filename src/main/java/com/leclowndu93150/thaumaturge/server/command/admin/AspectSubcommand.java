@@ -85,7 +85,7 @@ final class AspectSubcommand implements AdminSubcommand {
             if (all) {
                 AspectPools.grantAllForCommand(player, amount);
             } else {
-                AspectPools.grantForCommand(player, aspects.getFirst(), amount);
+                AspectPools.grantForCommand(player, aspects.get(0), amount);
             }
         }
         ctx.getSource()
@@ -187,7 +187,7 @@ final class AspectSubcommand implements AdminSubcommand {
     private static Component name(List<Holder.Reference<IAspect>> aspects, boolean all) {
         return all
                 ? Component.translatable("commands.thaumaturge.aspects.every")
-                : AspectComponents.trueName(aspects.getFirst());
+                : AspectComponents.trueName(aspects.get(0));
     }
 
     @FunctionalInterface

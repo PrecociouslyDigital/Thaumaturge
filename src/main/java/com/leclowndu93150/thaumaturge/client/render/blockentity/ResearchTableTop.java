@@ -72,12 +72,13 @@ public final class ResearchTableTop {
             float ny,
             float nz,
             int light) {
-        buffer.addVertex(pose, x, y, z)
-                .setColor(WHITE)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light)
-                .setNormal(pose, nx, ny, nz);
+        buffer.vertex(pose.pose(), x, y, z)
+                .color(WHITE)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(light)
+                .normal(pose.normal(), nx, ny, nz)
+                .endVertex();
     }
 
     private static void sheet(PoseStack.Pose pose, VertexConsumer buffer, int light) {

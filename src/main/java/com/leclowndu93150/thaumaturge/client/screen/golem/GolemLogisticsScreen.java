@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
@@ -178,7 +179,7 @@ public final class GolemLogisticsScreen extends AbstractTTContainerScreen<MenuGo
     }
 
     private void adjustCount(int delta) {
-        requestCount = Math.clamp(requestCount + delta, MIN_REQUEST, selectedCount());
+        requestCount = Mth.clamp(requestCount + delta, MIN_REQUEST, selectedCount());
         if (countbar != null) {
             countbar.setValue(requestCount);
         }
@@ -229,12 +230,12 @@ public final class GolemLogisticsScreen extends AbstractTTContainerScreen<MenuGo
             selectedStack = ItemStack.EMPTY;
             return;
         }
-        if (ItemStack.isSameItemSameComponents(current, selectedStack)) {
+        if (ItemStack.isSameItemSameTags(current, selectedStack)) {
             return;
         }
         selectedSlot = -1;
         for (Slot slot : menu.slots) {
-            if (ItemStack.isSameItemSameComponents(selectedStack, slot.getItem())) {
+            if (ItemStack.isSameItemSameTags(selectedStack, slot.getItem())) {
                 selectedSlot = slot.index;
                 return;
             }

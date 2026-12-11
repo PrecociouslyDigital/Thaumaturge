@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.golems.GolemTrait;
 import com.leclowndu93150.thaumaturge.api.golems.IGolemAPI;
 import com.leclowndu93150.thaumaturge.api.golems.seals.ISealEntity;
 import com.leclowndu93150.thaumaturge.api.golems.seals.SealType;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import java.util.Set;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.player.Player;
@@ -15,7 +16,7 @@ public final class SealAccess {
     private SealAccess() {}
 
     public static boolean mayEdit(Player player, ISealEntity seal) {
-        return !seal.isLocked() || player.getUUID().equals(seal.owner()) || player.hasInfiniteMaterials();
+        return !seal.isLocked() || player.getUUID().equals(seal.owner()) || ItemStacks.hasInfiniteMaterials(player);
     }
 
     public static boolean isLive(Player player, ISealEntity seal) {

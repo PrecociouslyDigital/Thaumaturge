@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaJar;
 import com.leclowndu93150.thaumaturge.client.render.blockentity.JarRenderer;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -13,7 +14,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -59,7 +59,7 @@ public final class JarItemSpecialRenderer extends BlockEntityWithoutLevelRendere
             JarRenderer.submitFluid(
                     contents.amount(),
                     capacity,
-                    ARGB32.opaque(contents.aspect().value().color()),
+                    ColorMath.opaque(contents.aspect().value().color()),
                     light,
                     JarRenderer.ANIMATED_GLOW_MATERIAL.sprite(),
                     poseStack,
@@ -71,7 +71,7 @@ public final class JarItemSpecialRenderer extends BlockEntityWithoutLevelRendere
             JarRenderer.submitFilterLabel(
                     Direction.SOUTH,
                     filter.value().texture(),
-                    ARGB32.opaque(filter.value().color()),
+                    ColorMath.opaque(filter.value().color()),
                     BlockPos.ZERO,
                     poseStack,
                     buffers,
@@ -84,6 +84,6 @@ public final class JarItemSpecialRenderer extends BlockEntityWithoutLevelRendere
         if (essentiaList == null || essentiaList.isEmpty()) {
             return null;
         }
-        return essentiaList.contents().entries().getFirst();
+        return essentiaList.contents().entries().get(0);
     }
 }

@@ -58,7 +58,7 @@ public class ArcaneWorkbenchShapedRecipeBuilder
     }
 
     public ArcaneWorkbenchShapedRecipeBuilder pattern(String row) {
-        if (!this.rows.isEmpty() && row.length() != this.rows.getFirst().length()) {
+        if (!this.rows.isEmpty() && row.length() != this.rows.get(0).length()) {
             throw new IllegalArgumentException("Pattern must be the same width on every line!");
         } else {
             this.rows.add(row);

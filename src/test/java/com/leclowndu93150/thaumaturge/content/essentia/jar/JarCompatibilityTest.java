@@ -125,16 +125,16 @@ class JarCompatibilityTest {
         original.setAspectFilter(TTAspects.ORDO);
         original.setFacing(Direction.WEST);
         original.setBraced(true);
-        CompoundTag tag = original.getUpdateTag(registries);
+        CompoundTag tag = original.getUpdateTag();
         assertEquals(Set.of("Aspect", "AspectFilter", "Amount", "Facing", "Braced"), tag.getAllKeys());
         BlockEntityJar loaded = jar();
-        loaded.loadAdditional(tag, registries);
+        loaded.load(tag);
         assertEquals(TTAspects.ORDO, loaded.aspectKey());
         assertEquals(TTAspects.ORDO, loaded.aspectFilterKey());
         assertEquals(9, loaded.amount());
         assertEquals(Direction.WEST, loaded.facing());
         assertTrue(loaded.isBlocked());
-        assertEquals(tag, loaded.getUpdateTag(registries));
+        assertEquals(tag, loaded.getUpdateTag());
         assertEquals(0, loaded.storage(Direction.UP).contentRevision());
     }
 
@@ -174,10 +174,10 @@ class JarCompatibilityTest {
         assertEquals(0, brain.xp());
         brain.setXp(BlockEntityJarBrain.XP_MAX + 1);
         assertEquals(BlockEntityJarBrain.XP_MAX, brain.xp());
-        CompoundTag tag = brain.getUpdateTag(registries);
+        CompoundTag tag = brain.getUpdateTag();
         assertEquals(Set.of("XP"), tag.getAllKeys());
         BlockEntityJarBrain loaded = new BlockEntityJarBrain(BlockPos.ZERO, brain.getBlockState());
-        loaded.loadAdditional(tag, registries);
+        loaded.load(tag);
         assertEquals(brain.xp(), loaded.xp());
     }
 

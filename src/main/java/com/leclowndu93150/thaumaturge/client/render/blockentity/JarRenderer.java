@@ -300,13 +300,14 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
             float nx,
             float ny,
             float nz) {
-        buffer.addVertex(pose, x, y, z)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light)
-                .setNormal(pose, nx, ny, nz)
+        buffer.vertex(pose.pose(), x, y, z)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(light)
+                .normal(pose.normal(), nx, ny, nz)
                 // Let the .setColor at the end otherwise the vertex consumer is not the good one
-                .setColor(color);
+                .color(color)
+                .endVertex();
     }
 
     public static void submitFilterLabel(

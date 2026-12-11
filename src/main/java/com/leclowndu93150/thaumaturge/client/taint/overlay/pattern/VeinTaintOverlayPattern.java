@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.client.taint.overlay.pattern;
 
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.util.Arrays;
 import net.minecraft.util.FastColor;
@@ -89,7 +90,8 @@ public final class VeinTaintOverlayPattern implements TaintOverlayPattern {
                     overlay.setPixelRGBA(
                             x,
                             y,
-                            FastColor.ABGR32.fromArgb32(ARGB32.color(Math.round(ARGB32.alpha(color) * alpha), color)));
+                            FastColor.ABGR32.fromArgb32(
+                                    ColorMath.color(Math.round(ARGB32.alpha(color) * alpha), color)));
                 }
             }
         }

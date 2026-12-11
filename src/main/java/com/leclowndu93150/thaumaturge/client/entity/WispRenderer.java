@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.client.effect.LateWorldRenderQueue;
 import com.leclowndu93150.thaumaturge.client.render.TTRenderTypes;
 import com.leclowndu93150.thaumaturge.content.entity.WispEntity;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -84,13 +85,29 @@ public final class WispRenderer extends EntityRenderer<WispEntity> {
         float u1 = u0 + texFrame;
         float v1 = v0 + texFrame;
         float half = scale * QUAD_HALF_FACTOR;
-        int tint = ARGB32.colorFromFloat(
+        int tint = ColorMath.colorFromFloat(
                 alpha, ARGB32.red(color) / 255.0F, ARGB32.green(color) / 255.0F, ARGB32.blue(color) / 255.0F);
         VertexConsumer buffer = buffers.getBuffer(type);
         Matrix4f mat = poseStack.last().pose();
-        buffer.addVertex(mat, -half, -half, 0.0F).setUv(u1, v1).setColor(tint).setLight(LEGACY_LIGHT);
-        buffer.addVertex(mat, -half, half, 0.0F).setUv(u1, v0).setColor(tint).setLight(LEGACY_LIGHT);
-        buffer.addVertex(mat, half, half, 0.0F).setUv(u0, v0).setColor(tint).setLight(LEGACY_LIGHT);
-        buffer.addVertex(mat, half, -half, 0.0F).setUv(u0, v1).setColor(tint).setLight(LEGACY_LIGHT);
+        buffer.vertex(mat, -half, -half, 0.0F)
+                .uv(u1, v1)
+                .color(tint)
+                .uv2(LEGACY_LIGHT)
+                .endVertex();
+        buffer.vertex(mat, -half, half, 0.0F)
+                .uv(u1, v0)
+                .color(tint)
+                .uv2(LEGACY_LIGHT)
+                .endVertex();
+        buffer.vertex(mat, half, half, 0.0F)
+                .uv(u0, v0)
+                .color(tint)
+                .uv2(LEGACY_LIGHT)
+                .endVertex();
+        buffer.vertex(mat, half, -half, 0.0F)
+                .uv(u0, v1)
+                .color(tint)
+                .uv2(LEGACY_LIGHT)
+                .endVertex();
     }
 }

@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.model.entity.EldritchGuardianModel;
 import com.leclowndu93150.thaumaturge.client.render.entity.TintBufferSource;
 import com.leclowndu93150.thaumaturge.content.entity.EntityEldritchGuardian;
+import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -11,7 +12,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import org.jspecify.annotations.Nullable;
@@ -38,7 +38,7 @@ public final class EldritchGuardianRenderer
             MultiBufferSource buffers,
             int light) {
         float alpha = computeAlpha(entity);
-        MultiBufferSource tinted = new TintBufferSource(buffers, ARGB32.colorFromFloat(alpha, 1.0F, 1.0F, 1.0F));
+        MultiBufferSource tinted = new TintBufferSource(buffers, ColorMath.colorFromFloat(alpha, 1.0F, 1.0F, 1.0F));
         super.render(entity, entityYaw, partialTick, poseStack, tinted, light);
     }
 

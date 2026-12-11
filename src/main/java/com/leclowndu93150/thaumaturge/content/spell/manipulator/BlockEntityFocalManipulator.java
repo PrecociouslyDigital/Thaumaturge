@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -272,7 +273,7 @@ public final class BlockEntityFocalManipulator extends AbstractSyncedBlockEntity
         Inventory inventory = player.getInventory();
         for (int slot = 0; slot < inventory.getContainerSize() && remaining > 0; slot++) {
             ItemStack stack = inventory.getItem(slot);
-            if (ItemStack.isSameItemSameComponents(stack, wanted)) {
+            if (ItemStack.isSameItemSameTags(stack, wanted)) {
                 int taken = Math.min(remaining, stack.getCount());
                 stack.shrink(taken);
                 remaining -= taken;
@@ -300,9 +301,10 @@ public final class BlockEntityFocalManipulator extends AbstractSyncedBlockEntity
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
-        output.put("inventory", drawer.serializeNBT(registries));
+    protected void saveAdditional(CompoundTag output) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.saveAdditional(output);
+        output.put("inventory", drawer.serializeNBT());
         TTNbt.store(output, "Draft", Spell.CODEC, registries, draft);
         output.putString("Name", name);
         output.putFloat("Vis", vis);
@@ -311,9 +313,10 @@ public final class BlockEntityFocalManipulator extends AbstractSyncedBlockEntity
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
-        drawer.deserializeNBT(registries, input.getCompound("inventory"));
+    public void load(CompoundTag input) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
+        super.load(input);
+        drawer.deserializeNBT(input.getCompound("inventory"));
         draft = TTNbt.read(input, "Draft", Spell.CODEC, registries).orElse(Spell.empty());
         name = (input.contains("Name") ? input.getString("Name") : "");
         vis = (input.contains("Vis") ? input.getFloat("Vis") : 0.0F);
@@ -342,7 +345,7 @@ public final class BlockEntityFocalManipulator extends AbstractSyncedBlockEntity
             ItemStack previousContents = previous;
             previous = getStackInSlot(SLOT_FOCUS).copy();
             if (level != null && !level.isClientSide()) {
-                if (inscribing() && !ItemStack.isSameItemSameComponents(previousContents, focusStack())) {
+                if (inscribing() && !ItemStack.isSameItemSameTags(previousContents, focusStack())) {
                     vis = 0.0F;
                     visTotal = 0.0F;
                     crystals = AspectList.EMPTY;

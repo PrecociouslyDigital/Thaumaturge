@@ -135,8 +135,8 @@ final class SplitConservation {
         if (output.isEmpty() || ingredients.isEmpty()) {
             return Optional.empty();
         }
-        Item input = RecipeAspectDerivation.representativeStack(ingredients.getFirst())
-                .getItem();
+        Item input =
+                RecipeAspectDerivation.representativeStack(ingredients.get(0)).getItem();
         if (input == Items.AIR || input == output.getItem()) {
             return Optional.empty();
         }

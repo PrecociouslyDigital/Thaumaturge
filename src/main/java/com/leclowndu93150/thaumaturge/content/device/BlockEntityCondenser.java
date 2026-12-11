@@ -23,7 +23,6 @@ import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -186,7 +185,7 @@ public final class BlockEntityCondenser extends BlockEntity implements IEssentia
                 return cell;
             }
         }
-        return dirtyCandidates.getLast();
+        return dirtyCandidates.get(dirtyCandidates.size() - 1);
     }
 
     private void sparkle(ServerLevel level) {
@@ -434,15 +433,15 @@ public final class BlockEntityCondenser extends BlockEntity implements IEssentia
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         essentia = input.getInt(ESSENTIA_KEY);
         flux = input.getInt(FLUX_KEY);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
         output.putInt(ESSENTIA_KEY, essentia);
         output.putInt(FLUX_KEY, flux);
     }

@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.research.ResearchAddendum;
 import com.leclowndu93150.thaumaturge.api.research.ResearchEntryMeta;
 import com.leclowndu93150.thaumaturge.api.research.ResearchIcon;
 import com.leclowndu93150.thaumaturge.api.research.ResearchParent;
+import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -33,48 +34,48 @@ public record ResearchEntry(
         AspectList noteAspects,
         int complexity)
         implements IResearchEntry {
-    public static final Codec<ResearchEntry> DIRECT_CODEC = RecordCodecBuilder.<ResearchEntry>create(instance ->
-                    instance.group(
-                                    RegistryFixedCodec.create(IResearchCategory.REGISTRY_KEY)
-                                            .fieldOf("category")
-                                            .forGetter(ResearchEntry::category),
-                                    Codec.STRING.fieldOf("name").forGetter(ResearchEntry::nameKey),
-                                    ResearchParent.CODEC
-                                            .listOf()
-                                            .optionalFieldOf("parents", List.of())
-                                            .forGetter(e -> List.copyOf(e.parents())),
-                                    ResourceLocation.CODEC
-                                            .listOf()
-                                            .optionalFieldOf("siblings", List.of())
-                                            .forGetter(e -> List.copyOf(e.siblings())),
-                                    Codec.INT.fieldOf("column").forGetter(ResearchEntry::column),
-                                    Codec.INT.fieldOf("row").forGetter(ResearchEntry::row),
-                                    ResearchStage.CODEC
-                                            .listOf()
-                                            .fieldOf("stages")
-                                            .forGetter(e -> e.stages().stream()
-                                                    .map(s -> (ResearchStage) s)
-                                                    .toList()),
-                                    ResearchEntryMeta.CODEC
-                                            .listOf()
-                                            .optionalFieldOf("meta", List.of())
-                                            .forGetter(e -> List.copyOf(e.meta())),
-                                    ResearchIcon.CODEC
-                                            .listOf()
-                                            .optionalFieldOf("icons", List.of())
-                                            .forGetter(ResearchEntry::icons),
-                                    ResearchAddendum.CODEC
-                                            .listOf()
-                                            .optionalFieldOf("addenda", List.of())
-                                            .forGetter(ResearchEntry::addenda),
-                                    AspectList.CODEC
-                                            .optionalFieldOf("note_aspects", AspectList.EMPTY)
-                                            .forGetter(ResearchEntry::noteAspects),
-                                    Codec.intRange(1, 3)
-                                            .optionalFieldOf("complexity", 1)
-                                            .forGetter(ResearchEntry::complexity))
-                            .apply(instance, ResearchEntry::create))
-            .validate(ResearchEntry::validate);
+    public static final Codec<ResearchEntry> DIRECT_CODEC = Codecs.validate(
+            RecordCodecBuilder.<ResearchEntry>create(instance -> instance.group(
+                            RegistryFixedCodec.create(IResearchCategory.REGISTRY_KEY)
+                                    .fieldOf("category")
+                                    .forGetter(ResearchEntry::category),
+                            Codec.STRING.fieldOf("name").forGetter(ResearchEntry::nameKey),
+                            ResearchParent.CODEC
+                                    .listOf()
+                                    .optionalFieldOf("parents", List.of())
+                                    .forGetter(e -> List.copyOf(e.parents())),
+                            ResourceLocation.CODEC
+                                    .listOf()
+                                    .optionalFieldOf("siblings", List.of())
+                                    .forGetter(e -> List.copyOf(e.siblings())),
+                            Codec.INT.fieldOf("column").forGetter(ResearchEntry::column),
+                            Codec.INT.fieldOf("row").forGetter(ResearchEntry::row),
+                            ResearchStage.CODEC
+                                    .listOf()
+                                    .fieldOf("stages")
+                                    .forGetter(e -> e.stages().stream()
+                                            .map(s -> (ResearchStage) s)
+                                            .toList()),
+                            ResearchEntryMeta.CODEC
+                                    .listOf()
+                                    .optionalFieldOf("meta", List.of())
+                                    .forGetter(e -> List.copyOf(e.meta())),
+                            ResearchIcon.CODEC
+                                    .listOf()
+                                    .optionalFieldOf("icons", List.of())
+                                    .forGetter(ResearchEntry::icons),
+                            ResearchAddendum.CODEC
+                                    .listOf()
+                                    .optionalFieldOf("addenda", List.of())
+                                    .forGetter(ResearchEntry::addenda),
+                            AspectList.CODEC
+                                    .optionalFieldOf("note_aspects", AspectList.EMPTY)
+                                    .forGetter(ResearchEntry::noteAspects),
+                            Codec.intRange(1, 3)
+                                    .optionalFieldOf("complexity", 1)
+                                    .forGetter(ResearchEntry::complexity))
+                    .apply(instance, ResearchEntry::create)),
+            ResearchEntry::validate);
 
     public static final Codec<IResearchEntry> CODEC =
             DIRECT_CODEC.xmap(e -> (IResearchEntry) e, ResearchEntry::ofInterface);
