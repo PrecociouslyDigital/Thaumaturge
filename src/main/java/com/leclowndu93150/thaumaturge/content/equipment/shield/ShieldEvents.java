@@ -1,14 +1,12 @@
 package com.leclowndu93150.thaumaturge.content.equipment.shield;
 
-import net.minecraftforge.event.entity.living.ShieldBlockEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundEvents;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.registry.TTDamageTypeTags;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -17,6 +15,8 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -75,7 +75,10 @@ public final class ShieldEvents {
         shield.hurtAndBreak(1 + Mth.floor(damage), blocker, broken -> broken.broadcastBreakEvent(hand));
         if (shield.isEmpty()) {
             blocker.stopUsingItem();
-            blocker.playSound(SoundEvents.SHIELD_BREAK, 0.8F, 0.8F + blocker.level().random.nextFloat() * 0.4F);
+            blocker.playSound(
+                    SoundEvents.SHIELD_BREAK,
+                    0.8F,
+                    0.8F + blocker.level().random.nextFloat() * 0.4F);
         }
     }
 
