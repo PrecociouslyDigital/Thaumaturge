@@ -4,7 +4,9 @@
 # Usage: porting/worker.sh <round dir> <batch name> [model]
 #   The model defaults to openrouter/z-ai/glm-5.3-flash. The batch branch starts at the current
 #   1.20.1 commit. The agent gets two attempts. A passing batch is committed on its branch.
+#   The result is pass, review (passes, but new-state.sh found new fields, types or supertypes) or fail.
 #   Appends "batch, model, result, attempts, cost in USD, seconds" to <round dir>/results.tsv.
+#   The agent has no shell. worker-tools.ts gives it the api and check tools in place of api.sh and check-batch.sh.
 set -euo pipefail
 
 porting_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -34,21 +36,22 @@ Rules:
 - Edit only the files listed under "Files". Do not create files.
 - Keep the code's behaviour. Do not delete logic to make an error go away.
 - Do not add comments, TODO, FIXME, throw new UnsupportedOperationException() or @SuppressWarnings.
-- Do not write scripts or helper programs. Use the read, edit, grep, find and ls tools to work.
-- Use bash only for these two commands:
-  - porting/api.sh <fully.qualified.ClassName> prints the 1.20.1 signatures of a class, for example porting/api.sh net.minecraft.world.level.block.Block
-  - porting/check-batch.sh $files $base checks your work. It compiles the mod and prints any errors left in your files. It prints PASS when you are done.
+- Use the read, edit, grep, find and ls tools to work on the code.
+- The api tool prints the 1.20.1 signatures of a class, for example net.minecraft.world.level.block.Block.
+- The check tool compiles the mod and prints any errors left in your files. It prints PASS when you are done.
 - When a cookbook entry matches an error, follow it exactly.
 - Errors in files outside your batch are not your concern.
-- Stop when check-batch.sh prints PASS.
+- Stop when the check tool prints PASS.
 EOF
 )"
 
 run_agent() {
     local prompt="$1" attempt="$2"
-    (cd "$work" && perl -e 'alarm shift; exec @ARGV' 1800 \
-        pi -p --no-session --mode json --no-extensions --no-context-files --no-skills --no-prompt-templates \
-        --tools read,edit,bash,grep,find,ls --model "$model" "$prompt" < /dev/null > "$log.attempt$attempt.jsonl" 2>&1) || true
+    (cd "$work" && PORTING_DIR="$porting_dir" PORTING_BATCH_FILES="$files" PORTING_BASE="$base" \
+        perl -e 'alarm shift; exec @ARGV' 1800 \
+        pi -p --no-session --mode json --no-extensions --no-mcp --no-context-files --no-skills --no-prompt-templates \
+        -e "$porting_dir/worker-tools.ts" --tools read,edit,grep,find,ls,api,check \
+        --model "$model" "$prompt" < /dev/null > "$log.attempt$attempt.jsonl" 2>&1) || true
 }
 
 cost_of() {
@@ -78,10 +81,13 @@ while true; do
     fi
     (( attempt >= 2 )) && break
     attempt=2
-    run_agent "$prompt"$'\n\n'"Your first attempt left the worktree in its current state. check-batch.sh then reported:"$'\n\n'"$(cat "$log.check1.txt")"$'\n\nFix these problems.' 2
+    run_agent "$prompt"$'\n\n'"Your first attempt left the worktree in its current state. The check tool then reported:"$'\n\n'"$(cat "$log.check1.txt")"$'\n\nFix these problems.' 2
 done
 
 if [[ "$result" == pass ]]; then
+    if ! (cd "$work" && "$porting_dir/new-state.sh" "$files" "$base") > "$log.new-state.txt"; then
+        result=review
+    fi
     git -C "$work" add -A
     git -C "$work" commit -q -m "Burn down $batch of $round_name with $model_tag" \
         -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
