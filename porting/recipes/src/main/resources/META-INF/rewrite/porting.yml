@@ -44,6 +44,14 @@ recipeList:
       methodPattern: net.neoforged.neoforge.common.extensions.ILevelExtension invalidateCapabilities(..)
       template: "CapabilityLookups.invalidate({select})"
       imports: [com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.entity.Entity changeDimension(net.minecraft.world.level.portal.DimensionTransition)
+      template: "Portals.changeDimension({select}, {0})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.Portals]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.entity.Entity setAsInsidePortal(net.minecraft.world.level.block.Portal, net.minecraft.core.BlockPos)
+      template: "Portals.setAsInsidePortal({select}, {0}, {1})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.Portals]
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
   - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
@@ -134,6 +142,12 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.item.Item$TooltipContext
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.TooltipContext
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.level.portal.DimensionTransition
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.DimensionTransition
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.level.block.Portal
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.Portal
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.ItemInteractionResult
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult
