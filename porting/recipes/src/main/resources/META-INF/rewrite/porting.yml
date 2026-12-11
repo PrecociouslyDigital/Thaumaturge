@@ -6,14 +6,32 @@ displayName: Port Thaumaturge sources from NeoForge 1.21.1 to Forge 1.20.1
 description: Everything transform.sh applies to the upstream sources.
 recipeList:
   - com.leclowndu93150.thaumaturge.porting.EventBusSubscriberModBus
-  - com.leclowndu93150.thaumaturge.porting.PlatformNetworking
+  - com.leclowndu93150.thaumaturge.porting.HolderCallToStatic:
+      receiverTypes: [net.minecraft.world.item.ItemStack]
+      methodNames: [get, getOrDefault, has, set, remove, update]
+      keyType: net.minecraft.core.component.DataComponentType
+      staticClass: com.leclowndu93150.thaumaturge.platform.component.Components
+      excludedConstantsOf: net.minecraft.core.component.DataComponents
+  - com.leclowndu93150.thaumaturge.porting.HolderCallToStatic:
+      receiverTypes:
+        - net.minecraft.world.entity.Entity
+        - net.minecraft.world.level.chunk.ChunkAccess
+        - net.minecraft.world.level.Level
+        - net.minecraft.world.level.block.entity.BlockEntity
+      methodNames: [getData, setData, hasData, removeData, getExistingData, getExistingDataOrNull, syncData]
+      keyType: net.neoforged.neoforge.attachment.AttachmentType
+      staticClass: com.leclowndu93150.thaumaturge.platform.attachment.Attachments
+  - com.leclowndu93150.thaumaturge.porting.PlatformShims
+  - com.leclowndu93150.thaumaturge.porting.ForgeTypeRenames
   - com.leclowndu93150.thaumaturge.porting.ForgeImports
   - com.leclowndu93150.thaumaturge.porting.DefineSynchedDataWithoutBuilder
+  - com.leclowndu93150.thaumaturge.porting.BlockCodecRemoval
+  - com.leclowndu93150.thaumaturge.porting.BlockMethodsPublic
 ---
 type: specs.openrewrite.org/v1beta/recipe
-name: com.leclowndu93150.thaumaturge.porting.PlatformNetworking
-displayName: Use the payload and stream codec shims
-description: Points payload networking and stream codecs at com.leclowndu93150.thaumaturge.platform.
+name: com.leclowndu93150.thaumaturge.porting.PlatformShims
+displayName: Use the platform shims
+description: Points NeoForge and 1.21 types that 1.20.1 lacks at their shims in com.leclowndu93150.thaumaturge.platform.
 recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.network.codec.StreamCodec
@@ -42,6 +60,45 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.network.RegisterPayloadHandlersEvent
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.registries.DeferredRegister
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.registries.DeferredHolder
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.registries.DeferredItem
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.registries.DeferredItem
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.registries.DeferredBlock
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.registries.DeferredBlock
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.registries.RegistryBuilder
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.registries.RegistryBuilder
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.neoforged.neoforge.registries.NeoForgeRegistries$Keys.FLUID_TYPES
+      fullyQualifiedConstantName: net.minecraftforge.registries.ForgeRegistries$Keys.FLUID_TYPES
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.neoforged.neoforge.registries.NeoForgeRegistries$Keys.ENTITY_DATA_SERIALIZERS
+      fullyQualifiedConstantName: net.minecraftforge.registries.ForgeRegistries$Keys.ENTITY_DATA_SERIALIZERS
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.neoforged.neoforge.registries.NeoForgeRegistries$Keys.BIOME_MODIFIERS
+      fullyQualifiedConstantName: net.minecraftforge.registries.ForgeRegistries$Keys.BIOME_MODIFIERS
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.core.component.DataComponentType
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.DataComponentType
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.core.registries.Registries.DATA_COMPONENT_TYPE
+      fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.component.DataComponentType.REGISTRY_KEY
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.attachment.AttachmentType
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.attachment.AttachmentType
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.neoforged.neoforge.registries.NeoForgeRegistries$Keys.ATTACHMENT_TYPES
+      fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.attachment.AttachmentType.REGISTRY_KEY
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.ItemInteractionResult
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: net.minecraft.core.BlockPos.STREAM_CODEC
       fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs.BLOCK_POS

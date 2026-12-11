@@ -18,6 +18,54 @@ final class Stubs {
         "public class GameTick extends net.neoforged.bus.api.Event {}"
     };
 
+    static final String[] BLOCK_1_21 = {
+        "package com.mojang.serialization; public interface MapCodec<A> {}",
+        """
+        package net.minecraft.world.level.block.state;
+        public abstract class BlockBehaviour {
+            protected abstract com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.Block> codec();
+            protected boolean isRandomlyTicking(Object state) { return false; }
+            public float getFriction() { return 0; }
+        }
+        """,
+        """
+        package net.minecraft.world.level.block;
+        public class Block extends net.minecraft.world.level.block.state.BlockBehaviour {
+            protected static <B extends Block> com.mojang.serialization.MapCodec<B> simpleCodec(java.util.function.Function<Object, B> f) { return null; }
+            protected com.mojang.serialization.MapCodec<? extends Block> codec() { return null; }
+        }
+        """
+    };
+
+    static final String[] COMPONENTS_1_21 = {
+        "package net.minecraft.core.component; public final class DataComponentType<T> {}",
+        """
+        package net.minecraft.core.component;
+        public final class DataComponents {
+            public static final DataComponentType<Integer> DAMAGE = null;
+        }
+        """,
+        """
+        package net.minecraft.world.item;
+        import java.util.function.Supplier;
+        import net.minecraft.core.component.DataComponentType;
+        public final class ItemStack {
+            public <T> T get(DataComponentType<T> type) { return null; }
+            public <T> T get(Supplier<? extends DataComponentType<T>> type) { return null; }
+            public <T> T getOrDefault(Supplier<? extends DataComponentType<T>> type, T fallback) { return null; }
+            public <T> T set(DataComponentType<T> type, T value) { return null; }
+        }
+        """,
+        """
+        import java.util.function.Supplier;
+        import net.minecraft.core.component.DataComponentType;
+        public final class Mod {
+            public static final DataComponentType<Integer> CHARGE = null;
+            public static final Supplier<DataComponentType<Integer>> CHARGE_HOLDER = null;
+        }
+        """
+    };
+
     static final String[] ENTITY_1_21 = {
         """
         package net.minecraft.network.syncher;
