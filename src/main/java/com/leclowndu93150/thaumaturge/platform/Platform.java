@@ -6,6 +6,9 @@ import com.leclowndu93150.thaumaturge.platform.attachment.AttachmentSync;
 import com.leclowndu93150.thaumaturge.platform.attachment.AttachmentType;
 import com.leclowndu93150.thaumaturge.platform.network.RegisterPayloadHandlersEvent;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapSync;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.RegisterDataMapTypesEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -17,12 +20,15 @@ public final class Platform {
     public static void init(IEventBus modBus) {
         modBus.addListener((FMLCommonSetupEvent event) -> {
             AttachmentSync.registerPayload();
+            DataMapSync.registerPayload();
             modBus.post(new RegisterPayloadHandlersEvent());
+            modBus.post(new RegisterDataMapTypesEvent());
         });
         DeferredRegister<AttachmentType<?>> attachmentTypes =
                 DeferredRegister.create(AttachmentType.REGISTRY_KEY, TTIds.MODID);
         attachmentTypes.makeRegistry(builder -> builder.sync(false));
         attachmentTypes.register(modBus);
         AttachmentEvents.register(modBus, MinecraftForge.EVENT_BUS);
+        DataMaps.init(MinecraftForge.EVENT_BUS);
     }
 }
