@@ -1,8 +1,9 @@
 """Parse javac errors out of a Gradle log and summarise them.
 
 Usage:
-  errors.py parse <gradle.log> <repo root>   prints one TSV row per error
+  errors.py parse <javac.log> <repo root>     prints one TSV row per error
   errors.py summary <errors.tsv> [top N]      prints counts by package, file and pattern
+  errors.py batches <errors.tsv> <out dir>    writes one task file per batch of files (see burndown.sh)
 
 TSV columns: file (relative to repo root), line, message, symbol, location.
 """
@@ -72,10 +73,79 @@ def summary(tsv_path, top):
             print(f"{count:6d}  {key}")
 
 
+COOKBOOK = pathlib.Path(__file__).with_name("cookbook.md")
+MAINLINE = pathlib.Path(__file__).with_name("mainline.txt")
+BATCH_SIZE = 20
+
+
+def cookbook_entries():
+    """Each entry starts with '## ' and has a 'Matches:' line holding a regex over 'message | symbol'."""
+    entries = []
+    for block in re.split(r"(?m)^(?=## )", COOKBOOK.read_text()):
+        m = re.search(r"(?m)^Matches: `(.+)`$", block)
+        if block.startswith("## ") and m:
+            entries.append((re.compile(m.group(1)), block.strip()))
+    return entries
+
+
+def mainline_prefixes():
+    lines = MAINLINE.read_text().splitlines() if MAINLINE.exists() else []
+    return [line.split("#")[0].strip() for line in lines if line.split("#")[0].strip()]
+
+
+def batches(tsv_path, out_dir):
+    rows = [line.split("\t") for line in pathlib.Path(tsv_path).read_text().splitlines() if line]
+    skip = mainline_prefixes()
+    by_file = collections.defaultdict(list)
+    for row in rows:
+        if not any(row[0].startswith(prefix) for prefix in skip):
+            by_file[row[0]].append(row)
+    by_package = collections.defaultdict(list)
+    for path in sorted(by_file):
+        by_package[str(pathlib.Path(path).parent)].append(path)
+
+    groups, current = [], []
+    for package in sorted(by_package):
+        files = by_package[package]
+        if current and len(current) + len(files) > BATCH_SIZE:
+            groups.append(current)
+            current = []
+        for start in range(0, len(files), BATCH_SIZE):
+            chunk = files[start : start + BATCH_SIZE]
+            if len(chunk) == BATCH_SIZE:
+                groups.append(chunk)
+            else:
+                current += chunk
+    if current:
+        groups.append(current)
+
+    entries = cookbook_entries()
+    out = pathlib.Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for number, files in enumerate(groups, 1):
+        name = f"batch-{number:03d}"
+        errors = [row for path in files for row in by_file[path]]
+        matched = [text for pattern, text in entries if any(pattern.search(f"{r[2]} | {r[3]}") for r in errors)]
+        (out / f"{name}.files").write_text("\n".join(files) + "\n")
+        lines = [f"# {name}", "", "## Files", ""] + [f"- {path}" for path in files]
+        lines += ["", "## Compiler errors", ""]
+        for path in files:
+            lines.append(f"### {path}")
+            for row in by_file[path]:
+                detail = "; ".join(x for x in (row[3] and f"symbol: {row[3]}", row[4] and f"location: {row[4]}") if x)
+                lines.append(f"- line {row[1]}: {row[2]}" + (f" ({detail})" if detail else ""))
+            lines.append("")
+        lines += ["## Cookbook entries for these errors", ""] + (matched or ["None match. Fix from the 1.20.1 API."])
+        (out / f"{name}.md").write_text("\n".join(lines) + "\n")
+    print(f"{len(groups)} batches, {sum(len(g) for g in groups)} files, {sum(len(by_file[p]) for g in groups for p in g)} errors")
+
+
 if __name__ == "__main__":
     command = sys.argv[1]
     if command == "parse":
         parse(sys.argv[2], sys.argv[3])
+    elif command == "batches":
+        batches(sys.argv[2], sys.argv[3])
     elif command == "summary":
         summary(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 40)
     else:
