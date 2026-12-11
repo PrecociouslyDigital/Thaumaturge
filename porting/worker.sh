@@ -23,9 +23,14 @@ files="$round/$batch.files"
 log="$round/$batch-$model_tag"
 
 base="$(git -C "$checkout" rev-parse HEAD)"
-git -C "$checkout" worktree remove --force "$work" 2> /dev/null || true
-git -C "$checkout" branch -D "$branch" 2> /dev/null || true
-git -C "$checkout" worktree add -q -b "$branch" "$work" "$base"
+# Parallel workers share the repository, so a worktree command can lose a race for its lock. Retry a few times.
+for try in 1 2 3 4 5; do
+    git -C "$checkout" worktree remove --force "$work" 2> /dev/null || true
+    git -C "$checkout" branch -D "$branch" 2> /dev/null || true
+    git -C "$checkout" worktree add -q -b "$branch" "$work" "$base" && break
+    (( try == 5 )) && exit 1
+    sleep $(( RANDOM % 5 + 1 ))
+done
 
 rules="$(cat <<EOF
 You are porting a Minecraft mod from NeoForge 1.21.1 to Forge 1.20.1. Your working directory is a git worktree of the mod.
