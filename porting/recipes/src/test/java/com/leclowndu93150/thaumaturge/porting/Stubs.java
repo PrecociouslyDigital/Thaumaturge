@@ -18,6 +18,27 @@ final class Stubs {
         "public class GameTick extends net.neoforged.bus.api.Event {}"
     };
 
+    static final String[] TICK_EVENTS_21_1 = {
+        "package net.neoforged.bus.api; public @interface SubscribeEvent {}",
+        "package net.neoforged.bus.api; public abstract class Event {}",
+        """
+        package net.neoforged.neoforge.event.tick;
+        public abstract class LevelTickEvent extends net.neoforged.bus.api.Event {
+            public Object getLevel() { return null; }
+            public static class Pre extends LevelTickEvent {}
+            public static class Post extends LevelTickEvent {}
+        }
+        """,
+        """
+        package net.neoforged.neoforge.event.tick;
+        public abstract class PlayerTickEvent extends net.neoforged.bus.api.Event {
+            public Object getEntity() { return null; }
+            public static class Pre extends PlayerTickEvent {}
+            public static class Post extends PlayerTickEvent {}
+        }
+        """
+    };
+
     static final String[] BLOCK_1_21 = {
         "package com.mojang.serialization; public interface MapCodec<A> {}",
         """

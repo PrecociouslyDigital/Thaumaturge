@@ -21,6 +21,7 @@ recipeList:
       methodNames: [getData, setData, hasData, removeData, getExistingData, getExistingDataOrNull, syncData]
       keyType: net.neoforged.neoforge.attachment.AttachmentType
       staticClass: com.leclowndu93150.thaumaturge.platform.attachment.Attachments
+  - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.PlatformShims
   - com.leclowndu93150.thaumaturge.porting.ForgeTypeRenames
   - com.leclowndu93150.thaumaturge.porting.ForgeImports
