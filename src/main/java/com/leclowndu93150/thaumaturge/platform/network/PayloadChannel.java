@@ -1,6 +1,6 @@
 package com.leclowndu93150.thaumaturge.platform.network;
 
-import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.client.ClientAccess;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
@@ -9,11 +9,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.thread.BlockableEventLoop;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.util.LogicalSidedProvider;
@@ -21,23 +19,22 @@ import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
-import net.minecraftforge.server.ServerLifecycleHooks;
 
 /**
- * Carries every payload over one Forge channel. Each packet starts with the payload's type id,
+ * Carries payloads over one Forge channel. Each packet starts with the payload's type id,
  * which picks the codec and the handler.
  */
 final class PayloadChannel {
-    private static final ResourceLocation NAME = ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "payloads");
-    private static PayloadChannel instance;
+    private static final Map<ResourceLocation, PayloadChannel> CHANNELS = new HashMap<>();
+    private static final Map<ResourceLocation, PayloadChannel> BY_PAYLOAD = new HashMap<>();
 
     private final String version;
     private final SimpleChannel channel;
     private final Map<ResourceLocation, Entry<?>> entries = new HashMap<>();
 
-    private PayloadChannel(String version) {
+    private PayloadChannel(ResourceLocation name, String version) {
         this.version = version;
-        this.channel = NetworkRegistry.newSimpleChannel(NAME, () -> version, version::equals, version::equals);
+        this.channel = NetworkRegistry.newSimpleChannel(name, () -> version, version::equals, version::equals);
         channel.messageBuilder(Envelope.class, 0)
                 .encoder(this::encode)
                 .decoder(this::decode)
@@ -45,20 +42,20 @@ final class PayloadChannel {
                 .add();
     }
 
-    static synchronized PayloadChannel open(String version) {
-        if (instance == null) {
-            instance = new PayloadChannel(version);
-        } else if (!instance.version.equals(version)) {
-            throw new IllegalStateException("Payload channel is version " + instance.version + ", not " + version);
+    static synchronized PayloadChannel open(ResourceLocation name, String version) {
+        PayloadChannel channel = CHANNELS.computeIfAbsent(name, n -> new PayloadChannel(n, version));
+        if (!channel.version.equals(version)) {
+            throw new IllegalStateException("Channel " + name + " is version " + channel.version + ", not " + version);
         }
-        return instance;
+        return channel;
     }
 
-    static PayloadChannel get() {
-        if (instance == null) {
-            throw new IllegalStateException("No payloads are registered yet");
+    static synchronized PayloadChannel of(CustomPacketPayload payload) {
+        PayloadChannel channel = BY_PAYLOAD.get(payload.type().id());
+        if (channel == null) {
+            throw new IllegalStateException("Payload " + payload.type().id() + " is not registered");
         }
-        return instance;
+        return channel;
     }
 
     <T extends CustomPacketPayload> void register(
@@ -68,6 +65,9 @@ final class PayloadChannel {
             PacketFlow flow) {
         @SuppressWarnings("unchecked")
         Entry<T> entry = (Entry<T>) entries.computeIfAbsent(type.id(), id -> new Entry<>(codec));
+        synchronized (PayloadChannel.class) {
+            BY_PAYLOAD.put(type.id(), this);
+        }
         if (entry.handlers.putIfAbsent(flow, handler) != null) {
             throw new IllegalStateException("Payload " + type.id() + " already has a " + flow + " handler");
         }
@@ -84,12 +84,12 @@ final class PayloadChannel {
     private void encode(Envelope envelope, FriendlyByteBuf buf) {
         ResourceLocation id = envelope.payload().type().id();
         buf.writeResourceLocation(id);
-        entry(id).encode(new RegistryFriendlyByteBuf(buf, registryAccess()), envelope.payload());
+        entry(id).encode(new RegistryFriendlyByteBuf(buf, CurrentRegistries.get()), envelope.payload());
     }
 
     private Envelope decode(FriendlyByteBuf buf) {
         ResourceLocation id = buf.readResourceLocation();
-        return new Envelope(entry(id).codec.decode(new RegistryFriendlyByteBuf(buf, registryAccess())));
+        return new Envelope(entry(id).codec.decode(new RegistryFriendlyByteBuf(buf, CurrentRegistries.get())));
     }
 
     private void handle(Envelope envelope, Supplier<NetworkEvent.Context> forgeContext) {
@@ -107,10 +107,6 @@ final class PayloadChannel {
         return entry;
     }
 
-    private static RegistryAccess registryAccess() {
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        return server != null ? server.registryAccess() : ClientAccess.registryAccess();
-    }
 
     private record Envelope(CustomPacketPayload payload) {}
 

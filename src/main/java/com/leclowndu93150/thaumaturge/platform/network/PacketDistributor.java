@@ -12,10 +12,9 @@ public final class PacketDistributor {
     private PacketDistributor() {}
 
     public static void sendToServer(CustomPacketPayload payload, CustomPacketPayload... payloads) {
-        PayloadChannel channel = PayloadChannel.get();
-        channel.sendToServer(payload);
+        PayloadChannel.of(payload).sendToServer(payload);
         for (CustomPacketPayload extra : payloads) {
-            channel.sendToServer(extra);
+            PayloadChannel.of(extra).sendToServer(extra);
         }
     }
 
@@ -73,10 +72,9 @@ public final class PacketDistributor {
     }
 
     private static void send(PacketTarget target, CustomPacketPayload payload, CustomPacketPayload... payloads) {
-        PayloadChannel channel = PayloadChannel.get();
-        channel.send(target, payload);
+        PayloadChannel.of(payload).send(target, payload);
         for (CustomPacketPayload extra : payloads) {
-            channel.send(target, extra);
+            PayloadChannel.of(extra).send(target, extra);
         }
     }
 }

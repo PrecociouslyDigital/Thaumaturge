@@ -1,6 +1,8 @@
 package com.leclowndu93150.thaumaturge.platform.client;
 
+import java.util.Optional;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.entity.player.Player;
 
@@ -12,7 +14,8 @@ public final class ClientAccess {
         return Minecraft.getInstance().player;
     }
 
-    public static RegistryAccess registryAccess() {
-        return Minecraft.getInstance().getConnection().registryAccess();
+    public static Optional<RegistryAccess> registryAccess() {
+        ClientPacketListener connection = Minecraft.getInstance().getConnection();
+        return connection == null ? Optional.empty() : Optional.of(connection.registryAccess());
     }
 }

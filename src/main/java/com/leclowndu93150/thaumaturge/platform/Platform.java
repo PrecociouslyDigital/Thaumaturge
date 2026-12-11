@@ -1,6 +1,12 @@
 package com.leclowndu93150.thaumaturge.platform;
 
+import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.attachment.AttachmentEvents;
+import com.leclowndu93150.thaumaturge.platform.attachment.AttachmentSync;
+import com.leclowndu93150.thaumaturge.platform.attachment.AttachmentType;
 import com.leclowndu93150.thaumaturge.platform.network.RegisterPayloadHandlersEvent;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
@@ -8,8 +14,14 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 public final class Platform {
     private Platform() {}
 
-    /** Registers payload handlers once common setup starts. */
     public static void init(IEventBus modBus) {
-        modBus.addListener((FMLCommonSetupEvent event) -> modBus.post(new RegisterPayloadHandlersEvent()));
+        modBus.addListener((FMLCommonSetupEvent event) -> {
+            AttachmentSync.registerPayload();
+            modBus.post(new RegisterPayloadHandlersEvent());
+        });
+        DeferredRegister<AttachmentType<?>> attachmentTypes = DeferredRegister.create(AttachmentType.REGISTRY_KEY, TTIds.MODID);
+        attachmentTypes.makeRegistry(builder -> builder.sync(false));
+        attachmentTypes.register(modBus);
+        AttachmentEvents.register(modBus, MinecraftForge.EVENT_BUS);
     }
 }
