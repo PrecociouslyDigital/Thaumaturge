@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.warp.ItemWarp;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTDataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
@@ -77,7 +78,7 @@ public final class WarpEventHandler {
         if (ThaumaturgeCommonConfig.WUSS_MODE.get() || !(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        ItemWarp warp = event.getCrafting().getItemHolder().getData(TTDataMaps.ITEM_WARP);
+        ItemWarp warp = DataMaps.getData(event.getCrafting().getItemHolder(), TTDataMaps.ITEM_WARP);
         if (warp != null) {
             WarpManager.addWarp(player, warp.amount(), WarpType.NORMAL);
         }

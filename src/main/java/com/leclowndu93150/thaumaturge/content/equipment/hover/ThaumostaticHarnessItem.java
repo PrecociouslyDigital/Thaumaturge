@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.item.ComponentEssentia;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJar;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.JarItem;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.TooltipContext;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -22,7 +23,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
@@ -114,8 +114,8 @@ public final class ThaumostaticHarnessItem extends ArmorItem implements IHoverGe
     }
 
     @Override
-    public void appendHoverText(
-            ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> tooltip, TooltipFlag flag) {
+        TooltipContext context = TooltipContext.of(tooltipLevel);
         ItemStack jar = getJar(stack);
         if (jar.getItem() instanceof JarItem) {
             for (AspectInstance entry : ComponentEssentia.jar(jar).getAspects().sortedByTag()) {
@@ -126,6 +126,6 @@ public final class ThaumostaticHarnessItem extends ArmorItem implements IHoverGe
                         .withStyle(ChatFormatting.GRAY));
             }
         }
-        super.appendHoverText(stack, context, tooltip, flag);
+        super.appendHoverText(stack, context.level(), tooltip, flag);
     }
 }

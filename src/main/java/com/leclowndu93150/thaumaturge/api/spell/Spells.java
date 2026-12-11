@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.spell.cast.SpellContinuation;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPartKind;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.Holder;
@@ -69,7 +70,7 @@ public final class Spells {
      * @return the tier, empty when the item is not a focus
      */
     public static Optional<FocusTier> tierOf(ItemStack focus) {
-        return Optional.ofNullable(focus.getItemHolder().getData(FocusTier.DATA_MAP));
+        return Optional.ofNullable(DataMaps.getData(focus.getItemHolder(), FocusTier.DATA_MAP));
     }
 
     /**

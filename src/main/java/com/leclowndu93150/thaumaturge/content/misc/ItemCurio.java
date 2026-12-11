@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.content.research.KnowledgeGrant;
 import com.leclowndu93150.thaumaturge.content.research.ResearchManager;
+import com.leclowndu93150.thaumaturge.platform.world.TooltipContext;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -86,9 +87,9 @@ public final class ItemCurio extends Item {
     }
 
     @Override
-    public void appendHoverText(
-            ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, context, tooltip, flag);
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> tooltip, TooltipFlag flag) {
+        TooltipContext context = TooltipContext.of(tooltipLevel);
+        super.appendHoverText(stack, context.level(), tooltip, flag);
         tooltip.add(Component.translatable("tooltip.thaumaturge.curio.read"));
     }
 

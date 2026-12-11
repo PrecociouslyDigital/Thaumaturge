@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.spell.Spell;
 import com.leclowndu93150.thaumaturge.api.spell.SpellNode;
 import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.leclowndu93150.thaumaturge.registry.TTIngredientTypes;
 import com.mojang.serialization.Codec;
@@ -59,7 +60,7 @@ public record SpellPartIngredient(Set<ResourceKey<SpellPart>> parts) implements 
     public Stream<ItemStack> getItems() {
         return BuiltInRegistries.ITEM
                 .holders()
-                .filter(holder -> holder.getData(FocusTier.DATA_MAP) != null)
+                .filter(holder -> DataMaps.getData(holder, FocusTier.DATA_MAP) != null)
                 .map(holder -> new ItemStack(holder.value()));
     }
 

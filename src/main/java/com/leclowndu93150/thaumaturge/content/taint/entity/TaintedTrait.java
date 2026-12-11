@@ -83,7 +83,7 @@ public final class TaintedTrait implements MobTrait {
             modifiers.add(Attributes.ATTACK_DAMAGE, TAINTED_DAMAGE, AttributeModifier.Operation.ADDITION);
             return;
         }
-        for (Map.Entry<Holder<Attribute>, Double> entry : profile.attributes().entrySet()) {
+        for (Map.Entry<Attribute, Double> entry : profile.attributes().entrySet()) {
             modifiers.setBase(entry.getKey(), entry.getValue());
         }
     }

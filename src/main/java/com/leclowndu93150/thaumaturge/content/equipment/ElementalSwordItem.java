@@ -45,7 +45,7 @@ public final class ElementalSwordItem extends SwordItem implements IChanneledIte
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("tooltip.thaumaturge.elemental_sword.toggle")
                 .withStyle(ChatFormatting.DARK_GRAY));
     }

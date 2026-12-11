@@ -42,8 +42,7 @@ public final class JarNodeItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(
-            ItemStack stack, Item.TooltipContext context, List<Component> builder, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> builder, TooltipFlag flag) {
         NodeData data = Components.get(stack, TTDataComponents.NODE_DATA.get());
         if (data == null) {
             return;

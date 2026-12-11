@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.wands;
 
+import com.leclowndu93150.thaumaturge.platform.world.TooltipContext;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -17,8 +18,8 @@ public class ItemPrimalCharm extends Item {
     }
 
     @Override
-    public void appendHoverText(
-            ItemStack stack, Item.TooltipContext context, List<Component> builder, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> builder, TooltipFlag flag) {
+        TooltipContext context = TooltipContext.of(tooltipLevel);
         Level level = context.level();
         long time = level == null ? 0L : level.getGameTime();
         int line = (int) Math.floorMod(time / FLAVOR_LINE_TICKS, (long) FLAVOR_LINE_COUNT);

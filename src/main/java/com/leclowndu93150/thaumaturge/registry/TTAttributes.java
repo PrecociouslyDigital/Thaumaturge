@@ -6,7 +6,6 @@ import com.leclowndu93150.thaumaturge.content.equipment.trim.TrimBonuses;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import java.util.EnumMap;
 import java.util.Map;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -32,9 +31,11 @@ public final class TTAttributes {
     public static final DeferredRegister<Attribute> ATTRIBUTES =
             DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, TTIds.MODID);
 
-    public static final Holder<Attribute> VIS_DISCOUNT = ATTRIBUTES.register(
-            "vis_discount",
-            () -> new PercentageAttribute("attributes.thaumaturge.vis_discount", 0, 0, 1).setSyncable(true));
+    public static final Attribute VIS_DISCOUNT = ATTRIBUTES
+            .register(
+                    "vis_discount",
+                    () -> new PercentageAttribute("attributes.thaumaturge.vis_discount", 0, 0, 1).setSyncable(true))
+            .value();
 
     private static final float PERCENT = 100.0F;
     private static final Map<EquipmentSlot, ResourceLocation> TRIM_DISCOUNT_IDS = trimDiscountIds();

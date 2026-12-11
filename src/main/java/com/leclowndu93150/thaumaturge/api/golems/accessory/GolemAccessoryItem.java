@@ -1,13 +1,13 @@
 package com.leclowndu93150.thaumaturge.api.golems.accessory;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Objects;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
 
 /**
  * Data map value that makes an item a golem accessory. Using an item that carries this value on a

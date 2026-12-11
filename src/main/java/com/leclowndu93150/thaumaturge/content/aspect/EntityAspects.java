@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IEntityAspectSource;
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTrait;
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
@@ -26,7 +27,8 @@ public final class EntityAspects {
     }
 
     public static AspectList of(EntityType<?> type) {
-        AspectList aspects = BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type).getData(AspectDataMaps.ENTITY_ASPECTS);
+        AspectList aspects =
+                DataMaps.getData(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type), AspectDataMaps.ENTITY_ASPECTS);
         return aspects == null ? AspectList.EMPTY : aspects;
     }
 }

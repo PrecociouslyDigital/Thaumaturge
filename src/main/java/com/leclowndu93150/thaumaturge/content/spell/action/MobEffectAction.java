@@ -7,13 +7,12 @@ import com.leclowndu93150.thaumaturge.registry.TTSpellActions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.Holder;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 
 public record MobEffectAction(
-        Holder<MobEffect> effect,
+        MobEffect effect,
         float ticks,
         float perDuration,
         float amplifier,

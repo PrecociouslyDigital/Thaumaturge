@@ -22,7 +22,7 @@ import org.mockito.ArgumentCaptor;
 class RobeArmorLayerParityTest {
     @Test
     void standardRobeKeepsTheTintedBaseAndPlainOverlay() {
-        List<ArmorMaterial.Layer> layers = TTMaterials.ARMOR_ROBES.value().layers();
+        List<ArmorMaterial.Layer> layers = TTMaterials.ARMOR_ROBES.layers();
 
         assertEquals(2, layers.size());
         assertEquals(
@@ -37,7 +37,7 @@ class RobeArmorLayerParityTest {
 
     @Test
     void voidRobeKeepsTheTintedOverlayAndPlainBaseInSourceOrder() {
-        List<ArmorMaterial.Layer> layers = TTMaterials.ARMOR_VOID_ROBE.value().layers();
+        List<ArmorMaterial.Layer> layers = TTMaterials.ARMOR_VOID_ROBE.layers();
 
         assertEquals(2, layers.size());
         assertEquals(

@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.entity.EntityCultistPortalLesser;
 import com.leclowndu93150.thaumaturge.content.entity.boss.EntityThaumaturgeBoss;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import com.leclowndu93150.thaumaturge.registry.TTLootTables;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -60,8 +61,8 @@ public final class ChampionEvents {
     }
 
     private static boolean winsRoll(Level level, Monster mob) {
-        Integer weight =
-                BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(mob.getType()).getData(ChampionDataMaps.CHAMPION_WHITELIST);
+        Integer weight = DataMaps.getData(
+                BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(mob.getType()), ChampionDataMaps.CHAMPION_WHITELIST);
         if (weight == null || mob.getAttributeBaseValue(Attributes.MAX_HEALTH) < MIN_CHAMPION_HEALTH) {
             return false;
         }

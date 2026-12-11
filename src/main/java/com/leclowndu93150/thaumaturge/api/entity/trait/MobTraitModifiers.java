@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.api.entity.trait;
 
-import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
@@ -20,7 +19,7 @@ public interface MobTraitModifiers {
      * @param amount    the modifier amount
      * @param operation how the amount combines with the attribute value
      */
-    void add(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation);
+    void add(Attribute attribute, double amount, AttributeModifier.Operation operation);
 
     /**
      * Adds a modifier that moves the attribute's base value to {@code value}. The engine
@@ -29,5 +28,5 @@ public interface MobTraitModifiers {
      * @param attribute the attribute to modify
      * @param value     the effective base value while the trait is present
      */
-    void setBase(Holder<Attribute> attribute, double value);
+    void setBase(Attribute attribute, double value);
 }

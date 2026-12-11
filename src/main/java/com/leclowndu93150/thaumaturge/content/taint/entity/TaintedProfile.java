@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.taint.entity;
 
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTrait;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTDataMaps;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import org.jspecify.annotations.Nullable;
 
 public record TaintedProfile(
-        Map<Holder<Attribute>, Double> attributes,
+        Map<Attribute, Double> attributes,
         boolean huntsVillagers,
         boolean huntsAnimals,
         List<Holder<MobTrait>> traits,
@@ -41,6 +42,6 @@ public record TaintedProfile(
             .apply(instance, TaintedProfile::new));
 
     public static @Nullable TaintedProfile of(EntityType<?> type) {
-        return BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type).getData(TTDataMaps.TAINTED_PROFILE);
+        return DataMaps.getData(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type), TTDataMaps.TAINTED_PROFILE);
     }
 }

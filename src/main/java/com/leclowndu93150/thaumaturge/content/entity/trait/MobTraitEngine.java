@@ -85,7 +85,7 @@ public final class MobTraitEngine {
                                     mob, trait.unwrapKey().orElseThrow().location(), expected));
         }
         BuiltInRegistries.ATTRIBUTE.holders().forEach(attribute -> {
-            AttributeInstance instance = mob.getAttribute(attribute);
+            AttributeInstance instance = mob.getAttribute(attribute.value());
             if (instance != null) {
                 for (AttributeModifier modifier : List.copyOf(instance.getModifiers())) {
                     if (isTraitModifier(modifier.id()) && !expected.containsKey(modifier.id())) {
@@ -155,7 +155,7 @@ public final class MobTraitEngine {
         }
     }
 
-    private record Expected(Holder<Attribute> attribute, AttributeModifier modifier) {}
+    private record Expected(Attribute attribute, AttributeModifier modifier) {}
 
     private static final class ModifierCollector implements MobTraitModifiers {
         private final LivingEntity mob;
@@ -170,14 +170,14 @@ public final class MobTraitEngine {
         }
 
         @Override
-        public void add(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation) {
+        public void add(Attribute attribute, double amount, AttributeModifier.Operation operation) {
             ResourceLocation id =
                     TTIds.rl(MODIFIER_ROOT + trait.getNamespace() + SEPARATOR + trait.getPath() + SEPARATOR + index++);
             expected.put(id, new Expected(attribute, new AttributeModifier(id, amount, operation)));
         }
 
         @Override
-        public void setBase(Holder<Attribute> attribute, double value) {
+        public void setBase(Attribute attribute, double value) {
             AttributeInstance instance = mob.getAttribute(attribute);
             if (instance != null) {
                 add(attribute, value - instance.getBaseValue(), AttributeModifier.Operation.ADDITION);

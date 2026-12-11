@@ -63,8 +63,7 @@ public final class RunedTabletItem extends Item {
     }
 
     @Override
-    public void appendHoverText(
-            ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> tooltip, TooltipFlag flag) {
         LabyrinthKeys.boundTo(stack)
                 .ifPresent(maze -> tooltip.add(
                         Component.translatable(BOUND_TOOLTIP, maze.value()).withStyle(ChatFormatting.DARK_PURPLE)));

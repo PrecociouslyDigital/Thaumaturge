@@ -69,8 +69,7 @@ public final class CelestialNotesItem extends Item {
     }
 
     @Override
-    public void appendHoverText(
-            ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable(
                         "item.thaumaturge.celestial_notes." + bodyOf(stack).getSerializedName() + ".text")
                 .withStyle(ChatFormatting.AQUA));

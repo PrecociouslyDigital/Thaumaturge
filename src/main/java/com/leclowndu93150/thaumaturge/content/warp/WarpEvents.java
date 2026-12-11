@@ -17,7 +17,6 @@ import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import java.util.List;
 import java.util.function.IntPredicate;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -257,7 +256,7 @@ public final class WarpEvents {
     }
 
     private static void applyEffect(
-            ServerPlayer player, Holder<MobEffect> effect, int duration, int amplifier, @Nullable String messageKey) {
+            ServerPlayer player, MobEffect effect, int duration, int amplifier, @Nullable String messageKey) {
         player.addEffect(new MobEffectInstance(effect, duration, amplifier, true, true));
         if (messageKey != null) {
             WarpManager.sendActionBar(player, messageKey);

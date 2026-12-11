@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.aura;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aura.BiomeAuraModifier;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import com.leclowndu93150.thaumaturge.registry.TTDataMaps;
 import java.util.Random;
@@ -91,7 +92,7 @@ public final class AuraGenHandler {
     }
 
     private static float modifier(Holder<Biome> biome) {
-        BiomeAuraModifier modifier = biome.getData(TTDataMaps.BIOME_AURA_MODIFIER);
+        BiomeAuraModifier modifier = DataMaps.getData(biome, TTDataMaps.BIOME_AURA_MODIFIER);
         return modifier == null ? DEFAULT_MODIFIER : modifier.value();
     }
 }

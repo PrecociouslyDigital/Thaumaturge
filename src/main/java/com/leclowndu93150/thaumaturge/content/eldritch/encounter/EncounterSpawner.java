@@ -10,7 +10,6 @@ import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -63,7 +62,7 @@ final class EncounterSpawner {
         entity.setHealth(fill ? entity.getMaxHealth() : entity.getMaxHealth() * ratio);
     }
 
-    private static void modify(LivingEntity entity, Holder<Attribute> attribute, float amount) {
+    private static void modify(LivingEntity entity, Attribute attribute, float amount) {
         AttributeInstance instance = entity.getAttribute(attribute);
         if (instance == null) {
             return;

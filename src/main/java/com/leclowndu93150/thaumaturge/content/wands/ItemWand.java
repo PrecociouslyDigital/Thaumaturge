@@ -32,6 +32,7 @@ import com.leclowndu93150.thaumaturge.content.world.crystal.BlockCrystal;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundStreamEffectPayload;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.world.TooltipContext;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTWandParts;
 import java.util.LinkedHashMap;
@@ -410,8 +411,8 @@ public class ItemWand extends Item implements FocusCaster, AreaPreviewer, ICaste
     }
 
     @Override
-    public void appendHoverText(
-            ItemStack stack, Item.TooltipContext context, List<Component> builder, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Level tooltipLevel, List<Component> builder, TooltipFlag flag) {
+        TooltipContext context = TooltipContext.of(tooltipLevel);
         builder.add(Component.translatable(
                         "tooltip.thaumaturge.wand.capacity", WandVisNumbers.format(WandVisHelper.getMaxVis(stack)))
                 .withStyle(ChatFormatting.GOLD));

@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEnt
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.essentia.BellowsHelper;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -431,7 +432,7 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
     }
 
     private SmelterStats stats() {
-        SmelterStats stats = getBlockState().getBlockHolder().getData(SmelterDataMaps.SMELTER_STATS);
+        SmelterStats stats = DataMaps.getData(getBlockState().getBlockHolder(), SmelterDataMaps.SMELTER_STATS);
         return stats == null ? SmelterStats.DEFAULT : stats;
     }
 

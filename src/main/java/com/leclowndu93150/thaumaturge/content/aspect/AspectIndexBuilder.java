@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectIndex;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectRecipeContributor;
 import com.leclowndu93150.thaumaturge.content.wands.WandAspectVariants;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTAspectContributors;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.HashMap;
@@ -57,7 +58,8 @@ public final class AspectIndexBuilder {
     private static Map<Item, AspectList> collectBase(HolderLookup.Provider registries) {
         Map<Item, AspectList> map = new HashMap<>();
         for (Item item : BuiltInRegistries.ITEM) {
-            AspectList declared = BuiltInRegistries.ITEM.wrapAsHolder(item).getData(AspectDataMaps.BASE_ASPECTS);
+            AspectList declared =
+                    DataMaps.getData(BuiltInRegistries.ITEM.wrapAsHolder(item), AspectDataMaps.BASE_ASPECTS);
             if (declared != null && !declared.isEmpty()) {
                 AspectList capped = cap(declared.merge(EquipmentAspects.bonusFor(item, registries)), registries);
                 if (!capped.isEmpty()) {

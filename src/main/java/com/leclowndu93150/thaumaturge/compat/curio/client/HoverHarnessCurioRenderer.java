@@ -63,7 +63,7 @@ public final class HoverHarnessCurioRenderer implements ICurioRenderer {
     }
 
     private static List<ResourceLocation> armorTextures(ArmorItem armorItem) {
-        ArmorMaterial material = armorItem.getMaterial().value();
+        ArmorMaterial material = armorItem.getMaterial();
         return material.layers().stream().map(layer -> layer.texture(false)).toList();
     }
 

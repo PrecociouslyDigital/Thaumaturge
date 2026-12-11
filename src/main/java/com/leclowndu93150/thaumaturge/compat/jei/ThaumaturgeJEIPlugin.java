@@ -28,6 +28,7 @@ import com.leclowndu93150.thaumaturge.content.workbench.MenuArcaneWorkbench;
 import com.leclowndu93150.thaumaturge.content.workbench.SlotCrystalEssentia;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTFluids;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -586,7 +587,7 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
     @Nullable
     private static InfernalBonusWrapper infernalFurnaceBonus(
             ClientLevel level, List<RecipeHolder<SmeltingRecipe>> smeltingRecipes, ItemStack stack) {
-        List<InfernalBonus> bonuses = stack.getItemHolder().getData(InfernalBonus.DATA_MAP);
+        List<InfernalBonus> bonuses = DataMaps.getData(stack.getItemHolder(), InfernalBonus.DATA_MAP);
         if (bonuses == null || bonuses.isEmpty()) {
             return null;
         }
