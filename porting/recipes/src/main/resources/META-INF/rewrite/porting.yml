@@ -56,6 +56,27 @@ recipeList:
       oldOwner: net.minecraft.client.renderer.RenderStateShard
       newOwner: com.leclowndu93150.thaumaturge.platform.client.RenderStateShards
   - com.leclowndu93150.thaumaturge.porting.CancelableEvents
+  - com.leclowndu93150.thaumaturge.porting.ChangeParameterType:
+      methodPattern: net.neoforged.neoforge.entity.IEntityWithComplexSpawn writeSpawnData(net.minecraft.network.RegistryFriendlyByteBuf)
+      parameterIndex: 0
+      newType: net.minecraft.network.FriendlyByteBuf
+      newName: spawnBuffer
+      toOld: "new RegistryFriendlyByteBuf({param}, CurrentRegistries.get())"
+      toNew: "{arg}"
+      localType: RegistryFriendlyByteBuf
+      imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
+  - com.leclowndu93150.thaumaturge.porting.ChangeParameterType:
+      methodPattern: net.neoforged.neoforge.entity.IEntityWithComplexSpawn readSpawnData(net.minecraft.network.RegistryFriendlyByteBuf)
+      parameterIndex: 0
+      newType: net.minecraft.network.FriendlyByteBuf
+      newName: spawnBuffer
+      toOld: "new RegistryFriendlyByteBuf({param}, CurrentRegistries.get())"
+      toNew: "{arg}"
+      localType: RegistryFriendlyByteBuf
+      imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.entity.IEntityWithComplexSpawn
+      newFullyQualifiedTypeName: net.minecraftforge.entity.IEntityAdditionalSpawnData
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
   - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
