@@ -230,30 +230,38 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.data.worldgen.BootstrapContext
       newFullyQualifiedTypeName: net.minecraft.data.worldgen.BootstapContext
-  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
-      existingFullyQualifiedConstantName: net.neoforged.neoforge.common.Tags$Items.LEATHERS
-      fullyQualifiedConstantName: net.minecraftforge.common.Tags$Items.LEATHER
-  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
-      existingFullyQualifiedConstantName: net.neoforged.neoforge.common.Tags$Items.STRINGS
-      fullyQualifiedConstantName: net.minecraftforge.common.Tags$Items.STRING
-  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
-      existingFullyQualifiedConstantName: net.neoforged.neoforge.common.Tags$Blocks.GLASS_BLOCKS
-      fullyQualifiedConstantName: net.minecraftforge.common.Tags$Blocks.GLASS
-  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
-      existingFullyQualifiedConstantName: net.minecraft.world.level.block.Blocks.SHORT_GRASS
-      fullyQualifiedConstantName: net.minecraft.world.level.block.Blocks.GRASS
-  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
-      existingFullyQualifiedConstantName: net.minecraft.world.item.Items.SHORT_GRASS
-      fullyQualifiedConstantName: net.minecraft.world.item.Items.GRASS
-  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
-      existingFullyQualifiedConstantName: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.ADD_VALUE
-      fullyQualifiedConstantName: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.ADDITION
-  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
-      existingFullyQualifiedConstantName: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.ADD_MULTIPLIED_BASE
-      fullyQualifiedConstantName: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.MULTIPLY_BASE
-  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
-      existingFullyQualifiedConstantName: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.ADD_MULTIPLIED_TOTAL
-      fullyQualifiedConstantName: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.MULTIPLY_TOTAL
+  - com.leclowndu93150.thaumaturge.porting.RenameField:
+      owner: net.neoforged.neoforge.common.Tags$Items
+      oldName: LEATHERS
+      newName: LEATHER
+  - com.leclowndu93150.thaumaturge.porting.RenameField:
+      owner: net.neoforged.neoforge.common.Tags$Items
+      oldName: STRINGS
+      newName: STRING
+  - com.leclowndu93150.thaumaturge.porting.RenameField:
+      owner: net.neoforged.neoforge.common.Tags$Blocks
+      oldName: GLASS_BLOCKS
+      newName: GLASS
+  - com.leclowndu93150.thaumaturge.porting.RenameField:
+      owner: net.minecraft.world.level.block.Blocks
+      oldName: SHORT_GRASS
+      newName: GRASS
+  - com.leclowndu93150.thaumaturge.porting.RenameField:
+      owner: net.minecraft.world.item.Items
+      oldName: SHORT_GRASS
+      newName: GRASS
+  - com.leclowndu93150.thaumaturge.porting.RenameField:
+      owner: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation
+      oldName: ADD_VALUE
+      newName: ADDITION
+  - com.leclowndu93150.thaumaturge.porting.RenameField:
+      owner: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation
+      oldName: ADD_MULTIPLIED_BASE
+      newName: MULTIPLY_BASE
+  - com.leclowndu93150.thaumaturge.porting.RenameField:
+      owner: net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation
+      oldName: ADD_MULTIPLIED_TOTAL
+      newName: MULTIPLY_TOTAL
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
