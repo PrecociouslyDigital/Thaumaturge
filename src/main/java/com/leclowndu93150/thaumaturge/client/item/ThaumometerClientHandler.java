@@ -15,6 +15,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
@@ -55,9 +56,11 @@ public final class ThaumometerClientHandler {
         if (!ScanningManager.isStillScannable(player, target)) {
             return;
         }
-        if (target instanceof ScannedBlock(var pos)) {
+        if (target instanceof ScannedBlock scannedBlock) {
+            BlockPos pos = scannedBlock.pos();
             ClientEffects.scanHighlight(minecraft.level, pos);
-        } else if (target instanceof ScannedEntity(var entity)) {
+        } else if (target instanceof ScannedEntity scannedEntity) {
+            Entity entity = scannedEntity.entity();
             ClientEffects.scanHighlight(entity);
         }
     }
@@ -126,10 +129,12 @@ public final class ThaumometerClientHandler {
         private static final int NO_ENTITY = -1;
 
         static TargetIdentity of(ScanTarget target) {
-            if (target instanceof ScannedEntity(var entity)) {
+            if (target instanceof ScannedEntity scannedEntity) {
+                Entity entity = scannedEntity.entity();
                 return new TargetIdentity(entity.getId(), null);
             }
-            if (target instanceof ScannedBlock(var pos)) {
+            if (target instanceof ScannedBlock scannedBlock) {
+                BlockPos pos = scannedBlock.pos();
                 return new TargetIdentity(NO_ENTITY, pos.immutable());
             }
             return new TargetIdentity(NO_ENTITY, null);
@@ -138,7 +143,8 @@ public final class ThaumometerClientHandler {
 
     private static void drawScanTickFx(Level level, ScanTarget target) {
         RandomSource rand = level.getRandom();
-        if (target instanceof ScannedEntity(var entity)) {
+        if (target instanceof ScannedEntity scannedEntity) {
+            Entity entity = scannedEntity.entity();
             ClientEffects.blockRunes(
                     level,
                     entity.getX() - 0.5,
@@ -149,7 +155,8 @@ public final class ThaumometerClientHandler {
                     0.3F + rand.nextFloat() * 0.7F,
                     (int) (entity.getBbHeight() * RUNE_ENTITY_HEIGHT_SCALE),
                     RUNE_GRAVITY);
-        } else if (target instanceof ScannedBlock(var pos)) {
+        } else if (target instanceof ScannedBlock scannedBlock) {
+            BlockPos pos = scannedBlock.pos();
             ClientEffects.blockRunes(
                     level,
                     pos.getX(),

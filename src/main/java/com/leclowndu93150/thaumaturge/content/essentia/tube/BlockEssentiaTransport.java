@@ -15,6 +15,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -163,13 +164,12 @@ public abstract class BlockEssentiaTransport extends BaseEntityBlock {
     static void syncNeighbourSide(Level world, BlockPos origin, Direction side, boolean open) {
         BlockPos neighbourPos = origin.relative(side);
         Direction back = side.getOpposite();
-        switch (world.getBlockEntity(neighbourPos)) {
-            case BlockEntityTube tube -> {
-                tube.setOpenSide(back, open);
-                BlockEntityTube.pushUpdate(tube);
-            }
-            case BlockEntityTubeBuffer buffer -> buffer.setOpenSide(back, open);
-            case null, default -> {}
+        BlockEntity neighbour = world.getBlockEntity(neighbourPos);
+        if (neighbour instanceof BlockEntityTube tube) {
+            tube.setOpenSide(back, open);
+            BlockEntityTube.pushUpdate(tube);
+        } else if (neighbour instanceof BlockEntityTubeBuffer buffer) {
+            buffer.setOpenSide(back, open);
         }
         refreshConnections(world, origin);
         refreshConnections(world, neighbourPos);
