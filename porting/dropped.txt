@@ -1,0 +1,4 @@
+# Source paths that the transform deletes. The port drops the features they implement (see breadcrumbs/porting/decisions.md).
+# Sable compat: Sable has no Forge 1.20.1 build.
+src/main/java/com/leclowndu93150/thaumaturge/compat/sable
+src/main/java/com/leclowndu93150/thaumaturge/mixin/sable

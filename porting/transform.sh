@@ -46,6 +46,11 @@ echo "== running recipes"
 (cd "$work" && ./gradlew --console=plain --no-configuration-cache "${gradle_jdk_args[@]}" \
     --init-script "$porting_dir/rewrite.init.gradle" "-PthaumaturgeRecipes=$recipes" rewriteRun)
 
+echo "== dropping sources"
+grep -vE '^[[:space:]]*(#|$)' "$porting_dir/dropped.txt" | while IFS= read -r path; do
+    rm -rf "${work:?}/$path"
+done
+
 echo "== moving resources"
 "$porting_dir/resources.sh" "$work"
 

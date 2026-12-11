@@ -45,6 +45,63 @@ import json, pathlib, sys
 
 tree = pathlib.Path(sys.argv[1])
 
+# Forge 1.20.1 mods share tags under forge:, where 1.21 uses c:. Most paths stay the same. These differ.
+C_TO_FORGE = {
+    "bricks/nether": "ingots/nether_brick",
+    "cobblestones": "cobblestone",
+    "glass_blocks": "glass",
+    "gravels": "gravel",
+    "gunpowders": "gunpowder",
+    "leathers": "leather",
+    "netherracks": "netherrack",
+    "obsidians/normal": "obsidian",
+    "sands": "sand",
+    "slime_balls": "slimeballs",
+    "stones": "stone",
+    "strings": "string",
+}
+
+
+def forge_tag(value):
+    if isinstance(value, str):
+        for prefix, forge_prefix in (("#c:", "#forge:"), ("c:", "forge:")):
+            if value.startswith(prefix):
+                path = value[len(prefix):]
+                return forge_prefix + C_TO_FORGE.get(path, path)
+    return value
+
+
+def retag(node):
+    if isinstance(node, dict):
+        return {forge_tag(k): retag(v) for k, v in node.items()}
+    if isinstance(node, list):
+        return [retag(v) for v in node]
+    return forge_tag(node)
+
+
+for data_root in tree.glob("src/*/resources/data"):
+    c_root = data_root / "c"
+    if c_root.is_dir():
+        for source in sorted(c_root.rglob("*")):
+            target = data_root / "forge" / source.relative_to(c_root)
+            if source.is_file():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                source.replace(target)
+        for d in sorted(c_root.rglob("*"), reverse=True):
+            d.rmdir()
+        c_root.rmdir()
+    for path in data_root.rglob("*.json"):
+        text = path.read_text()
+        if '"c:' not in text and '"#c:' not in text:
+            continue
+        data = retag(json.loads(text))
+        # A tag file fails to load when one entry is missing. Other mods' forge: tags may not exist, so those entries
+        # become optional.
+        if "/tags/" in path.as_posix() and isinstance(data, dict) and "values" in data:
+            data["values"] = [{"id": v, "required": False} if isinstance(v, str) and v.startswith("#forge:") else v
+                              for v in data["values"]]
+        path.write_text(json.dumps(data, indent=2) + "\n")
+
 for mcmeta in tree.glob("src/*/resources/**/pack.mcmeta"):
     meta = json.loads(mcmeta.read_text())
     meta["pack"]["pack_format"] = 15
@@ -55,6 +112,11 @@ for config in tree.glob("src/main/resources/*.mixins.json"):
     mixins = json.loads(config.read_text())
     mixins["compatibilityLevel"] = "JAVA_17"
     mixins["refmap"] = config.name.removesuffix(".mixins.json") + ".refmap.json"
+    # Mixins whose class the transform dropped (see dropped.txt) leave the config too.
+    package_dir = tree / "src/main/java" / mixins["package"].replace(".", "/")
+    for side in ("mixins", "client", "server"):
+        if side in mixins:
+            mixins[side] = [m for m in mixins[side] if (package_dir / (m.replace(".", "/") + ".java")).exists()]
     config.write_text(json.dumps(mixins, indent=2) + "\n")
 PY
 
