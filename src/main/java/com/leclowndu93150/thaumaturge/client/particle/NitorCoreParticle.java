@@ -1,14 +1,14 @@
 package com.leclowndu93150.thaumaturge.client.particle;
 
 import com.leclowndu93150.thaumaturge.content.particle.NitorCoreParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.client.PortSingleQuadParticle;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.util.Mth;
 
-public final class NitorCoreParticle extends SingleQuadParticle {
+public final class NitorCoreParticle extends PortSingleQuadParticle {
     private static final float QUAD_RADIUS = 0.1F;
     private static final int LIFETIME = 10;
     private static final float PULSE_DEVIATION = 0.12F;

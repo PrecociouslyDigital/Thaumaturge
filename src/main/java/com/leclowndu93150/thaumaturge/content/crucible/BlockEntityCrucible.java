@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipe;
 import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipeInput;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFlux;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -372,7 +373,8 @@ public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements Re
             CrucibleRecipe recipe = ThaumaturgeCraftingManager.findMatchingCrucibleRecipe(
                     (ServerLevel) level, owner, this.aspects, stack);
             if (recipe != null) {
-                ItemStack out = recipe.assemble(new CrucibleRecipeInput(stack, this.aspects), level.registryAccess());
+                ItemStack out =
+                        Recipes.assemble(recipe, new CrucibleRecipeInput(stack, this.aspects), level.registryAccess());
                 this.aspects = recipe.removeMatching(aspects);
                 {
                     tank.drain(50, IFluidHandler.FluidAction.EXECUTE);

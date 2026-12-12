@@ -1,18 +1,18 @@
 package com.leclowndu93150.thaumaturge.client.particle;
 
 import com.leclowndu93150.thaumaturge.content.particle.WispParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.client.PortSingleQuadParticle;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
-public final class WispParticle extends SingleQuadParticle {
+public final class WispParticle extends PortSingleQuadParticle {
     private static final float BASE_ALPHA = 0.2F;
     private static final float MAX_DIST_SQ = 1024.0F;
     private static final float SCALE_MULTIPLIER = 0.4F;

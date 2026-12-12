@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaList;
 import com.leclowndu93150.thaumaturge.api.recipe.IArcaneCraftingInput;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
@@ -39,7 +40,7 @@ class JarUpgradeTest {
         ArcaneShapelessCraftingRecipe recipe = new ArcaneShapelessCraftingRecipe(
                 "", 50, Optional.empty(), AspectList.EMPTY, template, List.of(Ingredient.of(TTItems.JAR_NORMAL)));
 
-        ItemStack result = recipe.assemble(input, null);
+        ItemStack result = Recipes.assemble(recipe, input, null);
 
         assertTrue(result.is(TTItems.JAR_VOID));
         assertEquals(1, result.getCount());

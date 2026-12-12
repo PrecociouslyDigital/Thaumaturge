@@ -150,7 +150,7 @@ public final class BlockEntityPatternCrafter extends AbstractSyncedBlockEntity {
             return null;
         }
         CraftingRecipe recipe = match.get().value();
-        ItemStack output = recipe.assemble(craftingInput, server.registryAccess());
+        ItemStack output = Recipes.assemble(recipe, craftingInput, server.registryAccess());
         if (output.isEmpty()) {
             return null;
         }

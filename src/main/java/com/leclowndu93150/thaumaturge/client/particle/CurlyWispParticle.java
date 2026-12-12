@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.particle;
 
 import com.leclowndu93150.thaumaturge.content.particle.CurlyWispParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.client.FacingCameraMode;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;

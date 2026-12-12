@@ -26,6 +26,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
+import com.leclowndu93150.thaumaturge.platform.component.ItemContainerContents;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import com.mojang.serialization.Codec;
@@ -34,7 +35,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.eventbus.api.IEventBus;
 

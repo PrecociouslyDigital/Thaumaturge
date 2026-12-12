@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectIndex;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectRecipeContributor;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -27,12 +28,12 @@ public final class CookingAspectContributor implements IAspectRecipeContributor 
     public void beginBuild(RecipeManager recipes, HolderLookup.Provider registries) {
         Map<Item, List<Candidate>> map = new HashMap<>();
         int skipped = 0;
-        for (RecipeHolder<?> holder : recipes.getRecipes()) {
+        for (RecipeHolder<?> holder : Recipes.getRecipes(recipes)) {
             if (!(holder.value() instanceof AbstractCookingRecipe cooking)) {
                 continue;
             }
             try {
-                ItemStack output = cooking.getResultItem(registries);
+                ItemStack output = Recipes.getResultItem(cooking, registries);
                 if (output != null
                         && !output.isEmpty()
                         && !cooking.getIngredients().isEmpty()) {

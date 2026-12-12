@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.Thaumaturge;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectDataMaps;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
@@ -60,7 +61,7 @@ public record AspectIndexFingerprint(String digest, Map<String, String> sections
         int unencodable = 0;
         String firstUnencodable = null;
         RuntimeException firstFailure = null;
-        for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes()) {
+        for (RecipeHolder<?> holder : Recipes.getRecipes(server.getRecipeManager())) {
             ResourceLocation id = holder.id();
             String contents;
             try {

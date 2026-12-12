@@ -88,7 +88,7 @@ public final class SalisMundusItem extends Item {
             TTActionBar.sendPurple(player, "message.thaumaturge.salis_mundus.no_research");
             return InteractionResult.PASS;
         }
-        ItemStack result = trigger.assemble(input, level.registryAccess());
+        ItemStack result = Recipes.assemble(trigger, input, level.registryAccess());
         if (result.isEmpty()) {
             return InteractionResult.PASS;
         }

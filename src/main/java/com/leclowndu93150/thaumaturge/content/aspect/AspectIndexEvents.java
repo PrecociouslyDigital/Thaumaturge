@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.aspect;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.network.ClientboundAspectIndexPayload;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapsUpdatedEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -75,7 +76,7 @@ public final class AspectIndexEvents {
                 AspectIndexFile.load(server.registryAccess(), fingerprint).orElse(null);
         if (index == null) {
             int itemCount = BuiltInRegistries.ITEM.size();
-            int recipeCount = server.getRecipeManager().getRecipes().size();
+            int recipeCount = Recipes.getRecipes(server.getRecipeManager()).size();
             index = AspectIndexBuilder.build(server.getRecipeManager(), server.registryAccess());
             AspectIndexFile.write(index, server.registryAccess(), fingerprint, itemCount, recipeCount);
         }

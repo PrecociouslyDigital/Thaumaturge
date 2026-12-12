@@ -182,7 +182,7 @@ public final class MenuArcaneWorkbench extends AbstractContainerMenu {
         if (result.isEmpty()) {
             Optional<RecipeHolder<CraftingRecipe>> vanilla = findVanillaRecipe(level, vanillaInput);
             if (vanilla.isPresent()) {
-                result = vanilla.get().value().assemble(vanillaInput, level.registryAccess());
+                result = Recipes.assemble(vanilla.get().value(), vanillaInput, level.registryAccess());
                 recipeToStore = vanilla.get();
             }
         }
@@ -255,7 +255,7 @@ public final class MenuArcaneWorkbench extends AbstractContainerMenu {
                 remainders::add);
         IArcaneCraftingStore.Consumption consumption = new IArcaneCraftingStore.Consumption(
                 input.items(), recipe.getRemainingItems(input), AspectList.EMPTY, craftingInventory.wandStack());
-        ItemStack output = recipe.assemble(input, level.registryAccess());
+        ItemStack output = Recipes.assemble(recipe, input, level.registryAccess());
         if (!ItemStack.matches(output, expected)) return ItemStack.EMPTY;
         try (Transaction transaction = Transaction.openRoot()) {
             if (!store.consume(consumption, transaction)) {

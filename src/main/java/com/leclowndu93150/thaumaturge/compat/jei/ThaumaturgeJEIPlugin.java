@@ -604,7 +604,7 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
                 .findFirst()
                 .map(recipe -> new InfernalBonusWrapper(
                         Ingredient.of(stack.getItem()),
-                        recipe.value().assemble(input, level.registryAccess()),
+                        Recipes.assemble(recipe.value(), input, level.registryAccess()),
                         bonuses))
                 .orElse(null);
     }

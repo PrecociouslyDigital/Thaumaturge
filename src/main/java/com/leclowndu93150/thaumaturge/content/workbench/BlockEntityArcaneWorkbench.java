@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEnt
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.world.SimpleContainers;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -49,7 +50,7 @@ public class BlockEntityArcaneWorkbench extends AbstractSyncedBlockEntity implem
     protected void saveAdditional(CompoundTag output) {
         HolderLookup.Provider registries = CurrentRegistries.get();
         super.saveAdditional(output);
-        ContainerHelper.saveAllItems(output, inventory.getItems(), registries);
+        ContainerHelper.saveAllItems(output, SimpleContainers.getItems(inventory), registries);
     }
 
     @Override
@@ -57,9 +58,9 @@ public class BlockEntityArcaneWorkbench extends AbstractSyncedBlockEntity implem
         HolderLookup.Provider registries = CurrentRegistries.get();
         super.load(input);
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-            inventory.getItems().set(slot, ItemStack.EMPTY);
+            SimpleContainers.getItems(inventory).set(slot, ItemStack.EMPTY);
         }
-        ContainerHelper.loadAllItems(input, inventory.getItems(), registries);
+        ContainerHelper.loadAllItems(input, SimpleContainers.getItems(inventory), registries);
         inventory.setChanged();
     }
 

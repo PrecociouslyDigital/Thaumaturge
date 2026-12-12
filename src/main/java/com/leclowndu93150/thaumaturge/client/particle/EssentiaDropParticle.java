@@ -1,15 +1,15 @@
 package com.leclowndu93150.thaumaturge.client.particle;
 
 import com.leclowndu93150.thaumaturge.content.particle.EssentiaDropParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.client.PortSingleQuadParticle;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.RandomSource;
 
-public final class EssentiaDropParticle extends SingleQuadParticle {
+public final class EssentiaDropParticle extends PortSingleQuadParticle {
     private final ParticleSheet sheet;
     private final float baseAlpha;
     private final float baseScale;

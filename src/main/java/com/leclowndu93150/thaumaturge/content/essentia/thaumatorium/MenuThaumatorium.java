@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipeInpu
 import com.leclowndu93150.thaumaturge.network.ClientboundThaumatoriumRecipesPayload;
 import com.leclowndu93150.thaumaturge.network.ClientboundThaumatoriumRecipesPayload.Entry;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import java.util.ArrayList;
@@ -101,7 +102,7 @@ public final class MenuThaumatorium extends AbstractTTMenu implements BlockMenu<
             ResourceLocation id = ids.get(i);
             entries.add(new Entry(
                     id,
-                    recipe.assemble(input, level.registryAccess()),
+                    Recipes.assemble(recipe, input, level.registryAccess()),
                     blockEntity.queue().contains(id),
                     recipe.aspects()));
         }

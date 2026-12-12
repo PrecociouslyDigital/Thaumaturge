@@ -22,6 +22,7 @@ import com.leclowndu93150.thaumaturge.mixin.world.item.crafting.SmithingTransfor
 import com.leclowndu93150.thaumaturge.mixin.world.item.crafting.SmithingTrimRecipeAccessor;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -440,7 +441,7 @@ public final class RecipeDisplayWidget {
         if (reg == null || template.isEmpty() || base.isEmpty() || addition.isEmpty()) {
             return resultOf(recipe, reg);
         }
-        ItemStack assembled = recipe.assemble(new SmithingRecipeInput(template, base, addition), reg);
+        ItemStack assembled = Recipes.assemble(recipe, new SmithingRecipeInput(template, base, addition), reg);
         return assembled.isEmpty() ? resultOf(recipe, reg) : assembled;
     }
 
@@ -581,7 +582,7 @@ public final class RecipeDisplayWidget {
             return ItemStack.EMPTY;
         }
         try {
-            ItemStack result = recipe.getResultItem(reg);
+            ItemStack result = Recipes.getResultItem(recipe, reg);
             return result == null ? ItemStack.EMPTY : result;
         } catch (RuntimeException ignored) {
             return ItemStack.EMPTY;

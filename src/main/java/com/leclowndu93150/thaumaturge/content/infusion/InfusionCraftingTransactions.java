@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.recipe.InfusionCraftingTransaction;
 import com.leclowndu93150.thaumaturge.api.recipe.InfusionCraftingTransaction.Failure;
 import com.leclowndu93150.thaumaturge.api.recipe.InfusionCraftingTransaction.Inspection;
 import com.leclowndu93150.thaumaturge.api.recipe.InfusionMatrixContext;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
@@ -79,7 +80,7 @@ public final class InfusionCraftingTransactions implements InfusionCraftingTrans
             return Inspection.failure(Failure.INVALID_RECIPE);
         }
         ItemStack output = BlockEntityInfusionMatrix.preserveCatalystDamage(
-                recipe.assemble(input, level.registryAccess()), input.catalyst());
+                Recipes.assemble(recipe, input, level.registryAccess()), input.catalyst());
         return new Inspection(
                 match.locked() ? Failure.RESEARCH_LOCKED : Failure.NONE,
                 ResourceKey.create(Registries.RECIPE, match.holder().id()),
