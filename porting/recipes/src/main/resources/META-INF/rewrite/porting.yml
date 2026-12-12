@@ -77,6 +77,15 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.neoforged.neoforge.entity.IEntityWithComplexSpawn
       newFullyQualifiedTypeName: net.minecraftforge.entity.IEntityAdditionalSpawnData
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.level.storage.DimensionDataStorage computeIfAbsent(net.minecraft.world.level.saveddata.SavedData$Factory, String)
+      template: "SavedDataFactory.computeIfAbsent({select}, {0}, {1})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory]
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.minecraft.world.level.saveddata.SavedData save(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider)
+      parameterIndex: 1
+      replacement: CurrentRegistries.get()
+      imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
   - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
@@ -186,6 +195,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.level.block.TransparentBlock
       newFullyQualifiedTypeName: net.minecraft.world.level.block.AbstractGlassBlock
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.level.saveddata.SavedData$Factory
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.ItemInteractionResult
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult

@@ -11,7 +11,7 @@ tree="$(git rev-parse --show-toplevel)"
 files="${1:?usage: new-state.sh <batch.files> <base commit>}"
 base="${2:?usage: new-state.sh <batch.files> <base commit>}"
 
-field='^[[:space:]]*((public|protected|private|static|final|volatile|transient)[[:space:]]+)*(public|protected|private|static)[[:space:]]+[A-Za-z_][][:alnum:]_<>?,. []*[[:space:]]+([A-Za-z_][[:alnum:]_]*)[[:space:]]*(=.*)?;[[:space:]]*$'
+field='^[[:space:]]*((public|protected|private|static|final|volatile|transient)[[:space:]]+)*(public|protected|private|static)[[:space:]]+[A-Za-z_][][:alnum:]_<>?,. []*[[:space:]]+([A-Za-z_][[:alnum:]_]*)[[:space:]]*((=.*)?;|=)[[:space:]]*$'
 type='(class|record|enum|interface)[[:space:]]+[A-Z][[:alnum:]_]*'
 header='(class|record|enum|interface)[[:space:]]+[A-Z][[:alnum:]_]*.*(extends|implements)[[:space:]].*'
 
