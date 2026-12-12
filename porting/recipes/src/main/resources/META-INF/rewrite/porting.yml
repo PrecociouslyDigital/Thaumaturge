@@ -53,6 +53,9 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.neoforged.neoforge.event.level.BlockDropsEvent
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.event.BlockDropsEvent
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.loot.CopyComponentsFunction
   - com.leclowndu93150.thaumaturge.porting.LootTableKeys
   - org.openrewrite.java.ChangeMethodName:
       methodPattern: net.minecraft.server.MinecraftServer reloadableRegistries()
