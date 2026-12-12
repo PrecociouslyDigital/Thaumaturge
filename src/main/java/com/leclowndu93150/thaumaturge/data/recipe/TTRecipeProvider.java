@@ -31,6 +31,7 @@ import com.leclowndu93150.thaumaturge.data.recipe.builders.workbench.ArcaneWorkb
 import com.leclowndu93150.thaumaturge.platform.component.DataComponentPatch;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.platform.component.PotionContents;
+import com.leclowndu93150.thaumaturge.platform.data.RecipeOutput;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredItem;
 import com.leclowndu93150.thaumaturge.registry.TTBlockFamilies;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
@@ -51,7 +52,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;

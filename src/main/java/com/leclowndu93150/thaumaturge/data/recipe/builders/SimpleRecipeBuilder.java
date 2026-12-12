@@ -1,16 +1,16 @@
 package com.leclowndu93150.thaumaturge.data.recipe.builders;
 
+import com.leclowndu93150.thaumaturge.platform.data.AdvancementHolder;
+import com.leclowndu93150.thaumaturge.platform.data.RecipeOutput;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -72,6 +72,6 @@ public abstract class SimpleRecipeBuilder implements RecipeBuilder {
                 .rewards(AdvancementRewards.Builder.recipe(id))
                 .requirements(AdvancementRequirements.Strategy.OR);
         this.criteria.forEach(builder::addCriterion);
-        return builder.build(id.withPrefix("recipes/" + this.category.getFolderName() + "/"));
+        return AdvancementHolder.of(builder, id.withPrefix("recipes/" + this.category.getFolderName() + "/"));
     }
 }
