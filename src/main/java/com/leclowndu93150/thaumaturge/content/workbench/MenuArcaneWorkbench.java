@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.content.recipe.workbench.ArcaneCraftingInp
 import com.leclowndu93150.thaumaturge.content.research.ResearchProgressionEvents;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.crafting.CraftingInput;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import java.util.ArrayList;
@@ -31,7 +32,6 @@ import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -173,7 +173,8 @@ public final class MenuArcaneWorkbench extends AbstractContainerMenu {
             displayingArcane = true;
         }
 
-        CraftingInput vanillaInput = craftingInventory.asCraftInput();
+        CraftingInput vanillaInput = CraftingInput.of(
+                craftingInventory.getWidth(), craftingInventory.getHeight(), craftingInventory.getItems());
         if (result.isEmpty()) {
             Optional<RecipeHolder<CraftingRecipe>> vanilla = findVanillaRecipe(level, vanillaInput);
             if (vanilla.isPresent()) {

@@ -28,6 +28,8 @@ import com.leclowndu93150.thaumaturge.content.workbench.MenuArcaneWorkbench;
 import com.leclowndu93150.thaumaturge.content.workbench.SlotCrystalEssentia;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeInput;
+import com.leclowndu93150.thaumaturge.platform.crafting.SingleRecipeInput;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTFluids;

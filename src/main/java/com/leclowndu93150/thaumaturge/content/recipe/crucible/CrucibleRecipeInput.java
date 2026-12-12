@@ -1,8 +1,8 @@
 package com.leclowndu93150.thaumaturge.content.recipe.crucible;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeInput;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeInput;
 
 public record CrucibleRecipeInput(ItemStack catalyst, AspectList availableAspects) implements RecipeInput {
     @Override
