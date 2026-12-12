@@ -47,6 +47,12 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.client.particle.SingleQuadParticle$FacingCameraMode
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.client.FacingCameraMode
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.item.component.ItemContainerContents
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.ItemContainerContents
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.event.level.BlockDropsEvent
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.event.BlockDropsEvent
   - com.leclowndu93150.thaumaturge.porting.LootTableKeys
   - org.openrewrite.java.ChangeMethodName:
       methodPattern: net.minecraft.server.MinecraftServer reloadableRegistries()

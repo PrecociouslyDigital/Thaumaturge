@@ -13,7 +13,8 @@
     "EntityTypeBuilderMixin",
     "BlockItemImplicitComponentsMixin",
     "BlockEntityImplicitComponentsMixin",
-    "SimpleContainerAccessor"
+    "SimpleContainerAccessor",
+    "BlockDropsEventMixin"
   ],
   "client": [
     "ClientLevelEntityTickMixin"
