@@ -14,6 +14,35 @@ recipeList:
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: net.minecraft.world.item.ItemStack applyComponents(..)
       template: "{0}.applyTo({select})"
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.item.Item$Properties component(net.minecraft.core.component.DataComponentType, java.lang.Object)
+      template: "ItemComponents.component({select}, {0}, {1})"
+      imports: [com.leclowndu93150.thaumaturge.platform.component.ItemComponents]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: mezz.jei.api.recipe.RecipeType createFromVanilla(net.minecraft.world.item.crafting.RecipeType)
+      template: "JeiRecipeTypes.createFromVanilla({0})"
+      imports: [com.leclowndu93150.thaumaturge.platform.jei.JeiRecipeTypes]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: mezz.jei.api.recipe.RecipeType createRecipeHolderType(net.minecraft.resources.ResourceLocation)
+      template: "JeiRecipeTypes.createRecipeHolderType({0})"
+      imports: [com.leclowndu93150.thaumaturge.platform.jei.JeiRecipeTypes]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.core.HolderLookup$Provider createSerializationContext(com.mojang.serialization.DynamicOps)
+      template: "RegistryOps.create({0}, {select})"
+      imports: [net.minecraft.resources.RegistryOps]
+  - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
+      existingFullyQualifiedConstantName: net.minecraft.network.chat.ComponentSerialization.CODEC
+      fullyQualifiedConstantName: net.minecraft.util.ExtraCodecs.COMPONENT
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.neoforged.neoforge.fluids.capability.templates.FluidTank writeToNBT(net.minecraft.core.HolderLookup$Provider, net.minecraft.nbt.CompoundTag)
+      parameterIndex: 0
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.neoforged.neoforge.fluids.capability.templates.FluidTank readFromNBT(net.minecraft.core.HolderLookup$Provider, net.minecraft.nbt.CompoundTag)
+      parameterIndex: 0
+  - com.leclowndu93150.thaumaturge.porting.DropParameter:
+      methodPattern: net.minecraft.client.gui.components.events.GuiEventListener mouseScrolled(double, double, double, double)
+      parameterIndex: 2
+      replacement: "0.0"
   - com.leclowndu93150.thaumaturge.porting.ImplicitComponentHolders
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: net.minecraft.world.entity.Mob equip(net.minecraft.resources.ResourceKey, java.util.Map)

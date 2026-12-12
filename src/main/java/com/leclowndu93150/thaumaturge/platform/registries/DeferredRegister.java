@@ -1,10 +1,13 @@
 package com.leclowndu93150.thaumaturge.platform.registries;
 
+import com.google.common.base.Suppliers;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -213,9 +216,42 @@ public class DeferredRegister<T> {
     }
 
     public static class DataComponents extends DeferredRegister<DataComponentType<?>> {
+        private final Map<ResourceLocation, Supplier<? extends DataComponentType<?>>> types = new HashMap<>();
+
         protected DataComponents(ResourceKey<Registry<DataComponentType<?>>> registryKey, String namespace) {
             super(registryKey, namespace);
             makeRegistry(builder -> builder.sync(false));
+        }
+
+        /**
+         * Builds each type once, on first use, so its holder answers {@code get()} before the registry fills in.
+         * Item properties read component types while items register, and Forge fills mod registries after items.
+         */
+        @Override
+        public <I extends DataComponentType<?>> DeferredHolder<DataComponentType<?>, I> register(
+                String name, Function<ResourceLocation, ? extends I> factory) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(getNamespace(), name);
+            Supplier<I> type = Suppliers.memoize(() -> factory.apply(id));
+            types.put(id, type);
+            return super.register(name, ignored -> type.get());
+        }
+
+        @Override
+        @SuppressWarnings("unchecked")
+        protected <I extends DataComponentType<?>> DeferredHolder<DataComponentType<?>, I> createHolder(
+                ResourceKey<DataComponentType<?>> key, RegistryObject<I> object) {
+            Supplier<I> type = (Supplier<I>) types.get(key.location());
+            return new DeferredHolder<>(key, object) {
+                @Override
+                public I get() {
+                    return type.get();
+                }
+
+                @Override
+                public I value() {
+                    return type.get();
+                }
+            };
         }
 
         public <D> DeferredHolder<DataComponentType<?>, DataComponentType<D>> registerComponentType(
