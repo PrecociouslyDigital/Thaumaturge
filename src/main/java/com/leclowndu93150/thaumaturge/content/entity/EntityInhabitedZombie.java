@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.entity;
 
+import com.leclowndu93150.thaumaturge.platform.world.MobEquipment;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.registry.TTLootTables;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -102,7 +103,7 @@ public class EntityInhabitedZombie extends Zombie {
             @Nullable SpawnGroupData groupData,
             CompoundTag tag) {
 
-        this.equip(TTLootTables.EQUIPMENT_INHABITED_ZOMBIE, NO_DROP_OVERRIDES);
+        MobEquipment.equip(this, TTLootTables.EQUIPMENT_INHABITED_ZOMBIE, NO_DROP_OVERRIDES);
 
         return super.finalizeSpawn(level, difficulty, reason, groupData, tag);
     }

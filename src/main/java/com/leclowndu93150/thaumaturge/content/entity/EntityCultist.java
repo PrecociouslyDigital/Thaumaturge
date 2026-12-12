@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.content.entity.ai.CultistHurtByTargetGoal;
 import com.leclowndu93150.thaumaturge.content.entity.ai.CultistSquatGoal;
 import com.leclowndu93150.thaumaturge.content.entity.cloak.CloakTracker;
 import com.leclowndu93150.thaumaturge.content.entity.cloak.CloakWearer;
+import com.leclowndu93150.thaumaturge.platform.world.MobEquipment;
 import java.util.Map;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -118,7 +119,7 @@ public abstract class EntityCultist extends Monster implements CloakWearer {
             MobSpawnType reason,
             @Nullable SpawnGroupData groupData,
             CompoundTag tag) {
-        this.equip(equipmentTable(), Map.of());
+        MobEquipment.equip(this, equipmentTable(), Map.of());
         return super.finalizeSpawn(level, difficulty, reason, groupData, tag);
     }
 
