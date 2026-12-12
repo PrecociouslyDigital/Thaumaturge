@@ -123,7 +123,7 @@ public final class Thaumaturge {
         TTStructureProcessors.register(modBus);
         TTGolemAccessories.register();
 
-        LegacyRegistryAliases.register(modBus);
+        LegacyRegistryAliases.register();
 
         container.registerConfig(ModConfig.Type.COMMON, ThaumaturgeCommonConfig.SPEC);
         container.registerConfig(ModConfig.Type.CLIENT, ThaumaturgeClientConfig.SPEC);
