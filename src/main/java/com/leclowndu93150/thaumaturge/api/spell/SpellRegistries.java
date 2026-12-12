@@ -19,11 +19,11 @@ import net.minecraft.util.ExtraCodecs;
 public final class SpellRegistries {
     /** Decodes a behaviour by its {@code type} field. Usable once the registries are bound. */
     public static final Codec<SpellBehavior> BEHAVIOR_CODEC = ExtraCodecs.lazyInitializedCodec(
-            () -> behaviors().byNameCodec().dispatch(SpellBehavior::type, SpellBehaviorType::codec));
+            () -> behaviors().byNameCodec().dispatch(SpellBehavior::type, type -> type.codec().codec()));
 
     /** Decodes an affinity action by its {@code type} field. Usable once the registries are bound. */
     public static final Codec<SpellAction> ACTION_CODEC = ExtraCodecs.lazyInitializedCodec(
-            () -> actions().byNameCodec().dispatch(SpellAction::type, SpellActionType::codec));
+            () -> actions().byNameCodec().dispatch(SpellAction::type, type -> type.codec().codec()));
 
     private static Registry<SpellBehaviorType<?>> behaviors;
     private static Registry<SpellActionType<?>> actions;

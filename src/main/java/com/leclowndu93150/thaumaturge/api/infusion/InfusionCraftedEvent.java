@@ -94,7 +94,7 @@ public final class InfusionCraftedEvent extends Event {
      *
      * @return the current result
      */
-    public ItemStack getResult() {
+    public ItemStack getResultStack() {
         return result;
     }
 

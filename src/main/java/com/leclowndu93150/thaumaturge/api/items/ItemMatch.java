@@ -1,11 +1,10 @@
 package com.leclowndu93150.thaumaturge.api.items;
 
-import com.leclowndu93150.thaumaturge.platform.component.DataComponentMap;
-import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
-import com.leclowndu93150.thaumaturge.platform.component.TypedDataComponent;
 import java.util.Objects;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /** Immutable rules for matching item stacks, excluding their counts. */
 public record ItemMatch(
@@ -56,21 +55,27 @@ public record ItemMatch(
             return true;
         }
         if (componentSubset) {
-            return contained(reference.getComponents(), candidate.getComponents());
+            return contained(reference.getTag(), candidate.getTag());
         }
         if (!anyDamage) {
             return ItemStack.isSameItemSameTags(reference, candidate);
         }
-        return contained(reference.getComponents(), candidate.getComponents())
-                && contained(candidate.getComponents(), reference.getComponents());
+        return contained(reference.getTag(), candidate.getTag())
+                && contained(candidate.getTag(), reference.getTag());
     }
 
-    private boolean contained(DataComponentMap subset, DataComponentMap superset) {
-        for (TypedDataComponent<?> component : subset) {
-            if (anyDamage && component.type() == DataComponents.DAMAGE) {
+    private boolean contained(@Nullable CompoundTag subset, @Nullable CompoundTag superset) {
+        if (subset == null) {
+            return true;
+        }
+        if (superset == null) {
+            return false;
+        }
+        for (String key : subset.getAllKeys()) {
+            if (anyDamage && key.equals("Damage")) {
                 continue;
             }
-            if (!Objects.equals(component.value(), superset.get(component.type()))) {
+            if (!Objects.equals(subset.get(key), superset.get(key))) {
                 return false;
             }
         }

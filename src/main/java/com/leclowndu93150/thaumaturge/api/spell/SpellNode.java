@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.ExtraCodecs;
 
 /**
  * One placed part of a spell tree: which part, the aspect chosen for it, its setting values and
@@ -52,29 +53,35 @@ public record SpellNode(
 
     /** Recursive disk codec. Rejects trees deeper than {@link #MAX_DEPTH} or wider than {@link #MAX_CHILDREN}. */
     public static final Codec<SpellNode> CODEC = Codecs.validate(
-            Codec.<SpellNode>recursive(
-                    "SpellNode",
-                    self -> RecordCodecBuilder.create(i -> i.group(
-                                    ResourceKey.codec(SpellPart.REGISTRY_KEY)
-                                            .fieldOf("part")
-                                            .forGetter(SpellNode::part),
-                                    ResourceKey.codec(IAspect.REGISTRY_KEY)
-                                            .optionalFieldOf("aspect")
-                                            .forGetter(SpellNode::aspect),
-                                    Codecs.validate(
-                                                    Codec.unboundedMap(Codec.string(0, MAX_SETTING_KEY), Codec.INT),
-                                                    settings -> settings.size() <= MAX_SETTINGS
-                                                            ? DataResult.success(settings)
-                                                            : DataResult.error(() -> "Too many spell settings"))
-                                            .optionalFieldOf("settings", Map.of())
-                                            .forGetter(SpellNode::settings),
-                                    self.sizeLimitedListOf(MAX_CHILDREN)
-                                            .optionalFieldOf("children", List.of())
-                                            .forGetter(SpellNode::children))
-                            .apply(i, SpellNode::new))),
+            ExtraCodecs.lazyInitializedCodec(() -> SpellNode.nodeCodec(SpellNode.CODEC)),
             node -> node.depth() <= MAX_DEPTH
                     ? DataResult.success(node)
                     : DataResult.error(() -> "Spell nested deeper than " + MAX_DEPTH));
+
+    private static Codec<SpellNode> nodeCodec(Codec<SpellNode> self) {
+        return RecordCodecBuilder.create(i -> i.group(
+                        ResourceKey.codec(SpellPart.REGISTRY_KEY)
+                                .fieldOf("part")
+                                .forGetter(SpellNode::part),
+                        ResourceKey.codec(IAspect.REGISTRY_KEY)
+                                .optionalFieldOf("aspect")
+                                .forGetter(SpellNode::aspect),
+                        Codecs.validate(
+                                        Codec.unboundedMap(ExtraCodecs.sizeLimitedString(0, MAX_SETTING_KEY), Codec.INT),
+                                        settings -> settings.size() <= MAX_SETTINGS
+                                                ? DataResult.success(settings)
+                                                : DataResult.error(() -> "Too many spell settings"))
+                                .optionalFieldOf("settings", Map.of())
+                                .forGetter(SpellNode::settings),
+                        Codecs.validate(
+                                        Codec.list(self),
+                                        children -> children.size() <= MAX_CHILDREN
+                                                ? DataResult.success(children)
+                                                : DataResult.error(() -> "Too many spell children"))
+                                .optionalFieldOf("children", List.of())
+                                .forGetter(SpellNode::children))
+                .apply(i, SpellNode::new));
+    }
 
     /**
      * Network codec mirroring {@link #CODEC}. Decoding counts depth as it goes and fails past

@@ -30,7 +30,8 @@ public abstract class AbstractEffectBehavior implements SpellBehavior {
             if (!admit(ctx, target)) {
                 continue;
             }
-            SpellEffectEvent event = MinecraftForge.EVENT_BUS.post(new SpellEffectEvent(ctx, target, ctx.power()));
+            SpellEffectEvent event = new SpellEffectEvent(ctx, target, ctx.power());
+            MinecraftForge.EVENT_BUS.post(event);
             if (!event.isCanceled()) {
                 apply(ctx, target, event.power(), index++);
             }

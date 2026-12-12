@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.golems.tasks.Task;
 import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -134,12 +135,14 @@ public class SupplyOrder {
 
     @Override
     public int hashCode() {
+        CompoundTag tag = wanted.getTag();
         return Objects.hash(
                 destination.identityHash(),
                 destination.face(),
                 batch,
                 wanted.getCount(),
-                ItemStack.hashItemAndComponents(wanted));
+                wanted.getItem(),
+                tag == null ? 0 : tag.toString());
     }
 
     record Destination(

@@ -304,7 +304,7 @@ public final class InvHelper {
         }
         ItemMatch match = ItemMatch.ITEM_OR_TAG
                 .byTag(byTag)
-                .ignoringComponents(wanted.isComponentsPatchEmpty())
+                .ignoringComponents(!wanted.hasTag())
                 .withComponentSubset(true);
         int count = 0;
         for (ItemStack held : player.getInventory().items) {
@@ -637,7 +637,7 @@ public final class InvHelper {
     private static ItemMatch playerMatch(ItemStack wanted, boolean byTag) {
         return ItemMatch.EXACT
                 .byTag(byTag)
-                .ignoringComponents(wanted.isComponentsPatchEmpty())
+                .ignoringComponents(!wanted.hasTag())
                 .withComponentSubset(true);
     }
 

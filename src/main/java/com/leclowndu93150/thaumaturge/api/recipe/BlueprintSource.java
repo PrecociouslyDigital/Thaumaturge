@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public sealed interface BlueprintSource {
-    Codec<BlueprintSource> CODEC = Kind.CODEC.dispatch("type", BlueprintSource::kind, k -> k.codec);
+    Codec<BlueprintSource> CODEC = Kind.CODEC.dispatch("type", BlueprintSource::kind, k -> k.codec.codec());
 
     StreamCodec<RegistryFriendlyByteBuf, BlueprintSource> STREAM_CODEC = new StreamCodec<>() {
         @Override

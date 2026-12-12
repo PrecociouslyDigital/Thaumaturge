@@ -17,7 +17,7 @@ public interface ObeliskSiteBehavior {
      */
     Codec<ObeliskSiteBehavior> CODEC = ExtraCodecs.lazyInitializedCodec(() -> LabyrinthHelper.siteBehaviorTypes()
             .byNameCodec()
-            .dispatch("type", ObeliskSiteBehavior::type, ObeliskSiteBehaviorType::codec));
+            .dispatch("type", ObeliskSiteBehavior::type, type -> type.codec().codec()));
 
     /**
      * @return the registered type of this behavior

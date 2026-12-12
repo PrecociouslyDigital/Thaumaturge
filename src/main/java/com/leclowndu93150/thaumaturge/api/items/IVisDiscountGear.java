@@ -1,8 +1,9 @@
 package com.leclowndu93150.thaumaturge.api.items;
 
-import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Marker for worn gear that reduces vis cost for thaumaturgic actions.
@@ -27,10 +28,10 @@ public interface IVisDiscountGear {
      * @param stack  the worn stack
      * @return the equipment slot group in which the attribute modifier should apply
      */
-    default EquipmentSlotGroup getAppliedSlot(ItemStack stack) {
+    default @Nullable EquipmentSlot getAppliedSlot(ItemStack stack) {
         if (stack.getItem() instanceof Equipable equipable) {
-            return EquipmentSlotGroup.bySlot(equipable.getEquipmentSlot());
+            return equipable.getEquipmentSlot();
         }
-        return EquipmentSlotGroup.ANY;
+        return null;
     }
 }

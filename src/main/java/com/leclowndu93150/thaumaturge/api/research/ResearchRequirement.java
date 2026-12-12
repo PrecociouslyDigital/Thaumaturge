@@ -53,7 +53,7 @@ public record ResearchRequirement(HolderSet<Item> items, DataComponentPatch comp
      * @return {@code true} when the stack's item and components both satisfy the requirement
      */
     public boolean matches(ItemStack stack) {
-        return stack.is(items) && matchesComponents(stack);
+        return items.contains(stack.getItemHolder()) && matchesComponents(stack);
     }
 
     private boolean matchesComponents(ItemStack stack) {
@@ -84,7 +84,7 @@ public record ResearchRequirement(HolderSet<Item> items, DataComponentPatch comp
     private static boolean hasAtLeast(ItemEnchantments required, Object present) {
         ItemEnchantments held =
                 present instanceof ItemEnchantments enchantments ? enchantments : ItemEnchantments.EMPTY;
-        for (Holder<Enchantment> enchantment : required.keySet()) {
+        for (Enchantment enchantment : required.keySet()) {
             if (held.getLevel(enchantment) < required.getLevel(enchantment)) {
                 return false;
             }

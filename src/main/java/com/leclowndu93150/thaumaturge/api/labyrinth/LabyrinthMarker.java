@@ -22,7 +22,7 @@ public interface LabyrinthMarker {
      */
     Codec<LabyrinthMarker> CODEC = ExtraCodecs.lazyInitializedCodec(() -> LabyrinthHelper.markerTypes()
             .byNameCodec()
-            .dispatch("type", LabyrinthMarker::type, LabyrinthMarkerType::codec));
+            .dispatch("type", LabyrinthMarker::type, type -> type.codec().codec()));
 
     /**
      * @return the registered type of this marker
