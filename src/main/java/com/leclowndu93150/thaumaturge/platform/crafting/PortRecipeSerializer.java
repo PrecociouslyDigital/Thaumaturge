@@ -31,12 +31,12 @@ public interface PortRecipeSerializer<T extends Recipe<?>> extends RecipeSeriali
 
     @Override
     default T fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
-        return RecipeIds.assign(streamCodec().decode(registryBuffer(buffer)), id);
+        return RecipeIds.assign(streamCodec().decode(RegistryFriendlyByteBuf.of(buffer)), id);
     }
 
     @Override
     default void toNetwork(FriendlyByteBuf buffer, T recipe) {
-        streamCodec().encode(registryBuffer(buffer), recipe);
+        streamCodec().encode(RegistryFriendlyByteBuf.of(buffer), recipe);
     }
 
     /** Recipes load before the server exists on the first world load, so registries are used only when present. */
@@ -44,11 +44,5 @@ public interface PortRecipeSerializer<T extends Recipe<?>> extends RecipeSeriali
         return CurrentRegistries.find()
                 .<DynamicOps<JsonElement>>map(registries -> RegistryOps.create(JsonOps.INSTANCE, registries))
                 .orElse(JsonOps.INSTANCE);
-    }
-
-    private static RegistryFriendlyByteBuf registryBuffer(FriendlyByteBuf buffer) {
-        return buffer instanceof RegistryFriendlyByteBuf registryBuffer
-                ? registryBuffer
-                : new RegistryFriendlyByteBuf(buffer, CurrentRegistries.get());
     }
 }
