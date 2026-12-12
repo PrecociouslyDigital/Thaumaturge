@@ -10,7 +10,7 @@ round="$(cd "${1:?usage: review-batch.sh <round dir> <batch> [model tag]}" && pw
 batch="${2:?usage: review-batch.sh <round dir> <batch> [model tag]}"
 model="${3:-glm-5.3-flash}"
 branch="burndown/$(basename "$round")/$batch-$model"
-owned_patterns='SavedData|AttributeModifier\(|removeModifier|IEntityWithComplexSpawn|ICancellableEvent|RenderStateShard\.|TransparentBlock|RegisterClientExtensionsEvent|EntityTickEvent|registerFluidType|eyeHeight|IMenuTypeExtension|findRespawnPosition|chunk\.status|ColorParticleOption|ParticleOptions|writeToNetwork|RecipeHolder|RecipeInput|CraftingInput|Ingredient\.CODEC|RegistryFriendlyByteBuf'
+owned_patterns='SavedData|AttributeModifier\(|removeModifier|IEntityWithComplexSpawn|ICancellableEvent|RenderStateShard\.|TransparentBlock|RegisterClientExtensionsEvent|EntityTickEvent|registerFluidType|eyeHeight|IMenuTypeExtension|findRespawnPosition|chunk\.status|ColorParticleOption|ParticleOptions|writeToNetwork|RecipeHolder|RecipeInput|CraftingInput|Ingredient\.CODEC|RegistryFriendlyByteBuf|DataComponents\.|PotionContents|DataComponentPatch|DataComponentPredicate|DataComponentMap|DataComponentInput|ImplicitComponents|ItemEnchantments|applyComponents'
 
 echo "== $batch: $(awk -v b="$batch" '$1==b{print $3, "after", $4, "attempt(s)"}' "$round/results.tsv")"
 diff="$(git diff "$branch~1" "$branch")"
