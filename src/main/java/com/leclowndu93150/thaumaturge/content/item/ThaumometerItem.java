@@ -70,7 +70,7 @@ public final class ThaumometerItem extends Item {
     }
 
     @Override
-    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+    public int getUseDuration(ItemStack stack) {
         return USE_DURATION_TICKS;
     }
 

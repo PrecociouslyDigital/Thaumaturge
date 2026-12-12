@@ -6,14 +6,17 @@ import com.leclowndu93150.thaumaturge.api.spell.Spell;
 import com.leclowndu93150.thaumaturge.api.spell.SpellNode;
 import com.leclowndu93150.thaumaturge.api.spell.TTSpellParts;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 
@@ -31,23 +34,37 @@ public final class LegacyFocusPackage {
     private static final int OPTION_BOUNCY = 1;
     private static final int OPTION_SEEK_ENEMY = 2;
 
-    private static final Codec<FocusPackage> PACKAGE_CODEC = Codec.recursive("LegacyFocusPackage", self -> {
+    private static final Codec<FocusPackage> PACKAGE_CODEC =
+            ExtraCodecs.lazyInitializedCodec(LegacyFocusPackage::packageCodec);
+
+    private static Codec<FocusPackage> packageCodec() {
         Codec<FocusUnit> unit = RecordCodecBuilder.create(i -> i.group(
                         LegacyIds.IDENTIFIER_CODEC.fieldOf("key").forGetter(FocusUnit::key),
                         Codec.unboundedMap(Codec.STRING, Codec.INT)
                                 .optionalFieldOf("settings", Map.of())
                                 .forGetter(FocusUnit::settings),
-                        self.listOf().optionalFieldOf("packages", List.of()).forGetter(FocusUnit::packages))
+                        PACKAGE_CODEC.listOf().optionalFieldOf("packages", List.of()).forGetter(FocusUnit::packages))
                 .apply(i, FocusUnit::new));
         return RecordCodecBuilder.create(
                 i -> i.group(unit.listOf().fieldOf("nodes").forGetter(FocusPackage::nodes))
                         .apply(i, FocusPackage::new));
-    });
+    }
 
     private static final Codec<Spell> LEGACY_CODEC = PACKAGE_CODEC.flatXmap(
             LegacyFocusPackage::toSpell, spell -> DataResult.error(() -> "Legacy focus packages are read-only"));
 
-    public static final Codec<Spell> CODEC = Codec.withAlternative(Spell.CODEC, LEGACY_CODEC);
+    public static final Codec<Spell> CODEC = new Codec<>() {
+        @Override
+        public <T> DataResult<Pair<Spell, T>> decode(DynamicOps<T> ops, T input) {
+            DataResult<Pair<Spell, T>> primary = Spell.CODEC.decode(ops, input);
+            return primary.result().isPresent() ? primary : LEGACY_CODEC.decode(ops, input);
+        }
+
+        @Override
+        public <T> DataResult<T> encode(Spell input, DynamicOps<T> ops, T prefix) {
+            return Spell.CODEC.encode(input, ops, prefix);
+        }
+    };
 
     private LegacyFocusPackage() {}
 

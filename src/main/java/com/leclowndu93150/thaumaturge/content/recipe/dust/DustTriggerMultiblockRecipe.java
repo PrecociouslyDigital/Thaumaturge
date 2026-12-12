@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.recipe.DustTrigger;
 import com.leclowndu93150.thaumaturge.api.recipe.DustTriggerInput;
 import com.leclowndu93150.thaumaturge.api.recipe.DustTriggerPlacement;
 import com.leclowndu93150.thaumaturge.api.recipe.ResearchGate;
+import com.leclowndu93150.thaumaturge.content.recipe.SimpleRecipeSerializer;
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
@@ -51,17 +52,8 @@ public final class DustTriggerMultiblockRecipe implements DustTrigger {
                     r -> r.research,
                     DustTriggerMultiblockRecipe::new);
 
-    public static final RecipeSerializer<DustTriggerMultiblockRecipe> SERIALIZER = new RecipeSerializer<>() {
-        @Override
-        public MapCodec<DustTriggerMultiblockRecipe> codec() {
-            return MAP_CODEC;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, DustTriggerMultiblockRecipe> streamCodec() {
-            return STREAM_CODEC;
-        }
-    };
+    public static final RecipeSerializer<DustTriggerMultiblockRecipe> SERIALIZER =
+            new SimpleRecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
 
     private final ResourceLocation blueprintId;
     private final ItemStack result;

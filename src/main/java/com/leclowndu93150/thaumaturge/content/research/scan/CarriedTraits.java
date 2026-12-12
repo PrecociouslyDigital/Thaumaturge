@@ -24,13 +24,14 @@ public final class CarriedTraits {
             }
             PotionContents contents = Components.getOrDefault(
                     ScanningManager.stackOf(player, target), DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
-            return Iterables.any(contents.getAllEffects(), instance -> instance.is(effect));
+            return Iterables.any(contents.getAllEffects(), instance -> instance.getEffect() == effect);
         };
     }
 
     public static BiPredicate<Player, ScanTarget> enchantment(ResourceKey<Enchantment> enchantment) {
         return (player, target) ->
-                EnchantmentHelper.getEnchantmentsForCrafting(ScanningManager.stackOf(player, target)).keySet().stream()
-                        .anyMatch(holder -> holder.is(enchantment));
+                EnchantmentHelper.getEnchantments(ScanningManager.stackOf(player, target)).keySet().stream()
+                        .anyMatch(enchanted ->
+                                EnchantmentHelper.getEnchantmentId(enchanted).equals(enchantment.location()));
     }
 }

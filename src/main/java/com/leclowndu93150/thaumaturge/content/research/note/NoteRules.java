@@ -29,7 +29,7 @@ public final class NoteRules {
             return false;
         }
         for (Holder<IAspect> part : compound.value().components()) {
-            if (part.is(component.getKey())) {
+            if (component.unwrapKey().map(part::is).orElse(false)) {
                 return true;
             }
         }

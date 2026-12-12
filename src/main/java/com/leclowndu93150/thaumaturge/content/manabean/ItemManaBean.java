@@ -46,17 +46,19 @@ public final class ItemManaBean extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (level instanceof ServerLevel serverLevel && entity instanceof ServerPlayer player) {
             RandomSource random = serverLevel.getRandom();
-            Optional<MobEffect> rolled = serverLevel
+            Optional<Holder<MobEffect>> rolled = serverLevel
                     .registryAccess()
-                    .lookupOrThrow(TTEffectTags.MANA_BEAN_EFFECTS.registry())
-                    .get(TTEffectTags.MANA_BEAN_EFFECTS)
+                    .registryOrThrow(TTEffectTags.MANA_BEAN_EFFECTS.registry())
+                    .getTag(TTEffectTags.MANA_BEAN_EFFECTS)
                     .flatMap(set -> set.getRandomElement(random));
             rolled.ifPresent(effect -> {
-                if (effect.isInstantenous()) {
-                    effect.applyInstantenousEffect(player, player, player, EFFECT_AMPLIFIER, INSTANT_HEALTH_FACTOR);
+                if (effect.value().isInstantenous()) {
+                    effect.value()
+                            .applyInstantenousEffect(
+                                    player, player, player, EFFECT_AMPLIFIER, INSTANT_HEALTH_FACTOR);
                 } else {
                     player.addEffect(new MobEffectInstance(
-                            effect, EFFECT_BASE_DURATION + random.nextInt(EFFECT_EXTRA_DURATION), 0));
+                            effect.value(), EFFECT_BASE_DURATION + random.nextInt(EFFECT_EXTRA_DURATION), 0));
                 }
             });
             Holder<IAspect> aspect = aspectOf(stack);

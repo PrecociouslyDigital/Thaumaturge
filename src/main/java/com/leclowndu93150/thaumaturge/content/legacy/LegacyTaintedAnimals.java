@@ -22,13 +22,13 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class LegacyTaintedAnimals {
     private static final List<Replacement> REPLACEMENTS = List.of(
-            new Replacement("taint_spider", TTEntities.LEGACY_TAINT_SPIDER, () -> EntityType.SPIDER, true),
-            new Replacement("taint_creeper", TTEntities.LEGACY_TAINT_CREEPER, () -> EntityType.CREEPER, false),
-            new Replacement("taint_cow", TTEntities.LEGACY_TAINT_COW, () -> EntityType.COW, false),
-            new Replacement("taint_pig", TTEntities.LEGACY_TAINT_PIG, () -> EntityType.PIG, false),
-            new Replacement("taint_chicken", TTEntities.LEGACY_TAINT_CHICKEN, () -> EntityType.CHICKEN, false),
-            new Replacement("taint_sheep", TTEntities.LEGACY_TAINT_SHEEP, () -> EntityType.SHEEP, false),
-            new Replacement("taint_villager", TTEntities.LEGACY_TAINT_VILLAGER, () -> EntityType.VILLAGER, false));
+            new Replacement("taint_spider", TTEntities.LEGACY_TAINT_SPIDER::value, () -> EntityType.SPIDER, true),
+            new Replacement("taint_creeper", TTEntities.LEGACY_TAINT_CREEPER::value, () -> EntityType.CREEPER, false),
+            new Replacement("taint_cow", TTEntities.LEGACY_TAINT_COW::value, () -> EntityType.COW, false),
+            new Replacement("taint_pig", TTEntities.LEGACY_TAINT_PIG::value, () -> EntityType.PIG, false),
+            new Replacement("taint_chicken", TTEntities.LEGACY_TAINT_CHICKEN::value, () -> EntityType.CHICKEN, false),
+            new Replacement("taint_sheep", TTEntities.LEGACY_TAINT_SHEEP::value, () -> EntityType.SHEEP, false),
+            new Replacement("taint_villager", TTEntities.LEGACY_TAINT_VILLAGER::value, () -> EntityType.VILLAGER, false));
 
     private LegacyTaintedAnimals() {}
 

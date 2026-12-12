@@ -26,8 +26,8 @@ public final class ScanRaycastHelper {
                 player.level(),
                 player.getEyePosition(),
                 player.getViewVector(1.0F),
-                player.blockInteractionRange(),
-                player.entityInteractionRange(),
+                player.getBlockReach(),
+                player.getEntityReach(),
                 fluid,
                 player));
     }

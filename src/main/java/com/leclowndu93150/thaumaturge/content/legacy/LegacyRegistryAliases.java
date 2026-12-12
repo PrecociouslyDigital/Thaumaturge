@@ -9,6 +9,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.ForgeRegistry;
+import net.minecraftforge.registries.IForgeRegistry;
 import net.minecraftforge.registries.RegisterEvent;
 
 public final class LegacyRegistryAliases {
@@ -18,36 +20,41 @@ public final class LegacyRegistryAliases {
     private LegacyRegistryAliases() {}
 
     public static void register(IEventBus modBus) {
-        modBus.addListener(RegisterEvent.class, LegacyRegistryAliases::onRegister);
-        MinecraftForge.EVENT_BUS.addListener(
-                ServerAboutToStartEvent.class, LegacyRegistryAliases::onServerAboutToStart);
+        modBus.addListener(LegacyRegistryAliases::onRegister);
+        MinecraftForge.EVENT_BUS.addListener(LegacyRegistryAliases::onServerAboutToStart);
     }
 
     private static void onRegister(RegisterEvent event) {
-        alias(event.getRegistry());
+        IForgeRegistry<?> forgeRegistry = event.getForgeRegistry();
+        if (forgeRegistry instanceof ForgeRegistry<?> registry) {
+            alias(registry);
+        }
     }
 
     private static void onServerAboutToStart(ServerAboutToStartEvent event) {
-        event.getServer().registryAccess().registries().forEach(entry -> alias(entry.value()));
+        event.getServer().registryAccess().registries().forEach(entry -> {
+            if (entry.value() instanceof ForgeRegistry<?> registry) {
+                alias(registry);
+            }
+        });
     }
 
-    private static void alias(Registry<?> registry) {
-        for (ResourceLocation id : List.copyOf(registry.keySet())) {
+    private static void alias(ForgeRegistry<?> registry) {
+        for (ResourceLocation id : List.copyOf(registry.getKeys())) {
             if (!TTIds.MODID.equals(id.getNamespace())) {
                 continue;
             }
-            ResourceLocation legacy = ResourceLocation.fromNamespaceAndPath(LegacyIds.LEGACY_NAMESPACE, id.getPath());
-            if (registry.containsKey(legacy) || !registry.resolve(legacy).equals(legacy)) {
+            ResourceLocation legacy = new ResourceLocation(LegacyIds.LEGACY_NAMESPACE, id.getPath());
+            if (registry.containsKey(legacy)) {
                 continue;
             }
             registry.addAlias(legacy, id);
         }
         for (RenamedEntry rename : RENAMES) {
-            if (!registry.key().equals(rename.registry()) || !registry.containsKey(rename.current())) {
+            if (!registry.getRegistryKey().equals(rename.registry()) || !registry.containsKey(rename.current())) {
                 continue;
             }
-            if (registry.containsKey(rename.legacy())
-                    || !registry.resolve(rename.legacy()).equals(rename.legacy())) {
+            if (registry.containsKey(rename.legacy())) {
                 continue;
             }
             registry.addAlias(rename.legacy(), rename.current());
