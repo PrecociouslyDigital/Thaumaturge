@@ -50,6 +50,12 @@ public class ChangeParameterType extends Recipe {
             required = false)
     private final @Nullable String localType;
 
+    @Option(
+            displayName = "Inline uses",
+            description = "Wrap each use of the parameter in `toOld` and keep its name, for constructors that start with this() or super().",
+            required = false)
+    private final @Nullable Boolean inlineUses;
+
     @Option(displayName = "Imports", description = "Types the templates use.", required = false)
     private final @Nullable List<String> imports;
 
@@ -62,6 +68,7 @@ public class ChangeParameterType extends Recipe {
             @JsonProperty("toOld") String toOld,
             @JsonProperty("toNew") String toNew,
             @JsonProperty("localType") @Nullable String localType,
+            @JsonProperty("inlineUses") @Nullable Boolean inlineUses,
             @JsonProperty("imports") @Nullable List<String> imports) {
         this.methodPattern = methodPattern;
         this.parameterIndex = parameterIndex;
@@ -70,6 +77,7 @@ public class ChangeParameterType extends Recipe {
         this.toOld = toOld;
         this.toNew = toNew;
         this.localType = localType;
+        this.inlineUses = inlineUses;
         this.imports = imports;
     }
 
@@ -101,7 +109,11 @@ public class ChangeParameterType extends Recipe {
                 }
                 String oldName = old.getVariables().get(0).getSimpleName();
                 String declared = localType != null ? localType : old.getTypeExpression().printTrimmed(getCursor());
-                if (m.getBody() != null && mentions(m.getBody(), oldName)) {
+                String name = Boolean.TRUE.equals(inlineUses) ? oldName : newName;
+                if (Boolean.TRUE.equals(inlineUses) && m.getBody() != null) {
+                    types.forEach(t -> maybeAddImport(t, null, false));
+                    m = m.withBody((J.Block) new WrapUses(oldName).visitNonNull(m.getBody(), ctx, getCursor()));
+                } else if (m.getBody() != null && mentions(m.getBody(), oldName)) {
                     types.forEach(t -> maybeAddImport(t, null, false));
                     m = JavaTemplate.builder(declared + " " + oldName + " = " + toOld.replace("{param}", newName) + ";")
                             .imports(types.toArray(String[]::new))
@@ -117,7 +129,7 @@ public class ChangeParameterType extends Recipe {
                                 simpleType,
                                 JavaType.ShallowClass.build(newType),
                                 null))
-                        .withVariables(ListUtils.map(old.getVariables(), v -> v.withName(v.getName().withSimpleName(newName))));
+                        .withVariables(ListUtils.map(old.getVariables(), v -> v.withName(v.getName().withSimpleName(name))));
                 maybeAddImport(newType, null, false);
                 return m.withParameters(ListUtils.map(m.getParameters(), (i, p) -> i == parameterIndex ? retyped : p))
                         .withMethodType(retype(m.getMethodType()));
@@ -146,6 +158,33 @@ public class ChangeParameterType extends Recipe {
         }
         return type.withParameterTypes(ListUtils.map(
                 type.getParameterTypes(), (i, t) -> i == parameterIndex ? JavaType.ShallowClass.build(newType) : t));
+    }
+
+    /** Wraps each read of the parameter, so the body keeps the old type. */
+    private final class WrapUses extends org.openrewrite.java.JavaVisitor<ExecutionContext> {
+        private final String name;
+
+        WrapUses(String name) {
+            this.name = name;
+        }
+
+        @Override
+        public J visitIdentifier(J.Identifier identifier, ExecutionContext ctx) {
+            Object parent = getCursor().getParentTreeCursor().getValue();
+            boolean read = identifier.getSimpleName().equals(name)
+                    && identifier.getFieldType() != null
+                    && identifier.getFieldType().getOwner() instanceof JavaType.Method
+                    && !(parent instanceof J.VariableDeclarations.NamedVariable)
+                    && !(parent instanceof J.FieldAccess access && access.getName() == identifier)
+                    && !(parent instanceof J.MethodInvocation call && call.getName() == identifier);
+            if (!read) {
+                return identifier;
+            }
+            return JavaTemplate.builder(toOld.replace("{param}", "#{any()}"))
+                    .imports(imports == null ? new String[0] : imports.toArray(String[]::new))
+                    .build()
+                    .apply(getCursor(), identifier.getCoordinates().replace(), identifier);
+        }
     }
 
     private static boolean mentions(J.Block body, String name) {

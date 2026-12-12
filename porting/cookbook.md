@@ -131,3 +131,18 @@ public final class RadialFocusOverlay implements IGuiOverlay {
     public void render(ForgeGui gui, GuiGraphics graphics, float partialTick, int screenWidth, int screenHeight) {
         renderRadialHud(graphics, mc, partialTick, time);
 ```
+
+## mapcodec-type: Some 1.20.1 types take a Codec where 1.21 takes a MapCodec
+
+Matches: `cannot infer type-variable\(s\) I|MapCodec<.*> cannot be converted to Codec<`
+
+StructureType, PlacementModifierType, StructureProcessorType, TrunkPlacerType and FoliagePlacerType return a `Codec` in 1.20.1. Mod codecs are `MapCodec`s. Call `.codec()` on them. Change nothing else.
+
+Before:
+```java
+STRUCTURE_TYPES.register("mound", () -> () -> MoundStructure.CODEC);
+```
+After:
+```java
+STRUCTURE_TYPES.register("mound", () -> () -> MoundStructure.CODEC.codec());
+```

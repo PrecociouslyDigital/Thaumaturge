@@ -121,6 +121,15 @@ recipeList:
   - com.leclowndu93150.thaumaturge.porting.ChangeSupertype:
       oldType: net.minecraft.core.particles.ParticleOptions
       newType: com.leclowndu93150.thaumaturge.platform.particles.PortParticleOptions
+  - com.leclowndu93150.thaumaturge.porting.ChangeParameterType:
+      methodPattern: "*..* <constructor>(int, net.minecraft.world.entity.player.Inventory, net.minecraft.network.RegistryFriendlyByteBuf)"
+      parameterIndex: 2
+      newType: net.minecraft.network.FriendlyByteBuf
+      newName: buffer
+      toOld: "RegistryFriendlyByteBuf.of({param})"
+      toNew: "{arg}"
+      inlineUses: true
+      imports: [com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf]
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
   - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
