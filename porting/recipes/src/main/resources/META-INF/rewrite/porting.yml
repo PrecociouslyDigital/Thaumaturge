@@ -86,6 +86,10 @@ recipeList:
       parameterIndex: 1
       replacement: CurrentRegistries.get()
       imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.server.level.ServerPlayer findRespawnPositionAndUseSpawnBlock(boolean, net.minecraft.world.level.portal.DimensionTransition$PostDimensionTransition)
+      template: "Portals.respawnTransition({select}, {0}, {1})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.Portals]
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
   - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
@@ -240,6 +244,9 @@ name: com.leclowndu93150.thaumaturge.porting.ForgeImports
 displayName: Move NeoForge types to their Forge 47 names
 description: Types that kept their shape between NeoForge 21.1 and Forge 47 and only changed package or name.
 recipeList:
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.level.chunk.status.ChunkStatus
+      newFullyQualifiedTypeName: net.minecraft.world.level.chunk.ChunkStatus
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.neoforged.neoforge.common.extensions.IMenuTypeExtension
       newFullyQualifiedTypeName: net.minecraftforge.common.extensions.IForgeMenuType
