@@ -65,7 +65,7 @@ public record AspectIndexFingerprint(String digest, Map<String, String> sections
             ResourceLocation id = holder.id();
             String contents;
             try {
-                DataResult<JsonElement> encoded = Recipe.CODEC.encodeStart(ops, holder.value());
+                DataResult<JsonElement> encoded = Recipes.CODEC.encodeStart(ops, holder.value());
                 contents =
                         encoded.result().map(AspectIndexFingerprint::canonical).orElse(null);
             } catch (RuntimeException e) {

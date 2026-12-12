@@ -13,6 +13,7 @@ import java.util.Objects;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.StackedContents;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
@@ -163,12 +164,12 @@ public class ArcaneCraftingInput implements IArcaneCraftingInput {
                         && this.width == other.width
                         && this.height == other.height
                         && this.ingredientCount == other.ingredientCount
-                        && ItemStack.listMatches(this.items, other.items);
+                        && ItemStacks.listMatches(this.items, other.items);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.width, this.height, ItemStack.hashStackList(this.items));
+        return Objects.hash(this.width, this.height, ItemStacks.hashStackList(this.items));
     }
 
     @Override

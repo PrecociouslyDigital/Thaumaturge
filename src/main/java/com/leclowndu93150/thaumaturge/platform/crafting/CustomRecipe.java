@@ -37,6 +37,15 @@ public abstract class CustomRecipe extends net.minecraft.world.item.crafting.Cus
         return assemble(CraftingInput.untrimmed(container), (HolderLookup.Provider) registries);
     }
 
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
+        return ItemStack.EMPTY;
+    }
+
+    @Override
+    public final ItemStack getResultItem(RegistryAccess registries) {
+        return getResultItem((HolderLookup.Provider) registries);
+    }
+
     @Override
     public final NonNullList<ItemStack> getRemainingItems(CraftingContainer container) {
         return getRemainingItems(CraftingInput.untrimmed(container));
