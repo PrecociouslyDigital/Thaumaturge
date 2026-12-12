@@ -1,14 +1,14 @@
 package com.leclowndu93150.thaumaturge.api.recipe;
 
+import com.leclowndu93150.thaumaturge.platform.crafting.PortRecipe;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
-public interface DustTrigger extends Recipe<DustTriggerInput>, ResearchGated {
+public interface DustTrigger extends PortRecipe<DustTriggerInput>, ResearchGated {
 
     @Override
     default boolean isSpecial() {

@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.leclowndu93150.thaumaturge.platform.crafting.IngredientCodecs;
+import com.leclowndu93150.thaumaturge.platform.crafting.PortRecipe;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -22,7 +23,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-public class CrucibleRecipe implements Recipe<CrucibleRecipeInput>, ResearchGated {
+public class CrucibleRecipe implements PortRecipe<CrucibleRecipeInput>, ResearchGated {
 
     public static final MapCodec<CrucibleRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                     IngredientCodecs.CODEC.fieldOf("catalyst").forGetter(r -> r.catalyst),
