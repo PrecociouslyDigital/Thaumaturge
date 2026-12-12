@@ -16,7 +16,7 @@ import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.registries.Registries;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -46,7 +46,7 @@ public final class ArcaneCraftingTransactions implements ArcaneCraftingTransacti
                 recipe.visCost(), recipe.crystalCost(), recipe.getIngredients());
         return new ArcaneCraftingTransaction.Inspection(
                 match.failure(),
-                ResourceKey.create(Registries.RECIPE, match.holder().id()),
+                ResourceKey.create(RecipeIds.REGISTRY, match.holder().id()),
                 Recipes.assemble(recipe, input, context.level().registryAccess()),
                 remainders(recipe, input),
                 requirements,

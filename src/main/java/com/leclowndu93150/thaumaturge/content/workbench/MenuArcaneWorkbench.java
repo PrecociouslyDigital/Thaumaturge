@@ -36,6 +36,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import org.jspecify.annotations.Nullable;
 
@@ -167,7 +168,7 @@ public final class MenuArcaneWorkbench extends AbstractContainerMenu {
 
     private void updateResult(ServerPlayer sp, ServerLevel level) {
         ItemStack result = ItemStack.EMPTY;
-        RecipeHolder<?> recipeToStore = null;
+        Recipe<?> recipeToStore = null;
         displayingArcane = false;
 
         ArcaneCraftingTransaction.Result arcane = ArcaneCraftingTransaction.preview(
@@ -183,7 +184,7 @@ public final class MenuArcaneWorkbench extends AbstractContainerMenu {
             Optional<RecipeHolder<CraftingRecipe>> vanilla = findVanillaRecipe(level, vanillaInput);
             if (vanilla.isPresent()) {
                 result = Recipes.assemble(vanilla.get().value(), vanillaInput, level.registryAccess());
-                recipeToStore = vanilla.get();
+                recipeToStore = vanilla.get().value();
             }
         }
 
@@ -236,8 +237,7 @@ public final class MenuArcaneWorkbench extends AbstractContainerMenu {
 
     private ItemStack craftVanilla(
             ServerPlayer serverPlayer, ServerLevel level, ItemStack expected, List<ItemStack> remainders) {
-        RecipeHolder<?> used = resultContainer.getRecipeUsed();
-        if (used == null || !(used.value() instanceof CraftingRecipe recipe)) {
+        if (!(resultContainer.getRecipeUsed() instanceof CraftingRecipe recipe)) {
             return ItemStack.EMPTY;
         }
         CraftingInput.Positioned positioned = craftingInventory.asPositionedCraftInput();

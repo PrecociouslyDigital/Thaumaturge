@@ -25,7 +25,7 @@ public class InventoryArcaneWorkbench extends SimpleContainer implements IArcane
     private final SnapshotJournal<List<ItemStack>> craftJournal = new SnapshotJournal<>() {
         @Override
         protected List<ItemStack> createSnapshot() {
-            return SimpleContainers.getItems(this).stream().map(ItemStack::copy).toList();
+            return getItems().stream().map(ItemStack::copy).toList();
         }
 
         @Override
@@ -101,6 +101,10 @@ public class InventoryArcaneWorkbench extends SimpleContainer implements IArcane
     }
 
     @Override
+    public List<ItemStack> getItems() {
+        return SimpleContainers.getItems(this);
+    }
+
     public CraftingInput asCraftInput() {
         List<ItemStack> grid = new ArrayList<>(9);
         for (int i = 0; i < 9; i++) {
