@@ -18,7 +18,6 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.ServerLevelAccessor;
 
 public class EntityCultistRangerCaptain extends AbstractCultistRanger implements RangedAttackMob {
     private static final String PORTAL_SUMMONED_KEY = "portal_summoned";
@@ -81,8 +80,7 @@ public class EntityCultistRangerCaptain extends AbstractCultistRanger implements
     }
 
     @Override
-    protected void populateDefaultEquipmentEnchantments(
-            ServerLevelAccessor level, RandomSource random, DifficultyInstance difficulty) {
+    protected void populateDefaultEquipmentEnchantments(RandomSource random, DifficultyInstance difficulty) {
         this.enchantSpawnedWeapon(random, difficulty.getSpecialMultiplier());
     }
 

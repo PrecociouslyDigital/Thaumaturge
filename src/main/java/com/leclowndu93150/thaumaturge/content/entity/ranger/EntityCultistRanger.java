@@ -8,7 +8,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.ServerLevelAccessor;
 
 public class EntityCultistRanger extends AbstractCultistRanger {
     private static final double MAX_HEALTH = 30.0;
@@ -39,8 +38,7 @@ public class EntityCultistRanger extends AbstractCultistRanger {
     }
 
     @Override
-    protected void populateDefaultEquipmentEnchantments(
-            ServerLevelAccessor level, RandomSource random, DifficultyInstance difficulty) {
+    protected void populateDefaultEquipmentEnchantments(RandomSource random, DifficultyInstance difficulty) {
         this.enchantSpawnedWeapon(random, difficulty.getSpecialMultiplier());
     }
 }
