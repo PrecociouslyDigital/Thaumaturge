@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.eldritch.portal;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.platform.world.DimensionTransition;
+import com.leclowndu93150.thaumaturge.platform.world.Portals;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -42,7 +43,7 @@ final class ReturnPointFinder {
         if (landing.isPresent()) {
             return new DimensionTransition(level, landing.get(), Vec3.ZERO, player.getYRot(), player.getXRot(), post);
         }
-        return player.findRespawnPositionAndUseSpawnBlock(false, post);
+        return Portals.respawnTransition(player, false, post);
     }
 
     private static Optional<BlockPos> surface(ServerLevel level, BlockPos center, int maxRadius) {
