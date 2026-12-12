@@ -26,8 +26,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
-import net.neoforged.neoforge.event.entity.living.MobDespawnEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 /** Keeps command-created specimens inert on both sides, including entities with custom lifetimes. */
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
@@ -146,9 +146,9 @@ public final class ShowcaseEntities {
     }
 
     @SubscribeEvent
-    public static void onInvulnerability(EntityInvulnerabilityCheckEvent event) {
+    public static void onInvulnerability(LivingHurtEvent event) {
         if (isDisplay(event.getEntity())) {
-            event.setInvulnerable(true);
+            event.setCanceled(true);
         }
     }
 
@@ -160,9 +160,9 @@ public final class ShowcaseEntities {
     }
 
     @SubscribeEvent
-    public static void onDespawn(MobDespawnEvent event) {
-        if (isDisplay(event.getEntity())) {
-            event.setResult(MobDespawnEvent.Result.DENY);
+    public static void onDespawn(EntityJoinLevelEvent event) {
+        if (isDisplay(event.getEntity()) && event.getEntity() instanceof Mob mob) {
+            mob.setPersistenceRequired();
         }
     }
 }
