@@ -2,14 +2,14 @@ package com.leclowndu93150.thaumaturge.content.infusion;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.recipe.IInfusionRecipe;
+import com.leclowndu93150.thaumaturge.platform.crafting.PortRecipe;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
 import org.jspecify.annotations.Nullable;
 
-public interface InfusionJobRecipe extends IInfusionRecipe, Recipe<InfusionInput> {
+public interface InfusionJobRecipe extends IInfusionRecipe, PortRecipe<InfusionInput> {
 
     default @Nullable List<ItemStack> jobComponents(InfusionInput input) {
         return matchComponents(input.components());

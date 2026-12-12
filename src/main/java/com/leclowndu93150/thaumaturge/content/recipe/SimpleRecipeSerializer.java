@@ -2,11 +2,11 @@ package com.leclowndu93150.thaumaturge.content.recipe;
 
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.crafting.PortRecipeSerializer;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeSerializer;
 
-public final class SimpleRecipeSerializer<T extends Recipe<?>> implements RecipeSerializer<T> {
+public final class SimpleRecipeSerializer<T extends Recipe<?>> implements PortRecipeSerializer<T> {
     private final MapCodec<T> codec;
     private final StreamCodec<RegistryFriendlyByteBuf, T> streamCodec;
 
