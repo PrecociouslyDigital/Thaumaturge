@@ -328,6 +328,10 @@ recipeList:
       template: "{select}.getModifier(AttributeIds.uuid({0})) != null"
       imports: [com.leclowndu93150.thaumaturge.platform.world.AttributeIds]
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.entity.EntityType$Builder eyeHeight(float)
+      template: "EyeHeights.set({select}, {0})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.EyeHeights]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: java.util.List getFirst()
       template: "{select}.get(0)"
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
