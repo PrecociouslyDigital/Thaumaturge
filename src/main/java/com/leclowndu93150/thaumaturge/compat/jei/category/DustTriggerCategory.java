@@ -40,7 +40,9 @@ import org.jspecify.annotations.Nullable;
 
 public final class DustTriggerCategory implements IRecipeCategory<RecipeHolder<DustTrigger>> {
     public static final RecipeType<RecipeHolder<DustTrigger>> RECIPE_TYPE =
-            RecipeType.createFromVanilla(TTRecipeTypes.DUST_TRIGGER.get());
+            (RecipeType<RecipeHolder<DustTrigger>>) (RecipeType<?>) new RecipeType(
+                    ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "dust_trigger"),
+                    (Class) RecipeHolder.class);
 
     private static final int WIDTH = 144;
     private static final int HEIGHT = 54;

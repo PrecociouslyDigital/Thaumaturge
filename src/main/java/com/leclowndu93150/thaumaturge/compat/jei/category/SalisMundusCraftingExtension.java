@@ -15,7 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-public final class SalisMundusCraftingExtension implements ICraftingCategoryExtension<SalisMundusRecipe> {
+public final class SalisMundusCraftingExtension implements ICraftingCategoryExtension {
     public static final SalisMundusCraftingExtension INSTANCE = new SalisMundusCraftingExtension();
 
     private static final int CRYSTAL_SLOTS = 3;
@@ -24,7 +24,6 @@ public final class SalisMundusCraftingExtension implements ICraftingCategoryExte
 
     @Override
     public void setRecipe(
-            RecipeHolder<SalisMundusRecipe> recipeHolder,
             IRecipeLayoutBuilder builder,
             ICraftingGridHelper craftingGridHelper,
             IFocusGroup focuses) {

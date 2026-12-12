@@ -32,7 +32,9 @@ import net.minecraft.world.item.Items;
 
 public final class CrucibleCategory implements IRecipeCategory<RecipeHolder<CrucibleRecipe>> {
     public static final RecipeType<RecipeHolder<CrucibleRecipe>> RECIPE_TYPE =
-            RecipeType.createFromVanilla(TTRecipeTypes.CRUCIBLE.get());
+            (RecipeType<RecipeHolder<CrucibleRecipe>>) (RecipeType<?>) new RecipeType(
+                    ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "crucible"),
+                    (Class) RecipeHolder.class);
 
     public static final int ASPECT_Y = 66;
     public static final int ASPECT_X = 66;
