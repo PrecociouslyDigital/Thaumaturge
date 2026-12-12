@@ -241,6 +241,12 @@ displayName: Move NeoForge types to their Forge 47 names
 description: Types that kept their shape between NeoForge 21.1 and Forge 47 and only changed package or name.
 recipeList:
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.common.extensions.IMenuTypeExtension
+      newFullyQualifiedTypeName: net.minecraftforge.common.extensions.IForgeMenuType
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.network.IContainerFactory
+      newFullyQualifiedTypeName: net.minecraftforge.network.IContainerFactory
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.neoforged.fml.common.EventBusSubscriber
       newFullyQualifiedTypeName: net.minecraftforge.fml.common.Mod$EventBusSubscriber
   - org.openrewrite.java.ChangeType:
