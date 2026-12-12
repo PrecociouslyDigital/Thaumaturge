@@ -11,6 +11,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraftforge.common.SoundActions;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fluids.FluidType;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public final class TTFluidTypes {
     public static final DeferredRegister<FluidType> FLUID_TYPES =

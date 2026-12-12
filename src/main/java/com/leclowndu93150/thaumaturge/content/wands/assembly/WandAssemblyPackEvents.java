@@ -1,12 +1,9 @@
 package com.leclowndu93150.thaumaturge.content.wands.assembly;
 
 import com.leclowndu93150.thaumaturge.TTIds;
-import java.util.List;
-import java.util.Optional;
+import net.minecraft.SharedConstants;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
-import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackCompatibility;
@@ -26,31 +23,29 @@ public final class WandAssemblyPackEvents {
             return;
         }
         event.addRepositorySource(consumer -> {
-            PackLocationInfo location = new PackLocationInfo(
+            Pack.Info info = new Pack.Info(
+                    Component.literal("Wand assembly recipes derived from the cap and rod registries"),
+                    SharedConstants.getCurrentVersion().getPackVersion(PackType.SERVER_DATA),
+                    SharedConstants.getCurrentVersion().getPackVersion(PackType.CLIENT_RESOURCES),
+                    FeatureFlagSet.of(),
+                    false);
+            consumer.accept(Pack.create(
                     TTIds.MODID + "_wand_assembly",
                     Component.literal("Thaumaturge Wand Assembly"),
-                    PackSource.BUILT_IN,
-                    Optional.empty());
-            Pack.Metadata metadata = new Pack.Metadata(
-                    Component.literal("Wand assembly recipes derived from the cap and rod registries"),
-                    PackCompatibility.COMPATIBLE,
-                    FeatureFlagSet.of(),
-                    List.of(),
-                    false);
-            PackSelectionConfig config = new PackSelectionConfig(true, Pack.Position.BOTTOM, false);
-            consumer.accept(new Pack(location, new AssemblySupplier(), metadata, config));
+                    true,
+                    new AssemblySupplier(),
+                    info,
+                    PackType.SERVER_DATA,
+                    Pack.Position.BOTTOM,
+                    false,
+                    PackSource.BUILT_IN));
         });
     }
 
     private static final class AssemblySupplier implements Pack.ResourcesSupplier {
         @Override
-        public PackResources openPrimary(PackLocationInfo info) {
-            return new WandAssemblyPackResources(info);
-        }
-
-        @Override
-        public PackResources openFull(PackLocationInfo info, Pack.Metadata metadata) {
-            return new WandAssemblyPackResources(info);
+        public PackResources open(String id) {
+            return new WandAssemblyPackResources(id);
         }
     }
 }
