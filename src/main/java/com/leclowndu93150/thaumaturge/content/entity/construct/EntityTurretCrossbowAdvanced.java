@@ -22,7 +22,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.scores.Team;
-import net.minecraft.world.scores.Team;
 
 public class EntityTurretCrossbowAdvanced extends EntityTurretCrossbow {
     private static final EntityDataAccessor<Byte> FLAGS =
