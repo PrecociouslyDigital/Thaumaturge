@@ -1,5 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.world.space;
 
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -18,13 +20,14 @@ public final class BlockForwarding extends SavedData {
     private static final String DATA_NAME = "thaumaturge_block_forwarding";
     private static final String FORWARDS_KEY = "forwards";
     private static final Codec<List<Forward>> FORWARDS_CODEC = Forward.CODEC.listOf();
-    private static final SavedData.Factory<BlockForwarding> FACTORY =
-            new SavedData.Factory<>(BlockForwarding::new, BlockForwarding::load, DataFixTypes.LEVEL);
+    private static final com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<BlockForwarding> FACTORY =
+            new com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<>(
+                    BlockForwarding::new, BlockForwarding::load, DataFixTypes.LEVEL);
 
     private final Map<BlockPos, BlockPos> forwards = new HashMap<>();
 
     private static BlockForwarding get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
+        return SavedDataFactory.computeIfAbsent(level.getDataStorage(), FACTORY, DATA_NAME);
     }
 
     public static BlockPos follow(ServerLevel level, BlockPos pos) {
@@ -55,7 +58,8 @@ public final class BlockForwarding extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag tag) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
         List<Forward> list = forwards.entrySet().stream()
                 .map(entry -> new Forward(entry.getKey(), entry.getValue()))
                 .toList();

@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.taint.ecology;
 
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.HashSet;
 import java.util.Set;
@@ -19,13 +20,14 @@ public final class TaintBiomeState extends SavedData {
     private static final String DATA_NAME = "thaumaturge_taint_biomes";
     private static final String DYNAMIC_COLUMNS_TAG = "dynamic_columns";
 
-    private static final SavedData.Factory<TaintBiomeState> FACTORY =
-            new SavedData.Factory<>(TaintBiomeState::new, TaintBiomeState::load, DataFixTypes.LEVEL);
+    private static final com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<TaintBiomeState> FACTORY =
+            new com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<>(
+                    TaintBiomeState::new, TaintBiomeState::load, DataFixTypes.LEVEL);
 
     private final Set<Long> dynamicColumns = new HashSet<>();
 
     public static TaintBiomeState get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
+        return SavedDataFactory.computeIfAbsent(level.getDataStorage(), FACTORY, DATA_NAME);
     }
 
     public void copyTo(LevelChunk chunk) {
@@ -71,7 +73,7 @@ public final class TaintBiomeState extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag tag) {
         long[] columns = new long[dynamicColumns.size()];
         int i = 0;
         for (long key : dynamicColumns) {

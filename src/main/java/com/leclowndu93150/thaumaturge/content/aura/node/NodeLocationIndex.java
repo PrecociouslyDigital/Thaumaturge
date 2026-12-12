@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.aura.node;
 
 import com.leclowndu93150.thaumaturge.api.nodes.NodeType;
+import com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashSet;
@@ -20,8 +21,9 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class NodeLocationIndex extends SavedData {
     private static final String DATA_NAME = "thaumaturge_node_locations";
     private static final double REACHED_DISTANCE_SQ = 10.0 * 10.0;
-    private static final SavedData.Factory<NodeLocationIndex> FACTORY =
-            new SavedData.Factory<>(NodeLocationIndex::new, NodeLocationIndex::load, DataFixTypes.LEVEL);
+    private static final com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<NodeLocationIndex> FACTORY =
+            new com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<>(
+                    NodeLocationIndex::new, NodeLocationIndex::load, DataFixTypes.LEVEL);
 
     private final Map<NodeType, Set<Long>> nodes = new EnumMap<>(NodeType.class);
 
@@ -32,7 +34,7 @@ public final class NodeLocationIndex extends SavedData {
     }
 
     public static NodeLocationIndex get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
+        return SavedDataFactory.computeIfAbsent(level.getDataStorage(), FACTORY, DATA_NAME);
     }
 
     public void register(BlockPos pos, NodeType type) {
@@ -110,7 +112,7 @@ public final class NodeLocationIndex extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag tag) {
         ListTag nodeList = new ListTag();
         nodes.forEach((type, positions) -> positions.forEach(pos -> {
             CompoundTag node = new CompoundTag();

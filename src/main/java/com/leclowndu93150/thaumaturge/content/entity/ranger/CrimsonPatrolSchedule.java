@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.entity.ranger;
 
+import com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderLookup;
@@ -17,8 +18,9 @@ public final class CrimsonPatrolSchedule extends SavedData {
     public static final Codec<CrimsonPatrolSchedule> CODEC = RecordCodecBuilder.create(
             builder -> builder.group(Codec.LONG.fieldOf("next_attempt").forGetter(schedule -> schedule.nextAttempt))
                     .apply(builder, CrimsonPatrolSchedule::new));
-    public static final SavedData.Factory<CrimsonPatrolSchedule> FACTORY =
-            new SavedData.Factory<>(CrimsonPatrolSchedule::new, CrimsonPatrolSchedule::load, DataFixTypes.LEVEL);
+    public static final com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<CrimsonPatrolSchedule> FACTORY =
+            new com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<>(
+                    CrimsonPatrolSchedule::new, CrimsonPatrolSchedule::load, DataFixTypes.LEVEL);
 
     private long nextAttempt;
 
@@ -31,7 +33,7 @@ public final class CrimsonPatrolSchedule extends SavedData {
     }
 
     public static CrimsonPatrolSchedule get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(FACTORY, NAME);
+        return SavedDataFactory.computeIfAbsent(level.getDataStorage(), FACTORY, NAME);
     }
 
     private static CrimsonPatrolSchedule load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -39,7 +41,7 @@ public final class CrimsonPatrolSchedule extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag tag) {
         tag.put(DATA_KEY, CODEC.encodeStart(NbtOps.INSTANCE, this).getOrThrow(false, message -> {}));
         return tag;
     }

@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.taint.spread;
 
+import com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
@@ -23,8 +24,9 @@ public final class TaintOriginRegistry extends SavedData {
             builder -> builder.group(BlockPos.CODEC.listOf().fieldOf("seeds").forGetter(TaintOriginRegistry::snapshot))
                     .apply(builder, TaintOriginRegistry::new));
 
-    public static final SavedData.Factory<TaintOriginRegistry> FACTORY =
-            new SavedData.Factory<>(TaintOriginRegistry::new, TaintOriginRegistry::load, DataFixTypes.LEVEL);
+    public static final com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<TaintOriginRegistry> FACTORY =
+            new com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<>(
+                    TaintOriginRegistry::new, TaintOriginRegistry::load, DataFixTypes.LEVEL);
 
     private static final String DATA_KEY = "data";
     private static final String NAME = "thaumaturge_taint_seeds";
@@ -41,7 +43,7 @@ public final class TaintOriginRegistry extends SavedData {
     }
 
     public static TaintOriginRegistry get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(FACTORY, NAME);
+        return SavedDataFactory.computeIfAbsent(level.getDataStorage(), FACTORY, NAME);
     }
 
     private static TaintOriginRegistry load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -49,7 +51,7 @@ public final class TaintOriginRegistry extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag tag) {
         tag.put(DATA_KEY, CODEC.encodeStart(NbtOps.INSTANCE, this).getOrThrow(false, message -> {}));
         return tag;
     }
