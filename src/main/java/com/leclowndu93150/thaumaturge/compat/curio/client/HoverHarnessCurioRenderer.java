@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.compat.curio.client;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.entity.TTModelLayers;
+import com.leclowndu93150.thaumaturge.platform.world.PortArmorMaterial;
 import com.leclowndu93150.thaumaturge.client.model.gear.ThaumostaticHarnessModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,7 +18,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.client.ICurioRenderer;
@@ -58,13 +58,15 @@ public final class HoverHarnessCurioRenderer implements ICurioRenderer {
         model.body.visible = true;
         for (ResourceLocation texture : textures) {
             VertexConsumer buffer = buffers.getBuffer(RenderType.armorCutoutNoCull(texture));
-            model.renderToBuffer(poseStack, buffer, light, OverlayTexture.NO_OVERLAY, -1);
+            model.renderToBuffer(poseStack, buffer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         }
     }
 
     private static List<ResourceLocation> armorTextures(ArmorItem armorItem) {
-        ArmorMaterial material = armorItem.getMaterial();
-        return material.layers().stream().map(layer -> layer.texture(false)).toList();
+        if (armorItem.getMaterial() instanceof PortArmorMaterial material) {
+            return material.layers().stream().map(layer -> layer.texture(false)).toList();
+        }
+        return List.of(HARNESS_TEXTURE);
     }
 
     private ThaumostaticHarnessModel armorModel() {

@@ -52,10 +52,11 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IJeiHelpers;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
-import mezz.jei.api.neoforge.NeoForgeTypes;
+import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
 import mezz.jei.api.recipe.transfer.IRecipeTransferContext;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
@@ -79,7 +80,6 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
@@ -152,7 +152,7 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
         }
         registration.addExtraItemStacks(notes);
         registration.addExtraIngredients(
-                NeoForgeTypes.FLUID_STACK,
+                ForgeTypes.FLUID_STACK,
                 List.of(
                         new FluidStack(TTFluids.FLUX_GOO_SOURCE.get(), FluidType.BUCKET_VOLUME),
                         new FluidStack(TTFluids.PURIFYING_SOURCE.get(), FluidType.BUCKET_VOLUME),
@@ -192,8 +192,7 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
                         .map(aspect -> new AspectInstance(aspect, 1))
                         .toList(),
                 AspectIngredientHelper.INSTANCE,
-                AspectIngredientRenderer.INSTANCE,
-                AspectInstance.CODEC);
+                AspectIngredientRenderer.INSTANCE);
     }
 
     @Override
@@ -231,7 +230,10 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
 
     @Override
     public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration registration) {
-        registration.getCraftingCategory().addExtension(SalisMundusRecipe.class, SalisMundusCraftingExtension.INSTANCE);
+        registration.getCraftingCategory()
+                .addCategoryExtension(
+                        SalisMundusRecipe.class,
+                        recipe -> (ICraftingCategoryExtension) (Object) SalisMundusCraftingExtension.INSTANCE);
     }
 
     @Override

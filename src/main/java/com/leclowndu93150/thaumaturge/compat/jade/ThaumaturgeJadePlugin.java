@@ -19,7 +19,7 @@ import snownee.jade.api.WailaPlugin;
 public final class ThaumaturgeJadePlugin implements IWailaPlugin {
     @Override
     public void register(IWailaCommonRegistration registration) {
-        registration.registerBlockDataProvider(BlockDetailsDataProvider.INSTANCE, Block.class);
+        registration.registerBlockDataProvider(BlockDetailsDataProvider.INSTANCE, BlockEntity.class);
         registration.registerEntityDataProvider(GolemDataProvider.INSTANCE, EntityThaumaturgeGolem.class);
     }
 

@@ -45,13 +45,65 @@ final class ThaumonomiconGuiHandler implements IScreenHandler<EntryDetailScreen>
                         .buildWithArea(aspect.x(), aspect.y(), 16, 16);
     }
 
-    private record BookGuiProperties(
-            Class<? extends Screen> screenClass,
-            int guiLeft,
-            int guiTop,
-            int guiXSize,
-            int guiYSize,
-            int screenWidth,
-            int screenHeight)
-            implements IGuiProperties {}
+    private static final class BookGuiProperties implements IGuiProperties {
+        private final Class<? extends Screen> screenClass;
+        private final int guiLeft;
+        private final int guiTop;
+        private final int guiXSize;
+        private final int guiYSize;
+        private final int screenWidth;
+        private final int screenHeight;
+
+        private BookGuiProperties(
+                Class<? extends Screen> screenClass,
+                int guiLeft,
+                int guiTop,
+                int guiXSize,
+                int guiYSize,
+                int screenWidth,
+                int screenHeight) {
+            this.screenClass = screenClass;
+            this.guiLeft = guiLeft;
+            this.guiTop = guiTop;
+            this.guiXSize = guiXSize;
+            this.guiYSize = guiYSize;
+            this.screenWidth = screenWidth;
+            this.screenHeight = screenHeight;
+        }
+
+        @Override
+        public Class<? extends Screen> getScreenClass() {
+            return screenClass;
+        }
+
+        @Override
+        public int getGuiLeft() {
+            return guiLeft;
+        }
+
+        @Override
+        public int getGuiTop() {
+            return guiTop;
+        }
+
+        @Override
+        public int getGuiXSize() {
+            return guiXSize;
+        }
+
+        @Override
+        public int getGuiYSize() {
+            return guiYSize;
+        }
+
+        @Override
+        public int getScreenWidth() {
+            return screenWidth;
+        }
+
+        @Override
+        public int getScreenHeight() {
+            return screenHeight;
+        }
+    }
 }
