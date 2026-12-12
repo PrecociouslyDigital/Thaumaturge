@@ -42,7 +42,7 @@ public final class FXManagerRegistry {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         Camera camera = mc.gameRenderer.getMainCamera();
-        float partialTick = mc.getTimer().getGameTimeDeltaPartialTick(false);
+        float partialTick = event.getPartialTick();
         if (stage == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
             PoseStack poseStack = event.getPoseStack();
             WandTipTracker.setWorldProjection(event.getProjectionMatrix());

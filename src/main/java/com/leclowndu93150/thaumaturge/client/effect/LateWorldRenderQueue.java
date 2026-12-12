@@ -18,7 +18,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
-import org.joml.Matrix4fStack;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class LateWorldRenderQueue {
@@ -157,9 +156,9 @@ public final class LateWorldRenderQueue {
         MultiBufferSource.BufferSource buffers =
                 Minecraft.getInstance().renderBuffers().bufferSource();
         buffers.endBatch();
-        Matrix4fStack modelView = RenderSystem.getModelViewStack();
-        modelView.pushMatrix();
-        modelView.mul(event.getModelViewMatrix());
+        PoseStack modelView = RenderSystem.getModelViewStack();
+        modelView.pushPose();
+        modelView.mulPoseMatrix(event.getPoseStack().last().pose());
         RenderSystem.applyModelViewMatrix();
         PoseStack poseStack = new PoseStack();
         for (OwnShaderDraw draw : OWN_SHADER) {
@@ -171,17 +170,11 @@ public final class LateWorldRenderQueue {
         }
         OWN_SHADER.clear();
         buffers.endBatch();
-        modelView.popMatrix();
+        modelView.popPose();
         RenderSystem.applyModelViewMatrix();
     }
 
     public static PoseStack renderPose(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) {
-            return event.getPoseStack();
-        }
-        // AFTER_LEVEL has an empty pose stack and no longer has the world's model-view state.
-        PoseStack poseStack = new PoseStack();
-        poseStack.mulPose(event.getModelViewMatrix());
-        return poseStack;
+        return event.getPoseStack();
     }
 }

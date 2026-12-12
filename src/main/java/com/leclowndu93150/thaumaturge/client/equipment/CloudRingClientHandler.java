@@ -19,9 +19,9 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.common.CommonHooks;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class CloudRingClientHandler {
@@ -85,7 +85,7 @@ public final class CloudRingClientHandler {
         }
         player.setDeltaMovement(launched);
         player.resetFallDistance();
-        CommonHooks.onLivingJump(player);
+        ForgeHooks.onLivingJump(player);
         PacketDistributor.sendToServer(new ServerboundCloudJumpPayload());
         Level level = player.level();
         RandomSource random = player.getRandom();

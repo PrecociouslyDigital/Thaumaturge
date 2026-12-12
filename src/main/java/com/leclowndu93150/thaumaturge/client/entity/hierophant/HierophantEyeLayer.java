@@ -34,11 +34,15 @@ public final class HierophantEyeLayer extends RenderLayer<EntityEldritchHieropha
             return;
         }
         eye.setupAnim(state);
+        int tint = state.awakened ? 0xFFFF6960 : -1;
         eye.renderToBuffer(
                 pose,
                 collector.getBuffer(HierophantRenderTypes.EYE),
                 0xF000F0,
                 OverlayTexture.NO_OVERLAY,
-                state.awakened ? 0xFFFF6960 : -1);
+                (tint >> 16 & 0xFF) / 255.0F,
+                (tint >> 8 & 0xFF) / 255.0F,
+                (tint & 0xFF) / 255.0F,
+                (tint >>> 24) / 255.0F);
     }
 }
