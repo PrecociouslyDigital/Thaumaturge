@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.mixin.client.particle;
 import com.leclowndu93150.thaumaturge.client.particle.TTParticleLayers;
 import com.leclowndu93150.thaumaturge.client.warding.WardClientHandler;
 import com.leclowndu93150.thaumaturge.content.warding.WardHandler;
+import com.leclowndu93150.thaumaturge.platform.client.RenderStateShards;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -17,7 +18,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -51,11 +51,11 @@ public class ParticleEngineMixin {
         }
 
         // Fabulous composites its particle target with alpha, which dims the world behind additive particles.
-        RenderStateShard.PARTICLES_TARGET.clearRenderState();
+        RenderStateShards.PARTICLES_TARGET.clearRenderState();
         try {
             draw.call(mesh);
         } finally {
-            RenderStateShard.PARTICLES_TARGET.setupRenderState();
+            RenderStateShards.PARTICLES_TARGET.setupRenderState();
         }
     }
 

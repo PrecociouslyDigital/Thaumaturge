@@ -23,17 +23,17 @@ public final class EncounterCombatEvents {
     private EncounterCombatEvents() {}
 
     @SubscribeEvent
-    public static void onDamaged(LivingDamageEvent.Post event) {
+    public static void onDamaged(LivingDamageEvent event) {
         LivingEntity entity = event.getEntity();
         Optional<UUID> credited = creditFor(event.getSource().getEntity());
-        if (event.getNewDamage() <= 0.0F || credited.isEmpty()) {
+        if (event.getAmount() <= 0.0F || credited.isEmpty()) {
             return;
         }
         boundRecord(entity)
                 .filter(record -> record.state().phase() == LabyrinthPhase.ACTIVE
                         && record.state().encounter().tracks(entity.getUUID()))
                 .ifPresent(record -> {
-                    record.state().encounter().participation().addDamage(credited.get(), event.getNewDamage());
+                    record.state().encounter().participation().addDamage(credited.get(), event.getAmount());
                     markDirty(entity);
                 });
     }

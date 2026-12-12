@@ -1,6 +1,9 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.portal;
 
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.world.DimensionTransition;
+import com.leclowndu93150.thaumaturge.platform.world.Portal;
+import com.leclowndu93150.thaumaturge.platform.world.Portals;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -10,14 +13,12 @@ import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.block.Portal;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -47,7 +48,7 @@ public final class BlockEldritchPortal extends BaseEntityBlock implements Portal
         for (ServerPlayer player : level.getEntitiesOfClass(
                 ServerPlayer.class, LevelSpaces.worldBox(level, pos, portal.reach()), EntitySelector.NO_SPECTATORS)) {
             if (!player.isPassenger() && !player.isVehicle() && LabyrinthTransit.touch(level, player, portal.link())) {
-                player.setAsInsidePortal(this, pos);
+                Portals.setAsInsidePortal(player, this, pos);
             }
         }
     }

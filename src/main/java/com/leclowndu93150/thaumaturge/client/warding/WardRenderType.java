@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.warding;
 
 import com.leclowndu93150.thaumaturge.client.render.TTShaders;
+import com.leclowndu93150.thaumaturge.platform.client.RenderStateShards;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.RenderStateShard;
@@ -24,10 +25,10 @@ public final class WardRenderType {
             RenderType.CompositeState.builder()
                     .setShaderState(SHADER)
                     .setTextureState(BLOCK_ATLAS)
-                    .setTransparencyState(RenderStateShard.ADDITIVE_TRANSPARENCY)
-                    .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
-                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
-                    .setCullState(RenderStateShard.NO_CULL)
+                    .setTransparencyState(RenderStateShards.ADDITIVE_TRANSPARENCY)
+                    .setDepthTestState(RenderStateShards.LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(RenderStateShards.COLOR_WRITE)
+                    .setCullState(RenderStateShards.NO_CULL)
                     .createCompositeState(false));
 
     private WardRenderType() {}

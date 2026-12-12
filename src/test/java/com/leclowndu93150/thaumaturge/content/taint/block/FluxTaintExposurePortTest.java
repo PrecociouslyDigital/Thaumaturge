@@ -27,7 +27,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.MockedStatic;
@@ -148,7 +148,7 @@ class FluxTaintExposurePortTest {
         ServerLevel level = mock(ServerLevel.class);
         LivingEntity victim = mock(LivingEntity.class);
         EntityType<?> victimType = mock(EntityType.class);
-        LivingIncomingDamageEvent event = mock(LivingIncomingDamageEvent.class);
+        LivingHurtEvent event = mock(LivingHurtEvent.class);
         RandomSource random = mock(RandomSource.class);
         when(event.getEntity()).thenReturn(victim);
         when(victim.level()).thenReturn(level);

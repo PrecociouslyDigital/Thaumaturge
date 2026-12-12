@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.content.entity.boss.hierophant.EntityHiero
 import com.leclowndu93150.thaumaturge.content.entity.boss.hierophant.EntityHierophantSigil;
 import com.leclowndu93150.thaumaturge.content.spell.carrier.SpellCloud;
 import com.leclowndu93150.thaumaturge.content.spell.carrier.SpellProjectile;
+import com.leclowndu93150.thaumaturge.platform.event.EntityTickEvent;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -22,12 +23,11 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobDespawnEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 /** Keeps command-created specimens inert on both sides, including entities with custom lifetimes. */
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
@@ -153,7 +153,7 @@ public final class ShowcaseEntities {
     }
 
     @SubscribeEvent
-    public static void onDamage(LivingIncomingDamageEvent event) {
+    public static void onDamage(LivingHurtEvent event) {
         if (isDisplay(event.getEntity())) {
             event.setCanceled(true);
         }

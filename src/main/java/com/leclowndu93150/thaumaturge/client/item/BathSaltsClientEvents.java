@@ -2,13 +2,13 @@ package com.leclowndu93150.thaumaturge.client.item;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.particle.BubbleParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.event.EntityTickEvent;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class BathSaltsClientEvents {

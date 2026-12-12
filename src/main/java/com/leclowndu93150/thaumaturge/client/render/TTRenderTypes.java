@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.render;
 
 import com.leclowndu93150.thaumaturge.compat.iris.IrisCompat;
+import com.leclowndu93150.thaumaturge.platform.client.RenderStateShards;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
@@ -49,26 +50,26 @@ public final class TTRenderTypes {
     private static final Function<ResourceLocation, RenderType> FX_ADDITIVE = Util.memoize(texture -> particle(
             "tt_fx_additive",
             texture,
-            RenderStateShard.ADDITIVE_TRANSPARENCY,
-            RenderStateShard.LEQUAL_DEPTH_TEST,
-            RenderStateShard.COLOR_WRITE,
+            RenderStateShards.ADDITIVE_TRANSPARENCY,
+            RenderStateShards.LEQUAL_DEPTH_TEST,
+            RenderStateShards.COLOR_WRITE,
             false));
     private static final Function<ResourceLocation, RenderType> FX_ADDITIVE_BLURRED = Util.memoize(texture -> particle(
             "tt_fx_additive_blurred",
             texture,
             PARTICLE_SHADER,
-            RenderStateShard.ADDITIVE_TRANSPARENCY,
-            RenderStateShard.LEQUAL_DEPTH_TEST,
-            RenderStateShard.COLOR_WRITE,
+            RenderStateShards.ADDITIVE_TRANSPARENCY,
+            RenderStateShards.LEQUAL_DEPTH_TEST,
+            RenderStateShards.COLOR_WRITE,
             false,
             true));
     private static final Function<ResourceLocation, RenderType> FX_ALPHA_ADDITIVE = Util.memoize(texture -> particle(
             "tt_fx_alpha_additive",
             texture,
             PARTICLE_SHADER,
-            RenderStateShard.LIGHTNING_TRANSPARENCY,
-            RenderStateShard.LEQUAL_DEPTH_TEST,
-            RenderStateShard.COLOR_WRITE,
+            RenderStateShards.LIGHTNING_TRANSPARENCY,
+            RenderStateShards.LEQUAL_DEPTH_TEST,
+            RenderStateShards.COLOR_WRITE,
             false,
             false));
     private static final Function<ResourceLocation, RenderType> FX_ALPHA_ADDITIVE_BLURRED =
@@ -76,9 +77,9 @@ public final class TTRenderTypes {
                     "tt_fx_alpha_additive_blurred",
                     texture,
                     PARTICLE_SHADER,
-                    RenderStateShard.LIGHTNING_TRANSPARENCY,
-                    RenderStateShard.LEQUAL_DEPTH_TEST,
-                    RenderStateShard.COLOR_WRITE,
+                    RenderStateShards.LIGHTNING_TRANSPARENCY,
+                    RenderStateShards.LEQUAL_DEPTH_TEST,
+                    RenderStateShards.COLOR_WRITE,
                     false,
                     true));
     private static final Function<ResourceLocation, RenderType> FX_ADDITIVE_ALPHA_TEST =
@@ -86,95 +87,95 @@ public final class TTRenderTypes {
                     "tt_fx_additive_alpha_test",
                     texture,
                     PARTICLE_ALPHA_TEST_SHADER,
-                    RenderStateShard.ADDITIVE_TRANSPARENCY,
-                    RenderStateShard.LEQUAL_DEPTH_TEST,
-                    RenderStateShard.COLOR_WRITE,
+                    RenderStateShards.ADDITIVE_TRANSPARENCY,
+                    RenderStateShards.LEQUAL_DEPTH_TEST,
+                    RenderStateShards.COLOR_WRITE,
                     false,
                     false));
     private static final Function<ResourceLocation, RenderType> FX_TRANSLUCENT = Util.memoize(texture -> particle(
             "tt_fx_translucent",
             texture,
-            RenderStateShard.TRANSLUCENT_TRANSPARENCY,
-            RenderStateShard.LEQUAL_DEPTH_TEST,
-            RenderStateShard.COLOR_WRITE,
+            RenderStateShards.TRANSLUCENT_TRANSPARENCY,
+            RenderStateShards.LEQUAL_DEPTH_TEST,
+            RenderStateShards.COLOR_WRITE,
             true));
     private static final Function<ResourceLocation, RenderType> FX_TRANSLUCENT_BLURRED =
             Util.memoize(texture -> particle(
                     "tt_fx_translucent_blurred",
                     texture,
                     PARTICLE_SHADER,
-                    RenderStateShard.TRANSLUCENT_TRANSPARENCY,
-                    RenderStateShard.LEQUAL_DEPTH_TEST,
-                    RenderStateShard.COLOR_WRITE,
+                    RenderStateShards.TRANSLUCENT_TRANSPARENCY,
+                    RenderStateShards.LEQUAL_DEPTH_TEST,
+                    RenderStateShards.COLOR_WRITE,
                     true,
                     true));
     private static final Function<ResourceLocation, RenderType> FX_ADDITIVE_NO_DEPTH = Util.memoize(texture -> particle(
             "tt_fx_additive_no_depth",
             texture,
-            RenderStateShard.ADDITIVE_TRANSPARENCY,
+            RenderStateShards.ADDITIVE_TRANSPARENCY,
             DISABLED_DEPTH_TEST,
-            RenderStateShard.COLOR_WRITE,
+            RenderStateShards.COLOR_WRITE,
             false));
     private static final Function<ResourceLocation, RenderType> FX_ALPHA_ADDITIVE_NO_DEPTH =
             Util.memoize(texture -> particle(
                     "tt_fx_alpha_additive_no_depth",
                     texture,
-                    RenderStateShard.LIGHTNING_TRANSPARENCY,
+                    RenderStateShards.LIGHTNING_TRANSPARENCY,
                     DISABLED_DEPTH_TEST,
-                    RenderStateShard.COLOR_WRITE,
+                    RenderStateShards.COLOR_WRITE,
                     false));
     private static final Function<ResourceLocation, RenderType> FX_TRANSLUCENT_NO_DEPTH =
             Util.memoize(texture -> particle(
                     "tt_fx_translucent_no_depth",
                     texture,
-                    RenderStateShard.TRANSLUCENT_TRANSPARENCY,
+                    RenderStateShards.TRANSLUCENT_TRANSPARENCY,
                     DISABLED_DEPTH_TEST,
-                    RenderStateShard.COLOR_WRITE,
+                    RenderStateShards.COLOR_WRITE,
                     true));
     private static final Function<ResourceLocation, RenderType> FX_TRANSLUCENT_DEPTH = Util.memoize(texture -> particle(
             "tt_fx_translucent_depth",
             texture,
-            RenderStateShard.TRANSLUCENT_TRANSPARENCY,
-            RenderStateShard.LEQUAL_DEPTH_TEST,
-            RenderStateShard.COLOR_DEPTH_WRITE,
+            RenderStateShards.TRANSLUCENT_TRANSPARENCY,
+            RenderStateShards.LEQUAL_DEPTH_TEST,
+            RenderStateShards.COLOR_DEPTH_WRITE,
             false));
 
     private static final Function<ResourceLocation, RenderType> ADDITIVE_TEXTURED = Util.memoize(texture -> textured(
             "tt_additive_textured",
             texture,
-            RenderStateShard.ADDITIVE_TRANSPARENCY,
-            RenderStateShard.LEQUAL_DEPTH_TEST,
+            RenderStateShards.ADDITIVE_TRANSPARENCY,
+            RenderStateShards.LEQUAL_DEPTH_TEST,
             false));
     private static final Function<ResourceLocation, RenderType> SRC_ALPHA_ADDITIVE_TEXTURED =
             Util.memoize(texture -> textured(
                     "tt_src_alpha_additive_textured",
                     texture,
-                    RenderStateShard.LIGHTNING_TRANSPARENCY,
-                    RenderStateShard.LEQUAL_DEPTH_TEST,
+                    RenderStateShards.LIGHTNING_TRANSPARENCY,
+                    RenderStateShards.LEQUAL_DEPTH_TEST,
                     false));
     private static final Function<ResourceLocation, RenderType> TRANSLUCENT_TEXTURED = Util.memoize(texture -> textured(
             "tt_translucent_textured",
             texture,
-            RenderStateShard.TRANSLUCENT_TRANSPARENCY,
-            RenderStateShard.LEQUAL_DEPTH_TEST,
+            RenderStateShards.TRANSLUCENT_TRANSPARENCY,
+            RenderStateShards.LEQUAL_DEPTH_TEST,
             true));
     private static final Function<ResourceLocation, RenderType> TRANSLUCENT_TEXTURED_NO_DEPTH =
             Util.memoize(texture -> textured(
                     "tt_translucent_textured_no_depth",
                     texture,
-                    RenderStateShard.TRANSLUCENT_TRANSPARENCY,
+                    RenderStateShards.TRANSLUCENT_TRANSPARENCY,
                     DISABLED_DEPTH_TEST,
                     true));
     private static final Function<ResourceLocation, RenderType> ADDITIVE_TEXTURED_NO_DEPTH =
             Util.memoize(texture -> textured(
                     "tt_additive_textured_no_depth",
                     texture,
-                    RenderStateShard.ADDITIVE_TRANSPARENCY,
+                    RenderStateShards.ADDITIVE_TRANSPARENCY,
                     DISABLED_DEPTH_TEST,
                     false));
 
     private static final Function<ResourceLocation, RenderType> ENTITY_CUTOUT_FLAT = Util.memoize(
-            texture -> litFlat("tt_entity_cutout_flat", texture, null, RenderStateShard.COLOR_DEPTH_WRITE, false));
+            texture -> litFlat("tt_entity_cutout_flat", texture, null, RenderStateShards.COLOR_DEPTH_WRITE, false));
     private static final Function<ResourceLocation, RenderType> OCCLUDING_EFFECT =
             Util.memoize(texture -> RenderType.create(
                     "tt_occluding_effect",
@@ -186,48 +187,48 @@ public final class TTRenderTypes {
                     RenderType.CompositeState.builder()
                             .setShaderState(OCCLUDING_EFFECT_SHADER)
                             .setTextureState(new RenderStateShard.TextureStateShard(texture, false, false))
-                            .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
-                            .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
-                            .setWriteMaskState(RenderStateShard.COLOR_DEPTH_WRITE)
-                            .setCullState(RenderStateShard.NO_CULL)
+                            .setTransparencyState(RenderStateShards.TRANSLUCENT_TRANSPARENCY)
+                            .setDepthTestState(RenderStateShards.LEQUAL_DEPTH_TEST)
+                            .setWriteMaskState(RenderStateShards.COLOR_DEPTH_WRITE)
+                            .setCullState(RenderStateShards.NO_CULL)
                             .setOverlayState(OVERLAY)
                             .createCompositeState(false)));
     private static final Function<ResourceLocation, RenderType> ENTITY_TRANSLUCENT_FLAT =
             Util.memoize(texture -> litFlat(
                     "tt_entity_translucent_flat",
                     texture,
-                    RenderStateShard.TRANSLUCENT_TRANSPARENCY,
-                    RenderStateShard.COLOR_WRITE,
+                    RenderStateShards.TRANSLUCENT_TRANSPARENCY,
+                    RenderStateShards.COLOR_WRITE,
                     true));
     private static final Function<ResourceLocation, RenderType> ENTITY_ADDITIVE_EMISSIVE = Util.memoize(texture -> flat(
             "tt_entity_additive_emissive",
             texture,
-            RenderStateShard.ADDITIVE_TRANSPARENCY,
-            RenderStateShard.LEQUAL_DEPTH_TEST,
-            RenderStateShard.COLOR_WRITE,
+            RenderStateShards.ADDITIVE_TRANSPARENCY,
+            RenderStateShards.LEQUAL_DEPTH_TEST,
+            RenderStateShards.COLOR_WRITE,
             false));
     private static final Function<ResourceLocation, RenderType> ENTITY_TRANSLUCENT_NO_DEPTH =
             Util.memoize(texture -> flat(
                     "tt_entity_translucent_no_depth",
                     texture,
-                    RenderStateShard.TRANSLUCENT_TRANSPARENCY,
-                    RenderStateShard.NO_DEPTH_TEST,
-                    RenderStateShard.COLOR_WRITE,
+                    RenderStateShards.TRANSLUCENT_TRANSPARENCY,
+                    RenderStateShards.NO_DEPTH_TEST,
+                    RenderStateShards.COLOR_WRITE,
                     true));
     private static final Function<ResourceLocation, RenderType> ENTITY_TRANSLUCENT_NO_DEPTH_WRITE =
             Util.memoize(texture -> flat(
                     "tt_entity_translucent_no_depth_write",
                     texture,
-                    RenderStateShard.TRANSLUCENT_TRANSPARENCY,
-                    RenderStateShard.LEQUAL_DEPTH_TEST,
-                    RenderStateShard.COLOR_WRITE,
+                    RenderStateShards.TRANSLUCENT_TRANSPARENCY,
+                    RenderStateShards.LEQUAL_DEPTH_TEST,
+                    RenderStateShards.COLOR_WRITE,
                     true));
     private static final Function<ResourceLocation, RenderType> TAINTED_SWIRL_NO_DEPTH = Util.memoize(texture -> flat(
             "tt_tainted_swirl_no_depth",
             texture,
-            RenderStateShard.TRANSLUCENT_TRANSPARENCY,
-            RenderStateShard.LEQUAL_DEPTH_TEST,
-            RenderStateShard.COLOR_WRITE,
+            RenderStateShards.TRANSLUCENT_TRANSPARENCY,
+            RenderStateShards.LEQUAL_DEPTH_TEST,
+            RenderStateShards.COLOR_WRITE,
             false));
 
     public static final RenderType SPARKLE = RenderType.create(
@@ -238,11 +239,11 @@ public final class TTRenderTypes {
             false,
             false,
             RenderType.CompositeState.builder()
-                    .setShaderState(RenderStateShard.RENDERTYPE_LIGHTNING_SHADER)
-                    .setTransparencyState(RenderStateShard.LIGHTNING_TRANSPARENCY)
-                    .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
-                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
-                    .setCullState(RenderStateShard.NO_CULL)
+                    .setShaderState(RenderStateShards.RENDERTYPE_LIGHTNING_SHADER)
+                    .setTransparencyState(RenderStateShards.LIGHTNING_TRANSPARENCY)
+                    .setDepthTestState(RenderStateShards.LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(RenderStateShards.COLOR_WRITE)
+                    .setCullState(RenderStateShards.NO_CULL)
                     .createCompositeState(false));
 
     public static final RenderType SPARKLE_CULLED = RenderType.create(
@@ -253,10 +254,10 @@ public final class TTRenderTypes {
             false,
             false,
             RenderType.CompositeState.builder()
-                    .setShaderState(RenderStateShard.RENDERTYPE_LIGHTNING_SHADER)
-                    .setTransparencyState(RenderStateShard.LIGHTNING_TRANSPARENCY)
-                    .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
-                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
+                    .setShaderState(RenderStateShards.RENDERTYPE_LIGHTNING_SHADER)
+                    .setTransparencyState(RenderStateShards.LIGHTNING_TRANSPARENCY)
+                    .setDepthTestState(RenderStateShards.LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(RenderStateShards.COLOR_WRITE)
                     .createCompositeState(false));
 
     private TTRenderTypes() {}
@@ -385,8 +386,8 @@ public final class TTRenderTypes {
                         .setTransparencyState(transparency)
                         .setDepthTestState(depthTest)
                         .setWriteMaskState(writeMask)
-                        .setCullState(RenderStateShard.NO_CULL)
-                        .setLightmapState(RenderStateShard.LIGHTMAP)
+                        .setCullState(RenderStateShards.NO_CULL)
+                        .setLightmapState(RenderStateShards.LIGHTMAP)
                         .setLayeringState(FX_ALPHA_TEST)
                         .createCompositeState(false));
     }
@@ -409,8 +410,8 @@ public final class TTRenderTypes {
                         .setTextureState(new RenderStateShard.TextureStateShard(texture, false, false))
                         .setTransparencyState(transparency)
                         .setDepthTestState(depthTest)
-                        .setWriteMaskState(RenderStateShard.COLOR_WRITE)
-                        .setCullState(RenderStateShard.NO_CULL)
+                        .setWriteMaskState(RenderStateShards.COLOR_WRITE)
+                        .setCullState(RenderStateShards.NO_CULL)
                         .createCompositeState(false));
     }
 
@@ -425,7 +426,7 @@ public final class TTRenderTypes {
                 name,
                 sort,
                 flatState(
-                        RenderStateShard.RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER,
+                        RenderStateShards.RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER,
                         texture,
                         transparency,
                         depthTest,
@@ -441,8 +442,8 @@ public final class TTRenderTypes {
         return flatType(
                 name,
                 sort,
-                flatState(ENTITY_FLAT_SHADER, texture, transparency, RenderStateShard.LEQUAL_DEPTH_TEST, writeMask)
-                        .setLightmapState(RenderStateShard.LIGHTMAP));
+                flatState(ENTITY_FLAT_SHADER, texture, transparency, RenderStateShards.LEQUAL_DEPTH_TEST, writeMask)
+                        .setLightmapState(RenderStateShards.LIGHTMAP));
     }
 
     private static RenderType.CompositeState.CompositeStateBuilder flatState(
@@ -456,7 +457,7 @@ public final class TTRenderTypes {
                 .setTextureState(new RenderStateShard.TextureStateShard(texture, false, false))
                 .setDepthTestState(depthTest)
                 .setWriteMaskState(writeMask)
-                .setCullState(RenderStateShard.NO_CULL)
+                .setCullState(RenderStateShards.NO_CULL)
                 .setOverlayState(OVERLAY);
         if (transparency != null) {
             builder.setTransparencyState(transparency);

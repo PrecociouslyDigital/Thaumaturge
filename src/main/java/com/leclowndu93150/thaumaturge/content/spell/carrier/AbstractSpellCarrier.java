@@ -1,9 +1,10 @@
 package com.leclowndu93150.thaumaturge.content.spell.carrier;
 
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -11,10 +12,10 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TraceableEntity;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import net.minecraftforge.entity.IEntityAdditionalSpawnData;
 import org.jspecify.annotations.Nullable;
 
-public abstract class AbstractSpellCarrier extends Entity implements TraceableEntity, IEntityWithComplexSpawn {
+public abstract class AbstractSpellCarrier extends Entity implements TraceableEntity, IEntityAdditionalSpawnData {
     private static final String OWNER_KEY = "owner";
     private static final String AGE_KEY = "age";
     private static final String LIFETIME_KEY = "lifetime";
@@ -55,12 +56,14 @@ public abstract class AbstractSpellCarrier extends Entity implements TraceableEn
     }
 
     @Override
-    public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
+    public void writeSpawnData(FriendlyByteBuf spawnBuffer) {
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(spawnBuffer, CurrentRegistries.get());
         charge.writeLook(buffer);
     }
 
     @Override
-    public void readSpawnData(RegistryFriendlyByteBuf buffer) {
+    public void readSpawnData(FriendlyByteBuf spawnBuffer) {
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(spawnBuffer, CurrentRegistries.get());
         charge.readLook(buffer);
     }
 

@@ -5,6 +5,8 @@ import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.LabyrinthService;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazePlan;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeRecord;
+import com.leclowndu93150.thaumaturge.platform.world.DimensionTransition;
+import com.leclowndu93150.thaumaturge.platform.world.Portals;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.core.BlockPos;
@@ -15,7 +17,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 
 public final class ArrivalPad {
@@ -47,8 +48,10 @@ public final class ArrivalPad {
             return;
         }
         Arrival arrival = prepare(outer, record);
-        player.changeDimension(new DimensionTransition(
-                outer, arrival.pos(), Vec3.ZERO, arrival.yaw(), 0.0F, DimensionTransition.DO_NOTHING));
+        Portals.changeDimension(
+                player,
+                new DimensionTransition(
+                        outer, arrival.pos(), Vec3.ZERO, arrival.yaw(), 0.0F, DimensionTransition.DO_NOTHING));
     }
 
     private static void ensureStamped(ServerLevel outer, MazeRecord record, BlockPos anchor) {

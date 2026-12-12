@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.compat.iris.IrisCompat;
 import com.leclowndu93150.thaumaturge.content.effect.StreamPathfinder;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.content.world.space.SpaceFrame;
+import com.leclowndu93150.thaumaturge.platform.client.RenderStateShards;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
@@ -22,7 +23,6 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
@@ -192,7 +192,7 @@ public final class EssentiaStreamManager extends AbstractFXManager<EssentiaStrea
         bufferSource.endBatch(renderType);
         if (fabulous) {
             // Leave the Fabulous particle stage bound for the next subscriber.
-            RenderStateShard.PARTICLES_TARGET.setupRenderState();
+            RenderStateShards.PARTICLES_TARGET.setupRenderState();
         }
     }
 

@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.equipment;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -16,9 +17,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class FortressArmorEvents {
@@ -60,14 +61,14 @@ public final class FortressArmorEvents {
         if (attribute == null) {
             return;
         }
-        attribute.removeModifier(id);
+        attribute.removeModifier(AttributeIds.uuid(id));
         if (amount > 0) {
-            attribute.addTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADDITION));
+            attribute.addTransientModifier(AttributeIds.modifier(id, amount, AttributeModifier.Operation.ADDITION));
         }
     }
 
     @SubscribeEvent
-    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+    public static void onIncomingDamage(LivingHurtEvent event) {
         absorbSpecialDamage(event, event.getEntity());
         if (event.getEntity() instanceof Player victim) {
             angryGhostRetaliation(event, victim);
@@ -75,7 +76,7 @@ public final class FortressArmorEvents {
         sippingFiendLifesteal(event);
     }
 
-    private static void absorbSpecialDamage(LivingIncomingDamageEvent event, LivingEntity victim) {
+    private static void absorbSpecialDamage(LivingHurtEvent event, LivingEntity victim) {
         boolean magic = event.getSource().is(DamageTypeTags.WITCH_RESISTANT_TO);
         boolean fire = event.getSource().is(DamageTypeTags.IS_FIRE);
         if (!magic && !fire) {
@@ -105,7 +106,7 @@ public final class FortressArmorEvents {
         }
     }
 
-    private static void angryGhostRetaliation(LivingIncomingDamageEvent event, Player victim) {
+    private static void angryGhostRetaliation(LivingHurtEvent event, Player victim) {
         if (!(attackerOf(event.getSource()) instanceof LivingEntity attacker)) {
             return;
         }
@@ -117,7 +118,7 @@ public final class FortressArmorEvents {
         }
     }
 
-    private static void sippingFiendLifesteal(LivingIncomingDamageEvent event) {
+    private static void sippingFiendLifesteal(LivingHurtEvent event) {
         if (!(event.getSource().getEntity() instanceof Player leecher)) {
             return;
         }

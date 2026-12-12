@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.eldritch.EldritchSpawns;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeRecord;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -68,10 +69,10 @@ final class EncounterSpawner {
             return;
         }
         if (amount <= 0.0F) {
-            instance.removeModifier(TTIds.LABYRINTH_SCALING);
+            instance.removeModifier(AttributeIds.uuid(TTIds.LABYRINTH_SCALING));
             return;
         }
         instance.addOrReplacePermanentModifier(
-                new AttributeModifier(TTIds.LABYRINTH_SCALING, amount, AttributeModifier.Operation.MULTIPLY_TOTAL));
+                AttributeIds.modifier(TTIds.LABYRINTH_SCALING, amount, AttributeModifier.Operation.MULTIPLY_TOTAL));
     }
 }

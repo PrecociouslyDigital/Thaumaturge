@@ -3,13 +3,14 @@ package com.leclowndu93150.thaumaturge.content.spell.carrier;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.content.entity.IBatAnimated;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellTargeting;
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -30,10 +31,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.PlayerTeam;
-import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import net.minecraftforge.entity.IEntityAdditionalSpawnData;
 import org.jspecify.annotations.Nullable;
 
-public final class SpellBat extends Monster implements TraceableEntity, IEntityWithComplexSpawn, IBatAnimated {
+public final class SpellBat extends Monster implements TraceableEntity, IEntityAdditionalSpawnData, IBatAnimated {
     private static final int LIFESPAN = 600;
     private static final int STRIKE_COOLDOWN = 40;
     private static final double TARGET_RANGE = 12.0;
@@ -108,12 +109,14 @@ public final class SpellBat extends Monster implements TraceableEntity, IEntityW
     }
 
     @Override
-    public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
+    public void writeSpawnData(FriendlyByteBuf spawnBuffer) {
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(spawnBuffer, CurrentRegistries.get());
         charge.writeLook(buffer);
     }
 
     @Override
-    public void readSpawnData(RegistryFriendlyByteBuf buffer) {
+    public void readSpawnData(FriendlyByteBuf spawnBuffer) {
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(spawnBuffer, CurrentRegistries.get());
         charge.readLook(buffer);
     }
 

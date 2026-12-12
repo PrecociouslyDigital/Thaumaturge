@@ -2,7 +2,7 @@ package com.leclowndu93150.thaumaturge.content.spell.carrier;
 
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellTargeting;
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import com.mojang.serialization.Codec;
@@ -10,6 +10,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -21,9 +22,9 @@ import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import net.minecraftforge.entity.IEntityAdditionalSpawnData;
 
-public final class SpellMine extends ThrowableProjectile implements IEntityWithComplexSpawn {
+public final class SpellMine extends ThrowableProjectile implements IEntityAdditionalSpawnData {
     private static final EntityDataAccessor<Boolean> ARMED =
             SynchedEntityData.defineId(SpellMine.class, EntityDataSerializers.BOOLEAN);
     private static final int LIFESPAN = 1200;
@@ -76,12 +77,14 @@ public final class SpellMine extends ThrowableProjectile implements IEntityWithC
     }
 
     @Override
-    public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
+    public void writeSpawnData(FriendlyByteBuf spawnBuffer) {
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(spawnBuffer, CurrentRegistries.get());
         charge.writeLook(buffer);
     }
 
     @Override
-    public void readSpawnData(RegistryFriendlyByteBuf buffer) {
+    public void readSpawnData(FriendlyByteBuf spawnBuffer) {
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(spawnBuffer, CurrentRegistries.get());
         charge.readLook(buffer);
     }
 

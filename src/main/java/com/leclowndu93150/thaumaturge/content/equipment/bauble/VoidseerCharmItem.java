@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
 import com.leclowndu93150.thaumaturge.api.items.IWarpingGear;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
+import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.platform.world.TooltipContext;
 import com.leclowndu93150.thaumaturge.registry.TTAttributes;
 import java.util.List;
@@ -45,21 +46,21 @@ public final class VoidseerCharmItem extends Item implements IVisDiscountGear, I
             return;
         }
         double contribution = discountFor(wearer) / 100.0;
-        AttributeModifier existing = attribute.getModifier(DISCOUNT_MODIFIER_ID);
+        AttributeModifier existing = attribute.getModifier(AttributeIds.uuid(DISCOUNT_MODIFIER_ID));
         if (existing != null && existing.amount() == contribution) {
             return;
         }
-        attribute.removeModifier(DISCOUNT_MODIFIER_ID);
+        attribute.removeModifier(AttributeIds.uuid(DISCOUNT_MODIFIER_ID));
         if (contribution != 0.0) {
             attribute.addTransientModifier(
-                    new AttributeModifier(DISCOUNT_MODIFIER_ID, contribution, AttributeModifier.Operation.ADDITION));
+                    AttributeIds.modifier(DISCOUNT_MODIFIER_ID, contribution, AttributeModifier.Operation.ADDITION));
         }
     }
 
     public static void clearDiscount(LivingEntity wearer) {
         AttributeInstance attribute = wearer.getAttribute(TTAttributes.VIS_DISCOUNT);
         if (attribute != null) {
-            attribute.removeModifier(DISCOUNT_MODIFIER_ID);
+            attribute.removeModifier(AttributeIds.uuid(DISCOUNT_MODIFIER_ID));
         }
     }
 

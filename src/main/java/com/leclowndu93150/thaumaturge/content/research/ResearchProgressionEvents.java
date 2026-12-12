@@ -168,7 +168,7 @@ public final class ResearchProgressionEvents {
     }
 
     @SubscribeEvent
-    public static void onFireDamage(LivingDamageEvent.Post event) {
+    public static void onFireDamage(LivingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (!event.getSource().is(DamageTypeTags.IS_FIRE)) return;
         PlayerResearch knowledge = PlayerResearchAccess.of(player);
@@ -182,7 +182,7 @@ public final class ResearchProgressionEvents {
     }
 
     @SubscribeEvent
-    public static void onProjectileDamage(LivingDamageEvent.Post event) {
+    public static void onProjectileDamage(LivingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ResourceLocation research = projectileResearch(event.getSource().getDirectEntity());
         if (research == null) return;

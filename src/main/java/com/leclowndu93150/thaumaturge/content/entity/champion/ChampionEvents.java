@@ -26,9 +26,9 @@ import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class ChampionEvents {
@@ -103,7 +103,7 @@ public final class ChampionEvents {
     }
 
     @SubscribeEvent
-    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+    public static void onIncomingDamage(LivingHurtEvent event) {
         if (!event.getEntity().level().isClientSide()
                 && event.getEntity().getType().is(ThaumaturgeEntityTypeTags.ELDRITCH)) {
             ShieldChargeSound.playIfShielded(event.getEntity());

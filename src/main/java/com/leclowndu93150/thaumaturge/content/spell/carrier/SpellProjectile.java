@@ -4,13 +4,14 @@ import com.leclowndu93150.thaumaturge.api.spell.cast.SpellStats;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellTargeting;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -24,10 +25,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import net.minecraftforge.entity.IEntityAdditionalSpawnData;
 import org.jspecify.annotations.Nullable;
 
-public final class SpellProjectile extends ThrowableProjectile implements IEntityWithComplexSpawn {
+public final class SpellProjectile extends ThrowableProjectile implements IEntityAdditionalSpawnData {
     private static final String GRAVITY_KEY = "gravity";
     private static final String SPLASH_KEY = "splash";
     private static final String HOMING_KEY = "homing";
@@ -94,7 +95,8 @@ public final class SpellProjectile extends ThrowableProjectile implements IEntit
     }
 
     @Override
-    public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
+    public void writeSpawnData(FriendlyByteBuf spawnBuffer) {
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(spawnBuffer, CurrentRegistries.get());
         charge.writeLook(buffer);
         buffer.writeDouble(gravity);
         buffer.writeBoolean(homing);
@@ -102,7 +104,8 @@ public final class SpellProjectile extends ThrowableProjectile implements IEntit
     }
 
     @Override
-    public void readSpawnData(RegistryFriendlyByteBuf buffer) {
+    public void readSpawnData(FriendlyByteBuf spawnBuffer) {
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(spawnBuffer, CurrentRegistries.get());
         charge.readLook(buffer);
         gravity = buffer.readDouble();
         homing = buffer.readBoolean();

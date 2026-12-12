@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.items.GogglesAccess;
 import com.leclowndu93150.thaumaturge.client.effect.LateWorldRenderQueue;
 import com.leclowndu93150.thaumaturge.client.render.TTShaders;
 import com.leclowndu93150.thaumaturge.content.entity.EntityFluxRift;
+import com.leclowndu93150.thaumaturge.platform.client.RenderStateShards;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -25,14 +26,14 @@ public final class FluxRiftRenderer extends EntityRenderer<EntityFluxRift> {
 
     private static final RenderType RIFT_GLOW_TYPE = riftType(
             "tt_rift_glow",
-            RenderStateShard.ADDITIVE_TRANSPARENCY,
-            RenderStateShard.LEQUAL_DEPTH_TEST,
-            RenderStateShard.COLOR_WRITE);
+            RenderStateShards.ADDITIVE_TRANSPARENCY,
+            RenderStateShards.LEQUAL_DEPTH_TEST,
+            RenderStateShards.COLOR_WRITE);
     private static final RenderType RIFT_GLOW_NO_DEPTH_TYPE = riftType(
             "tt_rift_glow_no_depth",
-            RenderStateShard.ADDITIVE_TRANSPARENCY,
-            RenderStateShard.NO_DEPTH_TEST,
-            RenderStateShard.COLOR_WRITE);
+            RenderStateShards.ADDITIVE_TRANSPARENCY,
+            RenderStateShards.NO_DEPTH_TEST,
+            RenderStateShards.COLOR_WRITE);
     private static final RenderType RIFT_CORE_TYPE = riftCoreType();
 
     private static final int GLOW_PASSES = 3;
@@ -64,7 +65,7 @@ public final class FluxRiftRenderer extends EntityRenderer<EntityFluxRift> {
                         .setTransparencyState(transparency)
                         .setDepthTestState(depthTest)
                         .setWriteMaskState(writeMask)
-                        .setCullState(RenderStateShard.NO_CULL)
+                        .setCullState(RenderStateShards.NO_CULL)
                         .createCompositeState(false));
     }
 
@@ -82,10 +83,10 @@ public final class FluxRiftRenderer extends EntityRenderer<EntityFluxRift> {
                                 .add(END_PORTAL, false, false)
                                 .add(END_PORTAL, false, false)
                                 .build())
-                        .setTransparencyState(RenderStateShard.NO_TRANSPARENCY)
-                        .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
-                        .setWriteMaskState(RenderStateShard.COLOR_DEPTH_WRITE)
-                        .setCullState(RenderStateShard.NO_CULL)
+                        .setTransparencyState(RenderStateShards.NO_TRANSPARENCY)
+                        .setDepthTestState(RenderStateShards.LEQUAL_DEPTH_TEST)
+                        .setWriteMaskState(RenderStateShards.COLOR_DEPTH_WRITE)
+                        .setCullState(RenderStateShards.NO_CULL)
                         .createCompositeState(false));
     }
 

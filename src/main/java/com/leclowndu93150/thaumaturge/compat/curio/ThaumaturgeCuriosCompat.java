@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.content.equipment.bauble.AmuletVisItem;
 import com.leclowndu93150.thaumaturge.content.equipment.bauble.VerdantCharmItem;
 import com.leclowndu93150.thaumaturge.content.equipment.bauble.VoidseerCharmItem;
 import com.leclowndu93150.thaumaturge.platform.capabilities.RegisterCapabilitiesEvent;
+import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.registry.TTAttributes;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
@@ -218,7 +219,7 @@ public final class ThaumaturgeCuriosCompat {
             if (contribution != 0) {
                 event.addModifier(
                         TTAttributes.VIS_DISCOUNT,
-                        new AttributeModifier(
+                        AttributeIds.modifier(
                                 BuiltInRegistries.ITEM.getKey(stack.getItem()),
                                 contribution,
                                 AttributeModifier.Operation.ADDITION));

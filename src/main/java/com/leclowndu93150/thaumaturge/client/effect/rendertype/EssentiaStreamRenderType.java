@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.client.effect.rendertype;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.render.TTRenderTypes;
+import com.leclowndu93150.thaumaturge.platform.client.RenderStateShards;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.GameRenderer;
@@ -26,11 +27,11 @@ public final class EssentiaStreamRenderType {
             RenderType.CompositeState.builder()
                     .setShaderState(new RenderStateShard.ShaderStateShard(GameRenderer::getPositionTexColorShader))
                     .setTextureState(new RenderStateShard.TextureStateShard(TEXTURE, false, false))
-                    .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
-                    .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
-                    .setWriteMaskState(RenderStateShard.COLOR_DEPTH_WRITE)
-                    .setOutputState(RenderStateShard.PARTICLES_TARGET)
-                    .setCullState(RenderStateShard.NO_CULL)
+                    .setTransparencyState(RenderStateShards.TRANSLUCENT_TRANSPARENCY)
+                    .setDepthTestState(RenderStateShards.LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(RenderStateShards.COLOR_DEPTH_WRITE)
+                    .setOutputState(RenderStateShards.PARTICLES_TARGET)
+                    .setCullState(RenderStateShards.NO_CULL)
                     .createCompositeState(false));
 
     private EssentiaStreamRenderType() {}

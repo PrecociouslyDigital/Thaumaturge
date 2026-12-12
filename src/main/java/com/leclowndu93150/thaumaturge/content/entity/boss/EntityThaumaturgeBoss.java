@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.entity.boss;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.entity.ThaumaturgeEntityTypeTags;
 import com.leclowndu93150.thaumaturge.api.labyrinth.LabyrinthHelper;
+import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.server.command.admin.ShowcaseEntities;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -225,13 +226,13 @@ public class EntityThaumaturgeBoss extends Monster {
     }
 
     private boolean syncModifier(AttributeInstance instance, ResourceLocation id, double amount, boolean wanted) {
-        if (instance.hasModifier(id) == wanted) {
+        if ((instance.getModifier(AttributeIds.uuid(id)) != null) == wanted) {
             return false;
         }
         if (wanted) {
-            instance.addTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADDITION));
+            instance.addTransientModifier(AttributeIds.modifier(id, amount, AttributeModifier.Operation.ADDITION));
         } else {
-            instance.removeModifier(id);
+            instance.removeModifier(AttributeIds.uuid(id));
         }
         return true;
     }
