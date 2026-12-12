@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
+import com.leclowndu93150.thaumaturge.platform.crafting.IngredientCodecs;
 import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import com.mojang.serialization.Codec;
@@ -27,8 +28,11 @@ import net.minecraft.world.level.Level;
 public final class InfusionRecipe implements InfusionJobRecipe {
     public static final MapCodec<InfusionRecipe> MAP_CODEC = Codecs.validate(
             RecordCodecBuilder.<InfusionRecipe>mapCodec(i -> i.group(
-                            Ingredient.CODEC.fieldOf("catalyst").forGetter(r -> r.catalyst),
-                            Ingredient.CODEC.listOf(1, 64).fieldOf("components").forGetter(r -> r.components),
+                            IngredientCodecs.CODEC.fieldOf("catalyst").forGetter(r -> r.catalyst),
+                            IngredientCodecs.CODEC
+                                    .listOf(1, 64)
+                                    .fieldOf("components")
+                                    .forGetter(r -> r.components),
                             AspectList.NON_EMPTY_CODEC.fieldOf("aspects").forGetter(r -> r.aspects),
                             Codec.intRange(0, 100)
                                     .optionalFieldOf("instability", 0)

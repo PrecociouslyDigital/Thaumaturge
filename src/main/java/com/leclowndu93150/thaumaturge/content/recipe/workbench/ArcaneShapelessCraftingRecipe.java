@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
+import com.leclowndu93150.thaumaturge.platform.crafting.IngredientCodecs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -34,7 +35,7 @@ public class ArcaneShapelessCraftingRecipe extends ArcaneCraftingRecipe {
                             .fieldOf("crystals")
                             .forGetter(o -> o.aspects),
                     ItemStack.CODEC.fieldOf("result").forGetter((o) -> o.result),
-                    ExtraCodecs.lazyInitializedCodec(() -> Ingredient.CODEC.listOf(
+                    ExtraCodecs.lazyInitializedCodec(() -> IngredientCodecs.CODEC.listOf(
                                     1, ArcaneShapedRecipePattern.maxHeight * ArcaneShapedRecipePattern.maxWidth))
                             .fieldOf("ingredients")
                             .forGetter((o) -> o.ingredients))

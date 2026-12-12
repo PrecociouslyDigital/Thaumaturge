@@ -11,6 +11,8 @@ import com.leclowndu93150.thaumaturge.api.transaction.RootCommitJournal;
 import com.leclowndu93150.thaumaturge.api.transaction.Transaction;
 import com.leclowndu93150.thaumaturge.api.transaction.TransactionContext;
 import com.leclowndu93150.thaumaturge.content.research.ResearchProgressionEvents;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +21,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import org.jspecify.annotations.Nullable;
 
 public final class ArcaneCraftingTransactions implements ArcaneCraftingTransaction.Bindings {
@@ -135,7 +136,7 @@ public final class ArcaneCraftingTransactions implements ArcaneCraftingTransacti
     private static Match match(ServerLevel level, ServerPlayer player, IArcaneCraftingInput input) {
         RecipeHolder<? extends IArcaneRecipe> locked = null;
         for (RecipeHolder<? extends IArcaneRecipe> holder :
-                level.getRecipeManager().getAllRecipesFor(TTRecipeTypes.ARCANE.get())) {
+                Recipes.getAllRecipesFor(level.getRecipeManager(), TTRecipeTypes.ARCANE.get())) {
             if (holder.value().matches(input, level)) {
                 if (holder.value().doesPassGate(player)) {
                     return new Match(holder, Failure.NONE);

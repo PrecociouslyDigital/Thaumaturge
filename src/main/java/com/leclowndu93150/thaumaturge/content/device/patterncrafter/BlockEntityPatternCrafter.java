@@ -5,6 +5,8 @@ import com.leclowndu93150.thaumaturge.api.items.InvHelper;
 import com.leclowndu93150.thaumaturge.api.items.ItemMatch;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.platform.crafting.CraftingInput;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.ArrayList;
@@ -17,7 +19,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -144,7 +145,7 @@ public final class BlockEntityPatternCrafter extends AbstractSyncedBlockEntity {
         }
         CraftingInput craftingInput = CraftingInput.of(3, 3, grid);
         Optional<RecipeHolder<CraftingRecipe>> match =
-                server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, craftingInput, server);
+                Recipes.getRecipeFor(server.getRecipeManager(), RecipeType.CRAFTING, craftingInput, server);
         if (match.isEmpty()) {
             return null;
         }

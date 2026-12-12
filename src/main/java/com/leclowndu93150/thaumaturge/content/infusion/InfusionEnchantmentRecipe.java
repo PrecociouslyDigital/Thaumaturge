@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.crafting.IngredientCodecs;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import com.mojang.serialization.MapCodec;
@@ -33,9 +34,9 @@ public final class InfusionEnchantmentRecipe implements InfusionJobRecipe {
 
     public static final MapCodec<InfusionEnchantmentRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                     InfusionEnchantment.CODEC.fieldOf("enchantment").forGetter(r -> r.enchantment),
-                    Ingredient.CODEC.listOf(1, 64).fieldOf("components").forGetter(r -> r.components),
+                    IngredientCodecs.CODEC.listOf(1, 64).fieldOf("components").forGetter(r -> r.components),
                     AspectList.NON_EMPTY_CODEC.fieldOf("aspects").forGetter(r -> r.aspects),
-                    Ingredient.CODEC.fieldOf("display_catalyst").forGetter(r -> r.displayCatalyst),
+                    IngredientCodecs.CODEC.fieldOf("display_catalyst").forGetter(r -> r.displayCatalyst),
                     ResearchGate.CODEC.optionalFieldOf("research").forGetter(r -> r.research))
             .apply(i, InfusionEnchantmentRecipe::new));
 

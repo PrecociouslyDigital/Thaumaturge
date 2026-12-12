@@ -28,7 +28,9 @@ import com.leclowndu93150.thaumaturge.content.workbench.MenuArcaneWorkbench;
 import com.leclowndu93150.thaumaturge.content.workbench.SlotCrystalEssentia;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeInput;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.platform.crafting.SingleRecipeInput;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -75,7 +77,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
 import org.jspecify.annotations.Nullable;
@@ -564,7 +569,7 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
             net.minecraft.world.item.crafting.RecipeType<R> vanillaType,
             @Nullable Predicate<RecipeHolder<R>> filter) {
         List<RecipeHolder<R>> holders =
-                Minecraft.getInstance().level.getRecipeManager().getAllRecipesFor(vanillaType);
+                Recipes.getAllRecipesFor(Minecraft.getInstance().level.getRecipeManager(), vanillaType);
         if (filter != null) {
             holders = holders.stream().filter(filter).toList();
         }
@@ -577,8 +582,8 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
             return;
         }
 
-        List<RecipeHolder<SmeltingRecipe>> smeltingRecipes =
-                level.getRecipeManager().getAllRecipesFor(net.minecraft.world.item.crafting.RecipeType.SMELTING);
+        List<RecipeHolder<SmeltingRecipe>> smeltingRecipes = Recipes.getAllRecipesFor(
+                level.getRecipeManager(), net.minecraft.world.item.crafting.RecipeType.SMELTING);
         List<InfernalBonusWrapper> bonuses = registration.getIngredientManager().getAllItemStacks().stream()
                 .map(stack -> infernalFurnaceBonus(level, smeltingRecipes, stack))
                 .filter(Objects::nonNull)

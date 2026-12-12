@@ -21,6 +21,8 @@ import com.leclowndu93150.thaumaturge.api.transaction.Transaction;
 import com.leclowndu93150.thaumaturge.api.transaction.TransactionContext;
 import com.leclowndu93150.thaumaturge.content.recipe.workbench.ArcaneCraftingInput;
 import com.leclowndu93150.thaumaturge.content.recipe.workbench.ArcaneCraftingRecipe;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import com.leclowndu93150.thaumaturge.registry.TTWorkbenchSources;
 import java.lang.reflect.Field;
@@ -35,7 +37,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.ResourceLock;
@@ -80,7 +81,8 @@ class WorkbenchCraftingTransactionTest {
             when(recipe.getIngredients()).thenReturn(NonNullList.create());
             RecipeHolder<ArcaneCraftingRecipe> holder =
                     new RecipeHolder<>(ResourceLocation.withDefaultNamespace("transaction_test"), recipe);
-            when(recipeManager.getAllRecipesFor(TTRecipeTypes.ARCANE.get())).thenReturn(List.of(holder));
+            when(Recipes.getAllRecipesFor(recipeManager, TTRecipeTypes.ARCANE.get()))
+                    .thenReturn(List.of(holder));
 
             ArcaneWorkbenchContext context = new ArcaneWorkbenchContext(
                     level, UUID.randomUUID(), null, null, playerId, ArcaneWorkbenchContext.Kind.VIRTUAL);

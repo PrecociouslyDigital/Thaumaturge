@@ -6,10 +6,10 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.leclowndu93150.thaumaturge.api.recipe.InfusionCraftingTransaction.Failure;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import org.junit.jupiter.api.Test;
 
 class InfusionCraftingInspectionTest {

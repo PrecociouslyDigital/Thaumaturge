@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
+import com.leclowndu93150.thaumaturge.platform.crafting.IngredientCodecs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
@@ -276,7 +277,7 @@ public final class ArcaneShapedRecipePattern {
                 String::valueOf);
 
         public static final MapCodec<Data> MAP_CODEC = RecordCodecBuilder.mapCodec((i) -> i.group(
-                        ExtraCodecs.strictUnboundedMap(SYMBOL_CODEC, Ingredient.CODEC)
+                        ExtraCodecs.strictUnboundedMap(SYMBOL_CODEC, IngredientCodecs.CODEC)
                                 .fieldOf("key")
                                 .forGetter((d) -> d.key),
                         PATTERN_CODEC.fieldOf("pattern").forGetter((d) -> d.pattern))
