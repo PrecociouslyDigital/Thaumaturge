@@ -105,6 +105,12 @@ recipeList:
       methodNames: [byKey]
       keyType: net.minecraft.resources.ResourceLocation
       staticClass: com.leclowndu93150.thaumaturge.platform.crafting.Recipes
+  - com.leclowndu93150.thaumaturge.porting.ChangeSupertype:
+      oldType: net.minecraft.world.item.crafting.Recipe
+      newType: com.leclowndu93150.thaumaturge.platform.crafting.PortRecipe
+  - com.leclowndu93150.thaumaturge.porting.ChangeSupertype:
+      oldType: net.minecraft.world.item.crafting.RecipeSerializer
+      newType: com.leclowndu93150.thaumaturge.platform.crafting.PortRecipeSerializer
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
   - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
