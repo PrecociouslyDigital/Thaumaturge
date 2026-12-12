@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.workbench.MenuArcaneWorkbench;
 import com.leclowndu93150.thaumaturge.content.workbench.WorkbenchPayment;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.jei.JeiRecipeTypes;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import java.util.List;
@@ -41,7 +42,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 
 public final class ArcaneWorkbenchCategory implements IRecipeCategory<RecipeHolder<ArcaneCraftingRecipe>> {
     public static final RecipeType<RecipeHolder<ArcaneCraftingRecipe>> RECIPE_TYPE =
-            RecipeType.createFromVanilla(TTRecipeTypes.ARCANE.get());
+            JeiRecipeTypes.createFromVanilla(TTRecipeTypes.ARCANE.get());
 
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "textures/gui/gui_researchbook_overlay.png");

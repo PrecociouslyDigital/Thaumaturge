@@ -166,7 +166,7 @@ public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements Re
         HolderLookup.Provider registries = CurrentRegistries.get();
         super.saveAdditional(output);
         TTNbt.store(output, "Aspects", AspectList.CODEC, registries, aspects);
-        output.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
+        output.put("Tank", tank.writeToNBT(new CompoundTag()));
         output.putShort("Heat", heat);
     }
 
@@ -175,7 +175,7 @@ public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements Re
         HolderLookup.Provider registries = CurrentRegistries.get();
         super.load(input);
         if (input.contains("Tank")) {
-            tank.readFromNBT(registries, input.getCompound("Tank"));
+            tank.readFromNBT(input.getCompound("Tank"));
         }
         aspects = TTNbt.read(input, "Aspects", AspectList.CODEC, registries).orElse(AspectList.EMPTY);
         heat = (short) input.getShort("Heat");

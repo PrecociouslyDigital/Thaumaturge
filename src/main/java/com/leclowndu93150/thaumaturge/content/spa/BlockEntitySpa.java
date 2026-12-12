@@ -163,7 +163,7 @@ public class BlockEntitySpa extends AbstractSyncedBlockEntity implements MenuPro
         HolderLookup.Provider registries = CurrentRegistries.get();
         super.saveAdditional(output);
         output.putBoolean("Mix", mix);
-        output.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
+        output.put("Tank", tank.writeToNBT(new CompoundTag()));
         output.put("Items", items.serializeNBT());
     }
 
@@ -173,7 +173,7 @@ public class BlockEntitySpa extends AbstractSyncedBlockEntity implements MenuPro
         super.load(input);
         mix = (input.contains("Mix") ? input.getBoolean("Mix") : true);
         if (input.contains("Tank")) {
-            tank.readFromNBT(registries, input.getCompound("Tank"));
+            tank.readFromNBT(input.getCompound("Tank"));
         }
         if (input.contains("Items")) {
             items.deserializeNBT(input.getCompound("Items"));

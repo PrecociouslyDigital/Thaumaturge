@@ -4,7 +4,6 @@ import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.effect.EffectDispatch;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
-import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.capabilities.Capabilities;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
@@ -13,7 +12,6 @@ import java.util.Iterator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -214,9 +212,8 @@ public final class BlockEntityEverfullUrn extends AbstractSyncedBlockEntity {
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
         super.saveAdditional(output);
-        output.put(TANK_KEY, tank.writeToNBT(registries, new CompoundTag()));
+        output.put(TANK_KEY, tank.writeToNBT(new CompoundTag()));
         int[] cells = new int[targets.size()];
         for (int i = 0; i < cells.length; i++) {
             cells[i] = targets.get(i);
@@ -226,10 +223,9 @@ public final class BlockEntityEverfullUrn extends AbstractSyncedBlockEntity {
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
         super.load(input);
         if (input.contains(TANK_KEY)) {
-            tank.readFromNBT(registries, input.getCompound(TANK_KEY));
+            tank.readFromNBT(input.getCompound(TANK_KEY));
         }
         targets.clear();
         for (int cell : input.getIntArray(HANDLERS_KEY)) {

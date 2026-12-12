@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.content.item.PhialItem;
 import com.leclowndu93150.thaumaturge.content.spell.item.SpellPartIngredient;
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.jei.JeiRecipeTypes;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import java.util.Optional;
@@ -42,11 +43,11 @@ import net.minecraft.world.item.crafting.Recipe;
 
 public final class InfusionCategory<R extends Recipe<?> & IInfusionRecipe> implements IRecipeCategory<RecipeHolder<R>> {
     public static final RecipeType<RecipeHolder<InfusionRecipe>> RECIPE_TYPE =
-            RecipeType.createFromVanilla(TTRecipeTypes.INFUSION.get());
+            JeiRecipeTypes.createFromVanilla(TTRecipeTypes.INFUSION.get());
     public static final RecipeType<RecipeHolder<InfusionEnchantmentRecipe>> ENCHANTMENT_RECIPE_TYPE =
-            RecipeType.createFromVanilla(TTRecipeTypes.INFUSION_ENCHANTMENT.get());
+            JeiRecipeTypes.createFromVanilla(TTRecipeTypes.INFUSION_ENCHANTMENT.get());
     public static final RecipeType<RecipeHolder<InfusionRunicAugmentRecipe>> RUNIC_RECIPE_TYPE =
-            RecipeType.createFromVanilla(TTRecipeTypes.RUNIC_AUGMENT.get());
+            JeiRecipeTypes.createFromVanilla(TTRecipeTypes.RUNIC_AUGMENT.get());
 
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "textures/gui/gui_researchbook_overlay.png");

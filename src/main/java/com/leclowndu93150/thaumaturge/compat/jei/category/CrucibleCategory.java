@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.content.item.PhialItem;
 import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipe;
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.jei.JeiRecipeTypes;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import java.util.Optional;
@@ -32,7 +33,7 @@ import net.minecraft.world.item.Items;
 
 public final class CrucibleCategory implements IRecipeCategory<RecipeHolder<CrucibleRecipe>> {
     public static final RecipeType<RecipeHolder<CrucibleRecipe>> RECIPE_TYPE =
-            RecipeType.createFromVanilla(TTRecipeTypes.CRUCIBLE.get());
+            JeiRecipeTypes.createFromVanilla(TTRecipeTypes.CRUCIBLE.get());
 
     public static final int ASPECT_Y = 66;
     public static final int ASPECT_X = 66;
