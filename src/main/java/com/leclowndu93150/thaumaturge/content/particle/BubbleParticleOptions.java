@@ -3,15 +3,15 @@ package com.leclowndu93150.thaumaturge.content.particle;
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.particles.PortParticleOptions;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 
 public record BubbleParticleOptions(int color, float alpha, float scale, int age, float buoyancy, boolean droplet)
-        implements ParticleOptions {
+        implements PortParticleOptions {
 
     public static final MapCodec<BubbleParticleOptions> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
                     Codec.INT.fieldOf("color").forGetter(BubbleParticleOptions::color),

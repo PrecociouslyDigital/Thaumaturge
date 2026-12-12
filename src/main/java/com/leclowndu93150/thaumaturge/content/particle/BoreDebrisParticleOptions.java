@@ -2,11 +2,11 @@ package com.leclowndu93150.thaumaturge.content.particle;
 
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.particles.PortParticleOptions;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public record BoreDebrisParticleOptions(
         BlockState state, int targetEntityId, double tx, double ty, double tz, double sx, double sy, double sz)
-        implements ParticleOptions {
+        implements PortParticleOptions {
     public static final int NO_ENTITY = -1;
     private static final Codec<BlockState> BLOCK_STATE_CODEC =
             Codec.withAlternative(BlockState.CODEC, BuiltInRegistries.BLOCK.byNameCodec(), Block::defaultBlockState);

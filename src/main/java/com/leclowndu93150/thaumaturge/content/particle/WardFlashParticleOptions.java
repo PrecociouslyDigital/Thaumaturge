@@ -4,18 +4,19 @@ import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
+import com.leclowndu93150.thaumaturge.platform.particles.PortParticleOptions;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-public record WardFlashParticleOptions(Direction face, float hitX, float hitY, float hitZ) implements ParticleOptions {
+public record WardFlashParticleOptions(Direction face, float hitX, float hitY, float hitZ)
+        implements PortParticleOptions {
     private static final float CENTRE = 0.5F;
 
     public static final MapCodec<WardFlashParticleOptions> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(

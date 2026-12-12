@@ -1,10 +1,10 @@
 package com.leclowndu93150.thaumaturge.client.particle;
 
+import com.leclowndu93150.thaumaturge.platform.particles.ColorParticleOption;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.util.RandomSource;
 
 public final class GooDripParticle extends TTParticle {

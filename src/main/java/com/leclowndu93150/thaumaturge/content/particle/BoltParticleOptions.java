@@ -2,16 +2,16 @@ package com.leclowndu93150.thaumaturge.content.particle;
 
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.particles.PortParticleOptions;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 
 public record BoltParticleOptions(
         double targetX, double targetY, double targetZ, float r, float g, float b, float width)
-        implements ParticleOptions {
+        implements PortParticleOptions {
     public static final MapCodec<BoltParticleOptions> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                     Codec.DOUBLE.fieldOf("target_x").forGetter(BoltParticleOptions::targetX),
                     Codec.DOUBLE.fieldOf("target_y").forGetter(BoltParticleOptions::targetY),
