@@ -11,7 +11,7 @@ import com.leclowndu93150.thaumaturge.platform.component.DefaultComponents;
 
 public final class VoidAxeItem extends AxeItem implements DefaultComponents {
     public VoidAxeItem(Properties properties) {
-        super(TTMaterials.TOOL_VOID, 6.0F, -3.0F, properties);
+        super(TTMaterials.TOOL_VOID, 4.0F, -3.0F, properties);
     }
 
     @Override

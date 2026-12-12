@@ -94,7 +94,8 @@ public final class InfusionEnchantmentEvents {
             }
             float damage = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE);
             if (living.hurt(level.damageSources().playerAttack(player), damage * ARCING_DAMAGE_FRACTION)) {
-                EnchantmentHelper.doPostDamageEffects(living, player);
+                EnchantmentHelper.doPostHurtEffects(living, player);
+                EnchantmentHelper.doPostDamageEffects(player, living);
                 float yaw = player.getYRot() * ((float) Math.PI / 180.0F);
                 living.push(-Mth.sin(yaw) * 0.5F, 0.1, Mth.cos(yaw) * 0.5F);
                 Effects.slash(

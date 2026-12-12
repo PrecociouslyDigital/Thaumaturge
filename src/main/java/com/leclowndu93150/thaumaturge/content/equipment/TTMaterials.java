@@ -79,10 +79,10 @@ public final class TTMaterials {
             false);
     public static final PortArmorMaterial ARMOR_GOGGLES = register(
             "goggles_revealing",
-            defense(0, 0, 0, 0),
+            defense(0, 0, 0, 1),
             25,
             SoundEvents.ARMOR_EQUIP_LEATHER,
-            0.0F,
+            1.0F,
             0.0F,
             () -> Ingredient.EMPTY,
             false);

@@ -18,7 +18,7 @@ public final class ElementalAxeItem extends AxeItem implements IChanneledItem {
     private static final double MAGNET_RANGE = 10.0;
 
     public ElementalAxeItem(Properties properties) {
-        super(TTMaterials.TOOL_ELEMENTAL, 6.0F, -3.0F, properties);
+        super(TTMaterials.TOOL_ELEMENTAL, 5.0F, -3.0F, properties);
     }
 
     @Override

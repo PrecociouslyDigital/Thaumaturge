@@ -11,7 +11,7 @@ import com.leclowndu93150.thaumaturge.platform.component.DefaultComponents;
 
 public final class VoidHoeItem extends HoeItem implements DefaultComponents {
     public VoidHoeItem(Properties properties) {
-        super(TTMaterials.TOOL_VOID, 0, -3.0F, properties);
+        super(TTMaterials.TOOL_VOID, -3, 0.0F, properties);
     }
 
     @Override

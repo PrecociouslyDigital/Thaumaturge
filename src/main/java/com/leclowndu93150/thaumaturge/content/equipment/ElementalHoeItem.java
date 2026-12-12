@@ -23,7 +23,7 @@ public final class ElementalHoeItem extends HoeItem {
     private static final float PUFF_HEIGHT = 1.05F;
 
     public ElementalHoeItem(Properties properties) {
-        super(TTMaterials.TOOL_ELEMENTAL, 0, -3.0F, properties);
+        super(TTMaterials.TOOL_ELEMENTAL, -3, 0.0F, properties);
     }
 
     @Override

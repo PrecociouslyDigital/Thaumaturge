@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.compat.jei.category;
 
+import com.google.common.collect.Lists;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.recipe.*;
 import com.leclowndu93150.thaumaturge.compat.jei.ThaumaturgeJEIPlugin;
@@ -16,6 +17,7 @@ import com.mojang.math.Axis;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import java.util.*;
+import java.util.stream.Collectors;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -140,9 +142,8 @@ public final class MultiblockCategory implements IRecipeCategory<RecipeHolder<Du
         }
         int index = 0;
         for (Object2IntMap.Entry<BlueprintSource> entry : inputMap.object2IntEntrySet().stream()
-                .sorted(Comparator.<Object2IntMap.Entry<BlueprintSource>>comparingInt(Object2IntMap.Entry::getIntValue)
-                        .reversed())
-                .toList()) {
+                .sorted(Comparator.comparingInt(Object2IntMap.Entry::getIntValue))
+                .collect(Collectors.collectingAndThen(Collectors.toList(), Lists::reverse))) {
             List<ItemStack> stacks = entry.getKey().getRepresentations();
             int count = entry.getIntValue();
             builder.addInputSlot(5 + index * 20, HEIGHT - 20)

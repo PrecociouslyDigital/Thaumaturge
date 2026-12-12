@@ -56,7 +56,6 @@ import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
 import mezz.jei.api.recipe.transfer.IRecipeTransferContext;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
@@ -230,10 +229,9 @@ public final class ThaumaturgeJEIPlugin implements IModPlugin {
 
     @Override
     public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration registration) {
-        registration.getCraftingCategory()
-                .addCategoryExtension(
-                        SalisMundusRecipe.class,
-                        recipe -> (ICraftingCategoryExtension) (Object) SalisMundusCraftingExtension.INSTANCE);
+        registration
+                .getCraftingCategory()
+                .addCategoryExtension(SalisMundusRecipe.class, recipe -> SalisMundusCraftingExtension.INSTANCE);
     }
 
     @Override

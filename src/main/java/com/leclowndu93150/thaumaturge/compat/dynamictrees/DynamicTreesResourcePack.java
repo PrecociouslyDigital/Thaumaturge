@@ -33,7 +33,7 @@ public final class DynamicTreesResourcePack {
             Pack pack = Pack.readMetaAndCreate(
                     packId.toString(),
                     Component.literal("Thaumaturge Dynamic Trees"),
-                    false,
+                    true,
                     packResourcesId -> new PathPackResources(packResourcesId, false, packPath),
                     PackType.CLIENT_RESOURCES,
                     Pack.Position.TOP,

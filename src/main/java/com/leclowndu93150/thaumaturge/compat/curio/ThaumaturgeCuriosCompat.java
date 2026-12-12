@@ -25,7 +25,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
@@ -91,7 +90,7 @@ public final class ThaumaturgeCuriosCompat {
         Function<ItemStack, ICurio> factory = CURIO_FACTORIES.get(stack.getItem());
         if (factory != null) {
             event.addCapability(
-                    new ResourceLocation(TTIds.MODID, "curio"), CuriosApi.createCurioProvider(factory.apply(stack)));
+                    TTIds.rl("curio"), CuriosApi.createCurioProvider(factory.apply(stack)));
         }
     }
 

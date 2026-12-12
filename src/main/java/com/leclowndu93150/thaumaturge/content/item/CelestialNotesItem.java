@@ -5,6 +5,8 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
+import com.leclowndu93150.thaumaturge.platform.component.DefaultComponents;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
@@ -20,12 +22,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
-public final class CelestialNotesItem extends Item {
+public final class CelestialNotesItem extends Item implements DefaultComponents {
     private static final int STUDY_POINTS = 2;
 
     public CelestialNotesItem(Item.Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public <T> @Nullable T defaultComponent(DataComponentType<T> type) {
+        return type == TTDataComponents.CELESTIAL_BODY.get() ? (T) CelestialBody.SUN : null;
     }
 
     public static ItemStack stackOf(CelestialBody body) {
