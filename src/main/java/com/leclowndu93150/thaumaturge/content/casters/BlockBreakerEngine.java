@@ -15,7 +15,6 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -28,10 +27,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.util.BlockSnapshot;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.common.CommonHooks;
+import net.minecraftforge.common.ForgeHooks;
 import org.jspecify.annotations.Nullable;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
@@ -117,9 +115,9 @@ public final class BlockBreakerEngine {
             return;
         }
         BlockState state = level.getBlockState(pos);
-        BlockEvent.BreakEvent event = CommonHooks.fireBlockBreak(
-                level, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer, pos, state);
-        if (event.isCanceled()) {
+        if (ForgeHooks.onBlockBreakEvent(
+                        level, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer, pos)
+                == -1) {
             return;
         }
         BlockEntity blockEntity = level.getBlockEntity(pos);
@@ -138,12 +136,11 @@ public final class BlockBreakerEngine {
             tool = new ItemStack(Items.NETHERITE_PICKAXE);
         }
         if (!tool.isEmpty() && (silk || fortune > 0)) {
-            var enchantments = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
             if (silk) {
-                tool.enchant(enchantments.getOrThrow(Enchantments.SILK_TOUCH), 1);
+                tool.enchant(Enchantments.SILK_TOUCH, 1);
             }
             if (fortune > 0) {
-                tool.enchant(enchantments.getOrThrow(Enchantments.FORTUNE), fortune);
+                tool.enchant(Enchantments.BLOCK_FORTUNE, fortune);
             }
         }
         return tool;

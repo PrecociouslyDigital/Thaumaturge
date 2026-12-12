@@ -35,7 +35,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.CollisionContext;
 import org.jspecify.annotations.Nullable;
 
 final class NodeHunger {
@@ -220,7 +219,7 @@ final class NodeHunger {
             return null;
         }
         BlockHitResult hit = level.clip(new ClipContext(
-                from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY, CollisionContext.empty()));
+                from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY, null));
         if (hit.getType() != HitResult.Type.BLOCK) {
             return null;
         }

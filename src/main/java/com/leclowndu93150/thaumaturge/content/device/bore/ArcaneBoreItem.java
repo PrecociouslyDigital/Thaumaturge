@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Block;
 
 public final class ArcaneBoreItem extends BlockItem {
     private static final ConstructDeployment<EntityArcaneBore> ON_RAILS =
-            new ConstructDeployment<>(TTEntities.ARCANE_BORE, ArcaneBoreItem::faceAwayFromPlacer);
+            new ConstructDeployment<>(TTEntities.ARCANE_BORE::get, ArcaneBoreItem::faceAwayFromPlacer);
 
     public ArcaneBoreItem(Block block, Properties properties) {
         super(block, properties);

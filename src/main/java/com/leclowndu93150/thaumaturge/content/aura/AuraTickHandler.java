@@ -11,7 +11,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.function.ToDoubleFunction;
 import java.util.stream.Collectors;
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -62,8 +61,7 @@ public final class AuraTickHandler {
     }
 
     private static void tickLevel(ServerLevel level) {
-        if (level.getGameTime() % TICKS_PER_SECOND != 0
-                || !level.tickRateManager().runsNormally()) {
+        if (level.getGameTime() % TICKS_PER_SECOND != 0) {
             return;
         }
         MoonProfile profile = moonProfile(level);
@@ -221,9 +219,18 @@ public final class AuraTickHandler {
         return pickLowest(new ArrayList<>(neighbours), AuraData::getFlux, random);
     }
 
+    private static void shuffle(List<AuraData> list, RandomSource random) {
+        for (int i = list.size() - 1; i > 0; i--) {
+            int j = random.nextInt(i + 1);
+            AuraData swapped = list.get(i);
+            list.set(i, list.get(j));
+            list.set(j, swapped);
+        }
+    }
+
     private static @Nullable AuraData pickLowest(
             List<AuraData> candidates, ToDoubleFunction<AuraData> pool, RandomSource random) {
-        Util.shuffle(candidates, random);
+        shuffle(candidates, random);
         return candidates.stream().min(Comparator.comparingDouble(pool)).orElse(null);
     }
 
