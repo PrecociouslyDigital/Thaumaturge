@@ -14,11 +14,19 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -33,7 +41,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.providers.VanillaEnchantmentProviders;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
@@ -111,19 +118,32 @@ public class EntityCultistLeader extends EntityThaumaturgeBoss implements Ranged
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData data) {
-        equip(TTLootTables.EQUIPMENT_CULTIST_LEADER, Map.of());
+            @Nullable SpawnGroupData data,
+            @Nullable CompoundTag extraData) {
+        equipFromLootTable(TTLootTables.EQUIPMENT_CULTIST_LEADER, Map.of());
         if (random.nextFloat() < BLADE_ENCHANT_CHANCE * difficulty.getSpecialMultiplier()) {
-            EnchantmentHelper.enchantItemFromProvider(
-                    getMainHandItem(),
-                    level.registryAccess(),
-                    VanillaEnchantmentProviders.MOB_SPAWN_EQUIPMENT,
-                    difficulty,
-                    random);
+            setItemSlot(
+                    EquipmentSlot.MAINHAND,
+                    EnchantmentHelper.enchantItem(random, getMainHandItem(), 5 + random.nextInt(18), false));
         }
         title = TITLES.roll(random);
         ChampionHelper.makeChampion(this, true);
-        return super.finalizeSpawn(level, difficulty, reason, data);
+        return super.finalizeSpawn(level, difficulty, reason, data, extraData);
+    }
+
+    private void equipFromLootTable(ResourceKey<LootTable> tableKey, Map<EquipmentSlot, Float> dropChances) {
+        if (this.level() instanceof ServerLevel serverLevel) {
+            LootTable table = serverLevel.getServer().getLootData().getLootTable(tableKey.location());
+            LootParams params = new LootParams.Builder(serverLevel)
+                    .withParameter(LootContextParams.THIS_ENTITY, this)
+                    .withParameter(LootContextParams.ORIGIN, this.position())
+                    .create(LootContextParamSets.ALL_PARAMS);
+            for (ItemStack stack : table.getRandomItems(params)) {
+                EquipmentSlot slot = LivingEntity.getEquipmentSlotForItem(stack);
+                this.setItemSlot(slot, stack);
+                this.setDropChance(slot, dropChances.getOrDefault(slot, Mob.DEFAULT_EQUIPMENT_DROP_CHANCE));
+            }
+        }
     }
 
     @Override

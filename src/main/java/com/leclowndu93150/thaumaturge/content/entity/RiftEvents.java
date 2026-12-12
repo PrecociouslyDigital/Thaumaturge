@@ -44,7 +44,7 @@ final class RiftEvents {
         for (EventSpec event : TABLE) {
             total += event.weight();
         }
-        int roll = rift.getRandom().nextInt(total);
+        int roll = level.getRandom().nextInt(total);
         for (EventSpec event : TABLE) {
             roll -= event.weight();
             if (roll < 0) {
@@ -68,7 +68,7 @@ final class RiftEvents {
         if (wisp == null) {
             return false;
         }
-        RandomSource random = rift.getRandom();
+        RandomSource random = level.getRandom();
         wisp.moveTo(
                 rift.getX() + random.nextGaussian() * WISP_SPREAD,
                 rift.getY() + random.nextGaussian() * WISP_SPREAD,
@@ -94,7 +94,7 @@ final class RiftEvents {
         if (seed == null) {
             return false;
         }
-        RandomSource random = rift.getRandom();
+        RandomSource random = level.getRandom();
         seed.moveTo(
                 (int) (rift.getX() + random.nextGaussian() * SEED_SPREAD) + SEED_CENTER,
                 (int) (rift.getY() + random.nextGaussian() * SEED_SPREAD),
