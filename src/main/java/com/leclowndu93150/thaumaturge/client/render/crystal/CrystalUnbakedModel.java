@@ -32,7 +32,8 @@ public final class CrystalUnbakedModel implements IUnbakedGeometry<CrystalUnbake
             ModelBaker baker,
             Function<Material, TextureAtlasSprite> spriteGetter,
             ModelState modelState,
-            ItemOverrides overrides) {
+            ItemOverrides overrides,
+            ResourceLocation modelLocation) {
         TTMesh mesh = loadMesh();
         TextureAtlasSprite particle = spriteGetter.apply(context.getMaterial(PARTICLE_SLOT));
         return new CrystalBakedModel(mesh, particle);

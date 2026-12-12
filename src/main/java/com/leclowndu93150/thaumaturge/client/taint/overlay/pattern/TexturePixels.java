@@ -1,7 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.taint.overlay.pattern;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.FastColor.ABGR32;
 import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 
@@ -14,7 +14,9 @@ public record TexturePixels(int width, int height, int[] argb) {
         int[] argb = new int[width * height];
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                argb[y * width + x] = FastColor.ABGR32.fromArgb32(image.getPixelRGBA(x, y));
+                int rgba = image.getPixelRGBA(x, y);
+                argb[y * width + x] = ARGB32.color(
+                        ABGR32.red(rgba), ABGR32.green(rgba), ABGR32.blue(rgba), ABGR32.alpha(rgba));
             }
         }
         return new TexturePixels(width, height, argb);

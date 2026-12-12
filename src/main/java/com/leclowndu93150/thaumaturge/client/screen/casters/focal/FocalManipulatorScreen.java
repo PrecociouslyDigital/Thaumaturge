@@ -318,12 +318,12 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
         if (palette.mouseScrolled(layout, mouseX, mouseY, scrollY)
                 || canvas.mouseScrolled(layout, mouseX, mouseY, scrollY)) {
             return true;
         }
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        return super.mouseScrolled(mouseX, mouseY, scrollY);
     }
 
     @Override
@@ -408,7 +408,7 @@ public final class FocalManipulatorScreen extends AbstractContainerScreen<MenuFo
 
     private static SpellSummary withProblem(SpellSummary base, Component message) {
         List<SpellProblem> problems = new ArrayList<>(base.problems());
-        problems.addFirst(SpellProblem.of(message, true));
+        problems.add(0, SpellProblem.of(message, true));
         return new SpellSummary(
                 base.complexity(),
                 base.budget(),

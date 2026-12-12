@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.util.Arrays;
 import net.minecraft.util.FastColor;
+import net.minecraft.util.FastColor.ABGR32;
 import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
@@ -90,12 +91,15 @@ public final class VeinTaintOverlayPattern implements TaintOverlayPattern {
                     overlay.setPixelRGBA(
                             x,
                             y,
-                            FastColor.ABGR32.fromArgb32(
-                                    ColorMath.color(Math.round(ARGB32.alpha(color) * alpha), color)));
+                            abgrOf(ColorMath.color(Math.round(ARGB32.alpha(color) * alpha), color)));
                 }
             }
         }
         return overlay;
+    }
+
+    private static int abgrOf(int argb) {
+        return ARGB32.alpha(argb) << 24 | ARGB32.blue(argb) << 16 | ARGB32.green(argb) << 8 | ARGB32.red(argb);
     }
 
     private static void sampleField(

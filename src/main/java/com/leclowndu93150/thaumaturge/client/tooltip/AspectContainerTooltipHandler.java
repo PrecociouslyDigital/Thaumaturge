@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.EssentiaTransportHelper;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import com.google.common.collect.Lists;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
@@ -48,7 +49,7 @@ public final class AspectContainerTooltipHandler {
         if (filter == null && stack.getItem() instanceof ILabel label) {
             filter = label.getFilteredAspect(stack);
         }
-        HolderLookup.Provider registries = event.getContext().registries();
+        HolderLookup.Provider registries = registries();
         if (filter == null || registries == null) return;
         Holder<IAspect> aspect = EssentiaTransportHelper.resolve(registries, filter);
         if (aspect != null) renderFilter(aspect, event.getToolTip(), filterLine);
@@ -82,7 +83,7 @@ public final class AspectContainerTooltipHandler {
                 Component.translatable("tooltip.thaumaturge.aspects.header")
                         .withStyle(style -> style.withColor(TextColor.fromRgb(0xB59ED9))));
         int index = 2;
-        for (AspectInstance entry : aspects.sortedByAmount().reversed()) {
+        for (AspectInstance entry : Lists.reverse(aspects.sortedByAmount())) {
             Holder<IAspect> aspect = entry.aspect();
             Component named = AspectKnowledgeAccess.isKnown(aspect)
                     ? Component.translatable(
@@ -94,6 +95,11 @@ public final class AspectContainerTooltipHandler {
             tooltip.add(index++, line);
         }
         return index;
+    }
+
+    private static HolderLookup.Provider registries() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.level == null ? null : mc.level.registryAccess();
     }
 
     private static boolean shouldShow() {

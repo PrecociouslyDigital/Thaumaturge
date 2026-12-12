@@ -32,8 +32,8 @@ public abstract class AbstractTTScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(graphics, mouseX, mouseY, partialTick);
+    public void renderBackground(GuiGraphics graphics) {
+        super.renderBackground(graphics);
         if (background != null) {
             GuiBlend.withAlphaBlend(
                     graphics,

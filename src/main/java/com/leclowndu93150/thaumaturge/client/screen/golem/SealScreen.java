@@ -21,6 +21,7 @@ import java.util.function.BooleanSupplier;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -317,7 +318,12 @@ public final class SealScreen extends AbstractTTContainerScreen<MenuSealBase> {
                         ATLAS,
                         ATLAS);
                 if (menu.color() >= 1 && menu.color() <= 16) {
-                    int dye = DyeColor.byId(menu.color() - 1).getTextureDiffuseColor();
+                    float[] diffuse = DyeColor.byId(menu.color() - 1).getTextureDiffuseColors();
+                    int dye = FastColor.ARGB32.color(
+                            Math.round(diffuse[0] * 255.0F),
+                            Math.round(diffuse[1] * 255.0F),
+                            Math.round(diffuse[2] * 255.0F),
+                            255);
                     GuiBlend.blitTinted(
                             graphics,
                             TTScreenTextures.GUI_BASE,

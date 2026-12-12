@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Holder;
+import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.world.entity.LivingEntity;
 
 public final class TaintOverlayLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
@@ -47,14 +48,20 @@ public final class TaintOverlayLayer<T extends LivingEntity, M extends EntityMod
                 buffers.getBuffer(skinType),
                 packedLight,
                 LivingEntityRenderer.getOverlayCoords(entity, 0.0F),
-                NO_TINT);
+                ARGB32.red(NO_TINT) / 255.0F,
+                ARGB32.green(NO_TINT) / 255.0F,
+                ARGB32.blue(NO_TINT) / 255.0F,
+                ARGB32.alpha(NO_TINT) / 255.0F);
         if (skin.glow() != null) {
             model.renderToBuffer(
                     poseStack,
                     buffers.getBuffer(RenderType.eyes(skin.glow())),
                     packedLight,
                     OverlayTexture.NO_OVERLAY,
-                    NO_TINT);
+                    ARGB32.red(NO_TINT) / 255.0F,
+                    ARGB32.green(NO_TINT) / 255.0F,
+                    ARGB32.blue(NO_TINT) / 255.0F,
+                    ARGB32.alpha(NO_TINT) / 255.0F);
         }
     }
 
