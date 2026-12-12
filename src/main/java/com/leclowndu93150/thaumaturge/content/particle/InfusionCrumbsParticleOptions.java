@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.particle;
 
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
@@ -9,6 +10,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 
 public record InfusionCrumbsParticleOptions(
@@ -46,5 +49,16 @@ public record InfusionCrumbsParticleOptions(
     @Override
     public ParticleType<?> getType() {
         return TTParticles.INFUSION_CRUMBS.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(new RegistryFriendlyByteBuf(buf, CurrentRegistries.get()), this);
+    }
+
+    @Override
+    public String writeToString() {
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.stack + " " + this.tx
+                + " " + this.ty + " " + this.tz + " " + this.sx + " " + this.sy + " " + this.sz;
     }
 }

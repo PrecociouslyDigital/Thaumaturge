@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.particle;
 
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
@@ -9,6 +8,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record FlameFanParticleOptions(float scale, float lift, float alpha) implements ParticleOptions {
 
@@ -18,7 +19,7 @@ public record FlameFanParticleOptions(float scale, float lift, float alpha) impl
                     Codec.FLOAT.fieldOf("alpha").forGetter(FlameFanParticleOptions::alpha))
             .apply(inst, FlameFanParticleOptions::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, FlameFanParticleOptions> STREAM_CODEC =
+    public static final StreamCodec<FriendlyByteBuf, FlameFanParticleOptions> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.FLOAT,
                     FlameFanParticleOptions::scale,
@@ -31,5 +32,16 @@ public record FlameFanParticleOptions(float scale, float lift, float alpha) impl
     @Override
     public ParticleType<?> getType() {
         return TTParticles.FLAME_FAN.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
+    }
+
+    @Override
+    public String writeToString() {
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.scale + " " + this.lift
+                + " " + this.alpha;
     }
 }

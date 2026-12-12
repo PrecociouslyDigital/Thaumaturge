@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.particle;
 
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
@@ -9,6 +8,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record GolemEmoteParticleOptions(int color, int icon, int age, float scale) implements ParticleOptions {
 
@@ -25,7 +26,7 @@ public record GolemEmoteParticleOptions(int color, int icon, int age, float scal
                     Codec.FLOAT.fieldOf("scale").forGetter(GolemEmoteParticleOptions::scale))
             .apply(inst, GolemEmoteParticleOptions::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, GolemEmoteParticleOptions> STREAM_CODEC =
+    public static final StreamCodec<FriendlyByteBuf, GolemEmoteParticleOptions> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.INT,
                     GolemEmoteParticleOptions::color,
@@ -40,5 +41,16 @@ public record GolemEmoteParticleOptions(int color, int icon, int age, float scal
     @Override
     public ParticleType<?> getType() {
         return TTParticles.GOLEM_EMOTE.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
+    }
+
+    @Override
+    public String writeToString() {
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.icon
+                + " " + this.age + " " + this.scale;
     }
 }

@@ -8,6 +8,8 @@ import com.mojang.serialization.MapCodec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record AirGustParticleOptions(float scale) implements ParticleOptions {
 
@@ -21,5 +23,15 @@ public record AirGustParticleOptions(float scale) implements ParticleOptions {
     @Override
     public ParticleType<?> getType() {
         return TTParticles.AIR_GUST.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
+    }
+
+    @Override
+    public String writeToString() {
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.scale;
     }
 }

@@ -1,7 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.particle;
 
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
@@ -9,6 +8,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record CrackShardParticleOptions(int color, int variant, float scale, int age) implements ParticleOptions {
 
@@ -19,7 +20,7 @@ public record CrackShardParticleOptions(int color, int variant, float scale, int
                     Codec.INT.fieldOf("age").forGetter(CrackShardParticleOptions::age))
             .apply(inst, CrackShardParticleOptions::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, CrackShardParticleOptions> STREAM_CODEC =
+    public static final StreamCodec<FriendlyByteBuf, CrackShardParticleOptions> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.INT,
                     CrackShardParticleOptions::color,
@@ -34,5 +35,16 @@ public record CrackShardParticleOptions(int color, int variant, float scale, int
     @Override
     public ParticleType<?> getType() {
         return TTParticles.CRACK_SHARD.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(buf, this);
+    }
+
+    @Override
+    public String writeToString() {
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.variant
+                + " " + this.scale + " " + this.age;
     }
 }
