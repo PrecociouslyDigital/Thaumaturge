@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.registry.TTSpellActions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -21,7 +22,10 @@ public record MobEffectAction(
         float chance)
         implements SpellAction {
     public static final MapCodec<MobEffectAction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                    MobEffect.CODEC.fieldOf("effect").forGetter(MobEffectAction::effect),
+                    BuiltInRegistries.MOB_EFFECT
+                            .byNameCodec()
+                            .fieldOf("effect")
+                            .forGetter(MobEffectAction::effect),
                     Codec.FLOAT.optionalFieldOf("ticks", 0.0F).forGetter(MobEffectAction::ticks),
                     Codec.FLOAT.optionalFieldOf("per_duration", 20.0F).forGetter(MobEffectAction::perDuration),
                     Codec.FLOAT.optionalFieldOf("amplifier", 0.0F).forGetter(MobEffectAction::amplifier),

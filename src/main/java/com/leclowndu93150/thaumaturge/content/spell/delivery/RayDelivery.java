@@ -18,6 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeMod;
 
 public record RayDelivery(double range, boolean reach, Visual visual, float width, int linger)
         implements SpellBehavior {
@@ -67,7 +68,9 @@ public record RayDelivery(double range, boolean reach, Visual visual, float widt
             return range;
         }
         LivingEntity caster = ctx.caster();
-        return caster instanceof Player player ? player.blockInteractionRange() : MOB_REACH;
+        return caster instanceof Player player
+                ? player.getAttributeValue(ForgeMod.BLOCK_REACH.get())
+                : MOB_REACH;
     }
 
     private void show(CastContext ctx, SpellLook look, SpellTarget origin, Vec3 end, boolean hit) {

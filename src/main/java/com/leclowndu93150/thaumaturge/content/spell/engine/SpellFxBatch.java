@@ -14,13 +14,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import org.jspecify.annotations.Nullable;
 
 final class SpellFxBatch implements SpellFx {
@@ -141,10 +141,7 @@ final class SpellFxBatch implements SpellFx {
         }
         ClientboundSpellFxPayload payload = new ClientboundSpellFxPayload(anchor, List.copyOf(events));
         ServerPlayer excluded = null;
-        if (wandEvents != 0
-                && wandOrigin != null
-                && level.getEntity(wandOrigin.casterId()) instanceof ServerPlayer caster
-                && NetworkRegistry.hasChannel(caster.connection, ClientboundWandSpellFxPayload.TYPE.id())) {
+        if (wandEvents != 0 && wandOrigin != null && level.getEntity(wandOrigin.casterId()) instanceof ServerPlayer caster) {
             PacketDistributor.sendToPlayer(
                     caster,
                     new ClientboundWandSpellFxPayload(
@@ -183,8 +180,8 @@ final class SpellFxBatch implements SpellFx {
     }
 
     private static Holder<SpellFxStyle> resolve(ResourceLocation style) {
-        Optional<Holder.Reference<SpellFxStyle>> holder =
-                SpellRegistries.fxStyles().getHolder(style);
+        Optional<Holder.Reference<SpellFxStyle>> holder = SpellRegistries.fxStyles()
+                .getHolder(ResourceKey.create(SpellRegistries.fxStyles().key(), style));
         return holder.isPresent() ? holder.get() : TTSpellFx.SPARKLE;
     }
 

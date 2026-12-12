@@ -47,8 +47,7 @@ public final class BlockHole extends BaseEntityBlock implements LiquidBlockConta
     }
 
     @Override
-    public boolean canPlaceLiquid(
-            @Nullable Player user, BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
+    public boolean canPlaceLiquid(BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
         return false;
     }
 

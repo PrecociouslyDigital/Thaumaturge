@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.SharedConstants;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -110,7 +111,7 @@ public final class BlockEntityFocalManipulator extends AbstractSyncedBlockEntity
             return;
         }
         draft = spell;
-        name = StringUtil.filterText(newName).strip();
+        name = SharedConstants.filterText(newName).strip();
         setChangedAndSync();
     }
 
@@ -126,9 +127,7 @@ public final class BlockEntityFocalManipulator extends AbstractSyncedBlockEntity
             return false;
         }
         boolean creative = player.getAbilities().instabuild;
-        if (MinecraftForge.EVENT_BUS
-                .post(new SpellInscribeEvent(player, worldPosition, focus, draft, summary))
-                .isCanceled()) {
+        if (MinecraftForge.EVENT_BUS.post(new SpellInscribeEvent(player, worldPosition, focus, draft, summary))) {
             return false;
         }
         if (!creative) {

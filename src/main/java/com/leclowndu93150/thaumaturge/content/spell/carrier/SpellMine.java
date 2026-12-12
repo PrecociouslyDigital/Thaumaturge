@@ -73,8 +73,8 @@ public final class SpellMine extends ThrowableProjectile implements IEntityAddit
     }
 
     @Override
-    protected double getDefaultGravity() {
-        return GRAVITY;
+    protected float getGravity() {
+        return (float) GRAVITY;
     }
 
     @Override

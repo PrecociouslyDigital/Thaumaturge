@@ -91,8 +91,8 @@ public final class SpellProjectile extends ThrowableProjectile implements IEntit
     protected void defineSynchedData() {}
 
     @Override
-    protected double getDefaultGravity() {
-        return gravity;
+    protected float getGravity() {
+        return (float) gravity;
     }
 
     @Override
