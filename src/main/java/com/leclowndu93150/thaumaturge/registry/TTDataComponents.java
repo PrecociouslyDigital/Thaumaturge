@@ -178,7 +178,7 @@ public final class TTDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> GOGGLES_UPGRADE =
             DATA_COMPONENTS.registerComponentType(
                     "goggles_upgrade",
-                    builder -> builder.persistent(Codec.BOOL.xmap(value -> Unit.INSTANCE, unit -> true))
+                    builder -> builder.persistent(Codec.unit(Unit.INSTANCE))
                             .networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemStack>> HARNESS_JAR =

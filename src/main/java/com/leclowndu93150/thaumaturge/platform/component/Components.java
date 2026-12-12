@@ -16,9 +16,7 @@ public final class Components {
     public static <T> @Nullable T get(ItemStack stack, DataComponentType<T> type) {
         T stored = type.storage().get(stack);
         if (stored == null) {
-            return stack.getItem() instanceof DefaultComponents defaults
-                    ? defaults.defaultComponent(type)
-                    : ItemComponents.get(stack.getItem(), type);
+            return ItemComponents.get(stack.getItem(), type);
         }
         return stored;
     }

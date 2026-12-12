@@ -2,8 +2,6 @@ package com.leclowndu93150.thaumaturge.content.equipment;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
-import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
-import com.leclowndu93150.thaumaturge.platform.component.DefaultComponents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -14,9 +12,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
 
-public final class PrimalCrusherItem extends Item implements DefaultComponents {
+public final class PrimalCrusherItem extends Item {
     private static final int CRUSHER_WARP = 2;
     private static final float ATTACK_DAMAGE = 3.5F;
     private static final float ATTACK_SPEED = -2.8F;
@@ -24,7 +21,7 @@ public final class PrimalCrusherItem extends Item implements DefaultComponents {
     private final Multimap<Attribute, AttributeModifier> attackModifiers;
 
     public PrimalCrusherItem(Properties properties) {
-        super(properties);
+        super(GearWarp.with(properties, CRUSHER_WARP));
         attackModifiers = ImmutableMultimap.of(
                 Attributes.ATTACK_DAMAGE,
                 new AttributeModifier(
@@ -40,11 +37,6 @@ public final class PrimalCrusherItem extends Item implements DefaultComponents {
     @Override
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
         return slot == EquipmentSlot.MAINHAND ? attackModifiers : super.getDefaultAttributeModifiers(slot);
-    }
-
-    @Override
-    public <T> @Nullable T defaultComponent(DataComponentType<T> type) {
-        return GearWarp.defaultComponent(type, CRUSHER_WARP);
     }
 
     @Override

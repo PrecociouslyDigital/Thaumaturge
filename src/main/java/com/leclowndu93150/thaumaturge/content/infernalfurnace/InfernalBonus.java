@@ -1,7 +1,8 @@
 package com.leclowndu93150.thaumaturge.content.infernalfurnace;
 
 import com.leclowndu93150.thaumaturge.TTIds;
-import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapType;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.AdvancedDataMapType;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapValueRemover;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.RegisterDataMapTypesEvent;
 import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.mojang.datafixers.util.Either;
@@ -10,6 +11,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -52,7 +54,7 @@ public record InfernalBonus(HolderSet<Item> items, IntProvider count, float chan
                     Codec.floatRange(0, 1).optionalFieldOf("chance", 1.0f).forGetter(InfernalBonus::chance))
             .apply(instance, InfernalBonus::new));
 
-    public static final DataMapType<Item, List<InfernalBonus>> DATA_MAP = DataMapType.builder(
+    public static final AdvancedDataMapType<Item, List<InfernalBonus>, Remover> DATA_MAP = AdvancedDataMapType.builder(
                     ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "infernal_bonus"),
                     Registries.ITEM,
                     Codecs.listOf(CODEC, 1, 64))
@@ -105,10 +107,11 @@ public record InfernalBonus(HolderSet<Item> items, IntProvider count, float chan
         }
     }
 
-    public record Remover(Item key) {
+    public record Remover(Item key) implements DataMapValueRemover<Item, List<InfernalBonus>> {
         public static final Codec<Remover> CODEC =
                 BuiltInRegistries.ITEM.byNameCodec().xmap(Remover::new, Remover::key);
 
+        @Override
         public Optional<List<InfernalBonus>> remove(
                 List<InfernalBonus> value,
                 Registry<Item> registry,

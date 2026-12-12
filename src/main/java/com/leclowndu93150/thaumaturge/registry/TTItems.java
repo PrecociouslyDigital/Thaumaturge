@@ -82,6 +82,7 @@ import com.leclowndu93150.thaumaturge.content.warding.ItemArcaneKey;
 import com.leclowndu93150.thaumaturge.content.warp.ItemSanitySoap;
 import com.leclowndu93150.thaumaturge.content.world.mound.LootBagItem;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.component.ItemComponents;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredItem;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
@@ -94,6 +95,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Unit;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -696,7 +698,7 @@ public final class TTItems {
     private static DeferredItem<SpawnEggItem> registerSpawnEgg(
             String name, DeferredHolder<EntityType<?>, ? extends EntityType<? extends Mob>> type) {
         return ITEMS.registerItem(
-                name, properties -> new ForgeSpawnEggItem(type, SPAWN_EGG_BASE, SPAWN_EGG_HIGHLIGHT, properties));
+                name, properties -> new ForgeSpawnEggItem(type::get, SPAWN_EGG_BASE, SPAWN_EGG_HIGHLIGHT, properties));
     }
 
     //
@@ -947,7 +949,8 @@ public final class TTItems {
 
     public static final DeferredItem<CelestialNotesItem> CELESTIAL_NOTES = ITEMS.registerItem(
             "celestial_notes",
-            CelestialNotesItem::new,
+            properties -> new CelestialNotesItem(
+                    ItemComponents.component(properties, TTDataComponents.CELESTIAL_BODY.get(), CelestialBody.SUN)),
             new Item.Properties());
 
     //
@@ -1110,7 +1113,8 @@ public final class TTItems {
             props -> new VoidRobeArmorItem(
                     TTMaterials.ARMOR_VOID_ROBE,
                     ArmorItem.Type.HELMET,
-                    props.durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_VOID_ROBE))
+                    ItemComponents.component(props, TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE)
+                            .durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_VOID_ROBE))
                             .rarity(Rarity.EPIC)));
     public static final DeferredItem<VoidRobeArmorItem> VOID_ROBE_CHEST = ITEMS.registerItem(
             "void_robe_chest",

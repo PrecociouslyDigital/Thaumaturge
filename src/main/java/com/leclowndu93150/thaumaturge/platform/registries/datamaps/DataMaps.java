@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import java.io.Reader;
@@ -107,50 +108,106 @@ public final class DataMaps {
     private static <R, T> Map<ResourceKey<?>, Object> resolve(
             DataMapType<R, T> type, List<JsonObject> files, RegistryAccess registries, RegistryOps<JsonElement> ops) {
         Registry<R> registry = registries.registryOrThrow(type.registryKey());
-        Map<ResourceKey<?>, Object> values = new HashMap<>();
+        Map<ResourceKey<R>, T> values = new HashMap<>();
+        Map<ResourceKey<R>, Either<TagKey<R>, ResourceKey<R>>> sources = new HashMap<>();
         for (JsonObject file : files) {
             if (file.has("replace") && file.get("replace").getAsBoolean()) {
                 values.clear();
+                sources.clear();
             }
             if (file.has("values")) {
                 for (Map.Entry<String, JsonElement> entry :
                         file.getAsJsonObject("values").entrySet()) {
-                    JsonElement json = unwrap(entry.getValue());
+                    Either<TagKey<R>, ResourceKey<R>> source = source(type, entry.getKey());
+                    boolean replace = replaces(entry.getValue());
                     type.codec()
-                            .parse(ops, json)
+                            .parse(ops, unwrap(entry.getValue()))
                             .resultOrPartial(
                                     error -> LOGGER.error("Data map {} entry {}: {}", type.id(), entry.getKey(), error))
-                            .ifPresent(value ->
-                                    keys(registry, type, entry.getKey()).forEach(key -> values.put(key, value)));
+                            .ifPresent(value -> keys(registry, source).forEach(key -> {
+                                T previous = values.get(key);
+                                values.put(
+                                        key,
+                                        previous == null || replace
+                                                ? value
+                                                : type.merger().merge(registry, sources.get(key), previous, source, value));
+                                sources.put(key, source);
+                            }));
                 }
             }
             if (file.has("remove")) {
-                for (JsonElement removed : file.getAsJsonArray("remove")) {
-                    keys(registry, type, removed.getAsString()).forEach(values::remove);
+                for (JsonElement removal : file.getAsJsonArray("remove")) {
+                    remove(type, registry, ops, removal, values);
                 }
             }
         }
-        return values;
+        Map<ResourceKey<?>, Object> result = new HashMap<>();
+        result.putAll(values);
+        return result;
+    }
+
+    /** A removal is a key, or {"key": ..., "remover": ...} for a data map that removes part of a value. */
+    private static <R, T> void remove(
+            DataMapType<R, T> type,
+            Registry<R> registry,
+            RegistryOps<JsonElement> ops,
+            JsonElement removal,
+            Map<ResourceKey<R>, T> values) {
+        if (!(removal instanceof JsonObject object)) {
+            keys(registry, source(type, removal.getAsString())).forEach(values::remove);
+            return;
+        }
+        Either<TagKey<R>, ResourceKey<R>> source = source(type, object.get("key").getAsString());
+        Codec<? extends DataMapValueRemover<R, T>> removerCodec = type.remover();
+        if (removerCodec == null || !object.has("remover")) {
+            keys(registry, source).forEach(values::remove);
+            return;
+        }
+        removerCodec
+                .parse(ops, object.get("remover"))
+                .resultOrPartial(error -> LOGGER.error("Data map {} remover: {}", type.id(), error))
+                .ifPresent(remover -> {
+                    for (ResourceKey<R> key : keys(registry, source)) {
+                        T value = values.get(key);
+                        if (value != null) {
+                            remover.remove(value, registry, source, registry.getOrThrow(key))
+                                    .ifPresentOrElse(kept -> values.put(key, kept), () -> values.remove(key));
+                        }
+                    }
+                });
     }
 
     /** An entry is the value itself, or {"value": ..., "replace": ...}. */
     private static JsonElement unwrap(JsonElement json) {
-        if (json instanceof JsonObject object
-                && object.has("value")
-                && object.keySet().stream().allMatch(key -> key.equals("value") || key.equals("replace"))) {
-            return object.get("value");
-        }
-        return json;
+        return isWrapped(json) ? json.getAsJsonObject().get("value") : json;
     }
 
-    private static <R> List<ResourceKey<R>> keys(Registry<R> registry, DataMapType<R, ?> type, String key) {
-        if (key.startsWith("#")) {
-            TagKey<R> tag = TagKey.create(type.registryKey(), new ResourceLocation(key.substring(1)));
-            List<ResourceKey<R>> keys = new ArrayList<>();
-            registry.getTagOrEmpty(tag).forEach(holder -> holder.unwrapKey().ifPresent(keys::add));
-            return keys;
-        }
-        return List.of(ResourceKey.create(type.registryKey(), new ResourceLocation(key)));
+    private static boolean replaces(JsonElement json) {
+        return isWrapped(json)
+                && json.getAsJsonObject().has("replace")
+                && json.getAsJsonObject().get("replace").getAsBoolean();
+    }
+
+    private static boolean isWrapped(JsonElement json) {
+        return json instanceof JsonObject object
+                && object.has("value")
+                && object.keySet().stream().allMatch(key -> key.equals("value") || key.equals("replace"));
+    }
+
+    private static <R> Either<TagKey<R>, ResourceKey<R>> source(DataMapType<R, ?> type, String key) {
+        return key.startsWith("#")
+                ? Either.left(TagKey.create(type.registryKey(), new ResourceLocation(key.substring(1))))
+                : Either.right(ResourceKey.create(type.registryKey(), new ResourceLocation(key)));
+    }
+
+    private static <R> List<ResourceKey<R>> keys(Registry<R> registry, Either<TagKey<R>, ResourceKey<R>> source) {
+        return source.map(
+                tag -> {
+                    List<ResourceKey<R>> keys = new ArrayList<>();
+                    registry.getTagOrEmpty(tag).forEach(holder -> holder.unwrapKey().ifPresent(keys::add));
+                    return keys;
+                },
+                List::of);
     }
 
     static <T> Tag encodeForNetwork(Codec<T> codec, T value, RegistryAccess registries) {

@@ -277,7 +277,7 @@ public final class ArcaneShapedRecipePattern {
                 String::valueOf);
 
         public static final MapCodec<Data> MAP_CODEC = RecordCodecBuilder.mapCodec((i) -> i.group(
-                        ExtraCodecs.strictUnboundedMap(SYMBOL_CODEC, IngredientCodecs.CODEC)
+                        Codec.unboundedMap(SYMBOL_CODEC, IngredientCodecs.CODEC)
                                 .fieldOf("key")
                                 .forGetter((d) -> d.key),
                         PATTERN_CODEC.fieldOf("pattern").forGetter((d) -> d.pattern))

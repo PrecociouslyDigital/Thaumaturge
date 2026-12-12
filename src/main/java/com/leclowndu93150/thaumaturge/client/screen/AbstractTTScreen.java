@@ -31,8 +31,14 @@ public abstract class AbstractTTScreen extends Screen {
         this.backgroundTextureHeight = backgroundTextureHeight;
     }
 
+    /** 1.21 screens draw their background from Screen.render. 1.20.1 leaves that to each screen. */
     @Override
-    public void renderBackground(GuiGraphics graphics) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(graphics, mouseX, mouseY, partialTick);
+        super.render(graphics, mouseX, mouseY, partialTick);
+    }
+
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.renderBackground(graphics);
         if (background != null) {
             GuiBlend.withAlphaBlend(

@@ -517,8 +517,8 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(graphics);
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.renderBackground(graphics, mouseX, mouseY, partialTick);
         if (!searching) {
             updateDragging(mouseX, mouseY);
             clampTempMap();

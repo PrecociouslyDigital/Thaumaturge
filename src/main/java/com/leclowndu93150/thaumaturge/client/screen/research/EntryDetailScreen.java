@@ -2138,7 +2138,9 @@ public final class EntryDetailScreen extends AbstractTTScreen {
         if (size == 0) return ItemStack.EMPTY;
         int index = (int) ((slotIndex + System.currentTimeMillis() / 1000L) % size);
         if (index < 0) index += size;
-        return new ItemStack(req.items().get(index), Math.max(1, req.amount()), req.components());
+        ItemStack stack = new ItemStack(req.items().get(index).value(), Math.max(1, req.amount()));
+        req.components().applyTo(stack);
+        return stack;
     }
 
     /** Returns the topmost item target for recipe-viewer integrations. */

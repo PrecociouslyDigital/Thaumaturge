@@ -5,8 +5,7 @@ import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
-import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
-import com.leclowndu93150.thaumaturge.platform.component.DefaultComponents;
+import com.leclowndu93150.thaumaturge.platform.component.ItemComponents;
 import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.resources.ResourceLocation;
@@ -16,7 +15,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
@@ -24,12 +22,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import org.jetbrains.annotations.Nullable;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
-public final class TravellerBootsItem extends ArmorItem implements DefaultComponents {
+public final class TravellerBootsItem extends ArmorItem {
     private static final int MAX_CHARGE = 240;
     private static final int ENERGY_PER_CHARGE = 60;
     private static final int ENERGY_INTERVAL_TICKS = 20;
@@ -44,21 +42,15 @@ public final class TravellerBootsItem extends ArmorItem implements DefaultCompon
             ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "traveller_step"),
             STEP_HEIGHT_BONUS,
             AttributeModifier.Operation.ADDITION);
-    private static final AttributeModifier JUMP_MODIFIER = AttributeIds.modifier(
-            ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "traveller_jump"),
-            JUMP_BOOST,
-            AttributeModifier.Operation.ADDITION);
 
     public TravellerBootsItem(Properties properties) {
-        super(TTMaterials.ARMOR_TRAVELLER, ArmorItem.Type.BOOTS, properties);
-    }
-
-    @Override
-    public <T> @Nullable T defaultComponent(DataComponentType<T> type) {
-        if (type == TTDataComponents.RECHARGEABLE.get()) {
-            return (T) new ChargeProfile(MAX_CHARGE, ChargeDisplay.ON_CHANGE);
-        }
-        return null;
+        super(
+                TTMaterials.ARMOR_TRAVELLER,
+                ArmorItem.Type.BOOTS,
+                ItemComponents.component(
+                        properties,
+                        TTDataComponents.RECHARGEABLE.get(),
+                        new ChargeProfile(MAX_CHARGE, ChargeDisplay.ON_CHANGE)));
     }
 
     @Override
@@ -75,9 +67,17 @@ public final class TravellerBootsItem extends ArmorItem implements DefaultCompon
             return;
         }
         AttributeInstance stepHeight = player.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get());
-        AttributeInstance jumpHeight = player.getAttribute(Attributes.JUMP_STRENGTH);
         if (stepHeight != null) stepHeight.removeModifier(AttributeIds.uuid(AttributeIds.id(STEP_MODIFIER)));
-        if (jumpHeight != null) jumpHeight.removeModifier(AttributeIds.uuid(AttributeIds.id(JUMP_MODIFIER)));
+    }
+
+    /** 1.20.1 players have no jump strength attribute, so the boost goes onto the jump itself. */
+    @SubscribeEvent
+    public static void onJump(LivingEvent.LivingJumpEvent event) {
+        if (event.getEntity() instanceof Player player
+                && player.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof TravellerBootsItem
+                && isActive(player, player.getItemBySlot(EquipmentSlot.FEET))) {
+            player.setDeltaMovement(player.getDeltaMovement().add(0.0, JUMP_BOOST, 0.0));
+        }
     }
 
     @Override
@@ -97,23 +97,14 @@ public final class TravellerBootsItem extends ArmorItem implements DefaultCompon
             }
             Components.set(stack, TTDataComponents.ENERGY.get(), energy);
         }
-        boolean active = isActive(player, stack);
         boolean stepActive = isStepActive(player, stack);
         AttributeInstance stepHeight = player.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get());
-        AttributeInstance jumpHeight = player.getAttribute(Attributes.JUMP_STRENGTH);
         if (stepHeight != null) {
             if (stepActive && !(stepHeight.getModifier(AttributeIds.uuid(AttributeIds.id(STEP_MODIFIER))) != null)) {
                 stepHeight.addTransientModifier(STEP_MODIFIER);
             } else if (!stepActive
                     && stepHeight.getModifier(AttributeIds.uuid(AttributeIds.id(STEP_MODIFIER))) != null) {
                 stepHeight.removeModifier(AttributeIds.uuid(AttributeIds.id(STEP_MODIFIER)));
-            }
-        }
-        if (jumpHeight != null) {
-            if (active && !(jumpHeight.getModifier(AttributeIds.uuid(AttributeIds.id(JUMP_MODIFIER))) != null)) {
-                jumpHeight.addTransientModifier(JUMP_MODIFIER);
-            } else if (!active && jumpHeight.getModifier(AttributeIds.uuid(AttributeIds.id(JUMP_MODIFIER))) != null) {
-                jumpHeight.removeModifier(AttributeIds.uuid(AttributeIds.id(JUMP_MODIFIER)));
             }
         }
     }

@@ -33,9 +33,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class SalisMundusItem extends Item {
@@ -46,12 +47,10 @@ public final class SalisMundusItem extends Item {
     }
 
     @SubscribeEvent
-    public static void allowUseOnCraftingTable(UseItemOnBlockEvent event) {
-        if (event.getUsePhase() != UseItemOnBlockEvent.UsePhase.BLOCK) return;
+    public static void allowUseOnCraftingTable(PlayerInteractEvent.RightClickBlock event) {
         if (!event.getItemStack().is(TTItems.SALIS_MUNDUS)) return;
-        if (event.getPlayer() == null) return;
-        if (!event.getPlayer().isCrouching()) return;
-        event.cancelWithResult(ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION);
+        if (!event.getEntity().isCrouching()) return;
+        event.setUseBlock(Event.Result.DENY);
     }
 
     @Override

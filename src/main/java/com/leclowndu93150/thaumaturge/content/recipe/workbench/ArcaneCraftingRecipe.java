@@ -58,7 +58,9 @@ public abstract class ArcaneCraftingRecipe implements IArcaneRecipe {
             for (int slot = 0; slot < input.size(); slot++) {
                 ItemStack ingredient = input.getItem(slot);
                 if (ingredient.is(TTItems.JAR_NORMAL)) {
-                    ingredient.getComponentsPatch().applyTo(assembled);
+                    if (ingredient.getTag() != null) {
+                        assembled.getOrCreateTag().merge(ingredient.getTag().copy());
+                    }
                     break;
                 }
             }

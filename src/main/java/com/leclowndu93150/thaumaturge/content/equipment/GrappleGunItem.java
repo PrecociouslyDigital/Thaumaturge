@@ -6,8 +6,7 @@ import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.content.entity.projectile.EntityGrapple;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
-import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
-import com.leclowndu93150.thaumaturge.platform.component.DefaultComponents;
+import com.leclowndu93150.thaumaturge.platform.component.ItemComponents;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
@@ -24,9 +23,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
 
-public final class GrappleGunItem extends Item implements DefaultComponents {
+public final class GrappleGunItem extends Item {
     private static final int MAX_CHARGE = 100;
     private static final float LAUNCH_PITCH_OFFSET = -3.0F;
     private static final float LAUNCH_VELOCITY = 1.5F;
@@ -38,15 +36,8 @@ public final class GrappleGunItem extends Item implements DefaultComponents {
     private static final double SIDE_SHIFT = 0.4;
 
     public GrappleGunItem(Properties properties) {
-        super(properties);
-    }
-
-    @Override
-    public <T> @Nullable T defaultComponent(DataComponentType<T> type) {
-        if (type == TTDataComponents.RECHARGEABLE.get()) {
-            return (T) new ChargeProfile(MAX_CHARGE, ChargeDisplay.ALWAYS);
-        }
-        return null;
+        super(ItemComponents.component(
+                properties, TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(MAX_CHARGE, ChargeDisplay.ALWAYS)));
     }
 
     @Override

@@ -58,6 +58,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
@@ -66,7 +67,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.item.crafting.SmithingRecipe;
-import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.client.model.data.ModelData;
@@ -441,7 +441,7 @@ public final class RecipeDisplayWidget {
         if (reg == null || template.isEmpty() || base.isEmpty() || addition.isEmpty()) {
             return resultOf(recipe, reg);
         }
-        ItemStack assembled = Recipes.assemble(recipe, new SmithingRecipeInput(template, base, addition), reg);
+        ItemStack assembled = Recipes.assemble(recipe, new SimpleContainer(template, base, addition), reg);
         return assembled.isEmpty() ? resultOf(recipe, reg) : assembled;
     }
 
@@ -590,7 +590,7 @@ public final class RecipeDisplayWidget {
     }
 
     private static List<ItemStack> cycle(Ingredient ingredient) {
-        if (ingredient == null || ingredient.hasNoItems()) {
+        if (ingredient == null || ingredient.getItems().length == 0) {
             return List.of();
         }
         return resolveCycle(List.of(ingredient.getItems()));
