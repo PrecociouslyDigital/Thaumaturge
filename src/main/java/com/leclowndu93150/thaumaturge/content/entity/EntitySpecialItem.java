@@ -25,9 +25,9 @@ public final class EntitySpecialItem extends ItemEntity {
 
     @Override
     public void tick() {
-        double gravity = Math.max(0.0, getDeltaMovement().y) * CLIMB_BRAKE;
+        setNoGravity(true);
+        setDeltaMovement(getDeltaMovement().add(0.0, -Math.max(0.0, getDeltaMovement().y) * CLIMB_BRAKE, 0.0));
         super.tick();
-        this.setDeltaMovement(this.getDeltaMovement().add(0.0, 0.04 - gravity, 0.0));
     }
 
     @Override

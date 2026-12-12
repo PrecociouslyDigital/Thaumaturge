@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.entity.champion.trait;
 
-import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraitModifiers;
 import com.leclowndu93150.thaumaturge.content.entity.champion.ShieldChargeSound;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
@@ -11,14 +10,6 @@ import org.jspecify.annotations.Nullable;
 public final class WardedChampionTrait extends AbstractChampionTrait {
     private static final int RECHARGE_INTERVAL_TICKS = 25;
     private static final float RECHARGE_AMOUNT = 1.0F;
-
-    @Override
-    protected void championModifiers(LivingEntity mob, MobTraitModifiers modifiers) {
-        double ward = ward(mob);
-        if (mob.getAbsorptionAmount() < ward) {
-            mob.setAbsorptionAmount((float) ward);
-        }
-    }
 
     @Override
     protected void onChampionAdded(LivingEntity mob) {
