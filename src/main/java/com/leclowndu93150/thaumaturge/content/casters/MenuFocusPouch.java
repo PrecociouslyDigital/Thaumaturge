@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import net.minecraft.core.NonNullList;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
@@ -25,8 +26,11 @@ public final class MenuFocusPouch extends AbstractHeldItemMenu {
 
     private final SimpleContainer pouchInventory = new SimpleContainer(FocusPouchItem.SIZE);
 
-    public MenuFocusPouch(int containerId, Inventory inventory, RegistryFriendlyByteBuf buf) {
-        this(containerId, inventory, buf.readBoolean() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
+    public MenuFocusPouch(int containerId, Inventory inventory, FriendlyByteBuf buf) {
+        this(
+                containerId,
+                inventory,
+                RegistryFriendlyByteBuf.of(buf).readBoolean() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
     }
 
     public MenuFocusPouch(int containerId, Inventory inventory, InteractionHand hand) {

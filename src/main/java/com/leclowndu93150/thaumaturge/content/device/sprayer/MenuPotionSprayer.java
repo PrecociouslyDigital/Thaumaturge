@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -28,8 +29,13 @@ public final class MenuPotionSprayer extends AbstractTTMenu {
     private final BlockPos pos;
     private final ContainerLevelAccess access;
 
-    public MenuPotionSprayer(int containerId, Inventory inventory, RegistryFriendlyByteBuf buf) {
-        this(containerId, inventory, buf.readBlockPos(), new SimpleContainer(POTION_SLOTS), ContainerLevelAccess.NULL);
+    public MenuPotionSprayer(int containerId, Inventory inventory, FriendlyByteBuf buf) {
+        this(
+                containerId,
+                inventory,
+                RegistryFriendlyByteBuf.of(buf).readBlockPos(),
+                new SimpleContainer(POTION_SLOTS),
+                ContainerLevelAccess.NULL);
     }
 
     public MenuPotionSprayer(int containerId, Inventory inventory, BlockEntityPotionSprayer sprayer) {

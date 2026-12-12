@@ -21,6 +21,7 @@ import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -81,12 +82,14 @@ public final class MenuArcaneWorkbench extends AbstractContainerMenu {
     private int lastVis = -1;
     private boolean displayingArcane;
 
-    public MenuArcaneWorkbench(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
+    public MenuArcaneWorkbench(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
         this(
                 containerId,
                 playerInventory,
                 new InventoryArcaneWorkbench(),
-                ContainerLevelAccess.create(playerInventory.player.level(), buf.readBlockPos()),
+                ContainerLevelAccess.create(
+                        playerInventory.player.level(),
+                        RegistryFriendlyByteBuf.of(buf).readBlockPos()),
                 null);
     }
 

@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -54,11 +55,13 @@ public final class MenuSealBase extends AbstractTTMenu {
     private final DataSlot areaZ = DataSlot.standalone();
     private final DataSlot color = DataSlot.standalone();
 
-    public MenuSealBase(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
+    public MenuSealBase(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
         this(
                 containerId,
                 playerInventory,
-                ClientSealHolder.get(new SealPos(buf.readBlockPos(), buf.readEnum(Direction.class))));
+                ClientSealHolder.get(new SealPos(
+                        RegistryFriendlyByteBuf.of(buf).readBlockPos(),
+                        RegistryFriendlyByteBuf.of(buf).readEnum(Direction.class))));
     }
 
     public MenuSealBase(int containerId, Inventory playerInventory, @Nullable ISealEntity seal) {

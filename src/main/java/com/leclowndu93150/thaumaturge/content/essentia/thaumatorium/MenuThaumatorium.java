@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -42,8 +43,12 @@ public final class MenuThaumatorium extends AbstractTTMenu implements BlockMenu<
     private @Nullable ItemStack lastCatalyst;
     private int lastQueueSize = QUEUE_UNSENT;
 
-    public MenuThaumatorium(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
-        this(containerId, playerInventory, clientBlockEntity(playerInventory, buf.readBlockPos()));
+    public MenuThaumatorium(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
+        this(
+                containerId,
+                playerInventory,
+                clientBlockEntity(
+                        playerInventory, RegistryFriendlyByteBuf.of(buf).readBlockPos()));
     }
 
     private static @Nullable BlockEntityThaumatorium clientBlockEntity(Inventory playerInventory, BlockPos pos) {
