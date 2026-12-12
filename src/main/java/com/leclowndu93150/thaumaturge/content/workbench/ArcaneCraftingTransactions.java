@@ -47,7 +47,7 @@ public final class ArcaneCraftingTransactions implements ArcaneCraftingTransacti
         return new ArcaneCraftingTransaction.Inspection(
                 match.failure(),
                 ResourceKey.create(Registries.RECIPE, match.holder().id()),
-                recipe.assemble(input, context.level().registryAccess()),
+                Recipes.assemble(recipe, input, context.level().registryAccess()),
                 remainders(recipe, input),
                 requirements,
                 recipe.gateStatus(player));
@@ -90,7 +90,7 @@ public final class ArcaneCraftingTransactions implements ArcaneCraftingTransacti
                 return Result.failure(match.failure());
             }
             IArcaneRecipe recipe = match.holder().value();
-            ItemStack output = recipe.assemble(input, context.level().registryAccess());
+            ItemStack output = Recipes.assemble(recipe, input, context.level().registryAccess());
             if (expected != null && !ItemStack.matches(output, expected)) {
                 return Result.failure(Failure.INGREDIENTS_CHANGED);
             }

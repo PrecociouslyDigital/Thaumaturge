@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.transaction.TransactionContext;
 import com.leclowndu93150.thaumaturge.content.recipe.workbench.ArcaneCraftingInput;
 import com.leclowndu93150.thaumaturge.content.taint.item.ItemEssentiaCrystal;
 import com.leclowndu93150.thaumaturge.platform.crafting.CraftingInput;
+import com.leclowndu93150.thaumaturge.platform.world.SimpleContainers;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.Holder;
@@ -24,7 +25,7 @@ public class InventoryArcaneWorkbench extends SimpleContainer implements IArcane
     private final SnapshotJournal<List<ItemStack>> craftJournal = new SnapshotJournal<>() {
         @Override
         protected List<ItemStack> createSnapshot() {
-            return getItems().stream().map(ItemStack::copy).toList();
+            return SimpleContainers.getItems(this).stream().map(ItemStack::copy).toList();
         }
 
         @Override
@@ -109,7 +110,7 @@ public class InventoryArcaneWorkbench extends SimpleContainer implements IArcane
     }
 
     public CraftingInput.Positioned asPositionedCraftInput() {
-        return CraftingInput.ofPositioned(3, 3, getItems().subList(0, CRAFTING_SLOTS));
+        return CraftingInput.ofPositioned(3, 3, SimpleContainers.getItems(this).subList(0, CRAFTING_SLOTS));
     }
 
     void applyCraft(List<ItemStack> items, TransactionContext transaction) {
@@ -119,7 +120,7 @@ public class InventoryArcaneWorkbench extends SimpleContainer implements IArcane
 
     private void replaceItems(List<ItemStack> items) {
         for (int i = 0; i < SIZE; i++) {
-            getItems().set(i, items.get(i).copy());
+            SimpleContainers.getItems(this).set(i, items.get(i).copy());
         }
     }
 
@@ -128,10 +129,10 @@ public class InventoryArcaneWorkbench extends SimpleContainer implements IArcane
     }
 
     public ArcaneCraftingInput asArcaneCraftInput() {
-        return ArcaneCraftingInput.of(3, 3, getItems());
+        return ArcaneCraftingInput.of(3, 3, SimpleContainers.getItems(this));
     }
 
     public ArcaneCraftingInput.Positioned asPositionedArcaneCraftInput() {
-        return ArcaneCraftingInput.ofPositioned(3, 3, getItems());
+        return ArcaneCraftingInput.ofPositioned(3, 3, SimpleContainers.getItems(this));
     }
 }

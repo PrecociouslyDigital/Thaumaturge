@@ -232,7 +232,7 @@ public final class BlockEntityThaumatorium extends AbstractSyncedBlockEntity imp
         if (!recipe.matches(check, level)) {
             return;
         }
-        ItemStack result = recipe.assemble(check, level.registryAccess());
+        ItemStack result = Recipes.assemble(recipe, check, level.registryAccess());
         useCatalyst(inSlot);
         requirements.clearReceived();
         credit(level, result);

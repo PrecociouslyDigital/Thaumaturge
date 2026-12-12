@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.content.recipe.workbench.ArcaneCraftingInp
 import com.leclowndu93150.thaumaturge.content.recipe.workbench.ArcaneCraftingRecipe;
 import com.leclowndu93150.thaumaturge.platform.crafting.CraftingInput;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -37,7 +38,7 @@ public final class CraftingAspectContributor implements IAspectRecipeContributor
         magic = registries.lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(TTAspects.PRAECANTATIO);
         Map<Item, List<Candidate>> map = new HashMap<>();
         int skipped = 0;
-        for (RecipeHolder<?> holder : recipes.getRecipes()) {
+        for (RecipeHolder<?> holder : Recipes.getRecipes(recipes)) {
             Recipe<?> recipe = holder.value();
             try {
                 if (recipe instanceof ArcaneCraftingRecipe arcane) {
@@ -97,7 +98,7 @@ public final class CraftingAspectContributor implements IAspectRecipeContributor
 
     private static ItemStack safeAssemble(CraftingRecipe recipe, HolderLookup.Provider registries) {
         try {
-            ItemStack result = recipe.assemble(EMPTY_INPUT, registries);
+            ItemStack result = Recipes.assemble(recipe, EMPTY_INPUT, registries);
             return result == null ? ItemStack.EMPTY : result;
         } catch (Throwable ignored) {
             return ItemStack.EMPTY;
@@ -106,7 +107,7 @@ public final class CraftingAspectContributor implements IAspectRecipeContributor
 
     private static ItemStack safeAssembleArcane(ArcaneCraftingRecipe recipe, HolderLookup.Provider registries) {
         try {
-            ItemStack result = recipe.assemble(ArcaneCraftingInput.EMPTY, registries);
+            ItemStack result = Recipes.assemble(recipe, ArcaneCraftingInput.EMPTY, registries);
             return result == null ? ItemStack.EMPTY : result;
         } catch (Throwable ignored) {
             return ItemStack.EMPTY;

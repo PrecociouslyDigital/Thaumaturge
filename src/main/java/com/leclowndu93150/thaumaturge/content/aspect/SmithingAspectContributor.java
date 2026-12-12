@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspectIndex;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectRecipeContributor;
 import com.leclowndu93150.thaumaturge.mixin.world.item.crafting.SmithingTransformRecipeAccessor;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -25,13 +26,13 @@ public final class SmithingAspectContributor implements IAspectRecipeContributor
     @Override
     public void beginBuild(RecipeManager recipes, HolderLookup.Provider registries) {
         Map<Item, List<Candidate>> map = new HashMap<>();
-        for (RecipeHolder<?> holder : recipes.getRecipes()) {
+        for (RecipeHolder<?> holder : Recipes.getRecipes(recipes)) {
             if (!(holder.value() instanceof SmithingTransformRecipe recipe)) {
                 continue;
             }
             ItemStack output;
             try {
-                output = recipe.getResultItem(registries);
+                output = Recipes.getResultItem(recipe, registries);
             } catch (RuntimeException ignored) {
                 continue;
             }

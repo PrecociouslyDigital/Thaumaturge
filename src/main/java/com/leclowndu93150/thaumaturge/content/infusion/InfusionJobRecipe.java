@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.infusion;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.recipe.IInfusionRecipe;
 import com.leclowndu93150.thaumaturge.platform.crafting.PortRecipe;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.util.RandomSource;
@@ -24,7 +25,7 @@ public interface InfusionJobRecipe extends IInfusionRecipe, PortRecipe<InfusionI
     }
 
     default ItemStack jobResult(InfusionInput input, RandomSource random, HolderLookup.Provider registries) {
-        return assemble(input, registries);
+        return Recipes.assemble(this, input, registries);
     }
 
     default boolean exactResult() {

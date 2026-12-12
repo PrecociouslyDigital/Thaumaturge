@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.aspect;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -39,7 +40,7 @@ final class SplitConservation {
     static SplitConservation scan(RecipeManager recipes, HolderLookup.Provider registries) {
         List<Uniform> uniforms = new ArrayList<>();
         Set<Join> joins = new HashSet<>();
-        for (RecipeHolder<?> holder : recipes.getRecipes()) {
+        for (RecipeHolder<?> holder : Recipes.getRecipes(recipes)) {
             if (holder.value() instanceof CraftingRecipe crafting) {
                 uniformOf(crafting, registries).ifPresent(uniform -> {
                     uniforms.add(uniform);
@@ -125,7 +126,7 @@ final class SplitConservation {
         ItemStack output;
         List<Ingredient> ingredients;
         try {
-            output = recipe.getResultItem(registries);
+            output = Recipes.getResultItem(recipe, registries);
             ingredients = recipe.getIngredients().stream()
                     .filter(ingredient -> !ingredient.isEmpty())
                     .toList();

@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectIndex;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectRecipeContributor;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -24,12 +25,12 @@ public final class StonecuttingAspectContributor implements IAspectRecipeContrib
     @Override
     public void beginBuild(RecipeManager recipes, HolderLookup.Provider registries) {
         Map<Item, List<Candidate>> map = new HashMap<>();
-        for (RecipeHolder<?> holder : recipes.getRecipes()) {
+        for (RecipeHolder<?> holder : Recipes.getRecipes(recipes)) {
             if (!(holder.value() instanceof StonecutterRecipe recipe)) {
                 continue;
             }
             try {
-                ItemStack output = recipe.getResultItem(registries);
+                ItemStack output = Recipes.getResultItem(recipe, registries);
                 if (!output.isEmpty()) {
                     map.computeIfAbsent(output.getItem(), item -> new ArrayList<>())
                             .add(new Candidate(List.copyOf(recipe.getIngredients()), output.getCount()));

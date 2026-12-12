@@ -39,6 +39,7 @@ import com.leclowndu93150.thaumaturge.network.ServerboundAdvanceStagePayload;
 import com.leclowndu93150.thaumaturge.network.ServerboundClearResearchFlagsPayload;
 import com.leclowndu93150.thaumaturge.network.ServerboundObtainNotePayload;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -2474,7 +2475,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
         if (minecraft == null || minecraft.level == null) return null;
         HolderLookup.Provider reg = minecraft.level.registryAccess();
         ResourceLocation fallback = null;
-        for (RecipeHolder<?> holder : minecraft.level.getRecipeManager().getRecipes()) {
+        for (RecipeHolder<?> holder : Recipes.getRecipes(minecraft.level.getRecipeManager())) {
             ItemStack result = RecipeDisplayWidget.resultOf(holder.value(), reg);
             if (result.isEmpty() || result.getItem() != item) continue;
             if (holder.id().getNamespace().equals(TTIds.MODID)) {

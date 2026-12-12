@@ -148,7 +148,8 @@ public class BlockEntityInfernalFurnace extends AbstractSyncedBlockEntity {
                         if (speedyTime > 0) speedyTime--;
 
                         ejectItem(
-                                recipe.get().assemble(new SingleRecipeInput(inputStack), level.registryAccess()),
+                                Recipes.assemble(
+                                        recipe.get(), new SingleRecipeInput(inputStack), level.registryAccess()),
                                 inputStack.copy(),
                                 recipe.get());
 

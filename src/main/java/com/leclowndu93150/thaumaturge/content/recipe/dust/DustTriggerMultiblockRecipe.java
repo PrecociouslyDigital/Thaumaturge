@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
+import com.leclowndu93150.thaumaturge.platform.crafting.PortRecipeSerializer;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -51,7 +52,7 @@ public final class DustTriggerMultiblockRecipe implements DustTrigger {
                     r -> r.research,
                     DustTriggerMultiblockRecipe::new);
 
-    public static final RecipeSerializer<DustTriggerMultiblockRecipe> SERIALIZER = new RecipeSerializer<>() {
+    public static final RecipeSerializer<DustTriggerMultiblockRecipe> SERIALIZER = new PortRecipeSerializer<>() {
         @Override
         public MapCodec<DustTriggerMultiblockRecipe> codec() {
             return MAP_CODEC;
