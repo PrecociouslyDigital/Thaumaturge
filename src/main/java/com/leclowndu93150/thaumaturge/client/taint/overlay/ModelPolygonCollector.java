@@ -19,12 +19,15 @@ public final class ModelPolygonCollector implements VertexConsumer {
     }
 
     @Override
-    public VertexConsumer vertex(float x, float y, float z) {
-        this.x = x;
-        this.y = y;
-        this.z = z;
+    public VertexConsumer vertex(double x, double y, double z) {
+        this.x = (float) x;
+        this.y = (float) y;
+        this.z = (float) z;
         return this;
     }
+
+    @Override
+    public void endVertex() {}
 
     @Override
     public VertexConsumer uv(float u, float v) {
@@ -56,6 +59,12 @@ public final class ModelPolygonCollector implements VertexConsumer {
     public VertexConsumer normal(float normalX, float normalY, float normalZ) {
         return this;
     }
+
+    @Override
+    public void defaultColor(int red, int green, int blue, int alpha) {}
+
+    @Override
+    public void unsetDefaultColor() {}
 
     public record Vertex(float x, float y, float z, float u, float v) {}
 }

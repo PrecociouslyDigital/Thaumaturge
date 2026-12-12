@@ -28,8 +28,14 @@ public final class ArcaneGrindstoneScreen extends AbstractContainerScreen<MenuAr
         boolean hasInput = menu.getSlot(MenuArcaneGrindstone.INPUT_SLOT).hasItem()
                 || menu.getSlot(MenuArcaneGrindstone.ADDITIONAL_SLOT).hasItem();
         if (hasInput && !menu.getSlot(MenuArcaneGrindstone.RESULT_SLOT).hasItem()) {
-            graphics.blitSprite(
-                    TTScreenTextures.GRINDSTONE_ERROR, leftPos + ERROR_X, topPos + ERROR_Y, ERROR_W, ERROR_H);
+            graphics.blit(
+                    TTScreenTextures.GRINDSTONE,
+                    leftPos + ERROR_X,
+                    topPos + ERROR_Y,
+                    0,
+                    imageHeight + 21,
+                    ERROR_W,
+                    ERROR_H);
         }
     }
 }

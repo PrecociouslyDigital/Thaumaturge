@@ -10,7 +10,7 @@ public final class FocalDraw {
     private FocalDraw() {}
 
     public static void sprite(GuiGraphics graphics, ResourceLocation sprite, int x, int y, int width, int height) {
-        graphics.blitSprite(sprite, x, y, width, height);
+        graphics.blit(texture(sprite), x, y, 0.0F, 0.0F, width, height, width, height);
     }
 
     public static void sprite(
@@ -20,8 +20,14 @@ public final class FocalDraw {
                 ARGB32.green(color) / 255.0F,
                 ARGB32.blue(color) / 255.0F,
                 ARGB32.alpha(color) / 255.0F);
-        graphics.blitSprite(sprite, x, y, width, height);
+        graphics.blit(texture(sprite), x, y, 0.0F, 0.0F, width, height, width, height);
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+    }
+
+    private static ResourceLocation texture(ResourceLocation sprite) {
+        return sprite.getPath().startsWith("textures/")
+                ? sprite
+                : new ResourceLocation(sprite.getNamespace(), "textures/gui/sprites/" + sprite.getPath() + ".png");
     }
 
     public static void field(GuiGraphics graphics, int x, int y, int width, int height) {
