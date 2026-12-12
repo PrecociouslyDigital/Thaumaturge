@@ -35,7 +35,6 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.LabyrinthBindin
 import com.leclowndu93150.thaumaturge.content.entity.trait.MobTraitBindings;
 import com.leclowndu93150.thaumaturge.content.equipment.GogglesBindings;
 import com.leclowndu93150.thaumaturge.content.equipment.RechargeBindings;
-import com.leclowndu93150.thaumaturge.content.equipment.TTMaterials;
 import com.leclowndu93150.thaumaturge.content.golem.GolemBindings;
 import com.leclowndu93150.thaumaturge.content.infusion.InfusionCraftingTransactions;
 import com.leclowndu93150.thaumaturge.content.item.BathSaltsEvents;
@@ -87,7 +86,6 @@ public final class Thaumaturge {
         TTFluidTypes.register(modBus);
         TTFluids.register(modBus);
         TTBlocks.register(modBus);
-        TTMaterials.register(modBus);
         TTItems.register(modBus);
         TTFeatures.register(modBus);
         TTTreePlacers.register(modBus);
