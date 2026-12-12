@@ -1283,7 +1283,7 @@ public final class TTBlocks {
 
     public static final DeferredBlock<PoweredRailBlock> ACTIVATOR_RAIL = BLOCKS.registerBlock(
             "activator_rail",
-            properties -> new PoweredRailBlock(properties, true),
+            properties -> new PoweredRailBlock(properties, true) {},
             BlockBehaviour.Properties.of().noCollission().strength(0.7F).sound(SoundType.METAL));
 
     public static final DeferredBlock<Block> PLANK_GREATWOOD = BLOCKS.registerBlock(
@@ -1383,7 +1383,7 @@ public final class TTBlocks {
     public static final DeferredBlock<PottedEtherealBloomBlock> POTTED_ETHEREAL_BLOOM = BLOCKS.registerBlock(
             "potted_ethereal_bloom",
             PottedEtherealBloomBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING).lightLevel(state -> 12));
+            BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING).lightLevel(state -> 12));
 
     public static final DeferredBlock<FlowerPotBlock> POTTED_SHIMMERLEAF =
             pottedMagicPlant("potted_shimmerleaf", PLANT_SHIMMERLEAF);
@@ -1393,20 +1393,21 @@ public final class TTBlocks {
             pottedMagicPlant("potted_vishroom", PLANT_VISHROOM);
 
     public static final DeferredBlock<BlockGrassAmbient> GRASS_AMBIENT = BLOCKS.registerBlock(
-            "grass_ambient", BlockGrassAmbient::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK));
+            "grass_ambient", BlockGrassAmbient::new, BlockBehaviour.Properties.copy(Blocks.GRASS_BLOCK));
 
     private static DeferredBlock<FlowerPotBlock> pottedPlant(String name, DeferredBlock<? extends Block> plant) {
         return BLOCKS.registerBlock(
                 name,
                 properties -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, plant, properties),
-                BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING));
+                BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING));
     }
 
     private static DeferredBlock<FlowerPotBlock> pottedMagicPlant(String name, DeferredBlock<MagicPlantBlock> plant) {
         return BLOCKS.registerBlock(
                 name,
-                properties -> new PottedMagicPlantBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, plant, properties),
-                BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING)
+                properties ->
+                        new PottedMagicPlantBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, plant::value, properties),
+                BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING)
                         .lightLevel(state -> plant.get().defaultBlockState().getLightEmission()));
     }
 
@@ -1552,7 +1553,7 @@ public final class TTBlocks {
 
     public static final DeferredBlock<DoorBlock> DOOR_GREATWOOD = BLOCKS.registerBlock(
             "door_greatwood",
-            props -> new DoorBlock(BlockSetType.OAK, props),
+            props -> new DoorBlock(props, BlockSetType.OAK),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
@@ -1563,7 +1564,7 @@ public final class TTBlocks {
 
     public static final DeferredBlock<TrapDoorBlock> TRAPDOOR_GREATWOOD = BLOCKS.registerBlock(
             "trapdoor_greatwood",
-            props -> new TrapDoorBlock(BlockSetType.OAK, props),
+            props -> new TrapDoorBlock(props, BlockSetType.OAK),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
@@ -1585,7 +1586,7 @@ public final class TTBlocks {
 
     public static final DeferredBlock<FenceGateBlock> FENCE_GATE_GREATWOOD = BLOCKS.registerBlock(
             "fence_gate_greatwood",
-            props -> new FenceGateBlock(WoodType.OAK, props),
+            props -> new FenceGateBlock(props, WoodType.OAK),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .forceSolidOn()
@@ -1595,12 +1596,12 @@ public final class TTBlocks {
 
     public static final DeferredBlock<ButtonBlock> BUTTON_GREATWOOD = BLOCKS.registerBlock(
             "button_greatwood",
-            props -> new ButtonBlock(BlockSetType.OAK, WOODEN_BUTTON_PRESS_TICKS, props),
+            props -> new ButtonBlock(props, BlockSetType.OAK, WOODEN_BUTTON_PRESS_TICKS, true),
             BlockBehaviour.Properties.of().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY));
 
     public static final DeferredBlock<PressurePlateBlock> PRESSURE_PLATE_GREATWOOD = BLOCKS.registerBlock(
             "pressure_plate_greatwood",
-            props -> new PressurePlateBlock(BlockSetType.OAK, props),
+            props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, props, BlockSetType.OAK),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .forceSolidOn()
@@ -1612,7 +1613,7 @@ public final class TTBlocks {
 
     public static final DeferredBlock<DoorBlock> DOOR_SILVERWOOD = BLOCKS.registerBlock(
             "door_silverwood",
-            props -> new DoorBlock(BlockSetType.OAK, props),
+            props -> new DoorBlock(props, BlockSetType.OAK),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.QUARTZ)
                     .instrument(NoteBlockInstrument.BASS)
@@ -1623,7 +1624,7 @@ public final class TTBlocks {
 
     public static final DeferredBlock<TrapDoorBlock> TRAPDOOR_SILVERWOOD = BLOCKS.registerBlock(
             "trapdoor_silverwood",
-            props -> new TrapDoorBlock(BlockSetType.OAK, props),
+            props -> new TrapDoorBlock(props, BlockSetType.OAK),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.QUARTZ)
                     .instrument(NoteBlockInstrument.BASS)
@@ -1645,7 +1646,7 @@ public final class TTBlocks {
 
     public static final DeferredBlock<FenceGateBlock> FENCE_GATE_SILVERWOOD = BLOCKS.registerBlock(
             "fence_gate_silverwood",
-            props -> new FenceGateBlock(WoodType.OAK, props),
+            props -> new FenceGateBlock(props, WoodType.OAK),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.QUARTZ)
                     .forceSolidOn()
@@ -1655,12 +1656,12 @@ public final class TTBlocks {
 
     public static final DeferredBlock<ButtonBlock> BUTTON_SILVERWOOD = BLOCKS.registerBlock(
             "button_silverwood",
-            props -> new ButtonBlock(BlockSetType.OAK, WOODEN_BUTTON_PRESS_TICKS, props),
+            props -> new ButtonBlock(props, BlockSetType.OAK, WOODEN_BUTTON_PRESS_TICKS, true),
             BlockBehaviour.Properties.of().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY));
 
     public static final DeferredBlock<PressurePlateBlock> PRESSURE_PLATE_SILVERWOOD = BLOCKS.registerBlock(
             "pressure_plate_silverwood",
-            props -> new PressurePlateBlock(BlockSetType.OAK, props),
+            props -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, props, BlockSetType.OAK),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.QUARTZ)
                     .forceSolidOn()

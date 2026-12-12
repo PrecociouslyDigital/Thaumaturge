@@ -20,7 +20,6 @@ import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.metadata.MetadataSectionSerializer;
@@ -30,11 +29,11 @@ import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
 
 public final class WandAssemblyPackResources implements PackResources {
-    private final PackLocationInfo location;
+    private final String id;
     private @Nullable Map<ResourceLocation, byte[]> entries;
 
-    public WandAssemblyPackResources(PackLocationInfo location) {
-        this.location = location;
+    public WandAssemblyPackResources(String id) {
+        this.id = id;
     }
 
     private synchronized Map<ResourceLocation, byte[]> entries() {
@@ -203,8 +202,8 @@ public final class WandAssemblyPackResources implements PackResources {
     }
 
     @Override
-    public PackLocationInfo location() {
-        return location;
+    public String packId() {
+        return id;
     }
 
     @Override

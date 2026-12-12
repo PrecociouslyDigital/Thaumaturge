@@ -11,11 +11,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.ItemAttributeModifierEvent;
@@ -23,7 +23,6 @@ import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.common.PercentageAttribute;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class TTAttributes {
@@ -51,16 +50,18 @@ public final class TTAttributes {
     public static void onItemAttributeModifier(ItemAttributeModifierEvent event) {
         addTrimDiscount(event);
         if (event.getItemStack().getItem() instanceof IVisDiscountGear gear) {
-            float contribution = (float) gear.getVisDiscount(event.getItemStack()) / 100;
-            if (contribution != 0) {
-                event.addModifier(
-                        VIS_DISCOUNT,
-                        AttributeIds.modifier(
-                                BuiltInRegistries.ITEM.getKey(
-                                        event.getItemStack().getItem()),
-                                contribution,
-                                AttributeModifier.Operation.ADDITION),
-                        gear.getAppliedSlot(event.getItemStack()));
+            EquipmentSlot appliedSlot = gear.getAppliedSlot(event.getItemStack());
+            if (appliedSlot == null || appliedSlot == event.getSlotType()) {
+                float contribution = (float) gear.getVisDiscount(event.getItemStack()) / 100;
+                if (contribution != 0) {
+                    event.addModifier(
+                            VIS_DISCOUNT,
+                            AttributeIds.modifier(
+                                    BuiltInRegistries.ITEM.getKey(
+                                            event.getItemStack().getItem()),
+                                    contribution,
+                                    AttributeModifier.Operation.ADDITION));
+                }
             }
         }
     }
@@ -69,13 +70,18 @@ public final class TTAttributes {
         ItemStack stack = event.getItemStack();
         int discount = TrimBonuses.of(stack).visDiscount();
         Equipable equipable = Equipable.get(stack);
-        if (discount != 0 && equipable != null) {
+        if (discount != 0 && equipable != null && equipable.getEquipmentSlot() == event.getSlotType()) {
             EquipmentSlot slot = equipable.getEquipmentSlot();
             event.addModifier(
                     VIS_DISCOUNT,
                     AttributeIds.modifier(
-                            TRIM_DISCOUNT_IDS.get(slot), discount / PERCENT, AttributeModifier.Operation.ADDITION),
-                    EquipmentSlotGroup.bySlot(slot));
+                            TRIM_DISCOUNT_IDS.get(slot), discount / PERCENT, AttributeModifier.Operation.ADDITION));
+        }
+    }
+
+    private static final class PercentageAttribute extends RangedAttribute {
+        private PercentageAttribute(String id, double defaultValue, double min, double max) {
+            super(id, defaultValue, min, max);
         }
     }
 

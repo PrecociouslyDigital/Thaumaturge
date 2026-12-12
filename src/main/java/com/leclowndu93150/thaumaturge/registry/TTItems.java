@@ -82,6 +82,7 @@ import com.leclowndu93150.thaumaturge.content.warding.ItemArcaneKey;
 import com.leclowndu93150.thaumaturge.content.warp.ItemSanitySoap;
 import com.leclowndu93150.thaumaturge.content.world.mound.LootBagItem;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredItem;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import com.leclowndu93150.thaumaturge.platform.world.ArmorDurability;
@@ -93,22 +94,16 @@ import java.util.function.Supplier;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Unit;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.DoubleHighBlockItem;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 
 public final class TTItems {
     private static final int SPAWN_EGG_BASE = 0x51436C;
@@ -153,8 +148,13 @@ public final class TTItems {
 
     public static final DeferredItem<BlockItem> JAR_CREATIVE = ITEMS.registerItem(
             "jar_creative",
-            props -> new JarItem(TTBlocks.JAR_CREATIVE.get(), props),
-            new Item.Properties().component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+            props -> new JarItem(TTBlocks.JAR_CREATIVE.get(), props) {
+                @Override
+                public boolean isFoil(ItemStack stack) {
+                    return true;
+                }
+            },
+            new Item.Properties());
 
     public static final DeferredItem<BlockItem> TUBE = ITEMS.registerSimpleBlockItem(TTBlocks.TUBE);
 
@@ -284,27 +284,37 @@ public final class TTItems {
             "thaumium_sword",
             props -> new SwordItem(
                     TTMaterials.TOOL_THAUMIUM,
-                    props.attributes(SwordItem.createAttributes(TTMaterials.TOOL_THAUMIUM, 3.0F, -2.4F))));
+                    3,
+                    -2.4F,
+                    props));
     public static final DeferredItem<Item> THAUMIUM_PICKAXE = ITEMS.registerItem(
             "thaumium_pickaxe",
             props -> new PickaxeItem(
                     TTMaterials.TOOL_THAUMIUM,
-                    props.attributes(DiggerItem.createAttributes(TTMaterials.TOOL_THAUMIUM, 1.0F, -2.8F))));
+                    1,
+                    -2.8F,
+                    props));
     public static final DeferredItem<Item> THAUMIUM_AXE = ITEMS.registerItem(
             "thaumium_axe",
             props -> new AxeItem(
                     TTMaterials.TOOL_THAUMIUM,
-                    props.attributes(DiggerItem.createAttributes(TTMaterials.TOOL_THAUMIUM, 4.5F, -3.0F))));
+                    4.5F,
+                    -3.0F,
+                    props));
     public static final DeferredItem<Item> THAUMIUM_SHOVEL = ITEMS.registerItem(
             "thaumium_shovel",
             props -> new ShovelItem(
                     TTMaterials.TOOL_THAUMIUM,
-                    props.attributes(DiggerItem.createAttributes(TTMaterials.TOOL_THAUMIUM, 1.5F, -3.0F))));
+                    1.5F,
+                    -3.0F,
+                    props));
     public static final DeferredItem<HoeItem> THAUMIUM_HOE = ITEMS.registerItem(
             "thaumium_hoe",
             props -> new HoeItem(
                     TTMaterials.TOOL_THAUMIUM,
-                    props.attributes(HoeItem.createAttributes(TTMaterials.TOOL_THAUMIUM, -3.0F, 0.0F))));
+                    -3,
+                    0.0F,
+                    props));
     public static final DeferredItem<Item> THAUMIUM_HELM = ITEMS.registerItem(
             "thaumium_helm",
             props -> new ArmorItem(
@@ -341,23 +351,19 @@ public final class TTItems {
 
     public static final DeferredItem<VoidSwordItem> VOID_SWORD = ITEMS.registerItem(
             "void_sword",
-            props -> new VoidSwordItem(
-                    props.attributes(SwordItem.createAttributes(TTMaterials.TOOL_VOID, 3.0F, -2.4F))));
+            VoidSwordItem::new);
     public static final DeferredItem<VoidPickaxeItem> VOID_PICKAXE = ITEMS.registerItem(
             "void_pickaxe",
-            props -> new VoidPickaxeItem(
-                    props.attributes(DiggerItem.createAttributes(TTMaterials.TOOL_VOID, 1.0F, -2.8F))));
+            VoidPickaxeItem::new);
     public static final DeferredItem<VoidAxeItem> VOID_AXE = ITEMS.registerItem(
             "void_axe",
-            props ->
-                    new VoidAxeItem(props.attributes(DiggerItem.createAttributes(TTMaterials.TOOL_VOID, 4.0F, -3.0F))));
+            VoidAxeItem::new);
     public static final DeferredItem<VoidShovelItem> VOID_SHOVEL = ITEMS.registerItem(
             "void_shovel",
-            props -> new VoidShovelItem(
-                    props.attributes(DiggerItem.createAttributes(TTMaterials.TOOL_VOID, 1.5F, -3.0F))));
+            VoidShovelItem::new);
     public static final DeferredItem<VoidHoeItem> VOID_HOE = ITEMS.registerItem(
             "void_hoe",
-            props -> new VoidHoeItem(props.attributes(HoeItem.createAttributes(TTMaterials.TOOL_VOID, -3.0F, 0.0F))));
+            VoidHoeItem::new);
     public static final DeferredItem<VoidGearItem> VOID_HELM = ITEMS.registerItem(
             "void_helm",
             props -> new VoidGearItem(
@@ -388,39 +394,32 @@ public final class TTItems {
     public static final DeferredItem<ElementalSwordItem> ELEMENTAL_SWORD = ITEMS.registerItem(
             "elemental_sword",
             props -> new ElementalSwordItem(
-                    props.attributes(SwordItem.createAttributes(TTMaterials.TOOL_ELEMENTAL, 3.0F, -2.4F))
-                            .rarity(Rarity.RARE)));
+                    props.rarity(Rarity.RARE)));
     public static final DeferredItem<ElementalPickaxeItem> ELEMENTAL_PICKAXE = ITEMS.registerItem(
             "elemental_pickaxe",
             props -> new ElementalPickaxeItem(
-                    props.attributes(DiggerItem.createAttributes(TTMaterials.TOOL_ELEMENTAL, 1.0F, -2.8F))
-                            .rarity(Rarity.RARE)));
+                    props.rarity(Rarity.RARE)));
     public static final DeferredItem<ElementalAxeItem> ELEMENTAL_AXE = ITEMS.registerItem(
             "elemental_axe",
             props -> new ElementalAxeItem(
-                    props.attributes(DiggerItem.createAttributes(TTMaterials.TOOL_ELEMENTAL, 5.0F, -3.0F))
-                            .rarity(Rarity.RARE)));
+                    props.rarity(Rarity.RARE)));
     public static final DeferredItem<ElementalShovelItem> ELEMENTAL_SHOVEL = ITEMS.registerItem(
             "elemental_shovel",
             props -> new ElementalShovelItem(
-                    props.attributes(DiggerItem.createAttributes(TTMaterials.TOOL_ELEMENTAL, 1.5F, -3.0F))
-                            .rarity(Rarity.RARE)));
+                    props.rarity(Rarity.RARE)));
     public static final DeferredItem<ElementalHoeItem> ELEMENTAL_HOE = ITEMS.registerItem(
             "elemental_hoe",
             props -> new ElementalHoeItem(
-                    props.attributes(HoeItem.createAttributes(TTMaterials.TOOL_ELEMENTAL, -3.0F, 0.0F))
-                            .rarity(Rarity.RARE)));
+                    props.rarity(Rarity.RARE)));
     public static final DeferredItem<PrimalCrusherItem> PRIMAL_CRUSHER = ITEMS.registerItem(
             "primal_crusher",
             props -> new PrimalCrusherItem(
-                    props.attributes(DiggerItem.createAttributes(TTMaterials.TOOL_PRIMAL_VOID, 3.5F, -2.8F))
-                            .rarity(Rarity.RARE)));
+                    props.rarity(Rarity.RARE)));
 
     public static final DeferredItem<CrimsonBladeItem> CRIMSON_BLADE = ITEMS.registerItem(
             "crimson_blade",
             props -> new CrimsonBladeItem(
-                    props.attributes(SwordItem.createAttributes(TTMaterials.TOOL_CRIMSON_VOID, 3.0F, -2.4F))
-                            .rarity(Rarity.EPIC)));
+                    props.rarity(Rarity.EPIC)));
     public static final DeferredItem<Item> CRIMSON_PLATE_HELM = ITEMS.registerItem(
             "crimson_plate_helm",
             props -> new CultistPlateItem(
@@ -591,8 +590,8 @@ public final class TTItems {
             new Item.Properties()
                     .food(new FoodProperties.Builder()
                             .nutrition(1)
-                            .saturationModifier(0.5F)
-                            .alwaysEdible()
+                            .saturationMod(0.5F)
+                            .alwaysEat()
                             .fast()
                             .build()));
 
@@ -602,8 +601,8 @@ public final class TTItems {
             new Item.Properties()
                     .food(new FoodProperties.Builder()
                             .nutrition(4)
-                            .saturationModifier(0.2F)
-                            .alwaysEdible()
+                            .saturationMod(0.2F)
+                            .alwaysEat()
                             .effect(() -> new MobEffectInstance(MobEffects.HUNGER, 30, 0), 0.8F)
                             .build()));
 
@@ -694,9 +693,29 @@ public final class TTItems {
             ITEMS.registerSimpleBlockItem(TTBlocks.LOOT_CRATE_RARE);
 
     private static DeferredItem<SpawnEggItem> registerSpawnEgg(
-            String name, Supplier<? extends EntityType<? extends Mob>> type) {
+            String name, DeferredHolder<EntityType<?>, ? extends EntityType<? extends Mob>> type) {
         return ITEMS.registerItem(
-                name, properties -> new DeferredSpawnEggItem(type, SPAWN_EGG_BASE, SPAWN_EGG_HIGHLIGHT, properties));
+                name,
+                properties ->
+                        new DeferredSpawnEggItem(type::value, SPAWN_EGG_BASE, SPAWN_EGG_HIGHLIGHT, properties));
+    }
+
+    private static final class DeferredSpawnEggItem extends SpawnEggItem {
+        private final Supplier<? extends EntityType<? extends Mob>> type;
+
+        private DeferredSpawnEggItem(
+                Supplier<? extends EntityType<? extends Mob>> type,
+                int backgroundColor,
+                int highlightColor,
+                Item.Properties properties) {
+            super(null, backgroundColor, highlightColor, properties);
+            this.type = type;
+        }
+
+        @Override
+        protected EntityType<?> getDefaultType() {
+            return type.get();
+        }
     }
 
     //
@@ -781,8 +800,8 @@ public final class TTItems {
             "triple_meat_treat",
             props -> new Item(props.food(new FoodProperties.Builder()
                     .nutrition(6)
-                    .saturationModifier(0.8F)
-                    .alwaysEdible()
+                    .saturationMod(0.8F)
+                    .alwaysEat()
                     .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 0.66F)
                     .build())));
 
@@ -791,7 +810,7 @@ public final class TTItems {
                 id,
                 props -> new Item(props.food(new FoodProperties.Builder()
                         .nutrition(1)
-                        .saturationModifier(0.3F)
+                        .saturationMod(0.3F)
                         .fast()
                         .build())));
     }
@@ -947,8 +966,7 @@ public final class TTItems {
 
     public static final DeferredItem<CelestialNotesItem> CELESTIAL_NOTES = ITEMS.registerItem(
             "celestial_notes",
-            properties -> new CelestialNotesItem(
-                    properties.component(TTDataComponents.CELESTIAL_BODY.get(), CelestialBody.SUN)),
+            CelestialNotesItem::new,
             new Item.Properties());
 
     //
@@ -1082,19 +1100,7 @@ public final class TTItems {
             new Item.Properties()
                     .stacksTo(1)
                     .durability(GOGGLES_DURABILITY)
-                    .rarity(Rarity.RARE)
-                    .attributes(ItemAttributeModifiers.builder()
-                            .add(
-                                    Attributes.ARMOR,
-                                    AttributeIds.modifier(
-                                            GOGGLES_REVEALING_ID, 1, AttributeModifier.Operation.ADDITION),
-                                    EquipmentSlotGroup.HEAD)
-                            .add(
-                                    Attributes.ARMOR_TOUGHNESS,
-                                    AttributeIds.modifier(
-                                            GOGGLES_REVEALING_ID, 1, AttributeModifier.Operation.ADDITION),
-                                    EquipmentSlotGroup.HEAD)
-                            .build()));
+                    .rarity(Rarity.RARE));
 
     public static final DeferredItem<FortressArmorItem> FORTRESS_HELM = ITEMS.registerItem(
             "fortress_helm",
@@ -1123,8 +1129,7 @@ public final class TTItems {
             props -> new VoidRobeArmorItem(
                     TTMaterials.ARMOR_VOID_ROBE,
                     ArmorItem.Type.HELMET,
-                    props.component(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE)
-                            .durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_VOID_ROBE))
+                    props.durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_VOID_ROBE))
                             .rarity(Rarity.EPIC)));
     public static final DeferredItem<VoidRobeArmorItem> VOID_ROBE_CHEST = ITEMS.registerItem(
             "void_robe_chest",
@@ -1296,11 +1301,12 @@ public final class TTItems {
     public static final DeferredItem<BlockItem> FLESH_BLOCK = ITEMS.registerSimpleBlockItem(TTBlocks.FLESH_BLOCK);
     public static final DeferredItem<TurretPlacerItem> TURRET_BASIC = ITEMS.registerItem(
             "turret_basic",
-            props -> new TurretPlacerItem(props, ConstructDeployment.upright(TTEntities.TURRET_CROSSBOW)),
+            props -> new TurretPlacerItem(props, ConstructDeployment.upright(TTEntities.TURRET_CROSSBOW::value)),
             new Item.Properties().stacksTo(16));
     public static final DeferredItem<TurretPlacerItem> TURRET_ADVANCED = ITEMS.registerItem(
             "turret_advanced",
-            props -> new TurretPlacerItem(props, ConstructDeployment.upright(TTEntities.TURRET_CROSSBOW_ADVANCED)),
+            props -> new TurretPlacerItem(
+                    props, ConstructDeployment.upright(TTEntities.TURRET_CROSSBOW_ADVANCED::value)),
             new Item.Properties().stacksTo(16));
     public static final DeferredItem<ArcaneBoreItem> ARCANE_BORE = ITEMS.registerItem(
             "arcane_bore",

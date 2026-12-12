@@ -67,7 +67,7 @@ public final class ResearchProgressionEvents {
     @SubscribeEvent
     public static void onCrucibleCraft(CrucibleEvent.Crafted event) {
         if (event.getPlayer() instanceof ServerPlayer player) {
-            recordCrafted(player, event.getResult());
+            recordCrafted(player, event.getResultStack());
         }
     }
 

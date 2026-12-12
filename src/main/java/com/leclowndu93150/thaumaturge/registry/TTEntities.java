@@ -118,7 +118,6 @@ public final class TTEntities {
                             EntityType.Builder.of(ThaumicSlime::new, MobCategory.MONSTER)
                                     .sized(0.52F, 0.52F),
                             0.325F)
-                    .spawnDimensionsScale(4.0F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
