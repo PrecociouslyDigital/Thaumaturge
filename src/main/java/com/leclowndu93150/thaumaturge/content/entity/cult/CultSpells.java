@@ -73,7 +73,7 @@ public final class CultSpells {
 
     private static final class CultistFireball extends SmallFireball {
         private CultistFireball(ServerLevel level, Mob caster, Vec3 direction) {
-            super(level, caster, direction);
+            super(level, caster, direction.x, direction.y, direction.z);
         }
 
         // This subclass uses vanilla SMALL_FIREBALL as its entity type. If it is saved,

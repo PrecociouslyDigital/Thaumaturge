@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.network.NetworkHooks;
 import org.jspecify.annotations.Nullable;
 
 public final class MenuTurretAdvanced extends MenuTurretBasic {
@@ -34,7 +35,8 @@ public final class MenuTurretAdvanced extends MenuTurretBasic {
 
     public static void open(Player player, EntityTurretCrossbowAdvanced turret) {
         if (player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(
+            NetworkHooks.openScreen(
+                    serverPlayer,
                     new SimpleMenuProvider(
                             (id, inv, p) -> new MenuTurretAdvanced(id, inv, turret), turret.getDisplayName()),
                     buf -> buf.writeVarInt(turret.getId()));

@@ -42,6 +42,6 @@ public class EntityCultistRanger extends AbstractCultistRanger {
     @Override
     protected void populateDefaultEquipmentEnchantments(
             ServerLevelAccessor level, RandomSource random, DifficultyInstance difficulty) {
-        this.enchantSpawnedWeapon(level, random, difficulty);
+        this.enchantSpawnedWeapon(random, difficulty.getSpecialMultiplier());
     }
 }

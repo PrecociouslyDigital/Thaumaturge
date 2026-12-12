@@ -84,7 +84,7 @@ public class EntityCultistRangerCaptain extends AbstractCultistRanger implements
     @Override
     protected void populateDefaultEquipmentEnchantments(
             ServerLevelAccessor level, RandomSource random, DifficultyInstance difficulty) {
-        this.enchantSpawnedWeapon(level, random, difficulty);
+        this.enchantSpawnedWeapon(random, difficulty.getSpecialMultiplier());
     }
 
     @Override

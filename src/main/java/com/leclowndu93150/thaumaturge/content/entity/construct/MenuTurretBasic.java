@@ -10,6 +10,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.network.NetworkHooks;
 import org.jspecify.annotations.Nullable;
 
 public class MenuTurretBasic extends AbstractContainerMenu {
@@ -59,7 +60,8 @@ public class MenuTurretBasic extends AbstractContainerMenu {
 
     public static void open(Player player, EntityTurretCrossbow turret) {
         if (player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(
+            NetworkHooks.openScreen(
+                    serverPlayer,
                     new SimpleMenuProvider(
                             (id, inv, p) ->
                                     new MenuTurretBasic(TTMenus.TURRET_BASIC.get(), id, inv, turret, AMMO_X, AMMO_Y),
