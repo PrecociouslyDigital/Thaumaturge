@@ -272,6 +272,9 @@ recipeList:
       oldPackageName: net.neoforged.neoforge.capabilities
       newPackageName: com.leclowndu93150.thaumaturge.platform.capabilities
   - org.openrewrite.java.ChangePackage:
+      oldPackageName: net.neoforged.neoforge.registries.datamaps.builtin
+      newPackageName: com.leclowndu93150.thaumaturge.platform.registries.datamaps.builtin
+  - org.openrewrite.java.ChangePackage:
       oldPackageName: net.neoforged.neoforge.registries.datamaps
       newPackageName: com.leclowndu93150.thaumaturge.platform.registries.datamaps
   - org.openrewrite.java.ChangeType:
