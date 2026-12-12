@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.platform.network.PayloadRegistrar;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Optional;
 import java.util.WeakHashMap;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
@@ -16,7 +17,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.portal.PortalInfo;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.ITeleporter;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -90,6 +93,27 @@ public final class Portals {
             return entity;
         }
         return entity.changeDimension(transition.newLevel(), new Teleporter(transition));
+    }
+
+    /**
+     * ServerPlayer.findRespawnPositionAndUseSpawnBlock from 1.21: the player's bed or anchor if it still works,
+     * otherwise the overworld spawn. Without keepInventory a respawn anchor loses a charge, as when dying.
+     */
+    public static DimensionTransition respawnTransition(
+            ServerPlayer player, boolean keepInventory, DimensionTransition.PostDimensionTransition post) {
+        ServerLevel respawnLevel = player.server.getLevel(player.getRespawnDimension());
+        BlockPos respawnPos = player.getRespawnPosition();
+        if (respawnLevel != null && respawnPos != null) {
+            Optional<Vec3> spot = Player.findRespawnPositionAndUseSpawnBlock(
+                    respawnLevel, respawnPos, player.getRespawnAngle(), player.isRespawnForced(), keepInventory);
+            if (spot.isPresent()) {
+                return new DimensionTransition(
+                        respawnLevel, spot.get(), Vec3.ZERO, player.getRespawnAngle(), 0.0F, post);
+            }
+        }
+        ServerLevel overworld = player.server.overworld();
+        Vec3 spawn = Vec3.atBottomCenterOf(overworld.getSharedSpawnPos());
+        return new DimensionTransition(overworld, spawn, Vec3.ZERO, overworld.getSharedSpawnAngle(), 0.0F, post);
     }
 
     private static void tick(ServerLevel level) {

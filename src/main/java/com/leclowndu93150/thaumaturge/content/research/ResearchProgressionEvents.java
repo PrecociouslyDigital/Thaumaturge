@@ -167,7 +167,7 @@ public final class ResearchProgressionEvents {
                 Component.translatable("message.thaumaturge.discovery.dream").withStyle(ChatFormatting.DARK_PURPLE));
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onFireDamage(LivingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (!event.getSource().is(DamageTypeTags.IS_FIRE)) return;
@@ -181,7 +181,7 @@ public final class ResearchProgressionEvents {
         sendActionBar(player, "message.thaumaturge.discovery.on_fire");
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onProjectileDamage(LivingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ResourceLocation research = projectileResearch(event.getSource().getDirectEntity());

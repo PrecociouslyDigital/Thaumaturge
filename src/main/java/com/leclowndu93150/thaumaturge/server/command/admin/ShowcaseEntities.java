@@ -23,7 +23,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
@@ -153,7 +153,7 @@ public final class ShowcaseEntities {
     }
 
     @SubscribeEvent
-    public static void onDamage(LivingHurtEvent event) {
+    public static void onDamage(LivingAttackEvent event) {
         if (isDisplay(event.getEntity())) {
             event.setCanceled(true);
         }

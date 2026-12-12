@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 public final class EncounterCombatEvents {
     private EncounterCombatEvents() {}
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDamaged(LivingDamageEvent event) {
         LivingEntity entity = event.getEntity();
         Optional<UUID> credited = creditFor(event.getSource().getEntity());
