@@ -57,10 +57,7 @@ public final class GolemRenderer extends EntityRenderer<EntityThaumaturgeGolem> 
 
     @Override
     public ResourceLocation getTextureLocation(EntityThaumaturgeGolem entity) {
-        if (entity.properties() instanceof GolemProperties props) {
-            return props.material().texture();
-        }
-        return FALLBACK_TEXTURE;
+        return entity.properties().material().texture();
     }
 
     @Override
@@ -190,7 +187,15 @@ public final class GolemRenderer extends EntityRenderer<EntityThaumaturgeGolem> 
         ResourceLocation material = state.props.material().texture();
         ResourceLocation skin = GolemSkins.forMaterial(material);
         RenderType type = renderType(skin, xray, color);
-        model.renderToBuffer(pose, buffers.getBuffer(type), state.lightCoords, OverlayTexture.NO_OVERLAY, color);
+        model.renderToBuffer(
+                pose,
+                buffers.getBuffer(type),
+                state.lightCoords,
+                OverlayTexture.NO_OVERLAY,
+                ARGB32.red(color) / 255.0F,
+                ARGB32.green(color) / 255.0F,
+                ARGB32.blue(color) / 255.0F,
+                ARGB32.alpha(color) / 255.0F);
         if (!xray) {
             model.renderToBuffer(
                     pose,
@@ -200,7 +205,10 @@ public final class GolemRenderer extends EntityRenderer<EntityThaumaturgeGolem> 
                                     : RenderType.eyes(GolemSkins.EYES)),
                     state.lightCoords,
                     OverlayTexture.NO_OVERLAY,
-                    color);
+                    ARGB32.red(color) / 255.0F,
+                    ARGB32.green(color) / 255.0F,
+                    ARGB32.blue(color) / 255.0F,
+                    ARGB32.alpha(color) / 255.0F);
         }
         for (GolemAccessoryAnchor anchor : GolemAccessoryAnchor.values()) {
             pose.pushPose();

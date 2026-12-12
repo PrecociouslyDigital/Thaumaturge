@@ -209,7 +209,7 @@ public final class WandItemSpecialRenderer extends BlockEntityWithoutLevelRender
         LocalPlayer player = Minecraft.getInstance().player;
         return player == null
                 ? 0.0F
-                : player.tickCount + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+                : player.tickCount + Minecraft.getInstance().getFrameTime();
     }
 
     private static int glowLight(float ticks) {

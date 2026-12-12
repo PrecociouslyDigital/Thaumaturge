@@ -11,17 +11,15 @@ import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import com.mojang.math.Axis;
 import java.util.EnumMap;
 import java.util.Map;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
-public final class RechargeHudOverlay implements LayeredDraw.Layer {
+public final class RechargeHudOverlay {
     private static final ResourceLocation HUD = TTIds.rl("textures/gui/hud.png");
     private static final int TEX_SIZE = 256;
 
@@ -52,8 +50,7 @@ public final class RechargeHudOverlay implements LayeredDraw.Layer {
 
     public RechargeHudOverlay() {}
 
-    @Override
-    public void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
+    public void render(GuiGraphics graphics) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || mc.options.hideGui) {

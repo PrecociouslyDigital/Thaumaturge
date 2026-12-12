@@ -22,10 +22,8 @@ import java.text.DecimalFormat;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.Util;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -34,7 +32,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
-public final class CasterHudOverlay implements LayeredDraw.Layer {
+public final class CasterHudOverlay {
     private static final ResourceLocation HUD = TTIds.rl("textures/gui/hud.png");
     private static final ResourceLocation HUD_WAND = TTIds.rl("textures/gui/hud_wand.png");
 
@@ -110,14 +108,13 @@ public final class CasterHudOverlay implements LayeredDraw.Layer {
             }
 
             @Override
-            public void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
+            public void render(GuiGraphics graphics) {
                 renderDial(graphics, 0);
             }
         };
     }
 
-    @Override
-    public void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
+    public void render(GuiGraphics graphics) {
         Minecraft mc = Minecraft.getInstance();
         if (!isVisible(mc) || !ThaumaturgeClientConfig.dialBottom()) {
             return;
