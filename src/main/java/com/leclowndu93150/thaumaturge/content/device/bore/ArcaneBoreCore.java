@@ -294,7 +294,7 @@ public final class ArcaneBoreCore {
                 LevelSpaces.toWorld(level, Vec3.atCenterOf(end)),
                 ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE,
-                host.boreCollisionContext()));
+                null));
         if (hit.getType() == HitResult.Type.MISS) {
             return false;
         }
@@ -305,7 +305,7 @@ public final class ArcaneBoreCore {
                 LevelSpaces.worldCenter(level, hit.getBlockPos()),
                 ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE,
-                host.boreCollisionContext()));
+                null));
         if (hit.getType() == HitResult.Type.MISS) {
             return false;
         }

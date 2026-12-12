@@ -91,7 +91,7 @@ public class BlockCrucible extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof BlockEntityCrucible crucible))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         FluidStack fs = FluidUtil.getFluidContained(itemStack).orElse(FluidStack.EMPTY);
-        if (fs.is(Fluids.WATER) && fs.getAmount() >= BlockEntityCrucible.TANK_CAPACITY) {
+        if (fs.getFluid().isSame(Fluids.WATER) && fs.getAmount() >= BlockEntityCrucible.TANK_CAPACITY) {
             if (crucible.getTank().getFluidAmount() < BlockEntityCrucible.TANK_CAPACITY) {
                 if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection())) {
                     return ItemInteractionResult.SUCCESS;
@@ -114,11 +114,11 @@ public class BlockCrucible extends BaseEntityBlock {
     }
 
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (level.getBlockEntity(pos) instanceof BlockEntityCrucible crucible) {
             crucible.spillRemnants();
         }
-        return super.playerWillDestroy(level, pos, state, player);
+        super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override

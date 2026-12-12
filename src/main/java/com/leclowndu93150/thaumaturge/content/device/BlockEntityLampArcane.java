@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockEntityLampArcane extends BlockEntity {
@@ -80,7 +79,7 @@ public final class BlockEntityLampArcane extends BlockEntity {
                 Vec3.atCenterOf(to),
                 ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE,
-                CollisionContext.empty());
+                null);
         BlockHitResult hit = BlockGetter.traverseBlocks(
                 context.getFrom(),
                 context.getTo(),

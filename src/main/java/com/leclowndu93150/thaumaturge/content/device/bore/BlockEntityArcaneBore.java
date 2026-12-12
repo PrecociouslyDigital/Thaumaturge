@@ -18,6 +18,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -126,7 +127,7 @@ public final class BlockEntityArcaneBore extends AbstractSyncedBlockEntity imple
     @Override
     public void hurtBoreTool() {
         if (level instanceof ServerLevel serverLevel) {
-            tool.hurtAndBreak(1, serverLevel, null, item -> setBoreTool(ItemStack.EMPTY));
+            tool.hurtAndBreak(1, (LivingEntity) null, item -> setBoreTool(ItemStack.EMPTY));
         }
     }
 

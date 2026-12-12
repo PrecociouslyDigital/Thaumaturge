@@ -3,12 +3,13 @@ package com.leclowndu93150.thaumaturge.content.casters;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
-import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.world.Menus;
-import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -21,11 +22,12 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 
 public final class FocusPouchItem extends Item {
     public static final int SIZE = 18;
+
+    private static final String CONTENTS_TAG = TTIds.MODID + ":pouch_contents";
 
     public FocusPouchItem(Properties properties) {
         super(properties);
@@ -33,15 +35,26 @@ public final class FocusPouchItem extends Item {
 
     public static NonNullList<ItemStack> getInventory(ItemStack pouch) {
         NonNullList<ItemStack> list = NonNullList.withSize(SIZE, ItemStack.EMPTY);
-        ItemContainerContents contents = Components.get(pouch, TTDataComponents.POUCH_CONTENTS.get());
-        if (contents != null) {
-            contents.copyInto(list);
+        CompoundTag tag = pouch.getTag();
+        if (tag != null && tag.contains(CONTENTS_TAG, Tag.TAG_LIST)) {
+            ListTag items = tag.getList(CONTENTS_TAG, Tag.TAG_COMPOUND);
+            for (int i = 0; i < items.size() && i < SIZE; i++) {
+                list.set(i, ItemStack.of(items.getCompound(i)));
+            }
         }
         return list;
     }
 
     public static void setInventory(ItemStack pouch, NonNullList<ItemStack> list) {
-        Components.set(pouch, TTDataComponents.POUCH_CONTENTS.get(), ItemContainerContents.fromItems(list));
+        ListTag items = new ListTag();
+        for (ItemStack stack : list) {
+            items.add(stack.save(new CompoundTag()));
+        }
+        if (items.isEmpty()) {
+            pouch.removeTagKey(CONTENTS_TAG);
+        } else {
+            pouch.getOrCreateTag().put(CONTENTS_TAG, items);
+        }
     }
 
     @Override
