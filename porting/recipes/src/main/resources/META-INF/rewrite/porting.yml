@@ -90,6 +90,11 @@ recipeList:
       methodPattern: net.minecraft.server.level.ServerPlayer findRespawnPositionAndUseSpawnBlock(boolean, net.minecraft.world.level.portal.DimensionTransition$PostDimensionTransition)
       template: "Portals.respawnTransition({select}, {0}, {1})"
       imports: [com.leclowndu93150.thaumaturge.platform.world.Portals]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.inventory.CraftingContainer asCraftInput()
+      template: "CraftingInput.of({select}.getWidth(), {select}.getHeight(), {select}.getItems())"
+      imports: [com.leclowndu93150.thaumaturge.platform.crafting.CraftingInput]
+      simpleReceiverOnly: true
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
   - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
@@ -202,6 +207,15 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.level.saveddata.SavedData$Factory
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.item.crafting.RecipeInput
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.crafting.RecipeInput
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.item.crafting.CraftingInput
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.crafting.CraftingInput
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.item.crafting.SingleRecipeInput
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.crafting.SingleRecipeInput
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.ItemInteractionResult
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult
