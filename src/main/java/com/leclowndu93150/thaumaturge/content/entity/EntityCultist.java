@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.content.entity.cloak.CloakWearer;
 import java.util.Map;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
@@ -15,6 +16,10 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -27,6 +32,7 @@ import net.minecraft.world.entity.monster.AbstractIllager;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.loot.LootTable;
 import org.jspecify.annotations.Nullable;
@@ -104,17 +110,33 @@ public abstract class EntityCultist extends Monster implements CloakWearer {
     protected abstract ResourceKey<LootTable> equipmentTable();
 
     @Override
-    protected void populateDefaultEquipmentEnchantments(
-            ServerLevelAccessor level, RandomSource random, DifficultyInstance difficulty) {}
+    protected void populateDefaultEquipmentEnchantments(RandomSource random, DifficultyInstance difficulty) {}
 
     @Override
-    public @Nullable SpawnGroupData finalizeSpawn(
+    public SpawnGroupData finalizeSpawn(
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData groupData) {
+            @Nullable SpawnGroupData groupData,
+            @Nullable CompoundTag tag) {
         this.equip(equipmentTable(), Map.of());
-        return super.finalizeSpawn(level, difficulty, reason, groupData);
+        return super.finalizeSpawn(level, difficulty, reason, groupData, tag);
+    }
+
+    private void equip(ResourceKey<LootTable> table, Map<EquipmentSlot, Float> dropChances) {
+        dropChances.forEach((slot, chance) -> this.setDropChance(slot, chance));
+        if (this.level() instanceof ServerLevel server) {
+            LootParams params = new LootParams.Builder(server)
+                    .withParameter(LootContextParams.ORIGIN, this.position())
+                    .withParameter(LootContextParams.THIS_ENTITY, this)
+                    .create(LootContextParamSets.EMPTY);
+            for (ItemStack stack : server.getServer()
+                    .getLootData()
+                    .getLootTable(table.location())
+                    .getRandomItems(params)) {
+                this.equipItemIfPossible(stack);
+            }
+        }
     }
 
     @Override

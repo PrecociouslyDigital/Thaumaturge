@@ -35,8 +35,8 @@ public class EntityEldritchOrb extends ThrowableProjectile {
     protected void defineSynchedData() {}
 
     @Override
-    protected double getDefaultGravity() {
-        return 0.0;
+    protected float getGravity() {
+        return 0.0F;
     }
 
     @Override

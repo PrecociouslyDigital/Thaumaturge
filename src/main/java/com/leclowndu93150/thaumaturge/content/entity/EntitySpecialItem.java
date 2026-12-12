@@ -4,7 +4,6 @@ import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 
 public final class EntitySpecialItem extends ItemEntity {
@@ -25,12 +24,14 @@ public final class EntitySpecialItem extends ItemEntity {
     }
 
     @Override
-    protected double getDefaultGravity() {
-        return Math.max(0.0, getDeltaMovement().y) * CLIMB_BRAKE;
+    public void tick() {
+        double gravity = Math.max(0.0, getDeltaMovement().y) * CLIMB_BRAKE;
+        super.tick();
+        this.setDeltaMovement(this.getDeltaMovement().add(0.0, 0.04 - gravity, 0.0));
     }
 
     @Override
-    public boolean ignoreExplosion(Explosion explosion) {
+    public boolean ignoreExplosion() {
         return true;
     }
 }

@@ -45,6 +45,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
+import net.minecraftforge.network.NetworkHooks;
 import org.jspecify.annotations.Nullable;
 
 public class EntityPech extends Monster implements RangedAttackMob, HoldsStill, ItemCollector {
@@ -189,11 +190,12 @@ public class EntityPech extends Monster implements RangedAttackMob, HoldsStill, 
     }
 
     @Override
-    public @Nullable SpawnGroupData finalizeSpawn(
+    public SpawnGroupData finalizeSpawn(
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData groupData) {
+            @Nullable SpawnGroupData groupData,
+            @Nullable CompoundTag tag) {
         RandomSource random = level.getRandom();
         ItemStack held = new ItemStack(PechLoadout.roll(random));
         boolean wand = held.is(TTItems.PECH_WAND.get());
@@ -206,11 +208,11 @@ public class EntityPech extends Monster implements RangedAttackMob, HoldsStill, 
             this.assignVariant(TYPE_STALKER);
         }
         if (!wand && !held.isEmpty()) {
-            this.populateDefaultEquipmentEnchantments(level, random, difficulty);
+            this.populateDefaultEquipmentEnchantments(random, difficulty);
         }
         this.setCanPickUpLoot(random.nextFloat() < 0.75F * difficulty.getSpecialMultiplier());
         this.refreshCombatGoal();
-        return super.finalizeSpawn(level, difficulty, reason, groupData);
+        return super.finalizeSpawn(level, difficulty, reason, groupData, tag);
     }
 
     @Override
@@ -301,13 +303,13 @@ public class EntityPech extends Monster implements RangedAttackMob, HoldsStill, 
     }
 
     @Override
-    public boolean canBeLeashed() {
+    public boolean canBeLeashed(Player player) {
         return false;
     }
 
     @Override
-    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean hitByPlayer) {
-        super.dropCustomDeathLoot(level, source, hitByPlayer);
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean hitByPlayer) {
+        super.dropCustomDeathLoot(source, looting, hitByPlayer);
         for (ItemStack stack : this.loot) {
             if (!stack.isEmpty() && this.getRandom().nextFloat() < LOOT_DROP_CHANCE) {
                 ItemEntity dropped = this.spawnAtLocation(stack.copy(), 1.5F);
@@ -380,7 +382,8 @@ public class EntityPech extends Monster implements RangedAttackMob, HoldsStill, 
         }
         if (this.isDomesticated()) {
             if (player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.openMenu(
+                NetworkHooks.openScreen(
+                        serverPlayer,
                         new SimpleMenuProvider(
                                 (id, inventory, p) -> new MenuPech(id, inventory, this), this.getDisplayName()),
                         buf -> buf.writeVarInt(this.getId()));

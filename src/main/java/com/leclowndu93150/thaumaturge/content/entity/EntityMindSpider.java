@@ -65,12 +65,13 @@ public final class EntityMindSpider extends Spider {
     }
 
     @Override
-    public @Nullable SpawnGroupData finalizeSpawn(
+    public SpawnGroupData finalizeSpawn(
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData groupData) {
-        SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, groupData);
+            @Nullable SpawnGroupData groupData,
+            @Nullable CompoundTag tag) {
+        SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, groupData, tag);
         for (Entity passenger : List.copyOf(this.getPassengers())) {
             passenger.stopRiding();
             passenger.discard();
@@ -79,8 +80,8 @@ public final class EntityMindSpider extends Spider {
     }
 
     @Override
-    protected int getBaseExperienceReward() {
-        return isHarmless() ? 0 : super.getBaseExperienceReward();
+    public int getExperienceReward() {
+        return isHarmless() ? 0 : super.getExperienceReward();
     }
 
     @Override

@@ -15,7 +15,7 @@ public final class EntityGolemDart extends AbstractArrow {
     }
 
     private EntityGolemDart(LivingEntity shooter) {
-        super(TTEntities.GOLEM_DART.get(), shooter, shooter.level(), new ItemStack(Items.ARROW), null);
+        super(TTEntities.GOLEM_DART.get(), shooter, shooter.level());
         pickup = Pickup.DISALLOWED;
     }
 
@@ -33,7 +33,7 @@ public final class EntityGolemDart extends AbstractArrow {
     }
 
     @Override
-    protected ItemStack getDefaultPickupItem() {
+    protected ItemStack getPickupItem() {
         return new ItemStack(Items.ARROW);
     }
 }

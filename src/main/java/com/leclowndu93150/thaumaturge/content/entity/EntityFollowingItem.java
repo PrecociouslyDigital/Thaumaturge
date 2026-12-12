@@ -11,7 +11,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.entity.IEntityAdditionalSpawnData;
@@ -80,7 +79,7 @@ public final class EntityFollowingItem extends ItemEntity implements IEntityAddi
     }
 
     private void trailBubble() {
-        RandomSource random = getRandom();
+        RandomSource random = this.random;
         BubbleParticleOptions bubble = new BubbleParticleOptions(
                 BUBBLE_COLOR,
                 1.0F,
@@ -99,7 +98,7 @@ public final class EntityFollowingItem extends ItemEntity implements IEntityAddi
     }
 
     @Override
-    public boolean ignoreExplosion(Explosion explosion) {
+    public boolean ignoreExplosion() {
         return true;
     }
 
