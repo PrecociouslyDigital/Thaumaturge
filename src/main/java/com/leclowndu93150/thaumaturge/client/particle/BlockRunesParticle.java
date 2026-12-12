@@ -7,6 +7,8 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -51,7 +53,11 @@ public final class BlockRunesParticle extends TTParticle {
 
     @Override
     public void render(VertexConsumer buffer, Camera camera, float partialTickTime) {
-        renderRotatedQuad(buffer, camera, new Quaternionf(this.faceRotation), partialTickTime);
+        Quaternionf rotation = new Quaternionf(this.faceRotation);
+        if (this.roll != 0.0F) {
+            rotation.rotateZ(Mth.lerp(partialTickTime, this.oRoll, this.roll));
+        }
+        renderQuad(buffer, camera, rotation, partialTickTime);
     }
 
     @Override
@@ -59,16 +65,39 @@ public final class BlockRunesParticle extends TTParticle {
         return TTParticleLayers.additive(this.sheet);
     }
 
-    @Override
-    protected void renderRotatedQuad(
-            VertexConsumer buffer, Quaternionf rotation, float x, float y, float z, float partialTickTime) {
-        super.renderRotatedQuad(
-                buffer,
-                rotation,
-                x + this.faceOffset.x(),
-                y + this.faceOffset.y(),
-                z + this.faceOffset.z(),
-                partialTickTime);
+    private void renderQuad(VertexConsumer buffer, Camera camera, Quaternionf rotation, float partialTickTime) {
+        Vector3f[] corners = {
+            new Vector3f(-1.0F, -1.0F, 0.0F),
+            new Vector3f(-1.0F, 1.0F, 0.0F),
+            new Vector3f(1.0F, 1.0F, 0.0F),
+            new Vector3f(1.0F, -1.0F, 0.0F)
+        };
+        float size = getQuadSize(partialTickTime);
+        for (Vector3f corner : corners) {
+            corner.rotate(rotation).mul(size);
+        }
+        float u0 = getU0();
+        float u1 = getU1();
+        float v0 = getV0();
+        float v1 = getV1();
+        int light = getLightColor(partialTickTime);
+        Vec3 cam = camera.getPosition();
+        double x = cam.x() - Mth.lerp(partialTickTime, this.xo, this.x) - this.faceOffset.x();
+        double y = cam.y() - Mth.lerp(partialTickTime, this.yo, this.y) - this.faceOffset.y();
+        double z = cam.z() - Mth.lerp(partialTickTime, this.zo, this.z) - this.faceOffset.z();
+        renderVertex(buffer, corners[0], x, y, z, u0, v0, light);
+        renderVertex(buffer, corners[1], x, y, z, u0, v1, light);
+        renderVertex(buffer, corners[2], x, y, z, u1, v1, light);
+        renderVertex(buffer, corners[3], x, y, z, u1, v0, light);
+    }
+
+    private void renderVertex(
+            VertexConsumer buffer, Vector3f corner, double x, double y, double z, float u, float v, int light) {
+        buffer.vertex(x + corner.x(), y + corner.y(), z + corner.z())
+                .uv(u, v)
+                .color(this.rCol, this.gCol, this.bCol, this.alpha)
+                .uv2(light)
+                .endVertex();
     }
 
     @Override

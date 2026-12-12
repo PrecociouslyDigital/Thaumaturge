@@ -67,7 +67,7 @@ public final class SmokeSpiralParticle extends TTParticle {
         double offsetY = -this.radius * Math.cos(climb);
         double clampedOffsetY = Math.max(this.floorY, centerY + offsetY) - centerY;
         Quaternionf rotation = new Quaternionf();
-        getFacingCameraMode().setRotation(rotation, camera, partialTick);
+        rotation.set(camera.rotation());
         float px = (float) (centerX - Math.sin(azimuth) * ring - cam.x());
         float py = (float) (centerY + clampedOffsetY - cam.y());
         float pz = (float) (centerZ + Math.cos(azimuth) * ring - cam.z());

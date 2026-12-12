@@ -4,8 +4,6 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
-import com.leclowndu93150.thaumaturge.platform.component.Components;
-import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceKey;
@@ -19,7 +17,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.ShearsItem;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 final class EquipmentAspects {
     private static final int ASPECT_PER_POINT = 4;
@@ -78,21 +75,18 @@ final class EquipmentAspects {
     }
 
     private static double attributeTotal(ItemStack stack, Attribute attribute) {
-        ItemAttributeModifiers modifiers = Components.get(stack, DataComponents.ATTRIBUTE_MODIFIERS);
-        if (modifiers == null) {
-            return 0.0;
-        }
         double total = 0.0;
-        for (ItemAttributeModifiers.Entry entry : modifiers.modifiers()) {
-            if (entry.attribute().equals(attribute)
-                    && entry.modifier().operation() == AttributeModifier.Operation.ADDITION) {
-                total += entry.modifier().amount();
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            for (AttributeModifier modifier : stack.getAttributeModifiers(slot).get(attribute)) {
+                if (modifier.getOperation() == AttributeModifier.Operation.ADDITION) {
+                    total += modifier.getAmount();
+                }
             }
         }
         return total;
     }
 
     private static boolean isHumanoidArmor(ArmorItem armor) {
-        return armor.getEquipmentSlot().getType() == EquipmentSlot.Type.HUMANOID_ARMOR;
+        return armor.getEquipmentSlot().getType() == EquipmentSlot.Type.ARMOR;
     }
 }

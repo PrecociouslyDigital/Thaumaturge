@@ -29,7 +29,8 @@ public final class WardClientHandler {
     public static void spawnHitEffect(ClientLevel level, BlockPos pos, Direction face, @Nullable HitResult hit) {
         Vec3 center = LevelSpaces.worldCenter(level, pos);
         BlockPos particlePos = BlockPos.containing(center);
-        Direction worldFace = Direction.getNearest(LevelSpaces.faceNormal(level, pos, face));
+        Vec3 normal = LevelSpaces.faceNormal(level, pos, face);
+        Direction worldFace = Direction.getNearest(normal.x, normal.y, normal.z);
         Vec3 worldHit = hit == null ? null : LevelSpaces.frameOf(level, pos).toWorld(hit.getLocation());
         level.addParticle(
                 WardFlashParticleOptions.at(particlePos, worldFace, worldHit),

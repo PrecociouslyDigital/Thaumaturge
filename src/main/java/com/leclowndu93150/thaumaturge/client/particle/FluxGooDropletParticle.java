@@ -29,7 +29,10 @@ public final class FluxGooDropletParticle extends BreakingItemParticle {
             int color,
             float alpha,
             int lifetime) {
-        super(level, x, y, z, xa, ya, za, stack);
+        super(level, x, y, z, stack);
+        this.xd = xa;
+        this.yd = ya;
+        this.zd = za;
         this.baseAlpha = alpha;
         this.alpha = alpha;
         this.lifetime = lifetime;

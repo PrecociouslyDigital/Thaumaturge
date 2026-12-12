@@ -4,7 +4,9 @@ import com.leclowndu93150.thaumaturge.Thaumaturge;
 import com.leclowndu93150.thaumaturge.client.render.TTShaders;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import java.io.DataInputStream;
 import java.io.IOException;
@@ -14,6 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.ResourceLocation;
 
 public final class ParticleSheet {
@@ -80,22 +83,30 @@ public final class ParticleSheet {
     }
 
     private ParticleRenderType build(Mode mode) {
-        return (tesselator, textureManager) -> {
-            RenderSystem.setShader(mode.fxShader ? TTShaders::fx : GameRenderer::getParticleShader);
-            RenderSystem.setShaderTexture(0, texture);
-            RenderSystem.enableBlend();
-            if (mode.additive) {
-                RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
-            } else {
-                RenderSystem.defaultBlendFunc();
+        return new ParticleRenderType() {
+            @Override
+            public void begin(BufferBuilder buffer, TextureManager textureManager) {
+                RenderSystem.setShader(mode.fxShader ? TTShaders::fx : GameRenderer::getParticleShader);
+                RenderSystem.setShaderTexture(0, texture);
+                RenderSystem.enableBlend();
+                if (mode.additive) {
+                    RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
+                } else {
+                    RenderSystem.defaultBlendFunc();
+                }
+                if (mode.depthTest) {
+                    RenderSystem.enableDepthTest();
+                } else {
+                    RenderSystem.disableDepthTest();
+                }
+                RenderSystem.depthMask(mode.depthMask);
+                buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
             }
-            if (mode.depthTest) {
-                RenderSystem.enableDepthTest();
-            } else {
-                RenderSystem.disableDepthTest();
+
+            @Override
+            public void end(Tesselator tesselator) {
+                tesselator.end();
             }
-            RenderSystem.depthMask(mode.depthMask);
-            return tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
         };
     }
 

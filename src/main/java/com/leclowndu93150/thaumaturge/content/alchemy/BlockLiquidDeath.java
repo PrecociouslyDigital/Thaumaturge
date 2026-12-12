@@ -15,7 +15,7 @@ import net.minecraft.world.level.material.FlowingFluid;
 public class BlockLiquidDeath extends LiquidBlock {
     private static final int BUBBLE_ODDS = 6;
     private static final int POP_ODDS = 60;
-    private static final int BUBBLE_COLOR = ARGB32.color(0x5A, 0x14, 0x78);
+    private static final int BUBBLE_COLOR = ARGB32.color(0xFF, 0x5A, 0x14, 0x78);
     private static final float BUBBLE_ALPHA = 0.75F;
     private static final float BUBBLE_MIN_SCALE = 0.12F;
     private static final float BUBBLE_SCALE_SPREAD = 0.1F;
