@@ -69,7 +69,7 @@ public abstract class AbstractTTPlant extends BushBlock {
     }
 
     @Override
-    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+    public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
         return true;
     }
 
