@@ -4,9 +4,10 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -77,7 +78,7 @@ final class EquipmentAspects {
     }
 
     private static double attributeTotal(ItemStack stack, Attribute attribute) {
-        ItemAttributeModifiers modifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS);
+        ItemAttributeModifiers modifiers = Components.get(stack, DataComponents.ATTRIBUTE_MODIFIERS);
         if (modifiers == null) {
             return 0.0;
         }

@@ -1,11 +1,12 @@
 package com.leclowndu93150.thaumaturge.content.aura.node;
 
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -32,7 +33,7 @@ public final class CreativeNodePlacerItem extends Item {
         if (!level.getBlockState(pos).canBeReplaced()) {
             return InteractionResult.FAIL;
         }
-        CustomData nodeData = context.getItemInHand().get(DataComponents.BLOCK_ENTITY_DATA);
+        CustomData nodeData = Components.get(context.getItemInHand(), DataComponents.BLOCK_ENTITY_DATA);
         if (nodeData != null) {
             if (!holdsNode(nodeData)
                     || !level.setBlock(pos, TTBlocks.NODE.get().defaultBlockState(), 3)

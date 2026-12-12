@@ -9,6 +9,9 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.mixin.world.item.alchemy.PotionBrewingAccessor;
 import com.leclowndu93150.thaumaturge.mixin.world.item.alchemy.PotionBrewingMixAccessor;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.component.PotionContents;
 import com.mojang.serialization.Lifecycle;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +19,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -25,7 +27,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionBrewing;
-import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.junit.jupiter.api.BeforeEach;
@@ -61,13 +62,13 @@ class PotionAspectsCutoffTest {
         when(level.registryAccess()).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(registry)).freeze());
     }
 
-    private ItemStack potion(Holder<Potion> potion) {
+    private ItemStack potion(Potion potion) {
         ItemStack stack = new ItemStack(Items.POTION);
-        stack.set(DataComponents.POTION_CONTENTS, new PotionContents(potion));
+        Components.set(stack, DataComponents.POTION_CONTENTS, new PotionContents(potion));
         return stack;
     }
 
-    private PotionBrewingMixAccessor mix(Holder<Potion> from, Holder<Potion> to, Item... ingredients) {
+    private PotionBrewingMixAccessor mix(Potion from, Potion to, Item... ingredients) {
         var mix = mock(PotionBrewingMixAccessor.class);
         doReturn(from).when(mix).thaumaturge$getFrom();
         doReturn(to).when(mix).thaumaturge$getTo();

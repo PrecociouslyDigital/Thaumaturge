@@ -1,9 +1,9 @@
 package com.leclowndu93150.thaumaturge.api.items;
 
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentMap;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.component.TypedDataComponent;
 import java.util.Objects;
-import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 

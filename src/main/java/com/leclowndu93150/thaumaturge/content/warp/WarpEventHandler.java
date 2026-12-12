@@ -4,12 +4,13 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.warp.ItemWarp;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTDataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import java.util.Set;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -99,7 +100,7 @@ public final class WarpEventHandler {
             }
         }
         MobEffectInstance hunger = player.getEffect(TTMobEffects.UNNATURAL_HUNGER);
-        if (hunger == null || used.get(DataComponents.FOOD) == null) {
+        if (hunger == null || Components.get(used, DataComponents.FOOD) == null) {
             return;
         }
         if (used.is(Items.ROTTEN_FLESH) || used.is(TTItems.BRAIN.get())) {

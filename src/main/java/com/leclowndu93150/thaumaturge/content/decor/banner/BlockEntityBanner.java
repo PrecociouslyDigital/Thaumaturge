@@ -2,17 +2,19 @@ package com.leclowndu93150.thaumaturge.content.decor.banner;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentInput;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentMap;
+import com.leclowndu93150.thaumaturge.platform.component.ImplicitComponents;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-public final class BlockEntityBanner extends AbstractSyncedBlockEntity {
+public final class BlockEntityBanner extends AbstractSyncedBlockEntity implements ImplicitComponents {
     private @Nullable ResourceKey<IAspect> aspect;
 
     public BlockEntityBanner(BlockPos pos, BlockState state) {
@@ -47,7 +49,6 @@ public final class BlockEntityBanner extends AbstractSyncedBlockEntity {
 
     @Override
     public void collectImplicitComponents(DataComponentMap.Builder builder) {
-        super.collectImplicitComponents(builder);
         if (aspect != null) {
             builder.set(TTDataComponents.ASPECT_FILTER.get(), aspect);
         }
@@ -55,7 +56,6 @@ public final class BlockEntityBanner extends AbstractSyncedBlockEntity {
 
     @Override
     public void applyImplicitComponents(DataComponentInput components) {
-        super.applyImplicitComponents(components);
         this.aspect = components.get(TTDataComponents.ASPECT_FILTER.get());
     }
 

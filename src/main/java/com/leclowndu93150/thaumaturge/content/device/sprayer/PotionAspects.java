@@ -8,6 +8,9 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.mixin.world.item.alchemy.PotionBrewingAccessor;
 import com.leclowndu93150.thaumaturge.mixin.world.item.alchemy.PotionBrewingMixAccessor;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.component.PotionContents;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -17,13 +20,11 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionContents;
 
 final class PotionAspects {
     private static final int REDUCTION_PERCENT = 66;
@@ -36,7 +37,7 @@ final class PotionAspects {
     private PotionAspects() {}
 
     static AspectList of(ServerLevel level, ItemStack stack) {
-        Optional<Holder<Potion>> potion = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
+        Optional<Potion> potion = Components.getOrDefault(stack, DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
                 .potion();
         List<ItemStack> reagents = potion.isPresent() ? reagentsAlongRoute(level, potion.get()) : List.of();
         if (reagents.isEmpty()) {
@@ -93,7 +94,7 @@ final class PotionAspects {
         return trimmed;
     }
 
-    private static List<ItemStack> reagentsAlongRoute(ServerLevel level, Holder<Potion> target) {
+    private static List<ItemStack> reagentsAlongRoute(ServerLevel level, Potion target) {
         List<?> mixes = ((PotionBrewingAccessor) level.potionBrewing()).thaumaturge$getPotionMixes();
         Map<Item, ItemStack> reagents = new LinkedHashMap<>();
         collectReagents(mixes, target, 0, new HashSet<>(), reagents);

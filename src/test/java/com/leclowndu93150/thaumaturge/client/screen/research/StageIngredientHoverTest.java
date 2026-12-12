@@ -21,6 +21,9 @@ import com.leclowndu93150.thaumaturge.client.render.aspect.AspectTagRenderer;
 import com.leclowndu93150.thaumaturge.client.render.research.EntryIconRenderer;
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNotes;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentPatch;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
@@ -34,8 +37,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.component.DataComponentPatch;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -238,7 +239,7 @@ class StageIngredientHoverTest {
 
         ItemStack hit = screen.itemUnderMouse(110, 125).stack();
         assertEquals(5, hit.getCount());
-        assertEquals(variant, hit.get(DataComponents.CUSTOM_NAME));
+        assertEquals(variant, Components.get(hit, DataComponents.CUSTOM_NAME));
         assertTrue(requirement.matches(hit));
     }
 }

@@ -1,9 +1,10 @@
 package com.leclowndu93150.thaumaturge.client.equipment;
 
 import com.leclowndu93150.thaumaturge.api.items.trim.TTTrimMaterials;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.armortrim.ArmorTrim;
@@ -24,7 +25,7 @@ public final class ArmorTrimColors {
     }
 
     public static int of(ItemStack stack) {
-        ArmorTrim trim = stack.get(DataComponents.TRIM);
+        ArmorTrim trim = Components.get(stack, DataComponents.TRIM);
         return trim == null ? UNTINTED : of(trim.material());
     }
 }

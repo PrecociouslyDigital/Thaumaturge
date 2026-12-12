@@ -17,6 +17,8 @@ import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -27,7 +29,6 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -218,9 +219,9 @@ public final class BlockEntityFocalManipulator extends AbstractSyncedBlockEntity
         if (FocusItems.isFocus(focus)) {
             Spells.setSpell(focus, draft);
             if (name.isBlank()) {
-                focus.remove(DataComponents.CUSTOM_NAME);
+                Components.remove(focus, DataComponents.CUSTOM_NAME);
             } else {
-                focus.set(DataComponents.CUSTOM_NAME, Component.literal(name));
+                Components.set(focus, DataComponents.CUSTOM_NAME, Component.literal(name));
             }
             drawer.place(focus);
             server.playSound(null, worldPosition, TTSounds.WAND.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -264,7 +265,9 @@ public final class BlockEntityFocalManipulator extends AbstractSyncedBlockEntity
         Spell spell = Spells.spellOf(focus);
         if (spell != null) {
             draft = spell;
-            name = focus.has(DataComponents.CUSTOM_NAME) ? focus.getHoverName().getString() : "";
+            name = Components.has(focus, DataComponents.CUSTOM_NAME)
+                    ? focus.getHoverName().getString()
+                    : "";
         }
     }
 

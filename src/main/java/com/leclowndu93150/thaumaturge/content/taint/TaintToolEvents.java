@@ -1,9 +1,10 @@
 package com.leclowndu93150.thaumaturge.content.taint;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +29,7 @@ public final class TaintToolEvents {
         if (!held.is(TTItemTags.TAINT_TOOLS)) {
             return;
         }
-        Tool tool = held.get(DataComponents.TOOL);
+        Tool tool = Components.get(held, DataComponents.TOOL);
         if (tool == null) {
             return;
         }

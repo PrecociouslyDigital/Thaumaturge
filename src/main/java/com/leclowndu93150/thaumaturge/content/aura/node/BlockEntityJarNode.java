@@ -1,14 +1,16 @@
 package com.leclowndu93150.thaumaturge.content.aura.node;
 
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentInput;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentMap;
+import com.leclowndu93150.thaumaturge.platform.component.ImplicitComponents;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class BlockEntityJarNode extends BlockEntityNode {
+public class BlockEntityJarNode extends BlockEntityNode implements ImplicitComponents {
     private static final int JARRED_FEED_FACTOR = 2;
 
     public BlockEntityJarNode(BlockPos pos, BlockState state) {
@@ -32,7 +34,6 @@ public class BlockEntityJarNode extends BlockEntityNode {
 
     @Override
     public void applyImplicitComponents(DataComponentInput components) {
-        super.applyImplicitComponents(components);
         NodeData data = components.get(TTDataComponents.NODE_DATA.get());
         if (data != null) {
             applyNodeData(data);
@@ -41,7 +42,6 @@ public class BlockEntityJarNode extends BlockEntityNode {
 
     @Override
     public void collectImplicitComponents(DataComponentMap.Builder components) {
-        super.collectImplicitComponents(components);
         components.set(
                 TTDataComponents.NODE_DATA.get(),
                 new NodeData(getNodeType(), Optional.ofNullable(getNodeModifier()), getAspects(), getAspectsBase()));

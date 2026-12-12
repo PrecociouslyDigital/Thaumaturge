@@ -1,11 +1,13 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.component.PotionContents;
 import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
 import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -13,7 +15,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -78,7 +79,7 @@ public final class BlockEverfullUrn extends BaseEntityBlock {
         }
         if (stack.is(Items.GLASS_BOTTLE) && urn.waterAmount() >= BOTTLE_COST) {
             ItemStack bottle = new ItemStack(Items.POTION);
-            bottle.set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.WATER));
+            Components.set(bottle, DataComponents.POTION_CONTENTS, new PotionContents(Potions.WATER));
             ItemStacks.consume(stack, 1, player);
             if (!player.getInventory().add(bottle)) {
                 player.drop(bottle, false);

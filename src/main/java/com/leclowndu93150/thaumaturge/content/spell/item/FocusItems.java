@@ -8,11 +8,12 @@ import com.leclowndu93150.thaumaturge.api.spell.SpellSummary;
 import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -54,7 +55,7 @@ public final class FocusItems {
         if (spell == null) {
             return null;
         }
-        String label = focus.has(DataComponents.CUSTOM_NAME)
+        String label = Components.has(focus, DataComponents.CUSTOM_NAME)
                 ? focus.getHoverName().getString()
                 : focus.getItem().getDescriptionId();
         return label + stableHash(spell);

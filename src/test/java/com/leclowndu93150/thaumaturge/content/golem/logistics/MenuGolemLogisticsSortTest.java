@@ -2,9 +2,10 @@ package com.leclowndu93150.thaumaturge.content.golem.logistics;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -26,7 +27,7 @@ class MenuGolemLogisticsSortTest {
 
     private static ItemStack named(Item item, String name) {
         ItemStack stack = new ItemStack(item);
-        stack.set(DataComponents.CUSTOM_NAME, Component.literal(name));
+        Components.set(stack, DataComponents.CUSTOM_NAME, Component.literal(name));
         return stack;
     }
 }

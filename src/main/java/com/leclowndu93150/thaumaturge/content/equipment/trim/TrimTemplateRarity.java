@@ -1,8 +1,8 @@
 package com.leclowndu93150.thaumaturge.content.equipment.trim;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Rarity;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;

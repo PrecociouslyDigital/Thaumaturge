@@ -7,6 +7,9 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentInput;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentMap;
+import com.leclowndu93150.thaumaturge.platform.component.ImplicitComponents;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -22,7 +25,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
@@ -32,7 +34,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-public final class BlockEntityManaPod extends AbstractSyncedBlockEntity {
+public final class BlockEntityManaPod extends AbstractSyncedBlockEntity implements ImplicitComponents {
     public static final int MAX_AGE = 7;
     private static final int BLEND_STAGE = 3;
     private static final int HERBA_ONE_IN = 8;
@@ -220,7 +222,6 @@ public final class BlockEntityManaPod extends AbstractSyncedBlockEntity {
 
     @Override
     public void applyImplicitComponents(DataComponentInput components) {
-        super.applyImplicitComponents(components);
         AspectInstance stored = components.get(TTDataComponents.CRYSTAL_ASPECT.get());
         if (stored != null) {
             aspect = stored.aspect().unwrapKey().orElse(null);
@@ -229,7 +230,6 @@ public final class BlockEntityManaPod extends AbstractSyncedBlockEntity {
 
     @Override
     public void collectImplicitComponents(DataComponentMap.Builder components) {
-        super.collectImplicitComponents(components);
         Holder<IAspect> resolved = aspect();
         if (resolved != null) {
             components.set(TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(resolved, 1));
