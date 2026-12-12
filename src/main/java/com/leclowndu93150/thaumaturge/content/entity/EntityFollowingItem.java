@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.entity;
 import com.leclowndu93150.thaumaturge.content.particle.BubbleParticleOptions;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
+import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.RandomSource;

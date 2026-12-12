@@ -7,6 +7,8 @@ import com.leclowndu93150.thaumaturge.content.essentia.BellowsHelper;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.platform.crafting.SingleRecipeInput;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
@@ -34,7 +36,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -393,9 +394,11 @@ public class BlockEntityInfernalFurnace extends AbstractSyncedBlockEntity {
 
     private Optional<AbstractCookingRecipe> getCookingRecipe(ItemStack input) {
         if (level == null || level.isClientSide()) return Optional.empty();
-        return ((ServerLevel) level)
-                .getRecipeManager()
-                .getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(input), level)
+        return Recipes.getRecipeFor(
+                        ((ServerLevel) level).getRecipeManager(),
+                        RecipeType.SMELTING,
+                        new SingleRecipeInput(input),
+                        level)
                 .map(RecipeHolder::value);
     }
 

@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.leclowndu93150.thaumaturge.Thaumaturge;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectDataMaps;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
@@ -24,7 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
 
 public record AspectIndexFingerprint(String digest, Map<String, String> sections) {
     private static final int FORMAT_VERSION = 6;

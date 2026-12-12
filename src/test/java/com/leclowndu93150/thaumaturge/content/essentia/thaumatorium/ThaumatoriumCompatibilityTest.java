@@ -18,6 +18,8 @@ import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.work.Require
 import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.work.ThaumatoriumScheduler;
 import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipe;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
@@ -45,7 +47,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -100,7 +101,7 @@ class ThaumatoriumCompatibilityTest {
     }
 
     private void offer(ResourceLocation id, CrucibleRecipe recipe) {
-        when(recipes.byKey(id)).thenReturn(Optional.of(new RecipeHolder<>(id, recipe)));
+        when(Recipes.byKey(recipes, id)).thenReturn(Optional.of(new RecipeHolder<>(id, recipe)));
     }
 
     private void tick(BlockEntityThaumatorium machine) {
@@ -325,7 +326,7 @@ class ThaumatoriumCompatibilityTest {
         CrucibleRecipe denied = spy(recipe(AspectList.EMPTY.add(fire, 1)));
         doReturn(false).when(denied).doesPassGate(player);
         ResourceLocation lockedId = RECIPE.withSuffix("_locked");
-        when(recipes.getAllRecipesFor(TTRecipeTypes.CRUCIBLE.get()))
+        when(Recipes.getAllRecipesFor(recipes, TTRecipeTypes.CRUCIBLE.get()))
                 .thenReturn(List.of(new RecipeHolder<>(RECIPE, allowed), new RecipeHolder<>(lockedId, denied)));
         machine.catalyst().setStackInSlot(0, new ItemStack(Items.DIRT));
         List<ResourceLocation> ids = new ArrayList<>();

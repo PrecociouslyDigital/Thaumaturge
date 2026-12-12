@@ -17,6 +17,8 @@ import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipe;
 import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipeInput;
 import com.leclowndu93150.thaumaturge.content.research.ResearchProgressionEvents;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
@@ -41,7 +43,6 @@ import net.minecraft.stats.Stats;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -125,7 +126,7 @@ public final class BlockEntityThaumatorium extends AbstractSyncedBlockEntity imp
         List<CrucibleRecipe> found = new ArrayList<>();
         ItemStack inSlot = catalystStack();
         for (RecipeHolder<CrucibleRecipe> entry :
-                level.getRecipeManager().getAllRecipesFor(TTRecipeTypes.CRUCIBLE.get())) {
+                Recipes.getAllRecipesFor(level.getRecipeManager(), TTRecipeTypes.CRUCIBLE.get())) {
             ResourceLocation recipeId = entry.id();
             if (isOffered(entry.value(), recipeId, inSlot, player)) {
                 found.add(entry.value());
@@ -284,7 +285,7 @@ public final class BlockEntityThaumatorium extends AbstractSyncedBlockEntity imp
     }
 
     private @Nullable CrucibleRecipe recipe(ServerLevel level, ResourceLocation id) {
-        RecipeHolder<?> holder = level.getRecipeManager().byKey(id).orElse(null);
+        RecipeHolder<?> holder = Recipes.byKey(level.getRecipeManager(), id).orElse(null);
         return holder != null && holder.value() instanceof CrucibleRecipe recipe ? recipe : null;
     }
 

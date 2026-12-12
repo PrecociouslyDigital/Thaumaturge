@@ -4,6 +4,8 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.infusion.InfusionRecipe;
 import com.leclowndu93150.thaumaturge.content.infusion.InfusionRunicAugmentRecipe;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +16,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 
 public final class RecipeDisplayCache {
@@ -31,7 +32,7 @@ public final class RecipeDisplayCache {
             return List.of();
         }
         RecipeManager recipes = mc.level.getRecipeManager();
-        return recipes.byKey(id)
+        return Recipes.byKey(recipes, id)
                 .<List<RecipeHolder<?>>>map(holder -> {
                     if (!(holder.value() instanceof InfusionRunicAugmentRecipe runic)) {
                         if (id.getNamespace().equals(TTIds.MODID)
@@ -54,7 +55,7 @@ public final class RecipeDisplayCache {
         List<RecipeHolder<?>> pages = new ArrayList<>(DyeColor.values().length);
         for (DyeColor color : DyeColor.values()) {
             ResourceLocation id = TTIds.rl("nitors/" + color.getName());
-            recipes.byKey(id).ifPresent(pages::add);
+            Recipes.byKey(recipes, id).ifPresent(pages::add);
         }
         List<RecipeHolder<?>> result = pages.isEmpty() ? List.of(anchor) : List.copyOf(pages);
         NITOR_PAGES.put(recipes, new NitorPages(anchor, result));
