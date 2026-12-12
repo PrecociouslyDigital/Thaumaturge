@@ -6,8 +6,10 @@ import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record VisSparkleParticleOptions(double tx, double ty, double tz, int color) implements ParticleOptions {
     public static final int DEFAULT_COLOR = -1;
@@ -38,5 +40,16 @@ public record VisSparkleParticleOptions(double tx, double ty, double tz, int col
     @Override
     public ParticleType<?> getType() {
         return TTParticles.VIS_SPARKLE.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY), this);
+    }
+
+    @Override
+    public String writeToString() {
+        return this.getType() + "[tx=" + this.tx + ",ty=" + this.ty + ",tz=" + this.tz + ",color=" + this.color
+                + "]";
     }
 }

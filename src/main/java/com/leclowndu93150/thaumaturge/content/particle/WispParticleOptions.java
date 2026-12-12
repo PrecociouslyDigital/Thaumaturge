@@ -7,8 +7,10 @@ import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record WispParticleOptions(int entityId) implements ParticleOptions {
     public static final int NO_ENTITY = -1;
@@ -23,5 +25,15 @@ public record WispParticleOptions(int entityId) implements ParticleOptions {
     @Override
     public ParticleType<?> getType() {
         return TTParticles.WISP.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY), this);
+    }
+
+    @Override
+    public String writeToString() {
+        return this.getType() + "[entityId=" + this.entityId + "]";
     }
 }

@@ -7,8 +7,10 @@ import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.network.FriendlyByteBuf;
 
 /** Client-local particle bound to the entity it visually represents. */
 public record TaintSwarmParticleOptions(int entityId) implements ParticleOptions {
@@ -23,5 +25,15 @@ public record TaintSwarmParticleOptions(int entityId) implements ParticleOptions
     @Override
     public ParticleType<?> getType() {
         return TTParticles.TAINT_SWARM.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY), this);
+    }
+
+    @Override
+    public String writeToString() {
+        return this.getType() + "[entityId=" + this.entityId + "]";
     }
 }

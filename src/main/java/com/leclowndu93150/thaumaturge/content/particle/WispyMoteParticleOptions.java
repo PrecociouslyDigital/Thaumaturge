@@ -7,8 +7,10 @@ import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record WispyMoteParticleOptions(int color, int age, float gravity, int targetEntityId, boolean emissive)
         implements ParticleOptions {
@@ -44,5 +46,16 @@ public record WispyMoteParticleOptions(int color, int age, float gravity, int ta
     @Override
     public ParticleType<?> getType() {
         return TTParticles.WISPY_MOTE.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY), this);
+    }
+
+    @Override
+    public String writeToString() {
+        return this.getType() + "[color=" + this.color + ",age=" + this.age + ",gravity=" + this.gravity
+                + ",targetEntityId=" + this.targetEntityId + ",emissive=" + this.emissive + "]";
     }
 }

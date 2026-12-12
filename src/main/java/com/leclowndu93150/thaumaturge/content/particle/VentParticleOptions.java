@@ -7,8 +7,10 @@ import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record VentParticleOptions(double vx, double vy, double vz, int color, float scale, boolean variant)
         implements ParticleOptions {
@@ -40,5 +42,16 @@ public record VentParticleOptions(double vx, double vy, double vz, int color, fl
     @Override
     public ParticleType<?> getType() {
         return TTParticles.VENT.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY), this);
+    }
+
+    @Override
+    public String writeToString() {
+        return this.getType() + "[vx=" + this.vx + ",vy=" + this.vy + ",vz=" + this.vz + ",color=" + this.color
+                + ",scale=" + this.scale + ",variant=" + this.variant + "]";
     }
 }

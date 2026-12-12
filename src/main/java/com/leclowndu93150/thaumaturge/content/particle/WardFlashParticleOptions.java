@@ -10,8 +10,10 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -61,5 +63,16 @@ public record WardFlashParticleOptions(Direction face, float hitX, float hitY, f
     @Override
     public ParticleType<?> getType() {
         return TTParticles.WARD_FLASH.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY), this);
+    }
+
+    @Override
+    public String writeToString() {
+        return this.getType() + "[face=" + this.face + ",hitX=" + this.hitX + ",hitY=" + this.hitY
+                + ",hitZ=" + this.hitZ + "]";
     }
 }

@@ -1,8 +1,13 @@
 package com.leclowndu93150.thaumaturge.content.recipe;
 
+import com.google.gson.JsonObject;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
@@ -16,12 +21,17 @@ public final class SimpleRecipeSerializer<T extends Recipe<?>> implements Recipe
     }
 
     @Override
-    public MapCodec<T> codec() {
-        return codec;
+    public T fromJson(ResourceLocation id, JsonObject json) {
+        return this.codec.codec().parse(JsonOps.INSTANCE, json).result().orElseThrow();
     }
 
     @Override
-    public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
-        return streamCodec;
+    public T fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
+        return this.streamCodec.decode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY));
+    }
+
+    @Override
+    public void toNetwork(FriendlyByteBuf buf, T recipe) {
+        this.streamCodec.encode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY), recipe);
     }
 }

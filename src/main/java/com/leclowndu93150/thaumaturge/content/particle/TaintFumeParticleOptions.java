@@ -7,8 +7,10 @@ import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.network.FriendlyByteBuf;
 
 public record TaintFumeParticleOptions(int color, float scale) implements ParticleOptions {
 
@@ -30,5 +32,15 @@ public record TaintFumeParticleOptions(int color, float scale) implements Partic
     @Override
     public ParticleType<?> getType() {
         return TTParticles.TAINT_FUME.get();
+    }
+
+    @Override
+    public void writeToNetwork(FriendlyByteBuf buf) {
+        STREAM_CODEC.encode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY), this);
+    }
+
+    @Override
+    public String writeToString() {
+        return this.getType() + "[color=" + this.color + ",scale=" + this.scale + "]";
     }
 }
