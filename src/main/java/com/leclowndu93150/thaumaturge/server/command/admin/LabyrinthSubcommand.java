@@ -41,7 +41,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 
 final class LabyrinthSubcommand implements AdminSubcommand {
@@ -234,8 +233,8 @@ final class LabyrinthSubcommand implements AdminSubcommand {
         MazeRecord record = record(ctx);
         ServerLevel outer = outer(ctx);
         ArrivalPad.Arrival arrival = ArrivalPad.prepare(outer, record);
-        player.changeDimension(new DimensionTransition(
-                outer, arrival.pos(), Vec3.ZERO, arrival.yaw(), 0.0F, DimensionTransition.DO_NOTHING));
+        Vec3 pos = arrival.pos();
+        player.teleportTo(outer, pos.x, pos.y, pos.z, arrival.yaw(), 0.0F);
         return record.plan().id().value();
     }
 
