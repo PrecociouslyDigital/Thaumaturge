@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapSync;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.RegisterDataMapTypesEvent;
+import com.leclowndu93150.thaumaturge.platform.world.EyeHeights;
 import com.leclowndu93150.thaumaturge.platform.world.Portals;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -41,6 +42,7 @@ public final class Platform {
         DataMaps.init(MinecraftForge.EVENT_BUS);
         CapabilityLookups.init(MinecraftForge.EVENT_BUS);
         Portals.init(MinecraftForge.EVENT_BUS);
+        EyeHeights.init(MinecraftForge.EVENT_BUS);
         RenderFrameEvent.init(MinecraftForge.EVENT_BUS);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> RegisterClientExtensionsEvent.init(modBus));
     }
