@@ -111,6 +111,16 @@ recipeList:
   - com.leclowndu93150.thaumaturge.porting.ChangeSupertype:
       oldType: net.minecraft.world.item.crafting.RecipeSerializer
       newType: com.leclowndu93150.thaumaturge.platform.crafting.PortRecipeSerializer
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: net.minecraft.core.particles.ParticleType codec()
+      newMethodName: mapCodec
+      matchOverrides: true
+  - com.leclowndu93150.thaumaturge.porting.ChangeSupertype:
+      oldType: net.minecraft.core.particles.ParticleType
+      newType: com.leclowndu93150.thaumaturge.platform.particles.PortParticleType
+  - com.leclowndu93150.thaumaturge.porting.ChangeSupertype:
+      oldType: net.minecraft.core.particles.ParticleOptions
+      newType: com.leclowndu93150.thaumaturge.platform.particles.PortParticleOptions
   - com.leclowndu93150.thaumaturge.porting.TickEventPhases
   - com.leclowndu93150.thaumaturge.porting.Vanilla121Calls
   - com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
@@ -229,6 +239,9 @@ recipeList:
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: net.minecraft.world.item.crafting.Ingredient.CODEC_NONEMPTY
       fullyQualifiedConstantName: com.leclowndu93150.thaumaturge.platform.crafting.IngredientCodecs.CODEC_NONEMPTY
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.core.particles.ColorParticleOption
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.particles.ColorParticleOption
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.item.crafting.RecipeHolder
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder
