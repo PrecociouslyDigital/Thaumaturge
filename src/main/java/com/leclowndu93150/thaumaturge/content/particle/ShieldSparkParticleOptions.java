@@ -3,17 +3,15 @@ package com.leclowndu93150.thaumaturge.content.particle;
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.particles.PortParticleOptions;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraft.network.FriendlyByteBuf;
 
 public record ShieldSparkParticleOptions(int color, float alpha, float scale, int age, int delay, boolean additive)
-        implements ParticleOptions {
+        implements PortParticleOptions {
 
     public static final MapCodec<ShieldSparkParticleOptions> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
                     Codec.INT.fieldOf("color").forGetter(ShieldSparkParticleOptions::color),
@@ -43,16 +41,5 @@ public record ShieldSparkParticleOptions(int color, float alpha, float scale, in
     @Override
     public ParticleType<?> getType() {
         return TTParticles.SHIELD_SPARK.get();
-    }
-
-    @Override
-    public void writeToNetwork(FriendlyByteBuf buf) {
-        STREAM_CODEC.encode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY), this);
-    }
-
-    @Override
-    public String writeToString() {
-        return this.getType() + "[color=" + this.color + ",alpha=" + this.alpha + ",scale=" + this.scale + ",age="
-                + this.age + ",delay=" + this.delay + ",additive=" + this.additive + "]";
     }
 }

@@ -3,17 +3,15 @@ package com.leclowndu93150.thaumaturge.content.particle;
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.particles.PortParticleOptions;
 import com.leclowndu93150.thaumaturge.registry.TTParticles;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraft.network.FriendlyByteBuf;
 
 public record SmokeSpiralParticleOptions(float radius, int start, int minY, float r, float g, float b)
-        implements ParticleOptions {
+        implements PortParticleOptions {
 
     public static final MapCodec<SmokeSpiralParticleOptions> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
                     Codec.FLOAT.fieldOf("radius").forGetter(SmokeSpiralParticleOptions::radius),
@@ -43,16 +41,5 @@ public record SmokeSpiralParticleOptions(float radius, int start, int minY, floa
     @Override
     public ParticleType<?> getType() {
         return TTParticles.SMOKE_SPIRAL.get();
-    }
-
-    @Override
-    public void writeToNetwork(FriendlyByteBuf buf) {
-        STREAM_CODEC.encode(new RegistryFriendlyByteBuf(buf, RegistryAccess.EMPTY), this);
-    }
-
-    @Override
-    public String writeToString() {
-        return this.getType() + "[radius=" + this.radius + ",start=" + this.start + ",minY=" + this.minY + ",r="
-                + this.r + ",g=" + this.g + ",b=" + this.b + "]";
     }
 }

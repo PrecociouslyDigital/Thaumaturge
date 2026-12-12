@@ -2,18 +2,18 @@ package com.leclowndu93150.thaumaturge.registry;
 
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.particles.ColorParticleOption;
+import com.leclowndu93150.thaumaturge.platform.particles.PortParticleType;
 import com.mojang.serialization.MapCodec;
-import net.minecraft.core.particles.ColorParticleOption;
-import net.minecraft.core.particles.ParticleType;
 
-public final class TTColorParticleType extends ParticleType<ColorParticleOption> {
+public final class TTColorParticleType extends PortParticleType<ColorParticleOption> {
 
     public TTColorParticleType() {
         super(false);
     }
 
     @Override
-    public MapCodec<ColorParticleOption> codec() {
+    public MapCodec<ColorParticleOption> mapCodec() {
         return ColorParticleOption.codec(this);
     }
 
