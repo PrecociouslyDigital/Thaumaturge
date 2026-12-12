@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.BossEvent;
@@ -38,8 +37,8 @@ public record EncounterSettings(
      * Codec for the settings fields shared by every encounter type. Encounter type codecs include it alongside their own fields.
      */
     public static final MapCodec<EncounterSettings> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                    ComponentSerialization.CODEC.fieldOf("name").forGetter(EncounterSettings::name),
-                    ComponentSerialization.CODEC.fieldOf("announcement").forGetter(EncounterSettings::announcement),
+                    ExtraCodecs.COMPONENT.fieldOf("name").forGetter(EncounterSettings::name),
+                    ExtraCodecs.COMPONENT.fieldOf("announcement").forGetter(EncounterSettings::announcement),
                     ResourceLocation.CODEC.optionalFieldOf("arena").forGetter(EncounterSettings::arena),
                     ResourceLocation.CODEC.fieldOf("reward").forGetter(EncounterSettings::reward),
                     EncounterScaling.CODEC

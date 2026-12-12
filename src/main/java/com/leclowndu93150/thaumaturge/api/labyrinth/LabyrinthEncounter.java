@@ -31,7 +31,7 @@ public interface LabyrinthEncounter {
      */
     Codec<LabyrinthEncounter> DIRECT_CODEC = ExtraCodecs.lazyInitializedCodec(() -> LabyrinthHelper.encounterTypes()
             .byNameCodec()
-            .dispatch("type", LabyrinthEncounter::type, LabyrinthEncounterType::codec));
+            .dispatch("type", LabyrinthEncounter::type, type -> type.codec().codec()));
 
     /**
      * Reference codec: accepts an encounter id or an inline encounter.

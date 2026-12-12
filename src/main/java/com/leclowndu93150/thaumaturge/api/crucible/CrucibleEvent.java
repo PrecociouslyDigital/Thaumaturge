@@ -88,7 +88,7 @@ public abstract class CrucibleEvent extends BlockEvent {
          *
          * @return a copy of the result
          */
-        public ItemStack getResult() {
+        public ItemStack getResultStack() {
             return result;
         }
 
