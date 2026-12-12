@@ -42,11 +42,17 @@ import net.minecraft.world.item.crafting.Recipe;
 
 public final class InfusionCategory<R extends Recipe<?> & IInfusionRecipe> implements IRecipeCategory<RecipeHolder<R>> {
     public static final RecipeType<RecipeHolder<InfusionRecipe>> RECIPE_TYPE =
-            RecipeType.createFromVanilla(TTRecipeTypes.INFUSION.get());
+            (RecipeType<RecipeHolder<InfusionRecipe>>) (RecipeType<?>) new RecipeType(
+                    ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "infusion"),
+                    (Class) RecipeHolder.class);
     public static final RecipeType<RecipeHolder<InfusionEnchantmentRecipe>> ENCHANTMENT_RECIPE_TYPE =
-            RecipeType.createFromVanilla(TTRecipeTypes.INFUSION_ENCHANTMENT.get());
+            (RecipeType<RecipeHolder<InfusionEnchantmentRecipe>>) (RecipeType<?>) new RecipeType(
+                    ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "infusion_enchantment"),
+                    (Class) RecipeHolder.class);
     public static final RecipeType<RecipeHolder<InfusionRunicAugmentRecipe>> RUNIC_RECIPE_TYPE =
-            RecipeType.createFromVanilla(TTRecipeTypes.RUNIC_AUGMENT.get());
+            (RecipeType<RecipeHolder<InfusionRunicAugmentRecipe>>) (RecipeType<?>) new RecipeType(
+                    ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "runic_augment"),
+                    (Class) RecipeHolder.class);
 
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "textures/gui/gui_researchbook_overlay.png");
@@ -112,7 +118,7 @@ public final class InfusionCategory<R extends Recipe<?> & IInfusionRecipe> imple
     }
 
     private static void addIngredient(IRecipeSlotBuilder slot, Ingredient ingredient) {
-        if (ingredient.getCustomIngredient() instanceof SpellPartIngredient focus) {
+        if (ingredient instanceof SpellPartIngredient focus) {
             slot.addItemStacks(focus.displayStacks());
         } else {
             slot.addIngredients(ingredient);

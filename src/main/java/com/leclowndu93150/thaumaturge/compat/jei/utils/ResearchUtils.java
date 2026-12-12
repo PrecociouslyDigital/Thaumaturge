@@ -27,8 +27,7 @@ public final class ResearchUtils {
                             .withStyle(ChatFormatting.RED));
                 } else {
                     IResearchEntry entry = access.registryOrThrow(IResearchEntry.REGISTRY_KEY)
-                            .getHolder(gate.entry())
-                            .map(Holder::value)
+                            .getOptional(gate.entry())
                             .orElse(null);
                     if (entry != null) {
                         list.add(Component.literal("- ")

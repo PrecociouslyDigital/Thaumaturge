@@ -40,8 +40,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
 public final class ArcaneWorkbenchCategory implements IRecipeCategory<RecipeHolder<ArcaneCraftingRecipe>> {
-    public static final RecipeType<RecipeHolder<ArcaneCraftingRecipe>> RECIPE_TYPE =
-            RecipeType.createFromVanilla(TTRecipeTypes.ARCANE.get());
+    public static final RecipeType<RecipeHolder<ArcaneCraftingRecipe>> RECIPE_TYPE = (RecipeType<RecipeHolder<ArcaneCraftingRecipe>>) (RecipeType<?>) new RecipeType(
+            ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "arcane_workbench"),
+            (Class) RecipeHolder.class);
 
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "textures/gui/gui_researchbook_overlay.png");

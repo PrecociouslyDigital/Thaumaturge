@@ -44,8 +44,10 @@ import net.minecraftforge.client.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 
 public final class MultiblockCategory implements IRecipeCategory<RecipeHolder<DustTrigger>> {
-    public static final RecipeType<RecipeHolder<DustTrigger>> RECIPE_TYPE = RecipeType.createRecipeHolderType(
-            ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "multiblock_dust_trigger"));
+    public static final RecipeType<RecipeHolder<DustTrigger>> RECIPE_TYPE =
+            (RecipeType<RecipeHolder<DustTrigger>>) (RecipeType<?>) new RecipeType(
+                    ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "multiblock_dust_trigger"),
+                    (Class) RecipeHolder.class);
 
     private static final int WIDTH = 144;
     private static final int HEIGHT = 108;
@@ -138,9 +140,9 @@ public final class MultiblockCategory implements IRecipeCategory<RecipeHolder<Du
         }
         int index = 0;
         for (Object2IntMap.Entry<BlueprintSource> entry : inputMap.object2IntEntrySet().stream()
-                .sorted(Comparator.comparingInt(Object2IntMap.Entry::getIntValue))
-                .toList()
-                .reversed()) {
+                .sorted(Comparator.<Object2IntMap.Entry<BlueprintSource>>comparingInt(Object2IntMap.Entry::getIntValue)
+                        .reversed())
+                .toList()) {
             List<ItemStack> stacks = entry.getKey().getRepresentations();
             int count = entry.getIntValue();
             builder.addInputSlot(5 + index * 20, HEIGHT - 20)
