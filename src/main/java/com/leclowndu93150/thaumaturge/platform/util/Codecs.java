@@ -7,6 +7,7 @@ import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.RecordBuilder;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -20,6 +21,16 @@ public final class Codecs {
 
     public static <A> MapCodec<A> validate(MapCodec<A> codec, Function<A, DataResult<A>> check) {
         return codec.flatXmap(check, check);
+    }
+
+    /** Codec.listOf(min, max) from newer DataFixerUpper: a list whose size must lie in [min, max]. */
+    public static <E> Codec<List<E>> listOf(Codec<E> element, int min, int max) {
+        return validate(
+                element.listOf(),
+                list -> list.size() >= min && list.size() <= max
+                        ? DataResult.success(list)
+                        : DataResult.error(() ->
+                                "List has " + list.size() + " elements, expected between " + min + " and " + max));
     }
 
     /** Codec.dispatchedMap from newer DataFixerUpper: a map whose value codec depends on the key. */

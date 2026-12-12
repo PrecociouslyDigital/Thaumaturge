@@ -70,6 +70,13 @@ recipeList:
   - org.openrewrite.java.ChangeMethodName:
       methodPattern: net.minecraft.server.MinecraftServer reloadableRegistries()
       newMethodName: getLootData
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: net.minecraft.world.entity.player.Player canInteractWithBlock(net.minecraft.core.BlockPos, double)
+      newMethodName: canReach
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: com.mojang.serialization.Codec listOf(int, int)
+      template: "Codecs.listOf({select}, {0}, {1})"
+      imports: [com.leclowndu93150.thaumaturge.platform.util.Codecs]
   - com.leclowndu93150.thaumaturge.porting.AddParameter:
       methodPattern: net.minecraft.world.entity.Mob finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor, net.minecraft.world.DifficultyInstance, net.minecraft.world.entity.MobSpawnType, net.minecraft.world.entity.SpawnGroupData)
       parameterType: net.minecraft.nbt.CompoundTag
@@ -413,6 +420,15 @@ name: com.leclowndu93150.thaumaturge.porting.ForgeImports
 displayName: Move NeoForge types to their Forge 47 names
 description: Types that kept their shape between NeoForge 21.1 and Forge 47 and only changed package or name.
 recipeList:
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.common.util.DeferredSoundType
+      newFullyQualifiedTypeName: net.minecraftforge.common.util.ForgeSoundType
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.common.DeferredSpawnEggItem
+      newFullyQualifiedTypeName: net.minecraftforge.common.ForgeSpawnEggItem
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.common.PercentageAttribute
+      newFullyQualifiedTypeName: net.minecraft.world.entity.ai.attributes.RangedAttribute
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.level.chunk.status.ChunkStatus
       newFullyQualifiedTypeName: net.minecraft.world.level.chunk.ChunkStatus
