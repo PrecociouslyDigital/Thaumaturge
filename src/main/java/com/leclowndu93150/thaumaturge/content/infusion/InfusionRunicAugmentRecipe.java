@@ -14,7 +14,6 @@ import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
-import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
@@ -32,17 +31,9 @@ import net.minecraft.world.level.Level;
 public final class InfusionRunicAugmentRecipe implements InfusionJobRecipe {
     public static final int BASE_INSTABILITY = 5;
     private static final int MAX_CHARGE = 120;
-    private static final int MIN_COMPONENTS = 1;
-    private static final int MAX_COMPONENTS = 64;
 
     public static final MapCodec<InfusionRunicAugmentRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                    Codecs.validate(
-                                    IngredientCodecs.CODEC.listOf(),
-                                    components -> components.size() >= MIN_COMPONENTS && components.size() <= MAX_COMPONENTS
-                                            ? DataResult.success(components)
-                                            : DataResult.error(
-                                                    () -> "Expected between " + MIN_COMPONENTS + " and "
-                                                            + MAX_COMPONENTS + " components, got " + components.size()))
+                    Codecs.listOf(IngredientCodecs.CODEC, 1, 64)
                             .fieldOf("components")
                             .forGetter(r -> r.baseComponents),
                     IngredientCodecs.CODEC.fieldOf("per_level").forGetter(r -> r.perLevel),

@@ -102,6 +102,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.level.block.Block;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.eventbus.api.IEventBus;
 
@@ -695,27 +696,7 @@ public final class TTItems {
     private static DeferredItem<SpawnEggItem> registerSpawnEgg(
             String name, DeferredHolder<EntityType<?>, ? extends EntityType<? extends Mob>> type) {
         return ITEMS.registerItem(
-                name,
-                properties ->
-                        new DeferredSpawnEggItem(type::value, SPAWN_EGG_BASE, SPAWN_EGG_HIGHLIGHT, properties));
-    }
-
-    private static final class DeferredSpawnEggItem extends SpawnEggItem {
-        private final Supplier<? extends EntityType<? extends Mob>> type;
-
-        private DeferredSpawnEggItem(
-                Supplier<? extends EntityType<? extends Mob>> type,
-                int backgroundColor,
-                int highlightColor,
-                Item.Properties properties) {
-            super(null, backgroundColor, highlightColor, properties);
-            this.type = type;
-        }
-
-        @Override
-        protected EntityType<?> getDefaultType() {
-            return type.get();
-        }
+                name, properties -> new ForgeSpawnEggItem(type, SPAWN_EGG_BASE, SPAWN_EGG_HIGHLIGHT, properties));
     }
 
     //

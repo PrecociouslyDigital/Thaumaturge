@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.infernalfurnace;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapType;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.RegisterDataMapTypesEvent;
+import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -54,8 +55,11 @@ public record InfernalBonus(HolderSet<Item> items, IntProvider count, float chan
     public static final DataMapType<Item, List<InfernalBonus>> DATA_MAP = DataMapType.builder(
                     ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "infernal_bonus"),
                     Registries.ITEM,
-                    CODEC.listOf())
-            .synced(CODEC.listOf(), false)
+                    Codecs.listOf(CODEC, 1, 64))
+            .merger((registry, fKey, fv, sKey, sv) ->
+                    Stream.concat(fv.stream(), sv.stream()).toList())
+            .remover(Remover.CODEC)
+            .synced(Codecs.listOf(CODEC, 1, 64), false)
             .build();
 
     @SubscribeEvent

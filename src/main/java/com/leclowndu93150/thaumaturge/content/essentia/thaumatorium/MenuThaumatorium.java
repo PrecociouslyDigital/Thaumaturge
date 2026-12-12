@@ -118,6 +118,6 @@ public final class MenuThaumatorium extends AbstractTTMenu implements BlockMenu<
     public boolean stillValid(Player player) {
         return blockEntity != null
                 && !blockEntity.isRemoved()
-                && player.canInteractWithBlock(blockEntity.getBlockPos(), REACH_BUFFER);
+                && player.canReach(blockEntity.getBlockPos(), REACH_BUFFER);
     }
 }

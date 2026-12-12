@@ -15,7 +15,6 @@ import com.leclowndu93150.thaumaturge.platform.crafting.IngredientCodecs;
 import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
-import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Arrays;
@@ -33,18 +32,10 @@ public final class InfusionEnchantmentRecipe implements InfusionJobRecipe {
     public static final int INSTABILITY = 4;
     private static final float OTHER_ENCHANT_COST_STEP = 0.33F;
     private static final int WARP_ROLL_BOUND = 10;
-    private static final int MIN_COMPONENTS = 1;
-    private static final int MAX_COMPONENTS = 64;
 
     public static final MapCodec<InfusionEnchantmentRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                     InfusionEnchantment.CODEC.fieldOf("enchantment").forGetter(r -> r.enchantment),
-                    Codecs.validate(
-                                    IngredientCodecs.CODEC.listOf(),
-                                    components -> components.size() >= MIN_COMPONENTS && components.size() <= MAX_COMPONENTS
-                                            ? DataResult.success(components)
-                                            : DataResult.error(
-                                                    () -> "Expected between " + MIN_COMPONENTS + " and "
-                                                            + MAX_COMPONENTS + " components, got " + components.size()))
+                    Codecs.listOf(IngredientCodecs.CODEC, 1, 64)
                             .fieldOf("components")
                             .forGetter(r -> r.components),
                     AspectList.NON_EMPTY_CODEC.fieldOf("aspects").forGetter(r -> r.aspects),

@@ -34,7 +34,7 @@ public final class TTAttributes {
     public static final Attribute VIS_DISCOUNT = ATTRIBUTES
             .register(
                     "vis_discount",
-                    () -> new PercentageAttribute("attributes.thaumaturge.vis_discount", 0, 0, 1).setSyncable(true))
+                    () -> new RangedAttribute("attributes.thaumaturge.vis_discount", 0, 0, 1).setSyncable(true))
             .value();
 
     private static final float PERCENT = 100.0F;
@@ -76,12 +76,6 @@ public final class TTAttributes {
                     VIS_DISCOUNT,
                     AttributeIds.modifier(
                             TRIM_DISCOUNT_IDS.get(slot), discount / PERCENT, AttributeModifier.Operation.ADDITION));
-        }
-    }
-
-    private static final class PercentageAttribute extends RangedAttribute {
-        private PercentageAttribute(String id, double defaultValue, double min, double max) {
-            super(id, defaultValue, min, max);
         }
     }
 

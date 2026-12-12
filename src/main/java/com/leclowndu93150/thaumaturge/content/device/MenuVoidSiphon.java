@@ -67,10 +67,6 @@ public final class MenuVoidSiphon extends AbstractTTMenu {
     public boolean stillValid(Player player) {
         return blockEntity != null
                 && !blockEntity.isRemoved()
-                && player.distanceToSqr(
-                                blockEntity.getBlockPos().getX() + 0.5,
-                                blockEntity.getBlockPos().getY() + 0.5,
-                                blockEntity.getBlockPos().getZ() + 0.5)
-                        < Math.max(REACH_BUFFER, 1.5) * Math.max(REACH_BUFFER, 1.5);
+                && player.canReach(blockEntity.getBlockPos(), REACH_BUFFER);
     }
 }

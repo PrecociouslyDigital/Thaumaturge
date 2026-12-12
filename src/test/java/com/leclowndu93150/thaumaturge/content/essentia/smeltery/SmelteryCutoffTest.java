@@ -493,7 +493,7 @@ class SmelteryCutoffTest {
         var machine = smelter();
         var player = mock(Player.class);
         when(player.level()).thenReturn(level);
-        when(player.canInteractWithBlock(BlockPos.ZERO, 4.0)).thenReturn(true);
+        when(player.canReach(BlockPos.ZERO, 4.0)).thenReturn(true);
         when(level.getBlockState(BlockPos.ZERO)).thenReturn(machine.getBlockState());
         var menu = new MenuSmelter(1, new Inventory(player), machine);
         assertSame(machine.itemSlots(), menu.items());
@@ -502,7 +502,7 @@ class SmelteryCutoffTest {
         assertEquals(80, menu.getSlot(1).x);
         assertEquals(47, menu.getSlot(1).y);
         assertTrue(menu.stillValid(player));
-        when(player.canInteractWithBlock(BlockPos.ZERO, 4.0)).thenReturn(false);
+        when(player.canReach(BlockPos.ZERO, 4.0)).thenReturn(false);
         assertFalse(menu.stillValid(player));
         try (var index = mockStatic(AspectIndexAccess.class);
                 var fuel = mockStatic(EventHooks.class)) {

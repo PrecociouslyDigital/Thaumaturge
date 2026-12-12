@@ -26,22 +26,11 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 public final class InfusionRecipe implements InfusionJobRecipe {
-    private static final int MIN_COMPONENTS = 1;
-    private static final int MAX_COMPONENTS = 64;
-
-    private static DataResult<List<Ingredient>> validateComponents(List<Ingredient> components) {
-        return components.size() >= MIN_COMPONENTS && components.size() <= MAX_COMPONENTS
-                ? DataResult.success(components)
-                : DataResult.error(() -> "Expected between " + MIN_COMPONENTS + " and " + MAX_COMPONENTS
-                        + " components, got " + components.size());
-    }
 
     public static final MapCodec<InfusionRecipe> MAP_CODEC = Codecs.validate(
             RecordCodecBuilder.<InfusionRecipe>mapCodec(i -> i.group(
                             IngredientCodecs.CODEC.fieldOf("catalyst").forGetter(r -> r.catalyst),
-                            Codecs.validate(
-                                            IngredientCodecs.CODEC.listOf(),
-                                            InfusionRecipe::validateComponents)
+                            Codecs.listOf(IngredientCodecs.CODEC, 1, 64)
                                     .fieldOf("components")
                                     .forGetter(r -> r.components),
                             AspectList.NON_EMPTY_CODEC.fieldOf("aspects").forGetter(r -> r.aspects),
