@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.crafting.IngredientCodecs;
+import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
@@ -33,7 +34,9 @@ public final class InfusionRunicAugmentRecipe implements InfusionJobRecipe {
     private static final int MAX_CHARGE = 120;
 
     public static final MapCodec<InfusionRunicAugmentRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                    IngredientCodecs.CODEC.listOf(1, 64).fieldOf("components").forGetter(r -> r.baseComponents),
+                    Codecs.listOf(IngredientCodecs.CODEC, 1, 64)
+                            .fieldOf("components")
+                            .forGetter(r -> r.baseComponents),
                     IngredientCodecs.CODEC.fieldOf("per_level").forGetter(r -> r.perLevel),
                     AspectList.NON_EMPTY_CODEC.fieldOf("aspects").forGetter(r -> r.baseAspects),
                     IngredientCodecs.CODEC.fieldOf("display_catalyst").forGetter(r -> r.displayCatalyst),

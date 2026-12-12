@@ -25,8 +25,7 @@ public abstract class ArcaneCraftingRecipe implements IArcaneRecipe {
                     ? DataResult.error(() ->
                             "The amount for '" + instance.aspect().getKey().location() + "' aspect must not exceed 64.")
                     : DataResult.success(instance));
-    public static Codec<AspectList> PRIMAL_ASPECTS_CODEC = LIMITED_ASPECTS
-            .listOf(0, 6)
+    public static Codec<AspectList> PRIMAL_ASPECTS_CODEC = Codecs.listOf(LIMITED_ASPECTS, 0, 6)
             .flatXmap(
                     entries -> {
                         AspectList result = AspectList.EMPTY;

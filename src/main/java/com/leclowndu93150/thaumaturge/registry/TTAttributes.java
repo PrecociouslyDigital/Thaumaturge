@@ -16,6 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.ItemAttributeModifierEvent;
@@ -23,7 +24,6 @@ import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.common.PercentageAttribute;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class TTAttributes {
@@ -35,7 +35,7 @@ public final class TTAttributes {
     public static final Attribute VIS_DISCOUNT = ATTRIBUTES
             .register(
                     "vis_discount",
-                    () -> new PercentageAttribute("attributes.thaumaturge.vis_discount", 0, 0, 1).setSyncable(true))
+                    () -> new RangedAttribute("attributes.thaumaturge.vis_discount", 0, 0, 1).setSyncable(true))
             .value();
 
     private static final float PERCENT = 100.0F;

@@ -29,8 +29,7 @@ public final class InfusionRecipe implements InfusionJobRecipe {
     public static final MapCodec<InfusionRecipe> MAP_CODEC = Codecs.validate(
             RecordCodecBuilder.<InfusionRecipe>mapCodec(i -> i.group(
                             IngredientCodecs.CODEC.fieldOf("catalyst").forGetter(r -> r.catalyst),
-                            IngredientCodecs.CODEC
-                                    .listOf(1, 64)
+                            Codecs.listOf(IngredientCodecs.CODEC, 1, 64)
                                     .fieldOf("components")
                                     .forGetter(r -> r.components),
                             AspectList.NON_EMPTY_CODEC.fieldOf("aspects").forGetter(r -> r.aspects),

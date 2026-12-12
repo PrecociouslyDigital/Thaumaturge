@@ -106,9 +106,9 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.block.Block;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 
 public final class TTItems {
     private static final int SPAWN_EGG_BASE = 0x51436C;
@@ -696,7 +696,7 @@ public final class TTItems {
     private static DeferredItem<SpawnEggItem> registerSpawnEgg(
             String name, Supplier<? extends EntityType<? extends Mob>> type) {
         return ITEMS.registerItem(
-                name, properties -> new DeferredSpawnEggItem(type, SPAWN_EGG_BASE, SPAWN_EGG_HIGHLIGHT, properties));
+                name, properties -> new ForgeSpawnEggItem(type, SPAWN_EGG_BASE, SPAWN_EGG_HIGHLIGHT, properties));
     }
 
     //
