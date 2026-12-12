@@ -27,12 +27,14 @@ public final class TTTreePlacers {
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<CrownTrunkPlacer>> CROWN_TRUNK =
             TRUNK_PLACERS.register("crown_trunk_placer", () -> new TrunkPlacerType<>(CrownTrunkPlacer.CODEC.codec()));
     public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<CrownFoliagePlacer>> CROWN_FOLIAGE =
-            FOLIAGE_PLACERS.register("crown_foliage_placer", () -> new FoliagePlacerType<>(CrownFoliagePlacer.CODEC.codec()));
+            FOLIAGE_PLACERS.register(
+                    "crown_foliage_placer", () -> new FoliagePlacerType<>(CrownFoliagePlacer.CODEC.codec()));
     public static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<SpiderNestDecorator>> SPIDER_NEST =
             TREE_DECORATORS.register("spider_nest", () -> new TreeDecoratorType<>(SpiderNestDecorator.CODEC.codec()));
 
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<SilverwoodTrunkPlacer>> SILVERWOOD_TRUNK =
-            TRUNK_PLACERS.register("silverwood_trunk_placer", () -> new TrunkPlacerType<>(SilverwoodTrunkPlacer.CODEC.codec()));
+            TRUNK_PLACERS.register(
+                    "silverwood_trunk_placer", () -> new TrunkPlacerType<>(SilverwoodTrunkPlacer.CODEC.codec()));
     public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<LeafCellFoliagePlacer>>
             LEAF_CELL_FOLIAGE = FOLIAGE_PLACERS.register(
                     "leaf_cell_foliage_placer", () -> new FoliagePlacerType<>(LeafCellFoliagePlacer.CODEC.codec()));
