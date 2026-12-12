@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.content.entity.ai.LongRangeAttackGoal;
 import com.leclowndu93150.thaumaturge.content.entity.champion.ChampionHelper;
 import com.leclowndu93150.thaumaturge.content.entity.cult.CultRally;
 import com.leclowndu93150.thaumaturge.content.entity.trait.MobTraitNames;
+import com.leclowndu93150.thaumaturge.platform.world.MobEquipment;
 import com.leclowndu93150.thaumaturge.registry.TTLootTables;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.List;
@@ -113,7 +114,7 @@ public class EntityCultistLeader extends EntityThaumaturgeBoss implements Ranged
             MobSpawnType reason,
             @Nullable SpawnGroupData data,
             CompoundTag tag) {
-        equip(TTLootTables.EQUIPMENT_CULTIST_LEADER, Map.of());
+        MobEquipment.equip(this, TTLootTables.EQUIPMENT_CULTIST_LEADER, Map.of());
         if (random.nextFloat() < BLADE_ENCHANT_CHANCE * difficulty.getSpecialMultiplier()) {
             EnchantmentHelper.enchantItemFromProvider(
                     getMainHandItem(),
