@@ -81,10 +81,10 @@ public final class SealEntity implements ISealEntity {
                 face.getStepZ() == 0 ? OPENING_WIDTH : 1);
     }
 
-    private static DataResult<MapCodec<SealEntity>> formatFor(ResourceLocation typeId) {
+    private static DataResult<Codec<SealEntity>> formatFor(ResourceLocation typeId) {
         return TTSeals.registry()
                 .getOptional(typeId)
-                .map(type -> DataResult.success(format(typeId, type)))
+                .map(type -> DataResult.success(format(typeId, type).codec()))
                 .orElseGet(() -> DataResult.error(() -> "Unknown seal type " + typeId));
     }
 
@@ -98,7 +98,7 @@ public final class SealEntity implements ISealEntity {
                         Codec.BOOL.optionalFieldOf("redstone", false).forGetter(SealEntity::isRedstoneControlled),
                         UUIDUtil.CODEC.optionalFieldOf("owner").forGetter(seal -> Optional.ofNullable(seal.owner)),
                         BlockPos.CODEC.optionalFieldOf("area", UNIT_AREA).forGetter(SealEntity::area),
-                        contents.lenientOptionalFieldOf("data").forGetter(seal -> Optional.of(seal.contents)))
+                        contents.optionalFieldOf("data").forGetter(seal -> Optional.of(seal.contents)))
                 .apply(instance, (pos, priority, color, locked, redstone, owner, area, data) -> {
                     SealEntity seal =
                             new SealEntity(pos, typeId, type, data.orElseGet(() -> Contents.fresh(type)), area);

@@ -164,7 +164,7 @@ public class BlockInfernalFurnace extends BaseEntityBlock {
                 takeItem(serverLevel, pos, itemEntity);
             } else if (entity instanceof LivingEntity living && !living.fireImmune()) {
                 living.hurt(serverLevel.damageSources().lava(), CONTACT_DAMAGE);
-                living.igniteForSeconds(CONTACT_FIRE_SECONDS);
+                living.setSecondsOnFire(CONTACT_FIRE_SECONDS);
             }
         }
         super.entityInside(state, level, pos, entity);

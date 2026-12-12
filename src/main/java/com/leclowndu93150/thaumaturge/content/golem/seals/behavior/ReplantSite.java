@@ -16,7 +16,7 @@ final class ReplantSite {
                     Codec.BYTE.optionalFieldOf("face", DEFAULT_FACE).forGetter(site ->
                             (byte) site.face.get3DDataValue()),
                     Codec.BOOL.optionalFieldOf("tilled", false).forGetter(site -> site.tilled),
-                    ItemStack.OPTIONAL_CODEC
+                    ItemStack.CODEC
                             .optionalFieldOf("seed", ItemStack.EMPTY)
                             .forGetter(site -> site.seed))
             .apply(
@@ -32,7 +32,7 @@ final class ReplantSite {
                     Codec.BYTE.optionalFieldOf("taskface", DEFAULT_FACE).forGetter(site ->
                             (byte) site.face.get3DDataValue()),
                     Codec.BOOL.optionalFieldOf("farmland", false).forGetter(site -> site.tilled),
-                    ItemStack.OPTIONAL_CODEC
+                    ItemStack.CODEC
                             .optionalFieldOf("seed", ItemStack.EMPTY)
                             .forGetter(site -> site.seed))
             .apply(

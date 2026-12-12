@@ -38,7 +38,6 @@ import java.util.UUID;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
@@ -89,6 +88,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeMod;
 import org.jspecify.annotations.Nullable;
 
 public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGolemAPI, RangedAttackMob {
@@ -170,7 +170,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
                 .add(Attributes.ATTACK_DAMAGE, 0.0)
                 .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.ARMOR, 2.0)
-                .add(Attributes.STEP_HEIGHT, 0.6);
+                .add(ForgeMod.STEP_HEIGHT_ADDITION.get(), 0.0);
     }
 
     @Override
@@ -409,8 +409,8 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
         setBaseAttribute(Attributes.ARMOR, GolemStats.armor(props) + armorBonus);
         setBaseAttribute(Attributes.ATTACK_DAMAGE, GolemStats.meleeDamage(props));
         setBaseAttribute(
-                Attributes.STEP_HEIGHT,
-                props.hasTrait(TTGolemTraits.WHEELED.get()) ? WHEELED_STEP_HEIGHT : STEP_HEIGHT);
+                ForgeMod.STEP_HEIGHT_ADDITION.get(),
+                props.hasTrait(TTGolemTraits.WHEELED.get()) ? WHEELED_STEP_HEIGHT - STEP_HEIGHT : 0.0);
         setBaseAttribute(
                 Attributes.MOVEMENT_SPEED,
                 props.hasTrait(TTGolemTraits.FLYER.get())
@@ -543,7 +543,8 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType spawnReason,
-            @Nullable SpawnGroupData spawnGroupData) {
+            @Nullable SpawnGroupData spawnGroupData,
+            @Nullable CompoundTag data) {
         restrictTo(LevelSpaces.localBlock(this), HOME_RANGE);
         updateEntityAttributes();
         return spawnGroupData;
@@ -670,7 +671,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
 
     /** Trace unexpected world-space interpolation rather than Sable's plot coordinates. */
     @Override
-    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps) {
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps, boolean teleport) {
         if (GolemTrace.DEBUG_TRACE && level().isClientSide()) {
             Vec3 before = position();
             Vec3 rawTarget = new Vec3(x, y, z);
@@ -696,7 +697,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
                 }
             }
         }
-        super.lerpTo(x, y, z, yaw, pitch, steps);
+        super.lerpTo(x, y, z, yaw, pitch, steps, teleport);
     }
 
     @Override
@@ -955,10 +956,10 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
     }
 
     @Override
-    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean playerKill) {
-        super.dropCustomDeathLoot(level, source, playerKill);
+    protected void dropCustomDeathLoot(DamageSource source, int lootingMultiplier, boolean playerKill) {
+        super.dropCustomDeathLoot(source, lootingMultiplier, playerKill);
         dropAccessories();
-        float chance = LOOT_CHANCE + LOOTING_BONUS_PER_LEVEL * lootingLevel(level, source);
+        float chance = LOOT_CHANCE + LOOTING_BONUS_PER_LEVEL * lootingLevel(source);
         for (ItemStack stack : properties().components()) {
             ItemStack copy = stack.copy();
             if (random.nextFloat() < chance) {
@@ -970,13 +971,13 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
         }
     }
 
-    private static int lootingLevel(ServerLevel level, DamageSource source) {
-        ItemStack weapon = source.getWeaponItem();
-        if (weapon == null || weapon.isEmpty()) {
+    private static int lootingLevel(DamageSource source) {
+        Entity attacker = source.getDirectEntity();
+        ItemStack weapon = attacker instanceof LivingEntity living ? living.getMainHandItem() : ItemStack.EMPTY;
+        if (weapon.isEmpty()) {
             return 0;
         }
-        return weapon.getEnchantmentLevel(
-                level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING));
+        return weapon.getEnchantmentLevel(Enchantments.MOB_LOOTING);
     }
 
     @Override
@@ -989,17 +990,23 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
     public boolean doHurtTarget(Entity target) {
         if (!(level() instanceof ServerLevel level)) return false;
         DamageSource source = damageSources().mobAttack(this);
-        float damage = EnchantmentHelper.modifyDamage(
-                level, getWeaponItem(), target, source, (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
+        float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
+        if (target instanceof LivingEntity) {
+            damage += EnchantmentHelper.getDamageBonus(getMainHandItem(), this.getMobType());
+        }
         boolean hurt = target.hurt(source, damage);
         if (hurt) {
-            float knockback = getKnockback(target, source);
+            float knockback = (float) getAttributeValue(Attributes.ATTACK_KNOCKBACK)
+                    + EnchantmentHelper.getKnockbackBonus(this);
             if (knockback > 0.0F && target instanceof LivingEntity living) {
                 living.knockback(
                         knockback * 0.5F, Mth.sin(getYRot() * Mth.DEG_TO_RAD), -Mth.cos(getYRot() * Mth.DEG_TO_RAD));
                 setDeltaMovement(getDeltaMovement().multiply(0.6, 1.0, 0.6));
             }
-            EnchantmentHelper.doPostAttackEffects(level, target, source);
+            if (target instanceof LivingEntity living) {
+                EnchantmentHelper.doPostHurtEffects(living, this);
+                EnchantmentHelper.doPostDamageEffects(this, living);
+            }
             setLastHurtMob(target);
             if (target instanceof LivingEntity living
                     && (properties().hasTrait(TTGolemTraits.DEFT.get()) || hasKillCreditAccessory())
@@ -1074,11 +1081,11 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
     }
 
     @Override
-    public void onRemovedFromLevel() {
+    public void onRemovedFromWorld() {
         if (!level().isClientSide()) {
             releaseTask();
         }
-        super.onRemovedFromLevel();
+        super.onRemovedFromWorld();
     }
 
     @Override

@@ -25,7 +25,7 @@ public final class SealFilterState implements ISealFilter {
 
     public static MapCodec<SealFilterState> codec(SealFilterSpec spec) {
         return RecordCodecBuilder.mapCodec(instance -> instance.group(
-                        ItemStack.OPTIONAL_CODEC
+                        ItemStack.CODEC
                                 .listOf()
                                 .optionalFieldOf("filter", List.of())
                                 .forGetter(SealFilterState::stacks),

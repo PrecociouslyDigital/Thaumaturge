@@ -74,7 +74,7 @@ public abstract class BlockEssentiaTransport extends BaseEntityBlock {
     }
 
     static @Nullable BlockHitResult traceLook(Level level, Player player, BlockPos pos) {
-        HitResult hit = player.pick(player.blockInteractionRange(), LOOK_PARTIAL_TICK, false);
+        HitResult hit = player.pick(player.getBlockReach(), LOOK_PARTIAL_TICK, false);
         return hit instanceof BlockHitResult block
                         && block.getType() == HitResult.Type.BLOCK
                         && block.getBlockPos().equals(pos)
@@ -131,9 +131,9 @@ public abstract class BlockEssentiaTransport extends BaseEntityBlock {
     }
 
     @Override
-    public BlockState playerWillDestroy(Level world, BlockPos at, BlockState broken, Player breaker) {
+    public void playerWillDestroy(Level world, BlockPos at, BlockState broken, Player breaker) {
         spillEssentiaOnBreak(world, at);
-        return super.playerWillDestroy(world, at, broken, breaker);
+        super.playerWillDestroy(world, at, broken, breaker);
     }
 
     protected static void spillEssentiaOnBreak(Level level, BlockPos pos) {

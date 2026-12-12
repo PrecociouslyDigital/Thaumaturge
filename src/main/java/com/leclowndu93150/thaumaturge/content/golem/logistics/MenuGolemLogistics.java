@@ -151,7 +151,7 @@ public final class MenuGolemLogistics extends AbstractContainerMenu {
     }
 
     static int lastPageForItemCount(int itemCount) {
-        return Math.max(0, Math.ceilDiv(itemCount, COLUMNS) - ROWS);
+        return Math.max(0, (itemCount + COLUMNS - 1) / COLUMNS - ROWS);
     }
 
     static int clampPage(int page, int itemCount) {
@@ -247,7 +247,7 @@ public final class MenuGolemLogistics extends AbstractContainerMenu {
                 + KEY_SEPARATOR
                 + BuiltInRegistries.ITEM.getKey(stack.getItem())
                 + KEY_SEPARATOR
-                + stack.getComponentsPatch();
+                + stack.getTag();
     }
 
     @Override

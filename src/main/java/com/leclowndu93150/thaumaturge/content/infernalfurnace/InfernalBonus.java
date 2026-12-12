@@ -1,8 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.infernalfurnace;
 
 import com.leclowndu93150.thaumaturge.TTIds;
-import com.leclowndu93150.thaumaturge.platform.registries.datamaps.AdvancedDataMapType;
-import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapValueRemover;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapType;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.RegisterDataMapTypesEvent;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
@@ -10,7 +9,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Stream;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -53,14 +51,11 @@ public record InfernalBonus(HolderSet<Item> items, IntProvider count, float chan
                     Codec.floatRange(0, 1).optionalFieldOf("chance", 1.0f).forGetter(InfernalBonus::chance))
             .apply(instance, InfernalBonus::new));
 
-    public static final AdvancedDataMapType<Item, List<InfernalBonus>, Remover> DATA_MAP = AdvancedDataMapType.builder(
+    public static final DataMapType<Item, List<InfernalBonus>> DATA_MAP = DataMapType.builder(
                     ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "infernal_bonus"),
                     Registries.ITEM,
-                    CODEC.listOf(1, 64))
-            .merger((registry, fKey, fv, sKey, sv) ->
-                    Stream.concat(fv.stream(), sv.stream()).toList())
-            .remover(Remover.CODEC)
-            .synced(CODEC.listOf(1, 64), false)
+                    CODEC.listOf())
+            .synced(CODEC.listOf(), false)
             .build();
 
     @SubscribeEvent
@@ -106,11 +101,10 @@ public record InfernalBonus(HolderSet<Item> items, IntProvider count, float chan
         }
     }
 
-    public record Remover(Item key) implements DataMapValueRemover<Item, List<InfernalBonus>> {
+    public record Remover(Item key) {
         public static final Codec<Remover> CODEC =
                 BuiltInRegistries.ITEM.byNameCodec().xmap(Remover::new, Remover::key);
 
-        @Override
         public Optional<List<InfernalBonus>> remove(
                 List<InfernalBonus> value,
                 Registry<Item> registry,

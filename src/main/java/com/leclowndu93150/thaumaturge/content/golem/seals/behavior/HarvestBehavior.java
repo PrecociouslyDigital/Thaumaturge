@@ -47,7 +47,7 @@ public final class HarvestBehavior implements ISealBehavior {
                     ReplantSite.CODEC.listOf().optionalFieldOf(SITES_KEY).forGetter(HarvestBehavior::storedSites),
                     ReplantSite.LEGACY_CODEC
                             .listOf()
-                            .lenientOptionalFieldOf(LEGACY_SITES_KEY)
+                            .optionalFieldOf(LEGACY_SITES_KEY)
                             .forGetter(behavior -> Optional.empty()))
             .apply(instance, HarvestBehavior::restore));
 
