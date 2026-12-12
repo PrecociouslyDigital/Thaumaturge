@@ -8,6 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.RegistryOps;
 import org.jspecify.annotations.Nullable;
 
 public final class TTNbt {
@@ -15,7 +16,7 @@ public final class TTNbt {
     private TTNbt() {}
 
     public static <T> Optional<T> read(CompoundTag tag, String key, Codec<T> codec, HolderLookup.Provider registries) {
-        return read(tag, key, codec, NbtOps.INSTANCE);
+        return read(tag, key, codec, RegistryOps.create(NbtOps.INSTANCE, registries));
     }
 
     public static <T> Optional<T> read(CompoundTag tag, String key, Codec<T> codec) {
@@ -33,7 +34,7 @@ public final class TTNbt {
 
     public static <T> void store(
             CompoundTag tag, String key, Codec<T> codec, HolderLookup.Provider registries, T value) {
-        store(tag, key, codec, NbtOps.INSTANCE, value);
+        store(tag, key, codec, RegistryOps.create(NbtOps.INSTANCE, registries), value);
     }
 
     public static <T> void store(CompoundTag tag, String key, Codec<T> codec, T value) {

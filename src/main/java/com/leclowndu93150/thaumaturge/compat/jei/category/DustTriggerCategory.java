@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerMultiblockR
 import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerSimpleRecipe;
 import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerTagRecipe;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
+import com.leclowndu93150.thaumaturge.platform.jei.JeiRecipeTypes;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import java.util.ArrayList;
@@ -40,9 +41,7 @@ import org.jspecify.annotations.Nullable;
 
 public final class DustTriggerCategory implements IRecipeCategory<RecipeHolder<DustTrigger>> {
     public static final RecipeType<RecipeHolder<DustTrigger>> RECIPE_TYPE =
-            (RecipeType<RecipeHolder<DustTrigger>>) (RecipeType<?>) new RecipeType(
-                    ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "dust_trigger"),
-                    (Class) RecipeHolder.class);
+            JeiRecipeTypes.createFromVanilla(TTRecipeTypes.DUST_TRIGGER.get());
 
     private static final int WIDTH = 144;
     private static final int HEIGHT = 54;

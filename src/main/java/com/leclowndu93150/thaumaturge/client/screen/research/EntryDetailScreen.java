@@ -2728,9 +2728,9 @@ public final class EntryDetailScreen extends AbstractTTScreen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollY) {
         if (scrollY == 0.0) {
-            return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+            return super.mouseScrolled(mouseX, mouseY, scrollY);
         }
         int step = scrollY < 0.0 ? 1 : -1;
         if (showingAspects) {
@@ -2742,7 +2742,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
             return true;
         }
         if (insertOpen()) {
-            return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+            return super.mouseScrolled(mouseX, mouseY, scrollY);
         }
         boolean overStages = canNavigateStageHistory() && overStageStrip(mouseX, mouseY);
         if (overStages || hasShiftDown()) {
