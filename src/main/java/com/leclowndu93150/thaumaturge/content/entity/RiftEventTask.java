@@ -17,7 +17,7 @@ final class RiftEventTask implements RiftTask {
         if (stability >= 0.0F) {
             return;
         }
-        if (rift.getRandom().nextInt(ROLL_RANGE) >= Math.abs(stability) + rift.currentSize()) {
+        if (level.getRandom().nextInt(ROLL_RANGE) >= Math.abs(stability) + rift.currentSize()) {
             return;
         }
         RiftEvents.roll(level, rift);

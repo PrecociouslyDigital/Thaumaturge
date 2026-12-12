@@ -18,7 +18,7 @@ import com.leclowndu93150.thaumaturge.content.taint.entity.EntityTaintSpore;
 import com.leclowndu93150.thaumaturge.content.taint.entity.EntityTaintSporeSwarmer;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
-import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Pig;
@@ -31,93 +31,84 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class TTEntityEvents {
     private TTEntityEvents() {}
 
     @SubscribeEvent
-    public static void onSpawnPlacements(RegisterSpawnPlacementsEvent event) {
-        event.register(
+    public static void onCommonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(TTEntityEvents::registerSpawnPlacements);
+    }
+
+    private static void registerSpawnPlacements() {
+        SpawnPlacements.register(
                 TTEntities.WISP.get(),
-                SpawnPlacementTypes.NO_RESTRICTIONS,
+                SpawnPlacements.Type.NO_RESTRICTIONS,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                WispEntity::checkWispSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(
+                WispEntity::checkWispSpawnRules);
+        SpawnPlacements.register(
                 TTEntities.BRAINY_ZOMBIE.get(),
-                SpawnPlacementTypes.ON_GROUND,
+                SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, reason, pos, random) -> !level.getBiome(pos).is(TTBiomeTags.IS_TAINTED)
-                        && Monster.checkMonsterSpawnRules(type, level, reason, pos, random),
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(
+                        && Monster.checkMonsterSpawnRules(type, level, reason, pos, random));
+        SpawnPlacements.register(
                 TTEntities.BRAINY_HUSK.get(),
-                SpawnPlacementTypes.ON_GROUND,
+                SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Monster::checkMonsterSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(
+                Monster::checkMonsterSpawnRules);
+        SpawnPlacements.register(
                 TTEntities.GIANT_BRAINY_ZOMBIE.get(),
-                SpawnPlacementTypes.ON_GROUND,
+                SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Monster::checkMonsterSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(
+                Monster::checkMonsterSpawnRules);
+        SpawnPlacements.register(
                 TTEntities.PECH.get(),
-                SpawnPlacementTypes.ON_GROUND,
+                SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                EntityPech::checkPechSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(
+                EntityPech::checkPechSpawnRules);
+        SpawnPlacements.register(
                 TTEntities.ELDRITCH_CRAB.get(),
-                SpawnPlacementTypes.ON_GROUND,
+                SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Monster::checkMonsterSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(
+                Monster::checkMonsterSpawnRules);
+        SpawnPlacements.register(
                 TTEntities.INHABITED_ZOMBIE.get(),
-                SpawnPlacementTypes.ON_GROUND,
+                SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                EntityInhabitedZombie::checkInhabitedSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(
+                EntityInhabitedZombie::checkInhabitedSpawnRules);
+        SpawnPlacements.register(
                 TTEntities.ELDRITCH_GUARDIAN.get(),
-                SpawnPlacementTypes.ON_GROUND,
+                SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                EntityEldritchGuardian::checkGuardianSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(
+                EntityEldritchGuardian::checkGuardianSpawnRules);
+        SpawnPlacements.register(
                 TTEntities.CULTIST_KNIGHT.get(),
-                SpawnPlacementTypes.ON_GROUND,
+                SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Monster::checkAnyLightMonsterSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(
+                Monster::checkAnyLightMonsterSpawnRules);
+        SpawnPlacements.register(
                 TTEntities.CULTIST_CLERIC.get(),
-                SpawnPlacementTypes.ON_GROUND,
+                SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Monster::checkAnyLightMonsterSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(
+                Monster::checkAnyLightMonsterSpawnRules);
+        SpawnPlacements.register(
                 TTEntities.FIRE_BAT.get(),
-                SpawnPlacementTypes.ON_GROUND,
+                SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                EntityFireBat::checkFireBatSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(
+                EntityFireBat::checkFireBatSpawnRules);
+        SpawnPlacements.register(
                 TTEntities.THAUMIC_SLIME.get(),
-                SpawnPlacementTypes.ON_GROUND,
+                SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                ThaumicSlime::checkSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(
+                ThaumicSlime::checkSpawnRules);
+        SpawnPlacements.register(
                 TTEntities.TAINTACLE.get(),
-                SpawnPlacementTypes.ON_GROUND,
+                SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                AbstractTaintacle::checkTaintacleSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE);
+                AbstractTaintacle::checkTaintacleSpawnRules);
     }
 
     @SubscribeEvent

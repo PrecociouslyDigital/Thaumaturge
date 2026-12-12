@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.server.command.admin.ShowcaseEntities;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -134,7 +135,8 @@ public class EntityThaumaturgeBoss extends Monster {
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData data) {
+            @Nullable SpawnGroupData data,
+            @Nullable CompoundTag extraData) {
         this.restrictTo(this.blockPosition(), HOME_RADIUS);
         this.generateName();
         this.bossBar.rename();

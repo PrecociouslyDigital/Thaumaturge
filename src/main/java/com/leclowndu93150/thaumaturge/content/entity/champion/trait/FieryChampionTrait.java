@@ -10,7 +10,7 @@ public final class FieryChampionTrait extends AbstractChampionTrait {
     @Override
     public float onAttack(LivingEntity mob, LivingEntity target, DamageSource source, float amount) {
         if (mob.getRandom().nextFloat() < PROC_CHANCE) {
-            target.igniteForSeconds(FIRE_SECONDS);
+            target.setSecondsOnFire(FIRE_SECONDS);
         }
         return amount;
     }

@@ -94,7 +94,8 @@ public final class ThaumicSlime extends Slime {
                             SoundEvents.SLIME_ATTACK,
                             1.0F,
                             (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
-                    EnchantmentHelper.doPostAttackEffects(server, target, source);
+                    EnchantmentHelper.doPostHurtEffects(target, this);
+                    EnchantmentHelper.doPostDamageEffects(this, target);
                 }
             }
         }

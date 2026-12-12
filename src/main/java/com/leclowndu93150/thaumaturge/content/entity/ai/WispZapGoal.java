@@ -99,7 +99,7 @@ public final class WispZapGoal extends Goal {
                 wisp.getZ(),
                 ARC_VIEW_RANGE,
                 new ClientboundWispZapPayload(wisp.getId(), target.getId()));
-        boolean still = isStill(target.getKnownMovement());
+        boolean still = isStill(target.getDeltaMovement());
         if (random.nextFloat() < hitChance(still)) {
             float damage =
                     (float) wisp.getAttributeValue(Attributes.ATTACK_DAMAGE) + (still ? STILL_DAMAGE_BONUS : 0.0F);

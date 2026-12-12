@@ -113,7 +113,6 @@ public class EntityEldritchWarden extends EntityThaumaturgeBoss implements Range
     public static AttributeSupplier.Builder createAttributes() {
         return createBossAttributes()
                 .add(Attributes.MAX_HEALTH, HEALTH)
-                .add(Attributes.MAX_ABSORPTION, WardenShield.capacityFor(HEALTH))
                 .add(Attributes.MOVEMENT_SPEED, SPEED)
                 .add(Attributes.ATTACK_DAMAGE, STRIKE)
                 .add(Attributes.ARMOR, PLATING);
@@ -145,12 +144,13 @@ public class EntityEldritchWarden extends EntityThaumaturgeBoss implements Range
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData data) {
+            @Nullable SpawnGroupData data,
+            @Nullable CompoundTag extraData) {
         spawnTimer = EMERGENCE;
         title = TITLES.roll(random);
         shield.raise();
         ChampionHelper.makeChampion(this, true);
-        return super.finalizeSpawn(level, difficulty, reason, data);
+        return super.finalizeSpawn(level, difficulty, reason, data, extraData);
     }
 
     @Override

@@ -158,8 +158,9 @@ public final class EntityEldritchHierophant extends EntityThaumaturgeBoss {
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData data) {
-        final SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data);
+            @Nullable SpawnGroupData data,
+            @Nullable CompoundTag extraData) {
+        final SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data, extraData);
         arenaOrigin = position();
         if (level instanceof ServerLevel server) {
             begin(server, HierophantAction.SUMMON);
@@ -470,7 +471,7 @@ public final class EntityEldritchHierophant extends EntityThaumaturgeBoss {
         if (level() instanceof ServerLevel server) {
             if (deathTime >= DEATH_BURST_TICK && rewardPending) {
                 rewardPending = false;
-                LootTable table = server.getServer().reloadableRegistries().getLootTable(getLootTable());
+                LootTable table = server.getServer().getLootData().getLootTable(getLootTable());
                 LootParams params = new LootParams.Builder(server)
                         .withParameter(LootContextParams.THIS_ENTITY, this)
                         .withParameter(LootContextParams.ORIGIN, position())

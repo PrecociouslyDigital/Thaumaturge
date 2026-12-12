@@ -15,8 +15,8 @@ public final class WardedChampionTrait extends AbstractChampionTrait {
     @Override
     protected void championModifiers(LivingEntity mob, MobTraitModifiers modifiers) {
         double ward = ward(mob);
-        if (mob.getAttributeBaseValue(Attributes.MAX_ABSORPTION) < ward) {
-            modifiers.setBase(Attributes.MAX_ABSORPTION, ward);
+        if (mob.getAbsorptionAmount() < ward) {
+            mob.setAbsorptionAmount((float) ward);
         }
     }
 
