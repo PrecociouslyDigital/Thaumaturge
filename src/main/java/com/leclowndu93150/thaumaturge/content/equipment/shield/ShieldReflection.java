@@ -1,9 +1,11 @@
 package com.leclowndu93150.thaumaturge.content.equipment.shield;
 
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
@@ -13,12 +15,6 @@ final class ShieldReflection {
     private static final float BLOCK_SOUND_VOLUME = 1.0F;
     private static final float BLOCK_SOUND_PITCH = 0.8F;
     private static final float BLOCK_SOUND_PITCH_SPREAD = 0.4F;
-    private static final ProjectileDeflection MIRROR = (projectile, deflector, random) -> {
-        projectile.setDeltaMovement(projectile.getDeltaMovement().reverse());
-        projectile.setYRot(projectile.getYRot() + HALF_TURN);
-        projectile.yRotO += HALF_TURN;
-        projectile.hasImpulse = true;
-    };
 
     private ShieldReflection() {}
 
@@ -27,13 +23,18 @@ final class ShieldReflection {
     }
 
     static boolean facing(LivingEntity blocker, Vec3 target) {
-        Vec3 view = blocker.calculateViewVector(0.0F, blocker.getYHeadRot());
+        float yaw = -blocker.getYHeadRot() * ((float) Math.PI / 180.0F);
+        Vec3 view = new Vec3(Mth.sin(yaw), 0.0, Mth.cos(yaw));
         Vec3 toward = target.subtract(blocker.position());
         return new Vec3(toward.x, 0.0, toward.z).dot(view) > 0.0;
     }
 
     static void reflect(Projectile projectile, LivingEntity blocker, ItemStack shield) {
-        projectile.deflect(MIRROR, blocker, blocker, false);
+        projectile.setDeltaMovement(projectile.getDeltaMovement().reverse());
+        projectile.setYRot(projectile.getYRot() + HALF_TURN);
+        projectile.yRotO += HALF_TURN;
+        projectile.hasImpulse = true;
+        projectile.setOwner(blocker);
         if (blocker.level().isClientSide()) {
             return;
         }
@@ -50,6 +51,8 @@ final class ShieldReflection {
         shield.hurtAndBreak(
                 REFLECT_SHIELD_DAMAGE,
                 blocker,
-                broken -> broken.broadcastBreakEvent(LivingEntity.getSlotForHand(blocker.getUsedItemHand())));
+                broken -> broken.broadcastBreakEvent(blocker.getUsedItemHand() == InteractionHand.MAIN_HAND
+                        ? EquipmentSlot.MAINHAND
+                        : EquipmentSlot.OFFHAND));
     }
 }

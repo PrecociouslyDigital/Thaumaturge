@@ -283,7 +283,7 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
     }
 
     private Direction[] sidesWith(Direction facing, boolean aux) {
-        Direction[] found = new Direction[Direction.Plane.HORIZONTAL.length()];
+        Direction[] found = new Direction[4];
         int count = 0;
         for (Direction side : Direction.Plane.HORIZONTAL) {
             if (side != facing && isPartFacingBack(side, aux)) {
@@ -421,7 +421,7 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
             return;
         }
         Direction facing = getBlockState().getValue(BlockSmelter.FACING);
-        Direction[] sides = new Direction[Direction.Plane.HORIZONTAL.length() - 1];
+        Direction[] sides = new Direction[3];
         int count = 0;
         for (Direction side : Direction.Plane.HORIZONTAL) {
             if (side != facing) {

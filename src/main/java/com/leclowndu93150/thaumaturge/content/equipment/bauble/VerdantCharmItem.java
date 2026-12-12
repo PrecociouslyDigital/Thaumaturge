@@ -4,6 +4,8 @@ import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
+import com.leclowndu93150.thaumaturge.platform.component.DefaultComponents;
 import com.leclowndu93150.thaumaturge.platform.world.TooltipContext;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
@@ -17,8 +19,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
-public final class VerdantCharmItem extends Item {
+public final class VerdantCharmItem extends Item implements DefaultComponents {
     public static final int TYPE_BASE = 0;
     public static final int TYPE_LIFE = 1;
     public static final int TYPE_SUSTAIN = 2;
@@ -35,8 +38,15 @@ public final class VerdantCharmItem extends Item {
     private static final float FOOD_SATURATION = 0.3F;
 
     public VerdantCharmItem(Properties properties) {
-        super(properties.component(
-                TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(MAX_CHARGE, ChargeDisplay.ALWAYS)));
+        super(properties);
+    }
+
+    @Override
+    public <T> @Nullable T defaultComponent(DataComponentType<T> type) {
+        if (type == TTDataComponents.RECHARGEABLE.get()) {
+            return (T) new ChargeProfile(MAX_CHARGE, ChargeDisplay.ALWAYS);
+        }
+        return null;
     }
 
     public static int type(ItemStack stack) {

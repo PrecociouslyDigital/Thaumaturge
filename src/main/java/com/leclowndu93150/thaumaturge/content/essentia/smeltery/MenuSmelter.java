@@ -70,7 +70,8 @@ public final class MenuSmelter extends AbstractTTMenu {
     @Override
     public boolean stillValid(Player player) {
         return player.level().getBlockState(pos).getBlock() instanceof BlockSmelter
-                && player.canInteractWithBlock(pos, INTERACTION_BUFFER);
+                && player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)
+                        <= INTERACTION_BUFFER * INTERACTION_BUFFER;
     }
 
     @Override

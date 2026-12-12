@@ -21,7 +21,6 @@ import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -95,8 +94,7 @@ public final class InfusionEnchantmentEvents {
             }
             float damage = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE);
             if (living.hurt(level.damageSources().playerAttack(player), damage * ARCING_DAMAGE_FRACTION)) {
-                EnchantmentHelper.doPostAttackEffects(
-                        level, living, level.damageSources().playerAttack(player));
+                EnchantmentHelper.doPostDamageEffects(living, player);
                 float yaw = player.getYRot() * ((float) Math.PI / 180.0F);
                 living.push(-Mth.sin(yaw) * 0.5F, 0.1, Mth.cos(yaw) * 0.5F);
                 Effects.slash(
@@ -169,7 +167,7 @@ public final class InfusionEnchantmentEvents {
                 event.getPos().getX() + 0.5,
                 event.getPos().getY() + 0.5,
                 event.getPos().getZ() + 0.5,
-                SoundEvents.NOTE_BLOCK_BASEDRUM,
+                SoundEvents.NOTE_BLOCK_BASEDRUM.value(),
                 SoundSource.BLOCKS,
                 0.4F,
                 pitch);
@@ -468,10 +466,7 @@ public final class InfusionEnchantmentEvents {
     }
 
     private static boolean hasSilkTouch(ServerLevel level, ItemStack stack) {
-        return stack.getEnchantmentLevel(level.registryAccess()
-                        .lookupOrThrow(Registries.ENCHANTMENT)
-                        .getOrThrow(Enchantments.SILK_TOUCH))
-                > 0;
+        return stack.getEnchantmentLevel(Enchantments.SILK_TOUCH) > 0;
     }
 
     private static double rareNuggetChance(BlockState state) {

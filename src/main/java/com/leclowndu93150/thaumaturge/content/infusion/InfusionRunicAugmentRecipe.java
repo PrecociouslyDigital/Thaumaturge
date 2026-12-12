@@ -10,9 +10,11 @@ import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.crafting.IngredientCodecs;
+import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
@@ -20,7 +22,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -31,9 +32,19 @@ import net.minecraft.world.level.Level;
 public final class InfusionRunicAugmentRecipe implements InfusionJobRecipe {
     public static final int BASE_INSTABILITY = 5;
     private static final int MAX_CHARGE = 120;
+    private static final int MIN_COMPONENTS = 1;
+    private static final int MAX_COMPONENTS = 64;
 
     public static final MapCodec<InfusionRunicAugmentRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                    IngredientCodecs.CODEC.listOf(1, 64).fieldOf("components").forGetter(r -> r.baseComponents),
+                    Codecs.validate(
+                                    IngredientCodecs.CODEC.listOf(),
+                                    components -> components.size() >= MIN_COMPONENTS && components.size() <= MAX_COMPONENTS
+                                            ? DataResult.success(components)
+                                            : DataResult.error(
+                                                    () -> "Expected between " + MIN_COMPONENTS + " and "
+                                                            + MAX_COMPONENTS + " components, got " + components.size()))
+                            .fieldOf("components")
+                            .forGetter(r -> r.baseComponents),
                     IngredientCodecs.CODEC.fieldOf("per_level").forGetter(r -> r.perLevel),
                     AspectList.NON_EMPTY_CODEC.fieldOf("aspects").forGetter(r -> r.baseAspects),
                     IngredientCodecs.CODEC.fieldOf("display_catalyst").forGetter(r -> r.displayCatalyst),
@@ -84,8 +95,7 @@ public final class InfusionRunicAugmentRecipe implements InfusionJobRecipe {
         if (stack.is(TTItemTags.RUNIC_SHIELDABLE)) {
             return true;
         }
-        return stack.getItem() instanceof ArmorItem armor
-                && armor.getEquipmentSlot().getType() == EquipmentSlot.Type.HUMANOID_ARMOR;
+        return stack.getItem() instanceof ArmorItem;
     }
 
     public List<Ingredient> scaledComponents(ItemStack catalyst) {
