@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.equipment;
 
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.component.ItemComponents;
 import java.util.List;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
@@ -13,7 +14,7 @@ public final class PrimalCrusherItem extends Item {
     private static final int CRUSHER_WARP = 2;
 
     public PrimalCrusherItem(Properties properties) {
-        super(GearWarp.with(properties.component(DataComponents.TOOL, crusherTool()), CRUSHER_WARP));
+        super(GearWarp.with(ItemComponents.component(properties, DataComponents.TOOL, crusherTool()), CRUSHER_WARP));
     }
 
     private static Tool crusherTool() {

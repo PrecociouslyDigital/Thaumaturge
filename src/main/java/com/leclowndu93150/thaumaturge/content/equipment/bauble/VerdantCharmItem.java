@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.ItemComponents;
 import com.leclowndu93150.thaumaturge.platform.world.TooltipContext;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
@@ -35,8 +36,8 @@ public final class VerdantCharmItem extends Item {
     private static final float FOOD_SATURATION = 0.3F;
 
     public VerdantCharmItem(Properties properties) {
-        super(properties.component(
-                TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(MAX_CHARGE, ChargeDisplay.ALWAYS)));
+        super(ItemComponents.component(
+                properties, TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(MAX_CHARGE, ChargeDisplay.ALWAYS)));
     }
 
     public static int type(ItemStack stack) {

@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.item.equipment;
 
 import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
 import com.leclowndu93150.thaumaturge.content.equipment.TTMaterials;
+import com.leclowndu93150.thaumaturge.platform.component.ItemComponents;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.core.Holder;
@@ -21,7 +22,7 @@ public final class GogglesItem extends ArmorItem implements IVisDiscountGear {
         super(
                 TTMaterials.ARMOR_GOGGLES,
                 Type.HELMET,
-                properties.component(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE));
+                ItemComponents.component(properties, TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE));
     }
 
     @Override

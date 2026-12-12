@@ -82,6 +82,7 @@ import com.leclowndu93150.thaumaturge.content.warding.ItemArcaneKey;
 import com.leclowndu93150.thaumaturge.content.warp.ItemSanitySoap;
 import com.leclowndu93150.thaumaturge.content.world.mound.LootBagItem;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.component.ItemComponents;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredItem;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import com.leclowndu93150.thaumaturge.platform.world.ArmorDurability;
@@ -154,7 +155,7 @@ public final class TTItems {
     public static final DeferredItem<BlockItem> JAR_CREATIVE = ITEMS.registerItem(
             "jar_creative",
             props -> new JarItem(TTBlocks.JAR_CREATIVE.get(), props),
-            new Item.Properties().component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+            ItemComponents.component(new Item.Properties(), DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
     public static final DeferredItem<BlockItem> TUBE = ITEMS.registerSimpleBlockItem(TTBlocks.TUBE);
 
@@ -948,7 +949,7 @@ public final class TTItems {
     public static final DeferredItem<CelestialNotesItem> CELESTIAL_NOTES = ITEMS.registerItem(
             "celestial_notes",
             properties -> new CelestialNotesItem(
-                    properties.component(TTDataComponents.CELESTIAL_BODY.get(), CelestialBody.SUN)),
+                    ItemComponents.component(properties, TTDataComponents.CELESTIAL_BODY.get(), CelestialBody.SUN)),
             new Item.Properties());
 
     //
@@ -1123,7 +1124,7 @@ public final class TTItems {
             props -> new VoidRobeArmorItem(
                     TTMaterials.ARMOR_VOID_ROBE,
                     ArmorItem.Type.HELMET,
-                    props.component(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE)
+                    ItemComponents.component(props, TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE)
                             .durability(ArmorDurability.of(ArmorItem.Type.HELMET, TTMaterials.DURABILITY_VOID_ROBE))
                             .rarity(Rarity.EPIC)));
     public static final DeferredItem<VoidRobeArmorItem> VOID_ROBE_CHEST = ITEMS.registerItem(

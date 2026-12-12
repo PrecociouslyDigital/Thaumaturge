@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.ItemComponents;
 import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.resources.ResourceLocation;
@@ -49,8 +50,10 @@ public final class TravellerBootsItem extends ArmorItem {
         super(
                 TTMaterials.ARMOR_TRAVELLER,
                 ArmorItem.Type.BOOTS,
-                properties.component(
-                        TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(MAX_CHARGE, ChargeDisplay.ON_CHANGE)));
+                ItemComponents.component(
+                        properties,
+                        TTDataComponents.RECHARGEABLE.get(),
+                        new ChargeProfile(MAX_CHARGE, ChargeDisplay.ON_CHANGE)));
     }
 
     @Override
