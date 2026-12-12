@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
 import com.leclowndu93150.thaumaturge.client.effect.LateWorldRenderQueue;
 import com.leclowndu93150.thaumaturge.client.render.TTShaders;
+import com.leclowndu93150.thaumaturge.platform.client.RenderStateShards;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -20,9 +21,9 @@ public final class EldritchPortalSurface {
             false,
             RenderType.CompositeState.builder()
                     .setShaderState(new RenderStateShard.ShaderStateShard(TTShaders::portal))
-                    .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
-                    .setWriteMaskState(RenderStateShard.COLOR_DEPTH_WRITE)
-                    .setCullState(RenderStateShard.NO_CULL)
+                    .setDepthTestState(RenderStateShards.LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(RenderStateShards.COLOR_DEPTH_WRITE)
+                    .setCullState(RenderStateShards.NO_CULL)
                     .createCompositeState(false));
 
     private EldritchPortalSurface() {}

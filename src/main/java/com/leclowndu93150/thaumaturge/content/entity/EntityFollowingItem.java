@@ -1,9 +1,10 @@
 package com.leclowndu93150.thaumaturge.content.entity;
 
 import com.leclowndu93150.thaumaturge.content.particle.BubbleParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -12,10 +13,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import net.minecraftforge.entity.IEntityAdditionalSpawnData;
 import org.jspecify.annotations.Nullable;
 
-public final class EntityFollowingItem extends ItemEntity implements IEntityWithComplexSpawn {
+public final class EntityFollowingItem extends ItemEntity implements IEntityAdditionalSpawnData {
     private static final int NO_COLLECTOR = -1;
     private static final int ACCELERATION_TICKS = 20;
     private static final double ARRIVAL_RADIUS = 0.5;
@@ -102,12 +103,14 @@ public final class EntityFollowingItem extends ItemEntity implements IEntityWith
     }
 
     @Override
-    public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
+    public void writeSpawnData(FriendlyByteBuf spawnBuffer) {
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(spawnBuffer, CurrentRegistries.get());
         ByteBufCodecs.VAR_INT.encode(buffer, collector == null ? NO_COLLECTOR : collector.getId());
     }
 
     @Override
-    public void readSpawnData(RegistryFriendlyByteBuf buffer) {
+    public void readSpawnData(FriendlyByteBuf spawnBuffer) {
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(spawnBuffer, CurrentRegistries.get());
         int collectorId = ByteBufCodecs.VAR_INT.decode(buffer);
         follow(collectorId == NO_COLLECTOR ? null : level().getEntity(collectorId));
     }

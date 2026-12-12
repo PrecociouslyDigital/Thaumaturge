@@ -8,16 +8,16 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraftforge.event.VanillaGameEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class EquipmentEvents {
     private EquipmentEvents() {}
 
     @SubscribeEvent
-    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+    public static void onIncomingDamage(LivingHurtEvent event) {
         if (!event.getSource().is(DamageTypeTags.IS_FALL) || !(event.getEntity() instanceof Player player)) {
             return;
         }

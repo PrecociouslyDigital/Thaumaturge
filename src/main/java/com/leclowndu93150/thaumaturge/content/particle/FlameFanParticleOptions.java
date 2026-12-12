@@ -19,15 +19,14 @@ public record FlameFanParticleOptions(float scale, float lift, float alpha) impl
                     Codec.FLOAT.fieldOf("alpha").forGetter(FlameFanParticleOptions::alpha))
             .apply(inst, FlameFanParticleOptions::new));
 
-    public static final StreamCodec<FriendlyByteBuf, FlameFanParticleOptions> STREAM_CODEC =
-            StreamCodec.composite(
-                    ByteBufCodecs.FLOAT,
-                    FlameFanParticleOptions::scale,
-                    ByteBufCodecs.FLOAT,
-                    FlameFanParticleOptions::lift,
-                    ByteBufCodecs.FLOAT,
-                    FlameFanParticleOptions::alpha,
-                    FlameFanParticleOptions::new);
+    public static final StreamCodec<FriendlyByteBuf, FlameFanParticleOptions> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.FLOAT,
+            FlameFanParticleOptions::scale,
+            ByteBufCodecs.FLOAT,
+            FlameFanParticleOptions::lift,
+            ByteBufCodecs.FLOAT,
+            FlameFanParticleOptions::alpha,
+            FlameFanParticleOptions::new);
 
     @Override
     public ParticleType<?> getType() {
@@ -41,7 +40,7 @@ public record FlameFanParticleOptions(float scale, float lift, float alpha) impl
 
     @Override
     public String writeToString() {
-        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.scale + " " + this.lift
-                + " " + this.alpha;
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.scale + " " + this.lift + " "
+                + this.alpha;
     }
 }

@@ -23,21 +23,20 @@ public record BlockRunesParticleOptions(float r, float g, float b, int duration,
                     Codec.BOOL.fieldOf("variant").forGetter(BlockRunesParticleOptions::variant))
             .apply(inst, BlockRunesParticleOptions::new));
 
-    public static final StreamCodec<FriendlyByteBuf, BlockRunesParticleOptions> STREAM_CODEC =
-            StreamCodec.composite(
-                    ByteBufCodecs.FLOAT,
-                    BlockRunesParticleOptions::r,
-                    ByteBufCodecs.FLOAT,
-                    BlockRunesParticleOptions::g,
-                    ByteBufCodecs.FLOAT,
-                    BlockRunesParticleOptions::b,
-                    ByteBufCodecs.VAR_INT,
-                    BlockRunesParticleOptions::duration,
-                    ByteBufCodecs.FLOAT,
-                    BlockRunesParticleOptions::gravity,
-                    ByteBufCodecs.BOOL,
-                    BlockRunesParticleOptions::variant,
-                    BlockRunesParticleOptions::new);
+    public static final StreamCodec<FriendlyByteBuf, BlockRunesParticleOptions> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.FLOAT,
+            BlockRunesParticleOptions::r,
+            ByteBufCodecs.FLOAT,
+            BlockRunesParticleOptions::g,
+            ByteBufCodecs.FLOAT,
+            BlockRunesParticleOptions::b,
+            ByteBufCodecs.VAR_INT,
+            BlockRunesParticleOptions::duration,
+            ByteBufCodecs.FLOAT,
+            BlockRunesParticleOptions::gravity,
+            ByteBufCodecs.BOOL,
+            BlockRunesParticleOptions::variant,
+            BlockRunesParticleOptions::new);
 
     @Override
     public ParticleType<?> getType() {
@@ -51,7 +50,7 @@ public record BlockRunesParticleOptions(float r, float g, float b, int duration,
 
     @Override
     public String writeToString() {
-        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.r + " " + this.g + " " + this.b
-                + " " + this.duration + " " + this.gravity + " " + this.variant;
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.r + " " + this.g + " " + this.b + " "
+                + this.duration + " " + this.gravity + " " + this.variant;
     }
 }

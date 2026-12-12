@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.research.link;
 
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
+import com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -81,8 +82,9 @@ public final class ResearchLinkData extends SavedData {
             builder -> builder.group(Link.CODEC.listOf().fieldOf("links").forGetter(data -> data.links))
                     .apply(builder, ResearchLinkData::new));
 
-    public static final SavedData.Factory<ResearchLinkData> FACTORY =
-            new SavedData.Factory<>(ResearchLinkData::new, ResearchLinkData::load, DataFixTypes.LEVEL);
+    public static final com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<ResearchLinkData> FACTORY =
+            new com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<>(
+                    ResearchLinkData::new, ResearchLinkData::load, DataFixTypes.LEVEL);
 
     private final List<Link> links;
     private final Set<UUID> pendingPlayers = new HashSet<>();
@@ -100,7 +102,7 @@ public final class ResearchLinkData extends SavedData {
     }
 
     public static ResearchLinkData get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, "research_share");
+        return SavedDataFactory.computeIfAbsent(server.overworld().getDataStorage(), FACTORY, "research_share");
     }
 
     private static ResearchLinkData load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -108,7 +110,7 @@ public final class ResearchLinkData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag tag) {
         DataResult<Tag> encoded = CODEC.encodeStart(NbtOps.INSTANCE, this);
         tag.put("data", encoded.getOrThrow(false, message -> {}));
         return tag;

@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,11 +36,11 @@ public final class TravellerBootsItem extends ArmorItem {
     private static final float BOOSTED_AIR_CONTROL = 0.05F;
     private static final float AIR_CONTROL_BONUS = BOOSTED_AIR_CONTROL - VANILLA_AIR_CONTROL;
     private static final float STEP_HEIGHT_BONUS = 0.5F;
-    private static final AttributeModifier STEP_MODIFIER = new AttributeModifier(
+    private static final AttributeModifier STEP_MODIFIER = AttributeIds.modifier(
             ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "traveller_step"),
             STEP_HEIGHT_BONUS,
             AttributeModifier.Operation.ADDITION);
-    private static final AttributeModifier JUMP_MODIFIER = new AttributeModifier(
+    private static final AttributeModifier JUMP_MODIFIER = AttributeIds.modifier(
             ResourceLocation.fromNamespaceAndPath(TTIds.MODID, "traveller_jump"),
             JUMP_BOOST,
             AttributeModifier.Operation.ADDITION);
@@ -67,8 +68,8 @@ public final class TravellerBootsItem extends ArmorItem {
         }
         AttributeInstance stepHeight = player.getAttribute(Attributes.STEP_HEIGHT);
         AttributeInstance jumpHeight = player.getAttribute(Attributes.JUMP_STRENGTH);
-        if (stepHeight != null) stepHeight.removeModifier(STEP_MODIFIER.id());
-        if (jumpHeight != null) jumpHeight.removeModifier(JUMP_MODIFIER.id());
+        if (stepHeight != null) stepHeight.removeModifier(AttributeIds.uuid(AttributeIds.id(STEP_MODIFIER)));
+        if (jumpHeight != null) jumpHeight.removeModifier(AttributeIds.uuid(AttributeIds.id(JUMP_MODIFIER)));
     }
 
     @Override
@@ -93,17 +94,18 @@ public final class TravellerBootsItem extends ArmorItem {
         AttributeInstance stepHeight = player.getAttribute(Attributes.STEP_HEIGHT);
         AttributeInstance jumpHeight = player.getAttribute(Attributes.JUMP_STRENGTH);
         if (stepHeight != null) {
-            if (stepActive && !stepHeight.hasModifier(STEP_MODIFIER.id())) {
+            if (stepActive && !(stepHeight.getModifier(AttributeIds.uuid(AttributeIds.id(STEP_MODIFIER))) != null)) {
                 stepHeight.addTransientModifier(STEP_MODIFIER);
-            } else if (!stepActive && stepHeight.hasModifier(STEP_MODIFIER.id())) {
-                stepHeight.removeModifier(STEP_MODIFIER.id());
+            } else if (!stepActive
+                    && stepHeight.getModifier(AttributeIds.uuid(AttributeIds.id(STEP_MODIFIER))) != null) {
+                stepHeight.removeModifier(AttributeIds.uuid(AttributeIds.id(STEP_MODIFIER)));
             }
         }
         if (jumpHeight != null) {
-            if (active && !jumpHeight.hasModifier(JUMP_MODIFIER.id())) {
+            if (active && !(jumpHeight.getModifier(AttributeIds.uuid(AttributeIds.id(JUMP_MODIFIER))) != null)) {
                 jumpHeight.addTransientModifier(JUMP_MODIFIER);
-            } else if (!active && jumpHeight.hasModifier(JUMP_MODIFIER.id())) {
-                jumpHeight.removeModifier(JUMP_MODIFIER.id());
+            } else if (!active && jumpHeight.getModifier(AttributeIds.uuid(AttributeIds.id(JUMP_MODIFIER))) != null) {
+                jumpHeight.removeModifier(AttributeIds.uuid(AttributeIds.id(JUMP_MODIFIER)));
             }
         }
     }

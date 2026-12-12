@@ -49,7 +49,6 @@ public record VisSparkleParticleOptions(double tx, double ty, double tz, int col
 
     @Override
     public String writeToString() {
-        return this.getType() + "[tx=" + this.tx + ",ty=" + this.ty + ",tz=" + this.tz + ",color=" + this.color
-                + "]";
+        return this.getType() + "[tx=" + this.tx + ",ty=" + this.ty + ",tz=" + this.tz + ",color=" + this.color + "]";
     }
 }

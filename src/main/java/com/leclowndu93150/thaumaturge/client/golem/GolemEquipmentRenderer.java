@@ -33,8 +33,7 @@ public final class GolemEquipmentRenderer {
                     buffers,
                     state.lightCoords,
                     ColorMath.color(
-                            ARGB32.alpha(color),
-                            ColorMath.colorFromFloat(1.0F, diffuse[0], diffuse[1], diffuse[2])));
+                            ARGB32.alpha(color), ColorMath.colorFromFloat(1.0F, diffuse[0], diffuse[1], diffuse[2])));
         }
     }
 

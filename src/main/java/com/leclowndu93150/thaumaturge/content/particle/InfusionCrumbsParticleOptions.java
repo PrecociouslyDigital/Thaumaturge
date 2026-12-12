@@ -58,7 +58,7 @@ public record InfusionCrumbsParticleOptions(
 
     @Override
     public String writeToString() {
-        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.stack + " " + this.tx
-                + " " + this.ty + " " + this.tz + " " + this.sx + " " + this.sy + " " + this.sz;
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.stack + " " + this.tx + " " + this.ty
+                + " " + this.tz + " " + this.sx + " " + this.sy + " " + this.sz;
     }
 }

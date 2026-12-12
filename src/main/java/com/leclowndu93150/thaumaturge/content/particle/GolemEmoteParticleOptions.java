@@ -26,17 +26,16 @@ public record GolemEmoteParticleOptions(int color, int icon, int age, float scal
                     Codec.FLOAT.fieldOf("scale").forGetter(GolemEmoteParticleOptions::scale))
             .apply(inst, GolemEmoteParticleOptions::new));
 
-    public static final StreamCodec<FriendlyByteBuf, GolemEmoteParticleOptions> STREAM_CODEC =
-            StreamCodec.composite(
-                    ByteBufCodecs.INT,
-                    GolemEmoteParticleOptions::color,
-                    ByteBufCodecs.VAR_INT,
-                    GolemEmoteParticleOptions::icon,
-                    ByteBufCodecs.VAR_INT,
-                    GolemEmoteParticleOptions::age,
-                    ByteBufCodecs.FLOAT,
-                    GolemEmoteParticleOptions::scale,
-                    GolemEmoteParticleOptions::new);
+    public static final StreamCodec<FriendlyByteBuf, GolemEmoteParticleOptions> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.INT,
+            GolemEmoteParticleOptions::color,
+            ByteBufCodecs.VAR_INT,
+            GolemEmoteParticleOptions::icon,
+            ByteBufCodecs.VAR_INT,
+            GolemEmoteParticleOptions::age,
+            ByteBufCodecs.FLOAT,
+            GolemEmoteParticleOptions::scale,
+            GolemEmoteParticleOptions::new);
 
     @Override
     public ParticleType<?> getType() {
@@ -50,7 +49,7 @@ public record GolemEmoteParticleOptions(int color, int icon, int age, float scal
 
     @Override
     public String writeToString() {
-        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.icon
-                + " " + this.age + " " + this.scale;
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.icon + " "
+                + this.age + " " + this.scale;
     }
 }

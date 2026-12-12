@@ -5,6 +5,8 @@ import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.eldritch.OuterLands;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.LabyrinthService;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeRecord;
+import com.leclowndu93150.thaumaturge.platform.world.DimensionTransition;
+import com.leclowndu93150.thaumaturge.platform.world.Portals;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -28,8 +30,8 @@ public final class TransitEvents {
         BlockPos feet = player.blockPosition();
         Optional<MazeRecord> record = LabyrinthService.find(outer, feet);
         if (record.isEmpty() || !record.get().plan().geometry().bounds().isInside(feet)) {
-            LabyrinthTransit.returnTransition(player, record, LabyrinthTransit.DO_NOTHING)
-                    .teleport(player);
+            Portals.changeDimension(
+                    player, LabyrinthTransit.returnTransition(player, record, DimensionTransition.DO_NOTHING));
         } else {
             LabyrinthService.refresh(outer, outer.getChunkAt(feet), record.get());
             ArrivalPad.rescue(outer, record.get(), player);

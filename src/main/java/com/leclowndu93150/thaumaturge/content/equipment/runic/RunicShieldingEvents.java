@@ -37,7 +37,7 @@ public final class RunicShieldingEvents {
     }
 
     @SubscribeEvent
-    public static void onLivingDamage(LivingDamageEvent.Pre event) {
+    public static void onLivingDamage(LivingDamageEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && hasActiveShield(player)) {
             playEffect(player);
         }

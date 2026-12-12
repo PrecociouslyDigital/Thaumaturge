@@ -18,15 +18,14 @@ public record NitorCoreParticleOptions(float r, float g, float b) implements Par
                     Codec.FLOAT.fieldOf("b").forGetter(NitorCoreParticleOptions::b))
             .apply(inst, NitorCoreParticleOptions::new));
 
-    public static final StreamCodec<FriendlyByteBuf, NitorCoreParticleOptions> STREAM_CODEC =
-            StreamCodec.composite(
-                    ByteBufCodecs.FLOAT,
-                    NitorCoreParticleOptions::r,
-                    ByteBufCodecs.FLOAT,
-                    NitorCoreParticleOptions::g,
-                    ByteBufCodecs.FLOAT,
-                    NitorCoreParticleOptions::b,
-                    NitorCoreParticleOptions::new);
+    public static final StreamCodec<FriendlyByteBuf, NitorCoreParticleOptions> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.FLOAT,
+            NitorCoreParticleOptions::r,
+            ByteBufCodecs.FLOAT,
+            NitorCoreParticleOptions::g,
+            ByteBufCodecs.FLOAT,
+            NitorCoreParticleOptions::b,
+            NitorCoreParticleOptions::new);
 
     @Override
     public ParticleType<?> getType() {

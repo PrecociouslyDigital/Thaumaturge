@@ -1,13 +1,14 @@
 package com.leclowndu93150.thaumaturge.content.entity;
 
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -18,9 +19,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import net.minecraftforge.entity.IEntityAdditionalSpawnData;
 
-public final class EntityFallingTaint extends Entity implements IEntityWithComplexSpawn, ISidedHurt {
+public final class EntityFallingTaint extends Entity implements IEntityAdditionalSpawnData, ISidedHurt {
 
     private static final int MAX_HANG_TIME = 100;
     private static final int MAX_FALL_TIME = 600;
@@ -146,13 +147,15 @@ public final class EntityFallingTaint extends Entity implements IEntityWithCompl
     }
 
     @Override
-    public void writeSpawnData(RegistryFriendlyByteBuf buf) {
+    public void writeSpawnData(FriendlyByteBuf spawnBuffer) {
+        RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(spawnBuffer, CurrentRegistries.get());
         buf.writeVarInt(Block.getId(fallTile));
         buf.writeBlockPos(originPos);
     }
 
     @Override
-    public void readSpawnData(RegistryFriendlyByteBuf buf) {
+    public void readSpawnData(FriendlyByteBuf spawnBuffer) {
+        RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(spawnBuffer, CurrentRegistries.get());
         fallTile = Block.stateById(buf.readVarInt());
         originPos = buf.readBlockPos();
     }

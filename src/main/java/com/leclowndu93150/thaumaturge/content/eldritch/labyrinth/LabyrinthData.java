@@ -1,6 +1,8 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.labyrinth;
 
 import com.leclowndu93150.thaumaturge.api.labyrinth.MazeId;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -21,8 +23,9 @@ public final class LabyrinthData extends SavedData {
                     Codec.INT.fieldOf("next_id").forGetter(data -> data.nextId),
                     Codec.INT.fieldOf("next_region").forGetter(data -> data.nextRegion))
             .apply(instance, LabyrinthData::new));
-    public static final SavedData.Factory<LabyrinthData> TYPE =
-            new SavedData.Factory<>(LabyrinthData::new, LabyrinthData::load, DataFixTypes.LEVEL);
+    public static final com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<LabyrinthData> TYPE =
+            new com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<>(
+                    LabyrinthData::new, LabyrinthData::load, DataFixTypes.LEVEL);
 
     private final Int2ObjectMap<MazeRecord> mazes = new Int2ObjectLinkedOpenHashMap<>();
     private int nextId;
@@ -39,7 +42,7 @@ public final class LabyrinthData extends SavedData {
     }
 
     public static LabyrinthData get(ServerLevel outer) {
-        return outer.getDataStorage().computeIfAbsent(TYPE, "thaumaturge_labyrinths");
+        return SavedDataFactory.computeIfAbsent(outer.getDataStorage(), TYPE, "thaumaturge_labyrinths");
     }
 
     public Optional<MazeRecord> get(MazeId id) {
@@ -87,7 +90,8 @@ public final class LabyrinthData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag tag) {
+        HolderLookup.Provider registries = CurrentRegistries.get();
         TTNbt.store(tag, "labyrinth", CODEC, registries, this);
         return tag;
     }

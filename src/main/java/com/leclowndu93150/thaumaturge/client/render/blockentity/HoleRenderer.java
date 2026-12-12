@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.client.render.blockentity;
 import com.leclowndu93150.thaumaturge.client.effect.LateWorldRenderQueue;
 import com.leclowndu93150.thaumaturge.client.render.TTShaders;
 import com.leclowndu93150.thaumaturge.content.spell.block.BlockEntityHole;
+import com.leclowndu93150.thaumaturge.platform.client.RenderStateShards;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -34,9 +35,9 @@ public final class HoleRenderer implements BlockEntityRenderer<BlockEntityHole> 
                     .setShaderState(new RenderStateShard.ShaderStateShard(TTShaders::ender))
                     .setTextureState(new RenderStateShard.TextureStateShard(
                             TheEndPortalRenderer.END_PORTAL_LOCATION, false, false))
-                    .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
-                    .setWriteMaskState(RenderStateShard.COLOR_DEPTH_WRITE)
-                    .setCullState(RenderStateShard.NO_CULL)
+                    .setDepthTestState(RenderStateShards.LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(RenderStateShards.COLOR_DEPTH_WRITE)
+                    .setCullState(RenderStateShards.NO_CULL)
                     .createCompositeState(false));
 
     public HoleRenderer(BlockEntityRendererProvider.Context context) {}

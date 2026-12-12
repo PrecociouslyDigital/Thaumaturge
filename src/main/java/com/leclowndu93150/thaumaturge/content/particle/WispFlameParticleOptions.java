@@ -49,7 +49,7 @@ public record WispFlameParticleOptions(int color, float alpha, float scale, floa
 
     @Override
     public String writeToString() {
-        return this.getType() + "[color=" + this.color + ",alpha=" + this.alpha + ",scale=" + this.scale
-                + ",endScale=" + this.endScale + ",delay=" + this.delay + "]";
+        return this.getType() + "[color=" + this.color + ",alpha=" + this.alpha + ",scale=" + this.scale + ",endScale="
+                + this.endScale + ",delay=" + this.delay + "]";
     }
 }

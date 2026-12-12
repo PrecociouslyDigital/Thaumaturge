@@ -52,7 +52,7 @@ public record ShieldSparkParticleOptions(int color, float alpha, float scale, in
 
     @Override
     public String writeToString() {
-        return this.getType() + "[color=" + this.color + ",alpha=" + this.alpha + ",scale=" + this.scale
-                + ",age=" + this.age + ",delay=" + this.delay + ",additive=" + this.additive + "]";
+        return this.getType() + "[color=" + this.color + ",alpha=" + this.alpha + ",scale=" + this.scale + ",age="
+                + this.age + ",delay=" + this.delay + ",additive=" + this.additive + "]";
     }
 }

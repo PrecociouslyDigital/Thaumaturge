@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.taint.ecology;
 
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -24,13 +25,14 @@ public final class TaintEcologyState extends SavedData {
     private static final float MINIMUM_SATURATION = 0.0001F;
     private static final float DECAY_PER_TICK = 0.05F / 24000.0F;
 
-    private static final SavedData.Factory<TaintEcologyState> FACTORY =
-            new SavedData.Factory<>(TaintEcologyState::new, TaintEcologyState::load, DataFixTypes.LEVEL);
+    private static final com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<TaintEcologyState> FACTORY =
+            new com.leclowndu93150.thaumaturge.platform.world.SavedDataFactory<>(
+                    TaintEcologyState::new, TaintEcologyState::load, DataFixTypes.LEVEL);
 
     private final Map<Long, Entry> entries = new HashMap<>();
 
     public static TaintEcologyState get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(FACTORY, DATA_NAME);
+        return SavedDataFactory.computeIfAbsent(level.getDataStorage(), FACTORY, DATA_NAME);
     }
 
     public void copyTo(LevelChunk chunk) {
@@ -136,7 +138,7 @@ public final class TaintEcologyState extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public CompoundTag save(CompoundTag tag) {
         ListTag savedEntries = new ListTag();
         Iterator<Map.Entry<Long, Entry>> iterator = entries.entrySet().iterator();
         while (iterator.hasNext()) {

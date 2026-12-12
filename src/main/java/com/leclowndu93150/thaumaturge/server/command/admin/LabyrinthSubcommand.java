@@ -16,6 +16,8 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeRecord;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.definition.LabyrinthDefinition;
 import com.leclowndu93150.thaumaturge.content.eldritch.portal.ArrivalPad;
 import com.leclowndu93150.thaumaturge.content.eldritch.portal.PortalLink;
+import com.leclowndu93150.thaumaturge.platform.world.DimensionTransition;
+import com.leclowndu93150.thaumaturge.platform.world.Portals;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.mojang.brigadier.Command;
@@ -41,7 +43,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 
 final class LabyrinthSubcommand implements AdminSubcommand {
@@ -234,8 +235,10 @@ final class LabyrinthSubcommand implements AdminSubcommand {
         MazeRecord record = record(ctx);
         ServerLevel outer = outer(ctx);
         ArrivalPad.Arrival arrival = ArrivalPad.prepare(outer, record);
-        player.changeDimension(new DimensionTransition(
-                outer, arrival.pos(), Vec3.ZERO, arrival.yaw(), 0.0F, DimensionTransition.DO_NOTHING));
+        Portals.changeDimension(
+                player,
+                new DimensionTransition(
+                        outer, arrival.pos(), Vec3.ZERO, arrival.yaw(), 0.0F, DimensionTransition.DO_NOTHING));
         return record.plan().id().value();
     }
 

@@ -44,7 +44,7 @@ public record SlashParticleOptions(int duration, float yaw, float pitch, float r
 
     @Override
     public String writeToString() {
-        return this.getType() + "[duration=" + this.duration + ",yaw=" + this.yaw + ",pitch=" + this.pitch
-                + ",roll=" + this.roll + "]";
+        return this.getType() + "[duration=" + this.duration + ",yaw=" + this.yaw + ",pitch=" + this.pitch + ",roll="
+                + this.roll + "]";
     }
 }

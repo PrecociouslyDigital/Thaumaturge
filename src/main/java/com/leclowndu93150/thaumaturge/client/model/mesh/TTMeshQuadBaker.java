@@ -46,16 +46,7 @@ public final class TTMeshQuadBaker {
         Matrix3f normalTransform = transform.normal(new Matrix3f());
         for (int quad = 0; quad < part.quadCount(); quad++) {
             output.add(bakeQuad(
-                    part,
-                    quad,
-                    sprite,
-                    transform,
-                    normalTransform,
-                    tintIndex,
-                    flipV,
-                    shade,
-                    blockLight,
-                    skyLight));
+                    part, quad, sprite, transform, normalTransform, tintIndex, flipV, shade, blockLight, skyLight));
         }
     }
 

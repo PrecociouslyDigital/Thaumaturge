@@ -123,10 +123,7 @@ public final class MenuPech extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return pech != null
-                && pech.isAlive()
-                && pech.isDomesticated()
-                && pech.closerThan(player, REACH_BUFFER);
+        return pech != null && pech.isAlive() && pech.isDomesticated() && pech.closerThan(player, REACH_BUFFER);
     }
 
     @Override

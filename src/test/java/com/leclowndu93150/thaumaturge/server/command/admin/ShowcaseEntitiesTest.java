@@ -18,6 +18,7 @@ import com.leclowndu93150.thaumaturge.content.entity.boss.hierophant.EntityHiero
 import com.leclowndu93150.thaumaturge.content.entity.boss.hierophant.EntityHierophantSigil;
 import com.leclowndu93150.thaumaturge.content.spell.carrier.SpellCloud;
 import com.leclowndu93150.thaumaturge.content.spell.carrier.SpellProjectile;
+import com.leclowndu93150.thaumaturge.platform.event.EntityTickEvent;
 import java.util.Set;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -27,7 +28,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.living.MobDespawnEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import org.junit.jupiter.api.Test;
 
 class ShowcaseEntitiesTest {

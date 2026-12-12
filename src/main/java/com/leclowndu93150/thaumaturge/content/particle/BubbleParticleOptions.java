@@ -23,21 +23,20 @@ public record BubbleParticleOptions(int color, float alpha, float scale, int age
                     Codec.BOOL.fieldOf("droplet").forGetter(BubbleParticleOptions::droplet))
             .apply(inst, BubbleParticleOptions::new));
 
-    public static final StreamCodec<FriendlyByteBuf, BubbleParticleOptions> STREAM_CODEC =
-            StreamCodec.composite(
-                    ByteBufCodecs.INT,
-                    BubbleParticleOptions::color,
-                    ByteBufCodecs.FLOAT,
-                    BubbleParticleOptions::alpha,
-                    ByteBufCodecs.FLOAT,
-                    BubbleParticleOptions::scale,
-                    ByteBufCodecs.VAR_INT,
-                    BubbleParticleOptions::age,
-                    ByteBufCodecs.FLOAT,
-                    BubbleParticleOptions::buoyancy,
-                    ByteBufCodecs.BOOL,
-                    BubbleParticleOptions::droplet,
-                    BubbleParticleOptions::new);
+    public static final StreamCodec<FriendlyByteBuf, BubbleParticleOptions> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.INT,
+            BubbleParticleOptions::color,
+            ByteBufCodecs.FLOAT,
+            BubbleParticleOptions::alpha,
+            ByteBufCodecs.FLOAT,
+            BubbleParticleOptions::scale,
+            ByteBufCodecs.VAR_INT,
+            BubbleParticleOptions::age,
+            ByteBufCodecs.FLOAT,
+            BubbleParticleOptions::buoyancy,
+            ByteBufCodecs.BOOL,
+            BubbleParticleOptions::droplet,
+            BubbleParticleOptions::new);
 
     @Override
     public ParticleType<?> getType() {
@@ -51,7 +50,7 @@ public record BubbleParticleOptions(int color, float alpha, float scale, int age
 
     @Override
     public String writeToString() {
-        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.alpha
-                + " " + this.scale + " " + this.age + " " + this.buoyancy + " " + this.droplet;
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.alpha + " "
+                + this.scale + " " + this.age + " " + this.buoyancy + " " + this.droplet;
     }
 }

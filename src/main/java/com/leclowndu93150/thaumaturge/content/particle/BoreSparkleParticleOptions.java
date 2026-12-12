@@ -59,7 +59,7 @@ public record BoreSparkleParticleOptions(int targetEntityId, double tx, double t
 
     @Override
     public String writeToString() {
-        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.targetEntityId + " " + this.tx
-                + " " + this.ty + " " + this.tz + " " + this.r + " " + this.g + " " + this.b;
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.targetEntityId + " " + this.tx + " "
+                + this.ty + " " + this.tz + " " + this.r + " " + this.g + " " + this.b;
     }
 }

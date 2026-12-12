@@ -45,7 +45,7 @@ public record SlimyBubbleParticleOptions(int color, float alpha, float scale, in
 
     @Override
     public String writeToString() {
-        return this.getType() + "[color=" + this.color + ",alpha=" + this.alpha + ",scale=" + this.scale
-                + ",age=" + this.age + "]";
+        return this.getType() + "[color=" + this.color + ",alpha=" + this.alpha + ",scale=" + this.scale + ",age="
+                + this.age + "]";
     }
 }

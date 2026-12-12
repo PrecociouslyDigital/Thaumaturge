@@ -81,7 +81,7 @@ public final class FireBatModel<T extends Mob & IBatAnimated> extends Hierarchic
                                     0.5F,
                                     KeyframeAnimations.degreeVec(0.0F, 0.0F, 30.0F),
                                     AnimationChannel.Interpolations.LINEAR)))
-                    .build();
+            .build();
     private static final AnimationDefinition BAT_RESTING = AnimationDefinition.Builder.withLength(0.5F)
             .addAnimation(
                     "left_wing",
@@ -147,7 +147,7 @@ public final class FireBatModel<T extends Mob & IBatAnimated> extends Hierarchic
                                     0.5F,
                                     KeyframeAnimations.degreeVec(0.0F, 0.0F, -109.0F),
                                     AnimationChannel.Interpolations.LINEAR)))
-                    .build();
+            .build();
 
     private final ModelPart root;
     private final ModelPart head;

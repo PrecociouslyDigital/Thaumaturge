@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.items.IHoverGear;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
 import com.leclowndu93150.thaumaturge.mixin.server.network.ServerGamePacketListenerImplAccessor;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.resources.ResourceLocation;
@@ -117,8 +118,8 @@ public final class HoverManager {
 
     private static void keepAloft(ServerPlayer player) {
         AttributeInstance flight = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
-        if (flight != null && !flight.hasModifier(FLIGHT_MODIFIER_ID)) {
-            flight.addTransientModifier(new AttributeModifier(
+        if (flight != null && !(flight.getModifier(AttributeIds.uuid(FLIGHT_MODIFIER_ID)) != null)) {
+            flight.addTransientModifier(AttributeIds.modifier(
                     FLIGHT_MODIFIER_ID, FLIGHT_MODIFIER_VALUE, AttributeModifier.Operation.ADDITION));
         }
         Abilities abilities = player.getAbilities();
@@ -131,7 +132,7 @@ public final class HoverManager {
     private static void land(ServerPlayer player) {
         AttributeInstance flight = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         if (flight != null) {
-            flight.removeModifier(FLIGHT_MODIFIER_ID);
+            flight.removeModifier(AttributeIds.uuid(FLIGHT_MODIFIER_ID));
         }
         Abilities abilities = player.getAbilities();
         if (abilities.flying && !player.getAbilities().mayfly) {

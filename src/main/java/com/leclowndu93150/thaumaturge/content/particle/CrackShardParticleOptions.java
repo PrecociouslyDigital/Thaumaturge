@@ -20,17 +20,16 @@ public record CrackShardParticleOptions(int color, int variant, float scale, int
                     Codec.INT.fieldOf("age").forGetter(CrackShardParticleOptions::age))
             .apply(inst, CrackShardParticleOptions::new));
 
-    public static final StreamCodec<FriendlyByteBuf, CrackShardParticleOptions> STREAM_CODEC =
-            StreamCodec.composite(
-                    ByteBufCodecs.INT,
-                    CrackShardParticleOptions::color,
-                    ByteBufCodecs.VAR_INT,
-                    CrackShardParticleOptions::variant,
-                    ByteBufCodecs.FLOAT,
-                    CrackShardParticleOptions::scale,
-                    ByteBufCodecs.VAR_INT,
-                    CrackShardParticleOptions::age,
-                    CrackShardParticleOptions::new);
+    public static final StreamCodec<FriendlyByteBuf, CrackShardParticleOptions> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.INT,
+            CrackShardParticleOptions::color,
+            ByteBufCodecs.VAR_INT,
+            CrackShardParticleOptions::variant,
+            ByteBufCodecs.FLOAT,
+            CrackShardParticleOptions::scale,
+            ByteBufCodecs.VAR_INT,
+            CrackShardParticleOptions::age,
+            CrackShardParticleOptions::new);
 
     @Override
     public ParticleType<?> getType() {
@@ -44,7 +43,7 @@ public record CrackShardParticleOptions(int color, int variant, float scale, int
 
     @Override
     public String writeToString() {
-        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.variant
-                + " " + this.scale + " " + this.age;
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.variant + " "
+                + this.scale + " " + this.age;
     }
 }

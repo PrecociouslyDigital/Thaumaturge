@@ -996,8 +996,8 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
         }
         boolean hurt = target.hurt(source, damage);
         if (hurt) {
-            float knockback = (float) getAttributeValue(Attributes.ATTACK_KNOCKBACK)
-                    + EnchantmentHelper.getKnockbackBonus(this);
+            float knockback =
+                    (float) getAttributeValue(Attributes.ATTACK_KNOCKBACK) + EnchantmentHelper.getKnockbackBonus(this);
             if (knockback > 0.0F && target instanceof LivingEntity living) {
                 living.knockback(
                         knockback * 0.5F, Mth.sin(getYRot() * Mth.DEG_TO_RAD), -Mth.cos(getYRot() * Mth.DEG_TO_RAD));

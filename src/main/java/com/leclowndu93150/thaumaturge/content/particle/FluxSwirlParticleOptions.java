@@ -19,15 +19,14 @@ public record FluxSwirlParticleOptions(int color, float scale, float endScale) i
                     Codec.FLOAT.fieldOf("end_scale").forGetter(FluxSwirlParticleOptions::endScale))
             .apply(inst, FluxSwirlParticleOptions::new));
 
-    public static final StreamCodec<FriendlyByteBuf, FluxSwirlParticleOptions> STREAM_CODEC =
-            StreamCodec.composite(
-                    ByteBufCodecs.INT,
-                    FluxSwirlParticleOptions::color,
-                    ByteBufCodecs.FLOAT,
-                    FluxSwirlParticleOptions::scale,
-                    ByteBufCodecs.FLOAT,
-                    FluxSwirlParticleOptions::endScale,
-                    FluxSwirlParticleOptions::new);
+    public static final StreamCodec<FriendlyByteBuf, FluxSwirlParticleOptions> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.INT,
+            FluxSwirlParticleOptions::color,
+            ByteBufCodecs.FLOAT,
+            FluxSwirlParticleOptions::scale,
+            ByteBufCodecs.FLOAT,
+            FluxSwirlParticleOptions::endScale,
+            FluxSwirlParticleOptions::new);
 
     @Override
     public ParticleType<?> getType() {
@@ -41,7 +40,7 @@ public record FluxSwirlParticleOptions(int color, float scale, float endScale) i
 
     @Override
     public String writeToString() {
-        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.scale
-                + " " + this.endScale;
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.scale + " "
+                + this.endScale;
     }
 }

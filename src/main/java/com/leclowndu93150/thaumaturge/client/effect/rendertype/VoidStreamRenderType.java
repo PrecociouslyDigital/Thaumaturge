@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.client.effect.rendertype;
 
 import com.leclowndu93150.thaumaturge.client.render.TTShaders;
+import com.leclowndu93150.thaumaturge.platform.client.RenderStateShards;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.RenderStateShard;
@@ -27,10 +28,10 @@ public final class VoidStreamRenderType {
             RenderType.CompositeState.builder()
                     .setShaderState(SHADER)
                     .setTextureState(TEXTURE_STATE)
-                    .setTransparencyState(RenderStateShard.ADDITIVE_TRANSPARENCY)
-                    .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
-                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
-                    .setCullState(RenderStateShard.NO_CULL)
+                    .setTransparencyState(RenderStateShards.ADDITIVE_TRANSPARENCY)
+                    .setDepthTestState(RenderStateShards.LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(RenderStateShards.COLOR_WRITE)
+                    .setCullState(RenderStateShards.NO_CULL)
                     .createCompositeState(false));
 
     public static final RenderType TRANSLUCENT = RenderType.create(
@@ -43,10 +44,10 @@ public final class VoidStreamRenderType {
             RenderType.CompositeState.builder()
                     .setShaderState(SHADER)
                     .setTextureState(TEXTURE_STATE)
-                    .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
-                    .setDepthTestState(RenderStateShard.LEQUAL_DEPTH_TEST)
-                    .setWriteMaskState(RenderStateShard.COLOR_DEPTH_WRITE)
-                    .setCullState(RenderStateShard.NO_CULL)
+                    .setTransparencyState(RenderStateShards.TRANSLUCENT_TRANSPARENCY)
+                    .setDepthTestState(RenderStateShards.LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(RenderStateShards.COLOR_DEPTH_WRITE)
+                    .setCullState(RenderStateShards.NO_CULL)
                     .createCompositeState(false));
 
     private VoidStreamRenderType() {}

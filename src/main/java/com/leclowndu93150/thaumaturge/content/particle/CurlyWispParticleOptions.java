@@ -22,19 +22,18 @@ public record CurlyWispParticleOptions(int color, float alpha, float scale, int 
                     Codec.INT.fieldOf("seed").forGetter(CurlyWispParticleOptions::seed))
             .apply(inst, CurlyWispParticleOptions::new));
 
-    public static final StreamCodec<FriendlyByteBuf, CurlyWispParticleOptions> STREAM_CODEC =
-            StreamCodec.composite(
-                    ByteBufCodecs.INT,
-                    CurlyWispParticleOptions::color,
-                    ByteBufCodecs.FLOAT,
-                    CurlyWispParticleOptions::alpha,
-                    ByteBufCodecs.FLOAT,
-                    CurlyWispParticleOptions::scale,
-                    ByteBufCodecs.VAR_INT,
-                    CurlyWispParticleOptions::delay,
-                    ByteBufCodecs.VAR_INT,
-                    CurlyWispParticleOptions::seed,
-                    CurlyWispParticleOptions::new);
+    public static final StreamCodec<FriendlyByteBuf, CurlyWispParticleOptions> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.INT,
+            CurlyWispParticleOptions::color,
+            ByteBufCodecs.FLOAT,
+            CurlyWispParticleOptions::alpha,
+            ByteBufCodecs.FLOAT,
+            CurlyWispParticleOptions::scale,
+            ByteBufCodecs.VAR_INT,
+            CurlyWispParticleOptions::delay,
+            ByteBufCodecs.VAR_INT,
+            CurlyWispParticleOptions::seed,
+            CurlyWispParticleOptions::new);
 
     @Override
     public ParticleType<?> getType() {
@@ -48,7 +47,7 @@ public record CurlyWispParticleOptions(int color, float alpha, float scale, int 
 
     @Override
     public String writeToString() {
-        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.alpha
-                + " " + this.scale + " " + this.delay + " " + this.seed;
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.alpha + " "
+                + this.scale + " " + this.delay + " " + this.seed;
     }
 }

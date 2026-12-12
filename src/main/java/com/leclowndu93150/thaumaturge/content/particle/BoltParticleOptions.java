@@ -54,7 +54,7 @@ public record BoltParticleOptions(
 
     @Override
     public String writeToString() {
-        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.targetX + " " + this.targetY
-                + " " + this.targetZ + " " + this.r + " " + this.g + " " + this.b + " " + this.width;
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.targetX + " " + this.targetY + " "
+                + this.targetZ + " " + this.r + " " + this.g + " " + this.b + " " + this.width;
     }
 }

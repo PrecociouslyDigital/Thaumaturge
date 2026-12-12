@@ -243,11 +243,7 @@ public final class MenuGolemLogistics extends AbstractContainerMenu {
 
     private static String keyOf(ItemStack stack) {
         String name = stack.getHoverName().getString();
-        return name
-                + KEY_SEPARATOR
-                + BuiltInRegistries.ITEM.getKey(stack.getItem())
-                + KEY_SEPARATOR
-                + stack.getTag();
+        return name + KEY_SEPARATOR + BuiltInRegistries.ITEM.getKey(stack.getItem()) + KEY_SEPARATOR + stack.getTag();
     }
 
     @Override

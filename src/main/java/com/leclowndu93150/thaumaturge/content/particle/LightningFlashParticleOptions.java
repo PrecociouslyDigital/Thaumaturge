@@ -41,7 +41,7 @@ public record LightningFlashParticleOptions(int color, float alpha, float scale)
 
     @Override
     public String writeToString() {
-        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.alpha
-                + " " + this.scale;
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.alpha + " "
+                + this.scale;
     }
 }

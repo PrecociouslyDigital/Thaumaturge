@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraitGoals;
 import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraitModifiers;
 import com.leclowndu93150.thaumaturge.mixin.world.entity.MobAccessor;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -88,8 +89,9 @@ public final class MobTraitEngine {
             AttributeInstance instance = mob.getAttribute(attribute.value());
             if (instance != null) {
                 for (AttributeModifier modifier : List.copyOf(instance.getModifiers())) {
-                    if (isTraitModifier(modifier.id()) && !expected.containsKey(modifier.id())) {
-                        instance.removeModifier(modifier.id());
+                    if (isTraitModifier(AttributeIds.id(modifier))
+                            && !expected.containsKey(AttributeIds.id(modifier))) {
+                        instance.removeModifier(AttributeIds.uuid(AttributeIds.id(modifier)));
                     }
                 }
             }
@@ -98,8 +100,8 @@ public final class MobTraitEngine {
             AttributeInstance instance = mob.getAttribute(entry.attribute());
             if (instance != null
                     && !entry.modifier()
-                            .equals(instance.getModifier(entry.modifier().id()))) {
-                instance.removeModifier(entry.modifier().id());
+                            .equals(instance.getModifier(AttributeIds.uuid(AttributeIds.id(entry.modifier()))))) {
+                instance.removeModifier(AttributeIds.uuid(AttributeIds.id(entry.modifier())));
                 instance.addPermanentModifier(entry.modifier());
             }
         }
@@ -173,7 +175,7 @@ public final class MobTraitEngine {
         public void add(Attribute attribute, double amount, AttributeModifier.Operation operation) {
             ResourceLocation id =
                     TTIds.rl(MODIFIER_ROOT + trait.getNamespace() + SEPARATOR + trait.getPath() + SEPARATOR + index++);
-            expected.put(id, new Expected(attribute, new AttributeModifier(id, amount, operation)));
+            expected.put(id, new Expected(attribute, AttributeIds.modifier(id, amount, operation)));
         }
 
         @Override

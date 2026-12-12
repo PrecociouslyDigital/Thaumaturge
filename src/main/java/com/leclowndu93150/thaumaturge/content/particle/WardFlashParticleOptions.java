@@ -72,7 +72,7 @@ public record WardFlashParticleOptions(Direction face, float hitX, float hitY, f
 
     @Override
     public String writeToString() {
-        return this.getType() + "[face=" + this.face + ",hitX=" + this.hitX + ",hitY=" + this.hitY
-                + ",hitZ=" + this.hitZ + "]";
+        return this.getType() + "[face=" + this.face + ",hitX=" + this.hitX + ",hitY=" + this.hitY + ",hitZ="
+                + this.hitZ + "]";
     }
 }

@@ -18,8 +18,8 @@ public final class TTHudEvents {
     @SubscribeEvent
     public static void registerLayers(RegisterGuiOverlaysEvent event) {
         HoverHudOverlay hoverHud = new HoverHudOverlay();
-        LeftHudStack leftHudStack = new LeftHudStack(
-                List.of(CasterHudOverlay.dialGauge(), new AuraHudOverlay(), new SanityHudOverlay()));
+        LeftHudStack leftHudStack =
+                new LeftHudStack(List.of(CasterHudOverlay.dialGauge(), new AuraHudOverlay(), new SanityHudOverlay()));
         KnowledgeGainOverlay knowledgeGain = new KnowledgeGainOverlay();
         CasterHudOverlay casterHud = new CasterHudOverlay();
         RechargeHudOverlay rechargeHud = new RechargeHudOverlay();

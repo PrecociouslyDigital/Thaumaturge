@@ -84,6 +84,7 @@ import com.leclowndu93150.thaumaturge.content.world.mound.LootBagItem;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredItem;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import com.leclowndu93150.thaumaturge.platform.world.ArmorDurability;
+import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.BiFunction;
@@ -1085,12 +1086,12 @@ public final class TTItems {
                     .attributes(ItemAttributeModifiers.builder()
                             .add(
                                     Attributes.ARMOR,
-                                    new AttributeModifier(
+                                    AttributeIds.modifier(
                                             GOGGLES_REVEALING_ID, 1, AttributeModifier.Operation.ADDITION),
                                     EquipmentSlotGroup.HEAD)
                             .add(
                                     Attributes.ARMOR_TOUGHNESS,
-                                    new AttributeModifier(
+                                    AttributeIds.modifier(
                                             GOGGLES_REVEALING_ID, 1, AttributeModifier.Operation.ADDITION),
                                     EquipmentSlotGroup.HEAD)
                             .build()));

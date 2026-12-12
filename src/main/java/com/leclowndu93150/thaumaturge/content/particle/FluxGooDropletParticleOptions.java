@@ -40,7 +40,7 @@ public record FluxGooDropletParticleOptions(int color, float alpha, int lifetime
 
     @Override
     public String writeToString() {
-        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.alpha
-                + " " + this.lifetime;
+        return BuiltInRegistries.PARTICLE_TYPE.getId(this.getType()) + " " + this.color + " " + this.alpha + " "
+                + this.lifetime;
     }
 }

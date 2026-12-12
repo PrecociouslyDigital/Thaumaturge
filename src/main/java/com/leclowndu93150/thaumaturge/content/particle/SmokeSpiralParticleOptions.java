@@ -52,7 +52,7 @@ public record SmokeSpiralParticleOptions(float radius, int start, int minY, floa
 
     @Override
     public String writeToString() {
-        return this.getType() + "[radius=" + this.radius + ",start=" + this.start + ",minY=" + this.minY
-                + ",r=" + this.r + ",g=" + this.g + ",b=" + this.b + "]";
+        return this.getType() + "[radius=" + this.radius + ",start=" + this.start + ",minY=" + this.minY + ",r="
+                + this.r + ",g=" + this.g + ",b=" + this.b + "]";
     }
 }

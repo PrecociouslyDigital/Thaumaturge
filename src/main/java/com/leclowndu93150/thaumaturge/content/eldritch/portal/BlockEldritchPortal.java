@@ -1,10 +1,14 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.portal;
 
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
+import com.leclowndu93150.thaumaturge.platform.world.DimensionTransition;
+import com.leclowndu93150.thaumaturge.platform.world.Portal;
+import com.leclowndu93150.thaumaturge.platform.world.Portals;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -43,16 +47,30 @@ public final class BlockEldritchPortal extends BaseEntityBlock implements Portal
     private void touchNearby(ServerLevel level, BlockPos pos, BlockEntityEldritchPortal portal) {
         for (ServerPlayer player : level.getEntitiesOfClass(
                 ServerPlayer.class, LevelSpaces.worldBox(level, pos, portal.reach()), EntitySelector.NO_SPECTATORS)) {
-            if (player.isPassenger() || player.isVehicle() || !LabyrinthTransit.touch(level, player, portal.link())) {
-                INSIDE_TICKS.remove(player);
-                continue;
-            }
-            int ticks = INSIDE_TICKS.merge(player, 1, Integer::sum);
-            if (ticks >= LabyrinthTransit.transitionTime(level, player)) {
-                INSIDE_TICKS.remove(player);
-                LabyrinthTransit.destination(level, player).ifPresent(transition -> transition.teleport(player));
+            if (!player.isPassenger() && !player.isVehicle() && LabyrinthTransit.touch(level, player, portal.link())) {
+                Portals.setAsInsidePortal(player, this, pos);
             }
         }
+    }
+
+    @Override
+    public int getPortalTransitionTime(ServerLevel level, Entity entity) {
+        return entity instanceof ServerPlayer player
+                ? LabyrinthTransit.transitionTime(level, player)
+                : Integer.MAX_VALUE;
+    }
+
+    @Override
+    public @Nullable DimensionTransition getPortalDestination(
+            ServerLevel level, Entity entity, BlockPos portalEntryPos) {
+        return entity instanceof ServerPlayer player
+                ? LabyrinthTransit.destination(level, player).orElse(null)
+                : null;
+    }
+
+    @Override
+    public Portal.Transition getLocalTransition() {
+        return Portal.Transition.CONFUSION;
     }
 
     @Override

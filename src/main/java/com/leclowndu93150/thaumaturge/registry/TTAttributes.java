@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
 import com.leclowndu93150.thaumaturge.content.equipment.trim.TrimBonuses;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
+import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -54,7 +55,7 @@ public final class TTAttributes {
             if (contribution != 0) {
                 event.addModifier(
                         VIS_DISCOUNT,
-                        new AttributeModifier(
+                        AttributeIds.modifier(
                                 BuiltInRegistries.ITEM.getKey(
                                         event.getItemStack().getItem()),
                                 contribution,
@@ -72,7 +73,7 @@ public final class TTAttributes {
             EquipmentSlot slot = equipable.getEquipmentSlot();
             event.addModifier(
                     VIS_DISCOUNT,
-                    new AttributeModifier(
+                    AttributeIds.modifier(
                             TRIM_DISCOUNT_IDS.get(slot), discount / PERCENT, AttributeModifier.Operation.ADDITION),
                     EquipmentSlotGroup.bySlot(slot));
         }
