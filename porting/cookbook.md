@@ -87,29 +87,37 @@ After:
 EssentiaAccess.bind(TTDataComponents.ASPECT_FILTER::get);
 ```
 
-## vanilla-components: Vanilla data components have 1.20.1 methods
+## vanilla-components: Vanilla data components without a shim
 
-Matches: `variable DataComponents|package net.minecraft.core.component does not exist|class PotionContents|class DataComponentPatch|class DataComponentMap`
+Matches: `variable TOOL|variable FOOD|variable RARITY|variable TRIM|variable BLOCK_ENTITY_DATA|variable ATTRIBUTE_MODIFIERS|variable ENCHANTMENT_GLINT_OVERRIDE|class Tool|package net.minecraft.world.item.component does not exist`
 
-The mod's own components (`TTDataComponents`) already work through `Components`. Vanilla's `DataComponents` do not exist in 1.20.1. Use the stack method that 1.20.1 has for each one.
+`Components` already handles the mod's components and vanilla `DAMAGE`, `CUSTOM_NAME`, `POTION_CONTENTS` and `STORED_ENCHANTMENTS`. Do not change those calls. The vanilla components below have no shim. Use the 1.20.1 method instead.
 
 | 1.21 | 1.20.1 |
 |---|---|
-| `stack.get(DataComponents.DAMAGE)` | `stack.getDamageValue()` |
-| `stack.set(DataComponents.DAMAGE, n)` | `stack.setDamageValue(n)` |
-| `stack.has(DataComponents.CUSTOM_NAME)` | `stack.hasCustomHoverName()` |
-| `stack.get(DataComponents.CUSTOM_NAME)` | `stack.hasCustomHoverName() ? stack.getHoverName() : null` |
-| `stack.set(DataComponents.CUSTOM_NAME, name)` | `stack.setHoverName(name)` |
-| `stack.get(DataComponents.POTION_CONTENTS)` then `.potion()` | `PotionUtils.getPotion(stack)` |
-| `PotionContents.getAllEffects()` or `.customEffects()` | `PotionUtils.getMobEffects(stack)` |
-| `PotionContents.getColor()` | `PotionUtils.getColor(stack)` |
-| `stack.set(DataComponents.POTION_CONTENTS, new PotionContents(potion))` | `PotionUtils.setPotion(stack, potion.value())` |
-| `stack.get(DataComponents.RARITY)` | `stack.getRarity()` |
-| `stack.get(DataComponents.STORED_ENCHANTMENTS)` | `EnchantedBookItem.getEnchantments(stack)` |
-| `stack.get(DataComponents.BLOCK_ENTITY_DATA)` | `BlockItem.getBlockEntityData(stack)` |
+| `Components.get(stack, DataComponents.FOOD) != null` | `stack.isEdible()` |
+| `Components.get(stack, DataComponents.RARITY)` | `stack.getRarity()` |
+| `Components.get(stack, DataComponents.TRIM)` | `ArmorTrim.getTrim(level.registryAccess(), stack)`, an Optional |
+| `Components.get(stack, DataComponents.BLOCK_ENTITY_DATA)` | `BlockItem.getBlockEntityData(stack)`, a CompoundTag or null |
+| `Components.get(stack, DataComponents.ATTRIBUTE_MODIFIERS)` | `stack.getAttributeModifiers(slot)` for each slot |
+| a `Tool` rule that a block is mineable with a pickaxe | `stack.canPerformAction(ToolActions.PICKAXE_DIG)` |
+| `tool.getMiningSpeed(state)` | `stack.getDestroySpeed(state)` |
 
-For any other vanilla component, look up the 1.20.1 `ItemStack` API with the api tool.
+## entity-api: Entity methods that 1.20.1 names differently
 
+Matches: `method igniteForSeconds|method getDefaultGravity|variable UNDEAD|method getKnownMovement|class Arrow|method dropCustomDeathLoot`
+
+| 1.21 | 1.20.1 |
+|---|---|
+| `entity.igniteForSeconds(s)` | `entity.setSecondsOnFire((int) s)` |
+| `entity.getType().is(EntityTypeTags.UNDEAD)` | `entity.getMobType() == MobType.UNDEAD` (entity must be a LivingEntity) |
+| `target.getKnownMovement()` | `target.getDeltaMovement()` |
+| `new Arrow(level, owner, arrowStack, weapon)` | `new Arrow(level, owner)` then `arrow.setEffectsFromItem(arrowStack)` |
+| `dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean hit)` | `dropCustomDeathLoot(DamageSource source, int looting, boolean hit)` |
+| `protected double getDefaultGravity()` on a projectile | `protected float getGravity()` |
+| `new ClipContext(from, to, block, fluid, collisionContext)` | `new ClipContext(from, to, block, fluid, entity)`, passing the entity the context was made for |
+
+Keep any value the 1.21 code passes. Never pass null where 1.21 passed a real entity or context.
 
 ## gui-layer: GUI layers become Forge overlays
 

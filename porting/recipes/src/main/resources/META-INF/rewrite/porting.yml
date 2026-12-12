@@ -15,6 +15,31 @@ recipeList:
       methodPattern: net.minecraft.world.item.ItemStack applyComponents(..)
       template: "{0}.applyTo({select})"
   - com.leclowndu93150.thaumaturge.porting.ImplicitComponentHolders
+  - com.leclowndu93150.thaumaturge.porting.LootTableKeys
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: net.minecraft.server.MinecraftServer reloadableRegistries()
+      newMethodName: getLootData
+  - com.leclowndu93150.thaumaturge.porting.AddParameter:
+      methodPattern: net.minecraft.world.entity.Mob finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor, net.minecraft.world.DifficultyInstance, net.minecraft.world.entity.MobSpawnType, net.minecraft.world.entity.SpawnGroupData)
+      parameterType: net.minecraft.nbt.CompoundTag
+      parameterName: tag
+      argument: "null"
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.neoforged.neoforge.common.extensions.IPlayerExtension openMenu(..)
+      template: "Menus.openMenu({select}, {0}, {1})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.Menus]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.item.ItemStack hurtAndBreak(int, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.EquipmentSlot)
+      template: "{select}.hurtAndBreak({0}, {1}, broken -> broken.broadcastBreakEvent({2}))"
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent
+      newFullyQualifiedTypeName: net.minecraftforge.event.entity.SpawnPlacementRegisterEvent
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.entity.SpawnPlacementTypes
+      newFullyQualifiedTypeName: net.minecraft.world.entity.SpawnPlacements$Type
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.entity.SpawnPlacementType
+      newFullyQualifiedTypeName: net.minecraft.world.entity.SpawnPlacements$Type
   - com.leclowndu93150.thaumaturge.porting.HolderCallToStatic:
       receiverTypes:
         - net.minecraft.world.entity.Entity
