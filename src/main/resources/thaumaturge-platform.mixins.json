@@ -10,7 +10,9 @@
     "FluidTypeRenderPropertiesAccessor",
     "ItemRenderPropertiesAccessor",
     "MobEffectRenderPropertiesAccessor",
-    "EntityTypeBuilderMixin"
+    "EntityTypeBuilderMixin",
+    "BlockItemImplicitComponentsMixin",
+    "BlockEntityImplicitComponentsMixin"
   ],
   "client": [
     "ClientLevelEntityTickMixin"

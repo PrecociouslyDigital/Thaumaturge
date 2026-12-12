@@ -11,7 +11,10 @@ recipeList:
       methodNames: [get, getOrDefault, has, set, remove, update]
       keyType: net.minecraft.core.component.DataComponentType
       staticClass: com.leclowndu93150.thaumaturge.platform.component.Components
-      excludedConstantsOf: net.minecraft.core.component.DataComponents
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.item.ItemStack applyComponents(..)
+      template: "{0}.applyTo({select})"
+  - com.leclowndu93150.thaumaturge.porting.ImplicitComponentHolders
   - com.leclowndu93150.thaumaturge.porting.HolderCallToStatic:
       receiverTypes:
         - net.minecraft.world.entity.Entity
@@ -32,6 +35,8 @@ recipeList:
       elementType: net.minecraft.world.entity.ai.attributes.Attribute
   - com.leclowndu93150.thaumaturge.porting.UnwrapHolder:
       elementType: net.minecraft.world.item.ArmorMaterial
+  - com.leclowndu93150.thaumaturge.porting.UnwrapHolder:
+      elementType: net.minecraft.world.item.alchemy.Potion
   - com.leclowndu93150.thaumaturge.porting.HolderCallToStatic:
       receiverTypes:
         - net.minecraft.world.level.Level
@@ -206,6 +211,30 @@ recipeList:
   - org.openrewrite.java.ChangePackage:
       oldPackageName: net.neoforged.neoforge.registries.datamaps
       newPackageName: com.leclowndu93150.thaumaturge.platform.registries.datamaps
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.core.component.DataComponents
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.DataComponents
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.core.component.DataComponentPatch
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.DataComponentPatch
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.core.component.DataComponentPredicate
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.DataComponentPredicate
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.core.component.DataComponentMap
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.DataComponentMap
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.core.component.TypedDataComponent
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.TypedDataComponent
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.item.alchemy.PotionContents
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.PotionContents
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.item.enchantment.ItemEnchantments
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.ItemEnchantments
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.level.block.entity.BlockEntity$DataComponentInput
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.DataComponentInput
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.core.component.DataComponentType
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.DataComponentType

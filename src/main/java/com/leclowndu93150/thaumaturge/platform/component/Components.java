@@ -1,18 +1,8 @@
 package com.leclowndu93150.thaumaturge.platform.component;
 
-import com.google.common.cache.Cache;
-import com.google.common.cache.CacheBuilder;
-import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
-import com.mojang.serialization.DynamicOps;
-import java.util.Optional;
-import java.util.concurrent.ExecutionException;
 import java.util.function.BiFunction;
 import java.util.function.UnaryOperator;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
-import net.minecraft.nbt.Tag;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,18 +11,14 @@ import org.jetbrains.annotations.Nullable;
  * method of the same name. Values live in the stack's tag under the component id.
  */
 public final class Components {
-    private static final Cache<Tag, Optional<Object>> DECODED =
-            CacheBuilder.newBuilder().weakKeys().maximumSize(8192).build();
-
     private Components() {}
 
     public static <T> @Nullable T get(ItemStack stack, DataComponentType<T> type) {
-        CompoundTag tag = stack.getTag();
-        Tag stored = tag == null ? null : tag.get(key(type));
+        T stored = type.storage().get(stack);
         if (stored == null) {
             return stack.getItem() instanceof DefaultComponents defaults ? defaults.defaultComponent(type) : null;
         }
-        return decode(type, stored);
+        return stored;
     }
 
     public static <T> @Nullable T get(
@@ -63,9 +49,9 @@ public final class Components {
     public static <T> @Nullable T set(ItemStack stack, DataComponentType<T> type, @Nullable T value) {
         T previous = get(stack, type);
         if (value == null) {
-            stack.removeTagKey(key(type));
+            type.storage().remove(stack);
         } else {
-            stack.getOrCreateTag().put(key(type), encode(type, value));
+            type.storage().set(stack, value);
         }
         return previous;
     }
@@ -110,33 +96,5 @@ public final class Components {
             U argument,
             BiFunction<T, U, T> change) {
         return update(stack, type.get(), fallback, argument, change);
-    }
-
-    private static String key(DataComponentType<?> type) {
-        return type.id().toString();
-    }
-
-    private static <T> Tag encode(DataComponentType<T> type, T value) {
-        return type.codec().encodeStart(ops(), value).getOrThrow(false, message -> {
-            throw new IllegalArgumentException("Cannot store " + value + " as " + type + ": " + message);
-        });
-    }
-
-    @SuppressWarnings("unchecked")
-    private static <T> @Nullable T decode(DataComponentType<T> type, Tag stored) {
-        try {
-            return (T) DECODED.get(
-                            stored,
-                            () -> type.codec().parse(ops(), stored).result().map(value -> value))
-                    .orElse(null);
-        } catch (ExecutionException e) {
-            throw new IllegalStateException("Cannot read " + type + " from " + stored, e.getCause());
-        }
-    }
-
-    private static DynamicOps<Tag> ops() {
-        return CurrentRegistries.find()
-                .<DynamicOps<Tag>>map(registries -> RegistryOps.create(NbtOps.INSTANCE, registries))
-                .orElse(NbtOps.INSTANCE);
     }
 }
