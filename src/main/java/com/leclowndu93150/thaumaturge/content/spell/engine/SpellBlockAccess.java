@@ -6,9 +6,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.util.BlockSnapshot;
 import net.minecraftforge.event.ForgeEventFactory;
-import net.neoforged.neoforge.common.CommonHooks;
 
 public final class SpellBlockAccess {
     private SpellBlockAccess() {}
@@ -18,13 +18,12 @@ public final class SpellBlockAccess {
         LivingEntity caster = ctx.caster();
         if (caster instanceof ServerPlayer player) {
             return player.mayInteract(level, pos)
-                    && !CommonHooks.fireBlockBreak(
+                    && ForgeHooks.onBlockBreakEvent(
                                     level,
                                     player.gameMode.getGameModeForPlayer(),
                                     player,
-                                    pos,
-                                    level.getBlockState(pos))
-                            .isCanceled();
+                                    pos)
+                            != -1;
         }
         return mayGrief(ctx, caster);
     }

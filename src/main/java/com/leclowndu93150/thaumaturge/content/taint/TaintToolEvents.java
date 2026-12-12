@@ -1,14 +1,10 @@
 package com.leclowndu93150.thaumaturge.content.taint;
 
 import com.leclowndu93150.thaumaturge.TTIds;
-import com.leclowndu93150.thaumaturge.platform.component.Components;
-import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.Tool;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -29,21 +25,7 @@ public final class TaintToolEvents {
         if (!held.is(TTItemTags.TAINT_TOOLS)) {
             return;
         }
-        Tool tool = Components.get(held, DataComponents.TOOL);
-        if (tool == null) {
-            return;
-        }
-        float toolSpeed = bestRuleSpeed(tool) + (float) player.getAttributeValue(Attributes.MINING_EFFICIENCY);
+        float toolSpeed = held.getDestroySpeed(event.getState());
         event.setNewSpeed(event.getNewSpeed() * toolSpeed * TAINT_TOOL_SPEED_MULTIPLIER);
-    }
-
-    private static float bestRuleSpeed(Tool tool) {
-        float best = tool.defaultMiningSpeed();
-        for (Tool.Rule rule : tool.rules()) {
-            if (rule.speed().isPresent()) {
-                best = Math.max(best, rule.speed().get());
-            }
-        }
-        return best;
     }
 }

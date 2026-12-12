@@ -8,9 +8,9 @@ import com.leclowndu93150.thaumaturge.registry.TTSpellBehaviors;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobType;
 
 public record SieveFlow() implements SpellBehavior {
     public static final MapCodec<SieveFlow> CODEC = MapCodec.unit(new SieveFlow());
@@ -51,8 +51,8 @@ public record SieveFlow() implements SpellBehavior {
             case ENTITIES -> true;
             case ENEMIES -> !ctx.isAlly(living);
             case ALLIES -> ctx.isAlly(living);
-            case UNDEAD -> living.getType().is(EntityTypeTags.UNDEAD);
-            default -> !living.getType().is(EntityTypeTags.UNDEAD);
+            case UNDEAD -> living.getMobType() == MobType.UNDEAD;
+            default -> living.getMobType() != MobType.UNDEAD;
         };
     }
 

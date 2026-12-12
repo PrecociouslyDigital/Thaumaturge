@@ -10,9 +10,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.projectile.windcharge.AbstractWindCharge;
-import net.minecraft.world.entity.projectile.windcharge.WindCharge;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -33,21 +31,17 @@ public record WindBurstAction(float base, float perPower, float max) implements 
         ServerLevel level = ctx.cast().level();
         Vec3 at = ctx.target().position();
         float radius = Math.min(max, ActionTargets.magnitude(base, perPower, ctx) + ctx.radius());
-        WindCharge charge = new WindCharge(EntityType.WIND_CHARGE, level);
-        charge.setPos(at);
-        charge.setOwner(ctx.cast().caster());
         level.explode(
-                charge,
+                ctx.cast().caster(),
                 null,
-                AbstractWindCharge.EXPLOSION_DAMAGE_CALCULATOR,
+                null,
                 at.x,
                 at.y,
                 at.z,
                 radius,
                 false,
-                Level.ExplosionInteraction.TRIGGER,
-                ParticleTypes.GUST_EMITTER_SMALL,
-                ParticleTypes.GUST_EMITTER_LARGE,
-                SoundEvents.WIND_CHARGE_BURST);
+                Level.ExplosionInteraction.BLOCK);
+        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 4.0F, 1.0F);
     }
 }

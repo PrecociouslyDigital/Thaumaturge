@@ -10,9 +10,11 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobType;
 
 public record DamageAction(
         ResourceKey<DamageType> damageType,
@@ -44,17 +46,20 @@ public record DamageAction(
         if (entity == null) {
             return;
         }
-        boolean undead = entity.getType().is(EntityTypeTags.UNDEAD);
+        boolean undead = entity instanceof LivingEntity living && living.getMobType() == MobType.UNDEAD;
         if (waterSensitiveOnly && !(entity instanceof LivingEntity living && living.isSensitiveToWater())) {
             return;
         }
         float amount = damage(ctx) * (undead ? undeadMultiplier : 1.0F);
         if (amount > 0.0F) {
             entity.hurt(
-                    ctx.cast()
-                            .level()
-                            .damageSources()
-                            .source(damageType, ctx.cast().caster()),
+                    new DamageSource(
+                            ctx.cast()
+                                    .level()
+                                    .registryAccess()
+                                    .lookupOrThrow(Registries.DAMAGE_TYPE)
+                                    .getOrThrow(damageType),
+                            ctx.cast().caster()),
                     amount);
         }
     }

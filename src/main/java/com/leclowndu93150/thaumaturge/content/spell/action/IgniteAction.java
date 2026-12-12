@@ -23,6 +23,7 @@ public record IgniteAction(float seconds, float perDuration) implements SpellAct
     public void apply(ActionContext ctx) {
         ActionTargets.entity(ctx)
                 .filter(entity -> !entity.fireImmune())
-                .ifPresent(entity -> entity.igniteForSeconds(ActionTargets.lasting(seconds, perDuration, ctx)));
+                .ifPresent(entity ->
+                        entity.setSecondsOnFire((int) ActionTargets.lasting(seconds, perDuration, ctx)));
     }
 }
