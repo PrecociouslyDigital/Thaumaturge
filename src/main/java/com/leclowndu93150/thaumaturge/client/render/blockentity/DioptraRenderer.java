@@ -247,7 +247,6 @@ public final class DioptraRenderer implements BlockEntityRenderer<BlockEntityDio
         return true;
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityDioptra dioptra) {
         BlockPos pos = dioptra.getBlockPos();
         return new AABB(

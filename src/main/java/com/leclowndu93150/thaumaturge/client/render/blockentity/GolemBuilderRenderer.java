@@ -105,7 +105,6 @@ public final class GolemBuilderRenderer implements BlockEntityRenderer<BlockEnti
                 .endVertex();
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityGolemBuilder builder) {
         return builder.renderBounds();
     }

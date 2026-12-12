@@ -23,9 +23,9 @@ public final class BellowsRenderer implements BlockEntityRenderer<BlockEntityBel
     private static final int TOP = 1;
     private static final int BAG = 2;
     public static final ModelResourceLocation[] MODEL_IDS = {
-        ModelResourceLocation.standalone(TTIds.rl("block/bellows/bottom_plank")),
-        ModelResourceLocation.standalone(TTIds.rl("block/bellows/top_plank")),
-        ModelResourceLocation.standalone(TTIds.rl("block/bellows/bag"))
+        new ModelResourceLocation(TTIds.rl("block/bellows/bottom_plank"), "standalone"),
+        new ModelResourceLocation(TTIds.rl("block/bellows/top_plank"), "standalone"),
+        new ModelResourceLocation(TTIds.rl("block/bellows/bag"), "standalone")
     };
 
     private final RandomSource random = RandomSource.create();

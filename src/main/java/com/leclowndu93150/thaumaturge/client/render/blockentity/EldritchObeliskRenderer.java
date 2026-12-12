@@ -181,7 +181,6 @@ public final class EldritchObeliskRenderer implements BlockEntityRenderer<BlockE
                 .endVertex();
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityEldritchObelisk obelisk) {
         return new AABB(obelisk.getBlockPos()).inflate(0.5, 0.0, 0.5).expandTowards(0.0, 5.0, 0.0);
     }

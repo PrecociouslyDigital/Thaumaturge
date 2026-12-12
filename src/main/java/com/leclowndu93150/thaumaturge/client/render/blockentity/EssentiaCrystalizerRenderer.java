@@ -25,7 +25,7 @@ import net.minecraftforge.client.model.data.ModelData;
 /** Animated crystalizer crystals. */
 public final class EssentiaCrystalizerRenderer implements BlockEntityRenderer<BlockEntityEssentiaCrystalizer> {
     public static final ModelResourceLocation CRYSTAL_MODEL_ID =
-            ModelResourceLocation.standalone(TTIds.rl("block/crystalizer_crystal"));
+            new ModelResourceLocation(TTIds.rl("block/crystalizer_crystal"), "standalone");
 
     private static final float PIXEL = 1.0F / 16.0F;
     private static final float CRADLE_TOP = 11.0F * PIXEL;

@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -153,8 +154,14 @@ public final class LegacyItemLift {
     }
 
     private static long cacheKey(ItemStack stack, ItemDisplayContext context, BakedModel model) {
-        int stackState = 31 * ItemStack.hashItemAndComponents(stack) + context.ordinal();
+        int stackState = 31 * stackHash(stack) + context.ordinal();
         return ((long) System.identityHashCode(model) << 32) ^ Integer.toUnsignedLong(stackState);
+    }
+
+    private static int stackHash(ItemStack stack) {
+        int hash = 31 * stack.getItem().hashCode() + stack.getCount();
+        CompoundTag tag = stack.getTag();
+        return tag == null ? hash : 31 * hash + tag.hashCode();
     }
 
     private static void accumulate(List<BakedQuad> quads, Matrix4f matrix, RenderBounds bounds) {
@@ -228,8 +235,8 @@ public final class LegacyItemLift {
         }
 
         @Override
-        public VertexConsumer vertex(float x, float y, float z) {
-            bounds.include(x, y, z);
+        public VertexConsumer vertex(double x, double y, double z) {
+            bounds.include((float) x, (float) y, (float) z);
             return this;
         }
 
@@ -257,5 +264,14 @@ public final class LegacyItemLift {
         public VertexConsumer normal(float normalX, float normalY, float normalZ) {
             return this;
         }
+
+        @Override
+        public void endVertex() {}
+
+        @Override
+        public void defaultColor(int red, int green, int blue, int alpha) {}
+
+        @Override
+        public void unsetDefaultColor() {}
     }
 }

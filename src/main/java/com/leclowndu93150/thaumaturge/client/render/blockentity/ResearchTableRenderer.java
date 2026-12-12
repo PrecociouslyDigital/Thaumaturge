@@ -52,7 +52,6 @@ public final class ResearchTableRenderer implements BlockEntityRenderer<BlockEnt
         this.model = new ResearchTableModel(context.bakeLayer(TTModelLayers.RESEARCH_TABLE));
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityResearchTable table) {
         BlockPos pos = table.getBlockPos();
         BlockState state = table.getBlockState();
@@ -107,12 +106,16 @@ public final class ResearchTableRenderer implements BlockEntityRenderer<BlockEnt
                     OverlayTexture.NO_OVERLAY);
             poseStack.pushPose();
             poseStack.scale(RIBBON_SCALE, RIBBON_SCALE, RIBBON_SCALE);
+            int ribbonColor = 0xFF000000 | noteColor;
             model.scrollRibbon.render(
                     poseStack,
                     buffers.getBuffer(RenderType.entityCutout(TABLE_TEXTURE)),
                     light,
                     OverlayTexture.NO_OVERLAY,
-                    0xFF000000 | noteColor);
+                    ((ribbonColor >> 16) & 0xFF) / 255.0F,
+                    ((ribbonColor >> 8) & 0xFF) / 255.0F,
+                    (ribbonColor & 0xFF) / 255.0F,
+                    ((ribbonColor >> 24) & 0xFF) / 255.0F);
             poseStack.popPose();
         }
 

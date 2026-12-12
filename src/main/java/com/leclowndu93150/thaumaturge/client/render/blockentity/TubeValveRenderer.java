@@ -24,7 +24,7 @@ public final class TubeValveRenderer implements BlockEntityRenderer<BlockEntityT
     private static final float SINK_TRAVEL = 0.11F;
 
     public static final ModelResourceLocation MODEL_ID =
-            ModelResourceLocation.standalone(TTIds.rl("block/tube_valve_head"));
+            new ModelResourceLocation(TTIds.rl("block/tube_valve_head"), "standalone");
 
     private final RandomSource random = RandomSource.create();
 
