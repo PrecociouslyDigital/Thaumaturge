@@ -2,10 +2,11 @@ package com.leclowndu93150.thaumaturge.compat.iris;
 
 import com.leclowndu93150.thaumaturge.client.render.NodeTexture;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import java.util.function.Function;
 import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.api.v0.IrisApi;
 import net.irisshaders.iris.layer.BlockEntityRenderStateShard;
-import net.irisshaders.iris.layer.BufferSourceWrapper;
 import net.irisshaders.iris.layer.EntityRenderStateShard;
 import net.irisshaders.iris.layer.OuterWrappedRenderType;
 import net.irisshaders.iris.pathways.HandRenderer;
@@ -13,6 +14,7 @@ import net.irisshaders.iris.pipeline.ShaderRenderingPipeline;
 import net.irisshaders.iris.pipeline.programs.ShaderAccess;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
 
@@ -67,17 +69,32 @@ public final class IrisCompatImpl {
     }
 
     public static MultiBufferSource entityEffectBuffers(MultiBufferSource buffers) {
-        return new BufferSourceWrapper(
+        return new WrappedBuffers(
                 buffers,
                 renderType -> OuterWrappedRenderType.wrapExactlyOnce(
                         "iris:thaumaturge_entity_effect", renderType, EntityRenderStateShard.INSTANCE));
     }
 
     public static MultiBufferSource blockEntityEffectBuffers(MultiBufferSource buffers) {
-        return new BufferSourceWrapper(
+        return new WrappedBuffers(
                 buffers,
                 renderType -> OuterWrappedRenderType.wrapExactlyOnce(
                         "iris:thaumaturge_block_entity_effect", renderType, BlockEntityRenderStateShard.INSTANCE));
+    }
+
+    private static final class WrappedBuffers implements MultiBufferSource {
+        private final MultiBufferSource wrapped;
+        private final Function<RenderType, RenderType> wrappingFunction;
+
+        private WrappedBuffers(MultiBufferSource wrapped, Function<RenderType, RenderType> wrappingFunction) {
+            this.wrapped = wrapped;
+            this.wrappingFunction = wrappingFunction;
+        }
+
+        @Override
+        public VertexConsumer getBuffer(RenderType renderType) {
+            return wrapped.getBuffer(wrappingFunction.apply(renderType));
+        }
     }
 
     private static int nodeTextureId() {

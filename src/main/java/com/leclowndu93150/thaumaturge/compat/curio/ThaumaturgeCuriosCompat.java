@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.compat.curio;
 
 import com.leclowndu93150.thaumaturge.api.items.GogglesAccess;
 import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
+import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.compat.curio.client.CuriosityBandCurioRenderer;
 import com.leclowndu93150.thaumaturge.compat.curio.client.GoggleCurioRenderer;
@@ -14,21 +15,25 @@ import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.registry.TTAttributes;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.items.IItemHandlerModifiable;
 import top.theillusivec4.curios.api.CuriosApi;
-import top.theillusivec4.curios.api.CuriosCapability;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
@@ -44,12 +49,14 @@ public final class ThaumaturgeCuriosCompat {
         GogglesAccess.bindCurios(ThaumaturgeCuriosCompat::anyCurioMatches);
         modBus.addListener(ThaumaturgeCuriosCompat::registerCurio);
         modBus.addListener(ThaumaturgeCuriosCompat::onClientSetup);
+        MinecraftForge.EVENT_BUS.addGenericListener(ItemStack.class, ThaumaturgeCuriosCompat::attachCurios);
         MinecraftForge.EVENT_BUS.addListener(ThaumaturgeCuriosCompat::onItemAttributeModifier);
     }
 
+    private static final Map<Item, Function<ItemStack, ICurio>> CURIO_FACTORIES = new HashMap<>();
+
     private static void registerCurio(RegisterCapabilitiesEvent event) {
         registerPlain(
-                event,
                 TTItems.GOGGLES_REVEALING.get(),
                 TTItems.AMULET_MUNDANE.get(),
                 TTItems.RING_MUNDANE.get(),
@@ -62,20 +69,29 @@ public final class ThaumaturgeCuriosCompat {
                 TTItems.CLOUD_RING.get(),
                 TTItems.CURIOSITY_BAND.get(),
                 TTItems.FOCUS_POUCH.get());
-        event.registerItem(
-                CuriosCapability.ITEM,
-                (stack, ctx) -> new HoverHarnessCurio(stack),
-                TTItems.THAUMOSTATIC_HARNESS.get());
-        event.registerItem(CuriosCapability.ITEM, (stack, ctx) -> tickingCurio(stack), TTItems.AMULET_VIS.get());
-        event.registerItem(
-                CuriosCapability.ITEM, (stack, ctx) -> tickingCurio(stack), TTItems.AMULET_VIS_CRAFTED.get());
-        event.registerItem(CuriosCapability.ITEM, (stack, ctx) -> tickingCurio(stack), TTItems.VERDANT_CHARM.get());
-        event.registerItem(CuriosCapability.ITEM, (stack, ctx) -> tickingCurio(stack), TTItems.VOIDSEER_CHARM.get());
+        registerCurioFactory(TTItems.THAUMOSTATIC_HARNESS.get(), HoverHarnessCurio::new);
+        registerCurioFactory(TTItems.AMULET_VIS.get(), ThaumaturgeCuriosCompat::tickingCurio);
+        registerCurioFactory(TTItems.AMULET_VIS_CRAFTED.get(), ThaumaturgeCuriosCompat::tickingCurio);
+        registerCurioFactory(TTItems.VERDANT_CHARM.get(), ThaumaturgeCuriosCompat::tickingCurio);
+        registerCurioFactory(TTItems.VOIDSEER_CHARM.get(), ThaumaturgeCuriosCompat::tickingCurio);
     }
 
-    private static void registerPlain(RegisterCapabilitiesEvent event, Item... items) {
+    private static void registerCurioFactory(Item item, Function<ItemStack, ICurio> factory) {
+        CURIO_FACTORIES.put(item, factory);
+    }
+
+    private static void registerPlain(Item... items) {
         for (Item item : items) {
-            event.registerItem(CuriosCapability.ITEM, (stack, ctx) -> (ICurio) () -> stack, item);
+            registerCurioFactory(item, stack -> (ICurio) () -> stack);
+        }
+    }
+
+    private static void attachCurios(AttachCapabilitiesEvent<ItemStack> event) {
+        ItemStack stack = event.getObject();
+        Function<ItemStack, ICurio> factory = CURIO_FACTORIES.get(stack.getItem());
+        if (factory != null) {
+            event.addCapability(
+                    new ResourceLocation(TTIds.MODID, "curio"), CuriosApi.createCurioProvider(factory.apply(stack)));
         }
     }
 
@@ -114,7 +130,7 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static List<ItemStack> equippedCurios(LivingEntity entity) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity);
+        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity).resolve();
         if (invOpt.isEmpty()) {
             return List.of();
         }
@@ -130,12 +146,13 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static boolean anyCurioMatches(LivingEntity entity, Predicate<ItemStack> predicate) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity);
+        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity).resolve();
         return invOpt.isPresent() && invOpt.get().findFirstCurio(predicate).isPresent();
     }
 
     public static ItemStack findCurio(LivingEntity entity, Predicate<ItemStack> predicate) {
         return CuriosApi.getCuriosInventory(entity)
+                .resolve()
                 .flatMap(inv -> inv.findFirstCurio(predicate))
                 .map(SlotResult::stack)
                 .orElse(ItemStack.EMPTY);
@@ -146,7 +163,7 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static ItemStack extractCurio(LivingEntity entity, Item item) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity);
+        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity).resolve();
         if (invOpt.isEmpty()) {
             return ItemStack.EMPTY;
         }
@@ -165,7 +182,7 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static boolean rechargeFirstCurio(Player player) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(player);
+        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(player).resolve();
         if (invOpt.isEmpty()) {
             return false;
         }
@@ -181,7 +198,7 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static List<CurioPouchRef> equippedPouches(LivingEntity entity, Predicate<ItemStack> predicate) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity);
+        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity).resolve();
         if (invOpt.isEmpty()) {
             return List.of();
         }
