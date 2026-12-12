@@ -32,6 +32,7 @@ import com.leclowndu93150.thaumaturge.content.taint.entity.ability.ThrownTainted
 import com.leclowndu93150.thaumaturge.content.wands.EntityAspectOrb;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
+import com.leclowndu93150.thaumaturge.platform.world.EyeHeights;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
@@ -52,42 +53,47 @@ public final class TTEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityBrainyZombie>> BRAINY_ZOMBIE = register(
             "brainy_zombie",
-            () -> EntityType.Builder.of(EntityBrainyZombie::new, MobCategory.MONSTER)
-                    .sized(0.6F, 1.95F)
-                    .eyeHeight(1.74F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityBrainyZombie::new, MobCategory.MONSTER)
+                                    .sized(0.6F, 1.95F),
+                            1.74F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityBrainyDrowned>> BRAINY_DROWNED = register(
             "brainy_drowned",
-            () -> EntityType.Builder.of(EntityBrainyDrowned::new, MobCategory.MONSTER)
-                    .sized(0.6F, 1.95F)
-                    .eyeHeight(1.74F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityBrainyDrowned::new, MobCategory.MONSTER)
+                                    .sized(0.6F, 1.95F),
+                            1.74F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityBrainyHusk>> BRAINY_HUSK = register(
             "brainy_husk",
-            () -> EntityType.Builder.of(EntityBrainyHusk::new, MobCategory.MONSTER)
-                    .sized(0.6F, 1.95F)
-                    .eyeHeight(1.74F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityBrainyHusk::new, MobCategory.MONSTER)
+                                    .sized(0.6F, 1.95F),
+                            1.74F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityGiantBrainyZombie>> GIANT_BRAINY_ZOMBIE =
             register(
                     "giant_brainy_zombie",
-                    () -> EntityType.Builder.of(EntityGiantBrainyZombie::new, MobCategory.MONSTER)
-                            .sized(0.6F, 1.95F)
-                            .eyeHeight(1.74F)
+                    () -> EyeHeights.set(
+                                    EntityType.Builder.of(EntityGiantBrainyZombie::new, MobCategory.MONSTER)
+                                            .sized(0.6F, 1.95F),
+                                    1.74F)
                             .clientTrackingRange(8)
                             .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityMindSpider>> MIND_SPIDER = register(
             "mind_spider",
-            () -> EntityType.Builder.of(EntityMindSpider::new, MobCategory.MONSTER)
-                    .sized(0.7F, 0.5F)
-                    .eyeHeight(0.45F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityMindSpider::new, MobCategory.MONSTER)
+                                    .sized(0.7F, 0.5F),
+                            0.45F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
@@ -108,18 +114,20 @@ public final class TTEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<ThaumicSlime>> THAUMIC_SLIME = register(
             "thaumic_slime",
-            () -> EntityType.Builder.of(ThaumicSlime::new, MobCategory.MONSTER)
-                    .sized(0.52F, 0.52F)
-                    .eyeHeight(0.325F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(ThaumicSlime::new, MobCategory.MONSTER)
+                                    .sized(0.52F, 0.52F),
+                            0.325F)
                     .spawnDimensionsScale(4.0F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityTaintCrawler>> TAINT_CRAWLER = register(
             "taint_crawler",
-            () -> EntityType.Builder.of(EntityTaintCrawler::new, MobCategory.MONSTER)
-                    .sized(0.5F, 0.4F)
-                    .eyeHeight(0.1F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityTaintCrawler::new, MobCategory.MONSTER)
+                                    .sized(0.5F, 0.4F),
+                            0.1F)
                     .clientTrackingRange(8));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityTaintSeed>> TAINT_SEED = register(
@@ -234,10 +242,11 @@ public final class TTEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<Spider>> LEGACY_TAINT_SPIDER = register(
             "taint_spider",
-            () -> EntityType.Builder.of(Spider::new, MobCategory.MONSTER)
-                    .sized(1.4F, 0.9F)
-                    .noSummon()
-                    .eyeHeight(0.65F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(Spider::new, MobCategory.MONSTER)
+                                    .sized(1.4F, 0.9F)
+                                    .noSummon(),
+                            0.65F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
     public static final DeferredHolder<EntityType<?>, EntityType<Creeper>> LEGACY_TAINT_CREEPER = register(
@@ -277,9 +286,11 @@ public final class TTEntities {
                     .updateInterval(3));
     public static final DeferredHolder<EntityType<?>, EntityType<Villager>> LEGACY_TAINT_VILLAGER = register(
             "taint_villager",
-            () -> EntityType.Builder.<Villager>of((type, level) -> new Villager(type, level), MobCategory.MONSTER)
-                    .sized(0.6F, 1.95F)
-                    .eyeHeight(1.62F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.<Villager>of(
+                                            (type, level) -> new Villager(type, level), MobCategory.MONSTER)
+                                    .sized(0.6F, 1.95F),
+                            1.62F)
                     .noSummon()
                     .clientTrackingRange(8)
                     .updateInterval(3));
@@ -302,17 +313,19 @@ public final class TTEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntitySpecialItem>> SPECIAL_ITEM = register(
             "special_item",
-            () -> EntityType.Builder.<EntitySpecialItem>of(EntitySpecialItem::new, MobCategory.MISC)
-                    .sized(0.25F, 0.25F)
-                    .eyeHeight(0.2125F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.<EntitySpecialItem>of(EntitySpecialItem::new, MobCategory.MISC)
+                                    .sized(0.25F, 0.25F),
+                            0.2125F)
                     .clientTrackingRange(8)
                     .updateInterval(20));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityFollowingItem>> FOLLOWING_ITEM = register(
             "following_item",
-            () -> EntityType.Builder.<EntityFollowingItem>of(EntityFollowingItem::new, MobCategory.MISC)
-                    .sized(0.25F, 0.25F)
-                    .eyeHeight(0.2125F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.<EntityFollowingItem>of(EntityFollowingItem::new, MobCategory.MISC)
+                                    .sized(0.25F, 0.25F),
+                            0.2125F)
                     .clientTrackingRange(8)
                     .updateInterval(20));
 
@@ -332,9 +345,10 @@ public final class TTEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityPech>> PECH = register(
             "pech",
-            () -> EntityType.Builder.of(EntityPech::new, MobCategory.MONSTER)
-                    .sized(0.6F, 1.8F)
-                    .eyeHeight(1.188F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityPech::new, MobCategory.MONSTER)
+                                    .sized(0.6F, 1.8F),
+                            1.188F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
@@ -347,50 +361,56 @@ public final class TTEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityInhabitedZombie>> INHABITED_ZOMBIE = register(
             "inhabited_zombie",
-            () -> EntityType.Builder.of(EntityInhabitedZombie::new, MobCategory.MONSTER)
-                    .sized(0.6F, 1.95F)
-                    .eyeHeight(1.74F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityInhabitedZombie::new, MobCategory.MONSTER)
+                                    .sized(0.6F, 1.95F),
+                            1.74F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityEldritchGuardian>> ELDRITCH_GUARDIAN = register(
             "eldritch_guardian",
-            () -> EntityType.Builder.of(EntityEldritchGuardian::new, MobCategory.MONSTER)
-                    .sized(0.8F, 2.25F)
-                    .eyeHeight(2.1F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityEldritchGuardian::new, MobCategory.MONSTER)
+                                    .sized(0.8F, 2.25F),
+                            2.1F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityCultistKnight>> CULTIST_KNIGHT = register(
             "cultist_knight",
-            () -> EntityType.Builder.of(EntityCultistKnight::new, MobCategory.MONSTER)
-                    .sized(0.6F, 1.8F)
-                    .eyeHeight(1.62F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityCultistKnight::new, MobCategory.MONSTER)
+                                    .sized(0.6F, 1.8F),
+                            1.62F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityCultistCleric>> CULTIST_CLERIC = register(
             "cultist_cleric",
-            () -> EntityType.Builder.of(EntityCultistCleric::new, MobCategory.MONSTER)
-                    .sized(0.6F, 1.8F)
-                    .eyeHeight(1.62F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityCultistCleric::new, MobCategory.MONSTER)
+                                    .sized(0.6F, 1.8F),
+                            1.62F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityCultistRanger>> CULTIST_RANGER = register(
             "cultist_ranger",
-            () -> EntityType.Builder.of(EntityCultistRanger::new, MobCategory.MONSTER)
-                    .sized(0.6F, 1.8F)
-                    .eyeHeight(1.62F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityCultistRanger::new, MobCategory.MONSTER)
+                                    .sized(0.6F, 1.8F),
+                            1.62F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityCultistRangerCaptain>> CULTIST_RANGER_CAPTAIN =
             register(
                     "cultist_ranger_captain",
-                    () -> EntityType.Builder.of(EntityCultistRangerCaptain::new, MobCategory.MONSTER)
-                            .sized(0.6F, 1.8F)
-                            .eyeHeight(1.62F)
+                    () -> EyeHeights.set(
+                                    EntityType.Builder.of(EntityCultistRangerCaptain::new, MobCategory.MONSTER)
+                                            .sized(0.6F, 1.8F),
+                                    1.62F)
                             .clientTrackingRange(8)
                             .updateInterval(3));
 
@@ -412,18 +432,20 @@ public final class TTEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityEldritchGolem>> ELDRITCH_GOLEM = register(
             "eldritch_golem",
-            () -> EntityType.Builder.of(EntityEldritchGolem::new, MobCategory.MONSTER)
-                    .sized(1.75F, 3.5F)
-                    .eyeHeight(3.0F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityEldritchGolem::new, MobCategory.MONSTER)
+                                    .sized(1.75F, 3.5F),
+                            3.0F)
                     .fireImmune()
                     .clientTrackingRange(10)
                     .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityEldritchWarden>> ELDRITCH_WARDEN = register(
             "eldritch_warden",
-            () -> EntityType.Builder.of(EntityEldritchWarden::new, MobCategory.MONSTER)
-                    .sized(1.5F, 3.5F)
-                    .eyeHeight(3.1F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.of(EntityEldritchWarden::new, MobCategory.MONSTER)
+                                    .sized(1.5F, 3.5F),
+                            3.1F)
                     .clientTrackingRange(10)
                     .updateInterval(3));
 
@@ -466,35 +488,39 @@ public final class TTEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityThaumaturgeGolem>> THAUMATURGE_GOLEM = register(
             "golem",
-            () -> EntityType.Builder.<EntityThaumaturgeGolem>of(EntityThaumaturgeGolem::new, MobCategory.MISC)
-                    .sized(0.4F, 0.9F)
-                    .eyeHeight(0.7F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.<EntityThaumaturgeGolem>of(EntityThaumaturgeGolem::new, MobCategory.MISC)
+                                    .sized(0.4F, 0.9F),
+                            0.7F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityTurretCrossbow>> TURRET_CROSSBOW = register(
             "turret_crossbow",
-            () -> EntityType.Builder.<EntityTurretCrossbow>of(EntityTurretCrossbow::new, MobCategory.MISC)
-                    .sized(0.95F, 1.25F)
-                    .eyeHeight(0.825F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.<EntityTurretCrossbow>of(EntityTurretCrossbow::new, MobCategory.MISC)
+                                    .sized(0.95F, 1.25F),
+                            0.825F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityTurretCrossbowAdvanced>>
             TURRET_CROSSBOW_ADVANCED = register(
                     "turret_crossbow_advanced",
-                    () -> EntityType.Builder.<EntityTurretCrossbowAdvanced>of(
-                                    EntityTurretCrossbowAdvanced::new, MobCategory.MISC)
-                            .sized(0.95F, 1.5F)
-                            .eyeHeight(1.0F)
+                    () -> EyeHeights.set(
+                                    EntityType.Builder.<EntityTurretCrossbowAdvanced>of(
+                                                    EntityTurretCrossbowAdvanced::new, MobCategory.MISC)
+                                            .sized(0.95F, 1.5F),
+                                    1.0F)
                             .clientTrackingRange(8)
                             .updateInterval(3));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EntityArcaneBore>> ARCANE_BORE = register(
             "arcane_bore",
-            () -> EntityType.Builder.<EntityArcaneBore>of(EntityArcaneBore::new, MobCategory.MISC)
-                    .sized(0.9F, 0.9F)
-                    .eyeHeight(0.8125F)
+            () -> EyeHeights.set(
+                            EntityType.Builder.<EntityArcaneBore>of(EntityArcaneBore::new, MobCategory.MISC)
+                                    .sized(0.9F, 0.9F),
+                            0.8125F)
                     .clientTrackingRange(8)
                     .updateInterval(3));
 
@@ -508,9 +534,10 @@ public final class TTEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<EntityEldritchHierophant>> ELDRITCH_HIEROPHANT =
             register(
                     "eldritch_hierophant",
-                    () -> EntityType.Builder.of(EntityEldritchHierophant::new, MobCategory.MONSTER)
-                            .sized(1.9F, 4.2F)
-                            .eyeHeight(3.55F)
+                    () -> EyeHeights.set(
+                                    EntityType.Builder.of(EntityEldritchHierophant::new, MobCategory.MONSTER)
+                                            .sized(1.9F, 4.2F),
+                                    3.55F)
                             .clientTrackingRange(12)
                             .updateInterval(2));
 
