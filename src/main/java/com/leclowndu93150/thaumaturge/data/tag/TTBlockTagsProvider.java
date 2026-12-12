@@ -396,8 +396,8 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
                 .addTag(BlockTags.BASE_STONE_OVERWORLD)
                 .addTag(BlockTags.STONE_ORE_REPLACEABLES)
                 .addTag(BlockTags.STONE_BRICKS)
-                .addTag(Tags.Blocks.STONES)
-                .addTag(Tags.Blocks.COBBLESTONES)
+                .addTag(Tags.Blocks.STONE)
+                .addTag(Tags.Blocks.COBBLESTONE)
                 .addTag(Tags.Blocks.ORES);
         tag(TTBlockTags.TAINT_CONVERTIBLE_CRUST)
                 .add(Blocks.RED_MUSHROOM_BLOCK)

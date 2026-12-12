@@ -11,7 +11,7 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithLootingCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 public final class TTTaintedLootSubProvider implements LootTableSubProvider {
@@ -46,8 +46,8 @@ public final class TTTaintedLootSubProvider implements LootTableSubProvider {
                         .withPool(LootPool.lootPool()
                                 .setRolls(ConstantValue.exactly(1.0F))
                                 .add(LootItem.lootTableItem(Items.GOLD_NUGGET))
-                                .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(
-                                        registries, VILLAGER_COIN_CHANCE, VILLAGER_COIN_CHANCE))));
+                                .when(LootItemRandomChanceWithLootingCondition.randomChanceAndLootingBoost(
+                                        VILLAGER_COIN_CHANCE, VILLAGER_COIN_CHANCE))));
     }
 
     private static LootPool.Builder taintPool(int tendrilWeight) {

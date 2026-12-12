@@ -27,8 +27,8 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction;
 import net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction;
+import net.minecraft.world.level.storage.loot.functions.LootingEnchantFunction;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SetNameFunction;
@@ -36,7 +36,7 @@ import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemConditi
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithLootingCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
@@ -110,10 +110,8 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
                                 .setRolls(ConstantValue.exactly(GIANT_FLESH_ROLLS))
                                 .add(LootItem.lootTableItem(Items.ROTTEN_FLESH)
                                         .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2)))
-                                        .when(
-                                                LootItemRandomChanceWithEnchantedBonusCondition
-                                                        .randomChanceAndLootingBoost(
-                                                                this.registries, GIANT_FLESH_CHANCE, 0.0F))))
+                                        .when(LootItemRandomChanceWithLootingCondition.randomChanceAndLootingBoost(
+                                                GIANT_FLESH_CHANCE, 0.0F))))
                         .withPool(brainPool()));
         add(
                 TTEntities.PECH.get(),
@@ -213,8 +211,8 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
 
     private LootPool.Builder constructPool(ItemLike item, float chance) {
         return singlePool(item)
-                .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(
-                        this.registries, chance, CONSTRUCT_LOOTING_BONUS));
+                .when(LootItemRandomChanceWithLootingCondition.randomChanceAndLootingBoost(
+                        chance, CONSTRUCT_LOOTING_BONUS));
     }
 
     private LootItem.Builder<?> vitiumCrystal() {
@@ -234,8 +232,7 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
                 .setRolls(ConstantValue.exactly(1))
                 .add(LootItem.lootTableItem(item))
                 .when(LootItemKilledByPlayerCondition.killedByPlayer())
-                .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(
-                        this.registries, chance, lootingBonus));
+                .when(LootItemRandomChanceWithLootingCondition.randomChanceAndLootingBoost(chance, lootingBonus));
     }
 
     private LootPool.Builder cultMapPool() {
@@ -256,8 +253,7 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
                 .setRolls(ConstantValue.exactly(1))
                 .add(LootItem.lootTableItem(Items.GOLD_NUGGET)
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(
-                                this.registries, UniformGenerator.between(0.0F, 1.0F))));
+                        .apply(LootingEnchantFunction.lootingMultiplier(UniformGenerator.between(0.0F, 1.0F))));
     }
 
     private LootPool.Builder fleshPool() {
@@ -265,8 +261,7 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
                 .setRolls(ConstantValue.exactly(1))
                 .add(LootItem.lootTableItem(Items.ROTTEN_FLESH)
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
-                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(
-                                this.registries, UniformGenerator.between(0.0F, 1.0F))));
+                        .apply(LootingEnchantFunction.lootingMultiplier(UniformGenerator.between(0.0F, 1.0F))));
     }
 
     private LootPool.Builder zombieRareDropsPool() {
@@ -276,15 +271,14 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
                 .add(LootItem.lootTableItem(Items.CARROT))
                 .add(LootItem.lootTableItem(Items.POTATO))
                 .when(LootItemKilledByPlayerCondition.killedByPlayer())
-                .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(
-                        this.registries, 0.025F, 0.01F));
+                .when(LootItemRandomChanceWithLootingCondition.randomChanceAndLootingBoost(0.025F, 0.01F));
     }
 
     private LootPool.Builder brainPool() {
         return LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1))
                 .add(LootItem.lootTableItem(TTItems.BRAIN.get())
-                        .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(
-                                this.registries, BRAIN_CHANCE, BRAIN_LOOTING_BONUS)));
+                        .when(LootItemRandomChanceWithLootingCondition.randomChanceAndLootingBoost(
+                                BRAIN_CHANCE, BRAIN_LOOTING_BONUS)));
     }
 }

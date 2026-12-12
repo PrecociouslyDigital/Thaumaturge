@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.data.datamap;
 
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.InfernalBonus;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapProvider;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.Arrays;
@@ -15,7 +16,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.common.Tags;
-import net.neoforged.neoforge.common.data.DataMapProvider;
 
 public final class InfernalBonusProvider extends DataMapProvider {
     public InfernalBonusProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {

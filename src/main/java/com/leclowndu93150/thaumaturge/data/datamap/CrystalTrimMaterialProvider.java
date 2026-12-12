@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.items.trim.TTTrimMaterials;
 import com.leclowndu93150.thaumaturge.data.worldgen.aspect.AspectBootstrap;
 import com.leclowndu93150.thaumaturge.data.worldgen.aspect.AspectDefinition;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapProvider;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
@@ -11,7 +12,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.armortrim.TrimMaterial;
-import net.neoforged.neoforge.common.data.DataMapProvider;
 
 public final class CrystalTrimMaterialProvider extends DataMapProvider {
     public CrystalTrimMaterialProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
