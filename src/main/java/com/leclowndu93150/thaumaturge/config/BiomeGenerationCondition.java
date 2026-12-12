@@ -1,27 +1,34 @@
 package com.leclowndu93150.thaumaturge.config;
 
+import com.google.gson.JsonObject;
 import com.leclowndu93150.thaumaturge.TTIds;
-import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.GsonHelper;
+import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.common.crafting.conditions.ICondition;
+import net.minecraftforge.common.crafting.conditions.IConditionSerializer;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public record BiomeGenerationCondition(String biome) implements ICondition {
-    public static final MapCodec<BiomeGenerationCondition> CODEC = RecordCodecBuilder.mapCodec(
-            instance -> instance.group(Codec.STRING.fieldOf("biome").forGetter(BiomeGenerationCondition::biome))
-                    .apply(instance, BiomeGenerationCondition::new));
-    private static final DeferredRegister<MapCodec<? extends ICondition>> CONDITIONS =
-            DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, TTIds.MODID);
-
-    static {
-        CONDITIONS.register("biome_generation", () -> CODEC);
-    }
+    private static final ResourceLocation ID = new ResourceLocation(TTIds.MODID, "biome_generation");
 
     public static void register(IEventBus bus) {
-        CONDITIONS.register(bus);
+        CraftingHelper.register(new IConditionSerializer<BiomeGenerationCondition>() {
+            @Override
+            public void write(JsonObject json, BiomeGenerationCondition condition) {
+                json.addProperty("biome", condition.biome);
+            }
+
+            @Override
+            public BiomeGenerationCondition read(JsonObject json) {
+                return new BiomeGenerationCondition(GsonHelper.getAsString(json, "biome"));
+            }
+
+            @Override
+            public ResourceLocation getID() {
+                return ID;
+            }
+        });
     }
 
     @Override
@@ -38,7 +45,7 @@ public record BiomeGenerationCondition(String biome) implements ICondition {
     }
 
     @Override
-    public MapCodec<? extends ICondition> codec() {
-        return CODEC;
+    public ResourceLocation getID() {
+        return ID;
     }
 }
