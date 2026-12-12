@@ -20,14 +20,14 @@ public final class SunScornedEffect extends MobEffect {
     }
 
     @Override
-    public boolean shouldApplyEffectTickThisTick(int tickCount, int amplification) {
-        return tickCount % TICK_INTERVAL == 0;
+    public boolean isDurationEffectTick(int duration, int amplification) {
+        return duration % TICK_INTERVAL == 0;
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity mob, int amplification) {
+    public void applyEffectTick(LivingEntity mob, int amplification) {
         if (mob.level().isClientSide()) {
-            return true;
+            return;
         }
 
         ServerLevel level = (ServerLevel) mob.level();
@@ -37,11 +37,10 @@ public final class SunScornedEffect extends MobEffect {
         if (brightness > BURN_BRIGHTNESS
                 && level.getRandom().nextFloat() * 30.0F < (brightness - 0.4F) * 2.0F
                 && level.canSeeSky(pos)) {
-            mob.igniteForSeconds(BURN_SECONDS);
+            mob.setSecondsOnFire((int) BURN_SECONDS);
         } else if (brightness < HEAL_BRIGHTNESS && level.getRandom().nextFloat() > brightness * 2.0F) {
             mob.heal(HEAL_AMOUNT);
         }
-        return true;
     }
 
     private static float brightness(ServerLevel level, BlockPos pos) {

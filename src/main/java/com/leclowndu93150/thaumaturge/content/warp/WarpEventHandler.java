@@ -9,8 +9,7 @@ import com.leclowndu93150.thaumaturge.registry.TTDataMaps;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import java.util.Set;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -47,8 +46,7 @@ public final class WarpEventHandler {
         if (!entity.isUsingItem() || !entity.getUseItem().is(Items.MILK_BUCKET)) {
             return;
         }
-        ResourceLocation id =
-                event.getEffect().unwrapKey().map(ResourceKey::location).orElse(null);
+        ResourceLocation id = BuiltInRegistries.MOB_EFFECT.getKey(event.getEffect());
         if (id != null && MILK_PROOF_EFFECTS.contains(id)) {
             event.setCanceled(true);
         }
@@ -99,7 +97,7 @@ public final class WarpEventHandler {
             }
         }
         MobEffectInstance hunger = player.getEffect(TTMobEffects.UNNATURAL_HUNGER);
-        if (hunger == null || used.get(DataComponents.FOOD) == null) {
+        if (hunger == null || !used.isEdible()) {
             return;
         }
         if (used.is(Items.ROTTEN_FLESH) || used.is(TTItems.BRAIN.get())) {

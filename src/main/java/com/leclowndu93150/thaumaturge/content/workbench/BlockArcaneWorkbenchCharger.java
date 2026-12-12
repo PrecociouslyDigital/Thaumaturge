@@ -77,7 +77,7 @@ public class BlockArcaneWorkbenchCharger extends Block {
             return InteractionResult.CONSUME;
         }
         BlockPos host = pos.below();
-        return level.getBlockState(host).useWithoutItem(level, player, hit.withPosition(host));
+        return level.getBlockState(host).use(level, player, InteractionHand.MAIN_HAND, hit.withPosition(host));
     }
 
     @Override

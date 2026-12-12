@@ -24,7 +24,7 @@ public final class BlockArcanePressurePlate extends PressurePlateBlock {
     public static final IntegerProperty MODE = IntegerProperty.create("mode", 0, 2);
 
     public BlockArcanePressurePlate(BlockBehaviour.Properties properties) {
-        super(BlockSetType.OAK, properties);
+        super(PressurePlateBlock.Sensitivity.EVERYTHING, properties, BlockSetType.OAK);
         registerDefaultState(defaultBlockState().setValue(MODE, 0));
     }
 

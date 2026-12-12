@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -49,17 +50,18 @@ public class BlockEntityArcaneWorkbench extends AbstractSyncedBlockEntity implem
     protected void saveAdditional(CompoundTag output) {
         HolderLookup.Provider registries = CurrentRegistries.get();
         super.saveAdditional(output);
-        ContainerHelper.saveAllItems(output, inventory.getItems(), registries);
+        NonNullList<ItemStack> items = NonNullList.withSize(inventory.getContainerSize(), ItemStack.EMPTY);
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            items.set(slot, inventory.getItem(slot));
+        }
+        ContainerHelper.saveAllItems(output, items);
     }
 
     @Override
     public void load(CompoundTag input) {
         HolderLookup.Provider registries = CurrentRegistries.get();
         super.load(input);
-        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-            inventory.getItems().set(slot, ItemStack.EMPTY);
-        }
-        ContainerHelper.loadAllItems(input, inventory.getItems(), registries);
+        inventory.fromTag(input.getList("Items", 10));
         inventory.setChanged();
     }
 

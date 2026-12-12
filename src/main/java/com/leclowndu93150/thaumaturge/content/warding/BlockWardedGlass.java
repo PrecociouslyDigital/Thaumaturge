@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.warding;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,15 +11,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** A warded transparent block. TransparentBlock supplies seam-free same-block face culling. */
 public final class BlockWardedGlass extends AbstractGlassBlock {
-    public static final MapCodec<BlockWardedGlass> CODEC = simpleCodec(BlockWardedGlass::new);
-
     public BlockWardedGlass(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<BlockWardedGlass> codec() {
-        return CODEC;
     }
 
     @Override

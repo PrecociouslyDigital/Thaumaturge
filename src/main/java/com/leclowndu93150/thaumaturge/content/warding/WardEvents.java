@@ -97,7 +97,8 @@ public final class WardEvents {
         }
         Vec3 centre = LevelSpaces.worldCenter(level, pos);
         BlockPos particlePos = BlockPos.containing(centre);
-        Direction face = Direction.getNearest(LevelSpaces.faceNormal(level, pos, blockHit.getDirection()));
+        Vec3 normal = LevelSpaces.faceNormal(level, pos, blockHit.getDirection());
+        Direction face = Direction.getNearest(normal.x, normal.y, normal.z);
         Vec3 hit = LevelSpaces.frameOf(level, pos).toWorld(blockHit.getLocation());
         level.sendParticles(
                 WardFlashParticleOptions.at(particlePos, face, hit),
@@ -119,10 +120,8 @@ public final class WardEvents {
     }
 
     @SubscribeEvent
-    public static void onChunkWatch(ChunkWatchEvent.Sent event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) {
-            return;
-        }
+    public static void onChunkWatch(ChunkWatchEvent event) {
+        ServerLevel level = event.getLevel();
         BlockPos origin = event.getPos().getWorldPosition();
         LevelChunk chunk = LevelSpaces.loadedChunk(level, origin);
         if (chunk != null) {
