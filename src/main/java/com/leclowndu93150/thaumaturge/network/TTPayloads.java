@@ -197,9 +197,7 @@ public final class TTPayloads {
                 ClientboundSpellFxPayload.TYPE,
                 ClientboundSpellFxPayload.STREAM_CODEC,
                 (payload, context) -> SpellFxClientHandler.handle(payload, context));
-        registrar
-                .optional()
-                .playToClient(
+        registrar.playToClient(
                         ClientboundWandSpellFxPayload.TYPE,
                         ClientboundWandSpellFxPayload.STREAM_CODEC,
                         (payload, context) -> SpellFxClientHandler.handle(payload, context));
