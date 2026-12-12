@@ -19,17 +19,18 @@ public record ComponentEssentia<T>(
         implements IItemEssentia {
     public static ComponentEssentia<EssentiaList> jar(ItemStack stack) {
         return new ComponentEssentia<>(
-                stack, TTDataComponents.ESSENTIA_CONTENTS, EssentiaList::contents, EssentiaList::new);
+                stack, TTDataComponents.ESSENTIA_CONTENTS::get, EssentiaList::contents, EssentiaList::new);
     }
 
     public static ComponentEssentia<AspectList> phial(ItemStack stack) {
-        return new ComponentEssentia<>(stack, TTDataComponents.ASPECTS, Function.identity(), Function.identity());
+        return new ComponentEssentia<>(
+                stack, TTDataComponents.ASPECTS::get, Function.identity(), Function.identity());
     }
 
     public static ComponentEssentia<AspectInstance> crystal(ItemStack stack) {
         return new ComponentEssentia<>(
                 stack,
-                TTDataComponents.CRYSTAL_ASPECT,
+                TTDataComponents.CRYSTAL_ASPECT::get,
                 AspectList::of,
                 aspects -> aspects.entries().get(0).withAmount(1));
     }

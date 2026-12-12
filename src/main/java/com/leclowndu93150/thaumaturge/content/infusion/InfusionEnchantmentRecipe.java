@@ -12,8 +12,10 @@ import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.crafting.IngredientCodecs;
+import com.leclowndu93150.thaumaturge.platform.util.Codecs;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Arrays;
@@ -31,10 +33,20 @@ public final class InfusionEnchantmentRecipe implements InfusionJobRecipe {
     public static final int INSTABILITY = 4;
     private static final float OTHER_ENCHANT_COST_STEP = 0.33F;
     private static final int WARP_ROLL_BOUND = 10;
+    private static final int MIN_COMPONENTS = 1;
+    private static final int MAX_COMPONENTS = 64;
 
     public static final MapCodec<InfusionEnchantmentRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                     InfusionEnchantment.CODEC.fieldOf("enchantment").forGetter(r -> r.enchantment),
-                    IngredientCodecs.CODEC.listOf(1, 64).fieldOf("components").forGetter(r -> r.components),
+                    Codecs.validate(
+                                    IngredientCodecs.CODEC.listOf(),
+                                    components -> components.size() >= MIN_COMPONENTS && components.size() <= MAX_COMPONENTS
+                                            ? DataResult.success(components)
+                                            : DataResult.error(
+                                                    () -> "Expected between " + MIN_COMPONENTS + " and "
+                                                            + MAX_COMPONENTS + " components, got " + components.size()))
+                            .fieldOf("components")
+                            .forGetter(r -> r.components),
                     AspectList.NON_EMPTY_CODEC.fieldOf("aspects").forGetter(r -> r.aspects),
                     IngredientCodecs.CODEC.fieldOf("display_catalyst").forGetter(r -> r.displayCatalyst),
                     ResearchGate.CODEC.optionalFieldOf("research").forGetter(r -> r.research))

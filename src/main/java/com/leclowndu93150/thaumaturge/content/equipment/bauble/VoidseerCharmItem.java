@@ -47,7 +47,7 @@ public final class VoidseerCharmItem extends Item implements IVisDiscountGear, I
         }
         double contribution = discountFor(wearer) / 100.0;
         AttributeModifier existing = attribute.getModifier(AttributeIds.uuid(DISCOUNT_MODIFIER_ID));
-        if (existing != null && existing.amount() == contribution) {
+        if (existing != null && existing.getAmount() == contribution) {
             return;
         }
         attribute.removeModifier(AttributeIds.uuid(DISCOUNT_MODIFIER_ID));

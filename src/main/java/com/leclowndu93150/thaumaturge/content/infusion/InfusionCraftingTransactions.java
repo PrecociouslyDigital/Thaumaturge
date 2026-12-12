@@ -7,8 +7,9 @@ import com.leclowndu93150.thaumaturge.api.recipe.InfusionMatrixContext;
 import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -16,6 +17,8 @@ import net.minecraft.world.item.crafting.Recipe;
 import org.jspecify.annotations.Nullable;
 
 public final class InfusionCraftingTransactions implements InfusionCraftingTransaction.Bindings {
+    private static final ResourceKey<Registry<Recipe<?>>> RECIPE_REGISTRY =
+            ResourceKey.createRegistryKey(new ResourceLocation("recipe"));
 
     @Override
     public Inspection inspect(
@@ -83,7 +86,7 @@ public final class InfusionCraftingTransactions implements InfusionCraftingTrans
                 Recipes.assemble(recipe, input, level.registryAccess()), input.catalyst());
         return new Inspection(
                 match.locked() ? Failure.RESEARCH_LOCKED : Failure.NONE,
-                ResourceKey.create(Registries.RECIPE, match.holder().id()),
+                ResourceKey.create(RECIPE_REGISTRY, match.holder().id()),
                 matrix.projectedCost(level, recipe.jobEssentia(input)),
                 recipe.jobInstability(input),
                 recipe.gateStatus(player),
