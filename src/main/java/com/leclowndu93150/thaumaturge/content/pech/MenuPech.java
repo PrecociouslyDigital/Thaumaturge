@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.content.entity.EntityPech;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import java.util.stream.IntStream;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
@@ -37,11 +38,16 @@ public final class MenuPech extends AbstractContainerMenu {
     private final @Nullable EntityPech pech;
     private final SimpleContainer table = new SimpleContainer(TABLE_SLOTS);
 
-    public MenuPech(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
+    public MenuPech(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
         this(
                 containerId,
                 playerInventory,
-                playerInventory.player.level().getEntity(buf.readVarInt()) instanceof EntityPech trader
+                playerInventory
+                                        .player
+                                        .level()
+                                        .getEntity(
+                                                RegistryFriendlyByteBuf.of(buf).readVarInt())
+                                instanceof EntityPech trader
                         ? trader
                         : null);
     }

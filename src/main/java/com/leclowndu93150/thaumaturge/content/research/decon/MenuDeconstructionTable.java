@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -29,8 +30,12 @@ public final class MenuDeconstructionTable extends AbstractTTMenu implements Blo
     private final BlockPos pos;
     private final DataSlot breakTime = DataSlot.standalone();
 
-    public MenuDeconstructionTable(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
-        this(containerId, playerInventory, clientBlockEntity(playerInventory, buf.readBlockPos()));
+    public MenuDeconstructionTable(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
+        this(
+                containerId,
+                playerInventory,
+                clientBlockEntity(
+                        playerInventory, RegistryFriendlyByteBuf.of(buf).readBlockPos()));
     }
 
     private static @Nullable BlockEntityDeconstructionTable clientBlockEntity(Inventory playerInventory, BlockPos pos) {

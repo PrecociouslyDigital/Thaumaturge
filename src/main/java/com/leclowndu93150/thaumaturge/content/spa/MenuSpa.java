@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -28,12 +29,14 @@ public final class MenuSpa extends AbstractTTMenu {
     private final ItemStackHandler items;
     private final ContainerLevelAccess access;
 
-    public MenuSpa(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
+    public MenuSpa(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
         this(
                 containerId,
                 playerInventory,
                 new ItemStackHandler(SLOT_COUNT),
-                ContainerLevelAccess.create(playerInventory.player.level(), buf.readBlockPos()));
+                ContainerLevelAccess.create(
+                        playerInventory.player.level(),
+                        RegistryFriendlyByteBuf.of(buf).readBlockPos()));
     }
 
     public MenuSpa(int containerId, Inventory playerInventory, BlockEntitySpa blockEntity) {

@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.device.bore;
 
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,8 +22,8 @@ public final class MenuArcaneBore extends AbstractContainerMenu {
 
     private final @Nullable ArcaneBoreHost host;
 
-    public MenuArcaneBore(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
-        this(containerId, playerInventory, resolve(playerInventory.player.level(), buf));
+    public MenuArcaneBore(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
+        this(containerId, playerInventory, resolve(playerInventory.player.level(), RegistryFriendlyByteBuf.of(buf)));
     }
 
     private MenuArcaneBore(int containerId, Inventory playerInventory, @Nullable ArcaneBoreHost host) {

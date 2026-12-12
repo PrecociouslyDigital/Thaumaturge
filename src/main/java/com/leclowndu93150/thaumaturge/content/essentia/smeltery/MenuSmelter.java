@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.content.menu.AbstractTTMenu;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -31,8 +32,12 @@ public final class MenuSmelter extends AbstractTTMenu {
     private final BlockPos pos;
     private final ItemStackHandler items;
 
-    public MenuSmelter(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
-        this(containerId, playerInventory, buf.readBlockPos(), new ItemStackHandler(SLOT_COUNT));
+    public MenuSmelter(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
+        this(
+                containerId,
+                playerInventory,
+                RegistryFriendlyByteBuf.of(buf).readBlockPos(),
+                new ItemStackHandler(SLOT_COUNT));
     }
 
     public MenuSmelter(int containerId, Inventory playerInventory, BlockEntitySmelter blockEntity) {

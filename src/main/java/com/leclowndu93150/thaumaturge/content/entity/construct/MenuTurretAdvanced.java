@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.entity.construct;
 
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -16,12 +17,17 @@ public final class MenuTurretAdvanced extends MenuTurretBasic {
     public static final int BUTTON_PLAYER = 3;
     public static final int BUTTON_FRIENDLY = 4;
 
-    public MenuTurretAdvanced(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
+    public MenuTurretAdvanced(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
         super(
                 TTMenus.TURRET_ADVANCED.get(),
                 containerId,
                 playerInventory,
-                playerInventory.player.level().getEntity(buf.readVarInt()) instanceof EntityTurretCrossbowAdvanced t
+                playerInventory
+                                        .player
+                                        .level()
+                                        .getEntity(
+                                                RegistryFriendlyByteBuf.of(buf).readVarInt())
+                                instanceof EntityTurretCrossbowAdvanced t
                         ? t
                         : null,
                 AMMO_X,
