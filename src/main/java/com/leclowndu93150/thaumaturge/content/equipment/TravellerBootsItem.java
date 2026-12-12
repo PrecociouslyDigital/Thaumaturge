@@ -5,6 +5,8 @@ import com.leclowndu93150.thaumaturge.api.items.ChargeDisplay;
 import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
+import com.leclowndu93150.thaumaturge.platform.component.DefaultComponents;
 import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.resources.ResourceLocation;
@@ -20,12 +22,14 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.jetbrains.annotations.Nullable;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
-public final class TravellerBootsItem extends ArmorItem {
+public final class TravellerBootsItem extends ArmorItem implements DefaultComponents {
     private static final int MAX_CHARGE = 240;
     private static final int ENERGY_PER_CHARGE = 60;
     private static final int ENERGY_INTERVAL_TICKS = 20;
@@ -46,11 +50,15 @@ public final class TravellerBootsItem extends ArmorItem {
             AttributeModifier.Operation.ADDITION);
 
     public TravellerBootsItem(Properties properties) {
-        super(
-                TTMaterials.ARMOR_TRAVELLER,
-                ArmorItem.Type.BOOTS,
-                properties.component(
-                        TTDataComponents.RECHARGEABLE.get(), new ChargeProfile(MAX_CHARGE, ChargeDisplay.ON_CHANGE)));
+        super(TTMaterials.ARMOR_TRAVELLER, ArmorItem.Type.BOOTS, properties);
+    }
+
+    @Override
+    public <T> @Nullable T defaultComponent(DataComponentType<T> type) {
+        if (type == TTDataComponents.RECHARGEABLE.get()) {
+            return (T) new ChargeProfile(MAX_CHARGE, ChargeDisplay.ON_CHANGE);
+        }
+        return null;
     }
 
     @Override
@@ -66,7 +74,7 @@ public final class TravellerBootsItem extends ArmorItem {
                 || event.getTo().getItem() instanceof TravellerBootsItem) {
             return;
         }
-        AttributeInstance stepHeight = player.getAttribute(Attributes.STEP_HEIGHT);
+        AttributeInstance stepHeight = player.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get());
         AttributeInstance jumpHeight = player.getAttribute(Attributes.JUMP_STRENGTH);
         if (stepHeight != null) stepHeight.removeModifier(AttributeIds.uuid(AttributeIds.id(STEP_MODIFIER)));
         if (jumpHeight != null) jumpHeight.removeModifier(AttributeIds.uuid(AttributeIds.id(JUMP_MODIFIER)));
@@ -91,7 +99,7 @@ public final class TravellerBootsItem extends ArmorItem {
         }
         boolean active = isActive(player, stack);
         boolean stepActive = isStepActive(player, stack);
-        AttributeInstance stepHeight = player.getAttribute(Attributes.STEP_HEIGHT);
+        AttributeInstance stepHeight = player.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get());
         AttributeInstance jumpHeight = player.getAttribute(Attributes.JUMP_STRENGTH);
         if (stepHeight != null) {
             if (stepActive && !(stepHeight.getModifier(AttributeIds.uuid(AttributeIds.id(STEP_MODIFIER))) != null)) {

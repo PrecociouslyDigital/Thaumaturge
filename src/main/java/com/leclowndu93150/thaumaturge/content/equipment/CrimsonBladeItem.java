@@ -1,5 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.equipment;
 
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
+import com.leclowndu93150.thaumaturge.platform.component.DefaultComponents;
 import com.leclowndu93150.thaumaturge.platform.world.TooltipContext;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -12,15 +14,21 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
-public class CrimsonBladeItem extends SwordItem {
+public class CrimsonBladeItem extends SwordItem implements DefaultComponents {
     private static final int REPAIR_INTERVAL_TICKS = 20;
     private static final int CRIMSON_BLADE_WARP = 2;
     private static final int WEAKNESS_TICKS = 60;
     private static final int HUNGER_TICKS = 120;
 
     public CrimsonBladeItem(Properties properties) {
-        super(TTMaterials.TOOL_CRIMSON_VOID, GearWarp.with(properties, CRIMSON_BLADE_WARP));
+        super(TTMaterials.TOOL_CRIMSON_VOID, 3, -2.4F, properties);
+    }
+
+    @Override
+    public <T> @Nullable T defaultComponent(DataComponentType<T> type) {
+        return GearWarp.defaultComponent(type, CRIMSON_BLADE_WARP);
     }
 
     @Override

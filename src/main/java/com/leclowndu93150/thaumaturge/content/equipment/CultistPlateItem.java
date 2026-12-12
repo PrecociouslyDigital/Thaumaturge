@@ -20,11 +20,10 @@ public final class CultistPlateItem extends ArmorItem {
     }
 
     @Override
-    public ResourceLocation getArmorTexture(
-            ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
+    public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String armorTexture) {
         if (entity instanceof EntityInhabitedZombie) {
-            return innerModel ? ZOMBIE_PLATE_INNER : ZOMBIE_PLATE_OUTER;
+            return (slot == EquipmentSlot.LEGS ? ZOMBIE_PLATE_INNER : ZOMBIE_PLATE_OUTER).toString();
         }
-        return null;
+        return armorTexture;
     }
 }

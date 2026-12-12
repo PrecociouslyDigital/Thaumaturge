@@ -23,7 +23,7 @@ public final class ElementalHoeItem extends HoeItem {
     private static final float PUFF_HEIGHT = 1.05F;
 
     public ElementalHoeItem(Properties properties) {
-        super(TTMaterials.TOOL_ELEMENTAL, properties);
+        super(TTMaterials.TOOL_ELEMENTAL, 0, -3.0F, properties);
     }
 
     @Override
@@ -67,10 +67,7 @@ public final class ElementalHoeItem extends HoeItem {
         }
         if (!level.isClientSide()) {
             context.getItemInHand()
-                    .hurtAndBreak(
-                            BONEMEAL_DAMAGE,
-                            player,
-                            broken -> broken.broadcastBreakEvent(LivingEntity.getSlotForHand(context.getHand())));
+                    .hurtAndBreak(BONEMEAL_DAMAGE, player, broken -> broken.broadcastBreakEvent(context.getHand()));
             level.levelEvent(LEVEL_EVENT_BONEMEAL, pos, BONEMEAL_EVENT_DATA);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());

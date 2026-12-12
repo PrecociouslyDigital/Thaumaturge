@@ -4,7 +4,6 @@ import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.ArrayDeque;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -16,8 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.Tags;
-import net.minecraftforge.event.level.BlockEvent.BreakEvent;
-import net.neoforged.neoforge.common.CommonHooks;
+import net.minecraftforge.common.ForgeHooks;
 
 public final class EnchantMining {
     private static final int LEVEL_EVENT_BLOCK_BREAK = 2001;
@@ -42,16 +40,15 @@ public final class EnchantMining {
         }
         BlockState state = level.getBlockState(pos);
         if (!skipEvent) {
-            BreakEvent event = CommonHooks.fireBlockBreak(
-                    level, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer, pos, state);
-            if (event.isCanceled()) {
+            int expToDrop = ForgeHooks.onBlockBreakEvent(
+                    level, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer, pos);
+            if (expToDrop < 0) {
                 return false;
             }
         }
         BlockEntity blockEntity = level.getBlockEntity(pos);
         level.levelEvent(null, LEVEL_EVENT_BLOCK_BREAK, pos, Block.getId(state));
-        boolean canHarvest =
-                !ItemStacks.hasInfiniteMaterials(player) && player.hasCorrectToolForDrops(state, level, pos);
+        boolean canHarvest = !ItemStacks.hasInfiniteMaterials(player) && player.hasCorrectToolForDrops(state);
         boolean removed = level.removeBlock(pos, false);
         if (removed && canHarvest) {
             Block.dropResources(state, level, pos, blockEntity, player, player.getMainHandItem());
@@ -145,12 +142,11 @@ public final class EnchantMining {
             tool = new ItemStack(Items.NETHERITE_PICKAXE);
         }
         if (!tool.isEmpty() && (silk || fortune > 0)) {
-            var enchantments = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
             if (silk) {
-                tool.enchant(enchantments.getOrThrow(Enchantments.SILK_TOUCH), 1);
+                tool.enchant(Enchantments.SILK_TOUCH, 1);
             }
             if (fortune > 0) {
-                tool.enchant(enchantments.getOrThrow(Enchantments.FORTUNE), fortune);
+                tool.enchant(Enchantments.BLOCK_FORTUNE, fortune);
             }
         }
         return tool;

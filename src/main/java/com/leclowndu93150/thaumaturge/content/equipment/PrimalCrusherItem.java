@@ -1,31 +1,45 @@
 package com.leclowndu93150.thaumaturge.content.equipment;
 
-import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
-import java.util.List;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
+import com.leclowndu93150.thaumaturge.platform.component.DefaultComponents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
-public final class PrimalCrusherItem extends Item {
+public final class PrimalCrusherItem extends Item implements DefaultComponents {
     private static final int CRUSHER_WARP = 2;
 
     public PrimalCrusherItem(Properties properties) {
-        super(GearWarp.with(properties.component(DataComponents.TOOL, crusherTool()), CRUSHER_WARP));
+        super(properties);
     }
 
-    private static Tool crusherTool() {
-        return new Tool(
-                List.of(
-                        Tool.Rule.deniesDrops(TTMaterials.TOOL_PRIMAL_VOID.getIncorrectBlocksForDrops()),
-                        Tool.Rule.minesAndDrops(
-                                BlockTags.MINEABLE_WITH_PICKAXE, TTMaterials.TOOL_PRIMAL_VOID.getSpeed()),
-                        Tool.Rule.minesAndDrops(
-                                BlockTags.MINEABLE_WITH_SHOVEL, TTMaterials.TOOL_PRIMAL_VOID.getSpeed())),
-                1.0F,
-                1);
+    @Override
+    public <T> @Nullable T defaultComponent(DataComponentType<T> type) {
+        return GearWarp.defaultComponent(type, CRUSHER_WARP);
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        if (mines(state)) {
+            return TTMaterials.TOOL_PRIMAL_VOID.getSpeed();
+        }
+        return super.getDestroySpeed(stack, state);
+    }
+
+    @Override
+    public boolean isCorrectToolForDrops(BlockState state) {
+        if (mines(state)) {
+            return true;
+        }
+        return !state.requiresCorrectToolForDrops();
+    }
+
+    private static boolean mines(BlockState state) {
+        return state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL);
     }
 
     @Override
