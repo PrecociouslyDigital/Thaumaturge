@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.entity.ai.HoldsStill;
 import com.leclowndu93150.thaumaturge.content.entity.ai.ItemCollector;
 import com.leclowndu93150.thaumaturge.content.pech.MenuPech;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -193,7 +194,8 @@ public class EntityPech extends Monster implements RangedAttackMob, HoldsStill, 
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData groupData) {
+            @Nullable SpawnGroupData groupData,
+            CompoundTag tag) {
         RandomSource random = level.getRandom();
         ItemStack held = new ItemStack(PechLoadout.roll(random));
         boolean wand = held.is(TTItems.PECH_WAND.get());
@@ -210,7 +212,7 @@ public class EntityPech extends Monster implements RangedAttackMob, HoldsStill, 
         }
         this.setCanPickUpLoot(random.nextFloat() < 0.75F * difficulty.getSpecialMultiplier());
         this.refreshCombatGoal();
-        return super.finalizeSpawn(level, difficulty, reason, groupData);
+        return super.finalizeSpawn(level, difficulty, reason, groupData, tag);
     }
 
     @Override
@@ -380,7 +382,8 @@ public class EntityPech extends Monster implements RangedAttackMob, HoldsStill, 
         }
         if (this.isDomesticated()) {
             if (player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.openMenu(
+                Menus.openMenu(
+                        serverPlayer,
                         new SimpleMenuProvider(
                                 (id, inventory, p) -> new MenuPech(id, inventory, this), this.getDisplayName()),
                         buf -> buf.writeVarInt(this.getId()));

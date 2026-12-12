@@ -1,7 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.entity.ranger;
 
 import com.leclowndu93150.thaumaturge.registry.TTLootTables;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
@@ -9,7 +9,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 public class EntityCultistRanger extends AbstractCultistRanger {
     private static final double MAX_HEALTH = 30.0;
@@ -35,7 +34,7 @@ public class EntityCultistRanger extends AbstractCultistRanger {
     }
 
     @Override
-    protected ResourceKey<LootTable> equipmentTable() {
+    protected ResourceLocation equipmentTable() {
         return TTLootTables.EQUIPMENT_CULTIST_RANGER;
     }
 

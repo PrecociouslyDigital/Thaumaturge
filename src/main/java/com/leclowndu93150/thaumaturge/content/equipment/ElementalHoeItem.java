@@ -67,7 +67,10 @@ public final class ElementalHoeItem extends HoeItem {
         }
         if (!level.isClientSide()) {
             context.getItemInHand()
-                    .hurtAndBreak(BONEMEAL_DAMAGE, player, LivingEntity.getSlotForHand(context.getHand()));
+                    .hurtAndBreak(
+                            BONEMEAL_DAMAGE,
+                            player,
+                            broken -> broken.broadcastBreakEvent(LivingEntity.getSlotForHand(context.getHand())));
             level.levelEvent(LEVEL_EVENT_BONEMEAL, pos, BONEMEAL_EVENT_DATA);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());

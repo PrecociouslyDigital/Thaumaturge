@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -58,7 +58,7 @@ final class ReliquaryClaims {
     private static void claim(
             ServerLevel level, BlockEntityEldritchReliquary reliquary, MazeRecord record, ServerPlayer player) {
         BlockPos pos = reliquary.getBlockPos();
-        for (ResourceKey<LootTable> table : tables(level, reliquary, record, player)) {
+        for (ResourceLocation table : tables(level, reliquary, record, player)) {
             roll(level, pos, player, table);
         }
         if (reliquary.role() == ReliquaryRole.KEY_ROOM && record.state().phase() == LabyrinthPhase.SEALED) {
@@ -99,10 +99,10 @@ final class ReliquaryClaims {
         TTActionBar.sendPurple(player, "gui.thaumaturge.reliquary.already_claimed");
     }
 
-    private static List<ResourceKey<LootTable>> tables(
+    private static List<ResourceLocation> tables(
             ServerLevel level, BlockEntityEldritchReliquary reliquary, MazeRecord record, ServerPlayer player) {
-        List<ResourceKey<LootTable>> tables = new ArrayList<>();
-        ResourceKey<LootTable> keyRoom = LabyrinthService.definition(level.getServer(), record)
+        List<ResourceLocation> tables = new ArrayList<>();
+        ResourceLocation keyRoom = LabyrinthService.definition(level.getServer(), record)
                 .map(definition -> definition.gameplay().keyRoomLoot())
                 .orElse(TTLootTables.LABYRINTH_KEY_ROOM);
         switch (reliquary.role()) {
@@ -133,8 +133,8 @@ final class ReliquaryClaims {
         };
     }
 
-    private static void roll(ServerLevel level, BlockPos pos, ServerPlayer player, ResourceKey<LootTable> key) {
-        LootTable table = level.getServer().reloadableRegistries().getLootTable(key);
+    private static void roll(ServerLevel level, BlockPos pos, ServerPlayer player, ResourceLocation key) {
+        LootTable table = level.getServer().getLootData().getLootTable(key);
         LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
                 .withParameter(LootContextParams.THIS_ENTITY, player)

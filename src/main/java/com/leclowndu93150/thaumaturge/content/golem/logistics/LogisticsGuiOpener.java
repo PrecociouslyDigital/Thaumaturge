@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.golem.logistics;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,7 +23,8 @@ public final class LogisticsGuiOpener {
         if (!(player instanceof ServerPlayer serverPlayer)) {
             return;
         }
-        serverPlayer.openMenu(
+        Menus.openMenu(
+                serverPlayer,
                 new SimpleMenuProvider(
                         (containerId, inventory, menuPlayer) -> new MenuGolemLogistics(containerId, inventory, target),
                         Component.translatable("gui.thaumaturge.logistics")),

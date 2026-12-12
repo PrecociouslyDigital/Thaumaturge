@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.device.sprayer;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -102,7 +103,8 @@ public final class BlockPotionSprayer extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
         if (player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(
+            Menus.openMenu(
+                    serverPlayer,
                     new MenuProvider() {
                         @Override
                         public Component getDisplayName() {

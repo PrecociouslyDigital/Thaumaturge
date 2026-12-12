@@ -6,7 +6,8 @@ import com.leclowndu93150.thaumaturge.content.entity.cloak.CloakTracker;
 import com.leclowndu93150.thaumaturge.content.entity.cloak.CloakWearer;
 import java.util.Map;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
@@ -28,7 +29,6 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.storage.loot.LootTable;
 import org.jspecify.annotations.Nullable;
 
 public abstract class EntityCultist extends Monster implements CloakWearer {
@@ -101,7 +101,7 @@ public abstract class EntityCultist extends Monster implements CloakWearer {
         return cloak;
     }
 
-    protected abstract ResourceKey<LootTable> equipmentTable();
+    protected abstract ResourceLocation equipmentTable();
 
     @Override
     protected void populateDefaultEquipmentEnchantments(
@@ -112,9 +112,10 @@ public abstract class EntityCultist extends Monster implements CloakWearer {
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData groupData) {
+            @Nullable SpawnGroupData groupData,
+            CompoundTag tag) {
         this.equip(equipmentTable(), Map.of());
-        return super.finalizeSpawn(level, difficulty, reason, groupData);
+        return super.finalizeSpawn(level, difficulty, reason, groupData, tag);
     }
 
     @Override

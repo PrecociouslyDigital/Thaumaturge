@@ -136,7 +136,8 @@ public class EntityEldritchCrab extends Monster implements ISidedHurt {
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData groupData) {
+            @Nullable SpawnGroupData groupData,
+            CompoundTag tag) {
         if (level.getDifficulty() == Difficulty.HARD) {
             this.setHelm(true);
         } else {
@@ -148,7 +149,7 @@ public class EntityEldritchCrab extends Monster implements ISidedHurt {
             var effect = randomGroupEffect(rand);
             this.addEffect(new MobEffectInstance(effect, MobEffectInstance.INFINITE_DURATION));
         }
-        return super.finalizeSpawn(level, difficulty, reason, groupData);
+        return super.finalizeSpawn(level, difficulty, reason, groupData, tag);
     }
 
     private static MobEffect randomGroupEffect(RandomSource rand) {

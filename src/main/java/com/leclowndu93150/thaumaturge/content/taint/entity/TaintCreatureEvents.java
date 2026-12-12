@@ -111,9 +111,8 @@ public final class TaintCreatureEvents {
             return;
         }
         event.getDrops().clear();
-        LootTable table = level.getServer()
-                .reloadableRegistries()
-                .getLootTable(profile.lootTable().get());
+        LootTable table =
+                level.getServer().getLootData().getLootTable(profile.lootTable().get());
         DamageSource source = event.getSource();
         LootParams.Builder params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.THIS_ENTITY, entity)

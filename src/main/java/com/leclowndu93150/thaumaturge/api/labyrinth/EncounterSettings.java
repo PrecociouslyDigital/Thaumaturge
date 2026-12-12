@@ -4,14 +4,11 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.BossEvent;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
  * Fields every encounter shares. Encounter codecs include {@link #CODEC} as flat fields next to their own.
@@ -29,7 +26,7 @@ public record EncounterSettings(
         Component name,
         Component announcement,
         Optional<ResourceLocation> arena,
-        ResourceKey<LootTable> reward,
+        ResourceLocation reward,
         EncounterScaling scaling,
         int victoryDelay,
         BossEvent.BossBarColor barColor) {
@@ -44,7 +41,7 @@ public record EncounterSettings(
                     ComponentSerialization.CODEC.fieldOf("name").forGetter(EncounterSettings::name),
                     ComponentSerialization.CODEC.fieldOf("announcement").forGetter(EncounterSettings::announcement),
                     ResourceLocation.CODEC.optionalFieldOf("arena").forGetter(EncounterSettings::arena),
-                    ResourceKey.codec(Registries.LOOT_TABLE).fieldOf("reward").forGetter(EncounterSettings::reward),
+                    ResourceLocation.CODEC.fieldOf("reward").forGetter(EncounterSettings::reward),
                     EncounterScaling.CODEC
                             .optionalFieldOf("scaling", EncounterScaling.DEFAULT)
                             .forGetter(EncounterSettings::scaling),

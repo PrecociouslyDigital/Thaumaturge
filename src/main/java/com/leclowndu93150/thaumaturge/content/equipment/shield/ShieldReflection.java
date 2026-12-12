@@ -47,6 +47,9 @@ final class ShieldReflection {
                         blocker.getSoundSource(),
                         BLOCK_SOUND_VOLUME,
                         BLOCK_SOUND_PITCH + blocker.getRandom().nextFloat() * BLOCK_SOUND_PITCH_SPREAD);
-        shield.hurtAndBreak(REFLECT_SHIELD_DAMAGE, blocker, LivingEntity.getSlotForHand(blocker.getUsedItemHand()));
+        shield.hurtAndBreak(
+                REFLECT_SHIELD_DAMAGE,
+                blocker,
+                broken -> broken.broadcastBreakEvent(LivingEntity.getSlotForHand(blocker.getUsedItemHand())));
     }
 }

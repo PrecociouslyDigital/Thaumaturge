@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.entity.construct;
 
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -40,7 +41,8 @@ public final class MenuTurretAdvanced extends MenuTurretBasic {
 
     public static void open(Player player, EntityTurretCrossbowAdvanced turret) {
         if (player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(
+            Menus.openMenu(
+                    serverPlayer,
                     new SimpleMenuProvider(
                             (id, inv, p) -> new MenuTurretAdvanced(id, inv, turret), turret.getDisplayName()),
                     buf -> buf.writeVarInt(turret.getId()));

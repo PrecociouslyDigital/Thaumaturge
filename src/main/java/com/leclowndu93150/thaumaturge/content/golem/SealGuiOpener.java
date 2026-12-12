@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.golem;
 
 import com.leclowndu93150.thaumaturge.api.golems.seals.ISealEntity;
 import com.leclowndu93150.thaumaturge.content.golem.seals.MenuSealBase;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
@@ -14,7 +15,8 @@ public final class SealGuiOpener {
         if (!(player instanceof ServerPlayer serverPlayer)) {
             return;
         }
-        serverPlayer.openMenu(
+        Menus.openMenu(
+                serverPlayer,
                 new SimpleMenuProvider(
                         (containerId, inventory, menuPlayer) -> new MenuSealBase(containerId, inventory, seal),
                         Component.translatable("gui.thaumaturge.seal")),

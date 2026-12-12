@@ -11,13 +11,11 @@ import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 public final class BlockEntityEldritchReliquary extends AbstractSyncedBlockEntity {
     private static final String MAZE = "maze";
@@ -28,7 +26,7 @@ public final class BlockEntityEldritchReliquary extends AbstractSyncedBlockEntit
 
     private Optional<MazeId> maze = Optional.empty();
     private ReliquaryRole role = ReliquaryRole.CACHE;
-    private Optional<ResourceKey<LootTable>> loot = Optional.empty();
+    private Optional<ResourceLocation> loot = Optional.empty();
     private final Map<UUID, ReliquaryView> sent = new HashMap<>();
 
     public BlockEntityEldritchReliquary(BlockPos pos, BlockState state) {
@@ -41,7 +39,7 @@ public final class BlockEntityEldritchReliquary extends AbstractSyncedBlockEntit
         }
     }
 
-    public void configure(MazeId maze, ReliquaryRole role, Optional<ResourceKey<LootTable>> loot) {
+    public void configure(MazeId maze, ReliquaryRole role, Optional<ResourceLocation> loot) {
         this.maze = Optional.of(maze);
         this.role = role;
         this.loot = loot;
@@ -56,7 +54,7 @@ public final class BlockEntityEldritchReliquary extends AbstractSyncedBlockEntit
         return role;
     }
 
-    Optional<ResourceKey<LootTable>> loot() {
+    Optional<ResourceLocation> loot() {
         return loot;
     }
 
@@ -74,7 +72,7 @@ public final class BlockEntityEldritchReliquary extends AbstractSyncedBlockEntit
         super.load(input);
         maze = TTNbt.read(input, MAZE, MazeId.CODEC, registries);
         role = TTNbt.read(input, ROLE, ReliquaryRole.CODEC, registries).orElse(ReliquaryRole.CACHE);
-        loot = TTNbt.read(input, LOOT, ResourceKey.codec(Registries.LOOT_TABLE), registries);
+        loot = TTNbt.read(input, LOOT, ResourceLocation.CODEC, registries);
     }
 
     @Override
@@ -83,7 +81,6 @@ public final class BlockEntityEldritchReliquary extends AbstractSyncedBlockEntit
         super.saveAdditional(output);
         if (maze.orElse(null) != null) TTNbt.store(output, MAZE, MazeId.CODEC, registries, maze.orElse(null));
         TTNbt.store(output, ROLE, ReliquaryRole.CODEC, registries, role);
-        if (loot.orElse(null) != null)
-            TTNbt.store(output, LOOT, ResourceKey.codec(Registries.LOOT_TABLE), registries, loot.orElse(null));
+        if (loot.orElse(null) != null) TTNbt.store(output, LOOT, ResourceLocation.CODEC, registries, loot.orElse(null));
     }
 }

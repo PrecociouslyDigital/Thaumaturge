@@ -13,18 +13,14 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.resources.ResourceLocation;
 
-public record ReliquaryMarker(Direction facing, Optional<ResourceKey<LootTable>> loot) implements LabyrinthMarker {
+public record ReliquaryMarker(Direction facing, Optional<ResourceLocation> loot) implements LabyrinthMarker {
     public static final MapCodec<ReliquaryMarker> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                     RoomSocket.HORIZONTAL
                             .optionalFieldOf("facing", Direction.NORTH)
                             .forGetter(ReliquaryMarker::facing),
-                    ResourceKey.codec(Registries.LOOT_TABLE)
-                            .optionalFieldOf("loot")
-                            .forGetter(ReliquaryMarker::loot))
+                    ResourceLocation.CODEC.optionalFieldOf("loot").forGetter(ReliquaryMarker::loot))
             .apply(instance, ReliquaryMarker::new));
 
     @Override

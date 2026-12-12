@@ -155,9 +155,10 @@ public final class ElementalSwordItem extends SwordItem implements IChanneledIte
             stack.hurtAndBreak(
                     1,
                     player,
-                    player.getUsedItemHand() == InteractionHand.OFF_HAND
-                            ? EquipmentSlot.OFFHAND
-                            : EquipmentSlot.MAINHAND);
+                    broken -> broken.broadcastBreakEvent(
+                            player.getUsedItemHand() == InteractionHand.OFF_HAND
+                                    ? EquipmentSlot.OFFHAND
+                                    : EquipmentSlot.MAINHAND));
         }
     }
 

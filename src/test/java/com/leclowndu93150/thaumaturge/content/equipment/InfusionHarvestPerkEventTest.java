@@ -168,7 +168,7 @@ class InfusionHarvestPerkEventTest {
                     return null;
                 })
                 .when(held)
-                .hurtAndBreak(anyInt(), eq(player), eq(EquipmentSlot.MAINHAND));
+                .hurtAndBreak(anyInt(), eq(player), broken -> broken.broadcastBreakEvent(eq(EquipmentSlot.MAINHAND)));
 
         BlockState state = mock(BlockState.class);
         BlockState neighbour = mock(BlockState.class);

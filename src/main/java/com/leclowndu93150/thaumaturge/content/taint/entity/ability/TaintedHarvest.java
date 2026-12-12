@@ -52,7 +52,7 @@ final class TaintedHarvest {
                 WOOL_DROP_HEIGHT);
         AuraHelper.polluteAura(level, sheep.blockPosition(), SHEARING_FLUX, true);
         sheep.gameEvent(GameEvent.SHEAR, player);
-        shears.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+        shears.hurtAndBreak(1, player, broken -> broken.broadcastBreakEvent(LivingEntity.getSlotForHand(hand)));
         return InteractionResult.SUCCESS;
     }
 

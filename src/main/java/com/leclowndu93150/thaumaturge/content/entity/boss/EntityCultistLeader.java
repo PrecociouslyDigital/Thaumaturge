@@ -111,7 +111,8 @@ public class EntityCultistLeader extends EntityThaumaturgeBoss implements Ranged
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData data) {
+            @Nullable SpawnGroupData data,
+            CompoundTag tag) {
         equip(TTLootTables.EQUIPMENT_CULTIST_LEADER, Map.of());
         if (random.nextFloat() < BLADE_ENCHANT_CHANCE * difficulty.getSpecialMultiplier()) {
             EnchantmentHelper.enchantItemFromProvider(
@@ -123,7 +124,7 @@ public class EntityCultistLeader extends EntityThaumaturgeBoss implements Ranged
         }
         title = TITLES.roll(random);
         ChampionHelper.makeChampion(this, true);
-        return super.finalizeSpawn(level, difficulty, reason, data);
+        return super.finalizeSpawn(level, difficulty, reason, data, tag);
     }
 
     @Override

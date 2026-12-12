@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.workbench;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
@@ -66,7 +67,7 @@ public class BlockArcaneWorkbench extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
         if (level.getBlockEntity(pos) instanceof BlockEntityArcaneWorkbench be) {
-            player.openMenu(be, buf -> buf.writeBlockPos(pos));
+            Menus.openMenu(player, be, buf -> buf.writeBlockPos(pos));
         }
         return InteractionResult.CONSUME;
     }

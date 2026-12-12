@@ -6,7 +6,7 @@ import com.leclowndu93150.thaumaturge.content.entity.cult.CultSpells;
 import com.leclowndu93150.thaumaturge.content.warp.GuardianSpawner;
 import com.leclowndu93150.thaumaturge.registry.TTLootTables;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -19,7 +19,6 @@ import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 public class EntityCultistRangerCaptain extends AbstractCultistRanger implements RangedAttackMob {
     private static final String PORTAL_SUMMONED_KEY = "portal_summoned";
@@ -77,7 +76,7 @@ public class EntityCultistRangerCaptain extends AbstractCultistRanger implements
     }
 
     @Override
-    protected ResourceKey<LootTable> equipmentTable() {
+    protected ResourceLocation equipmentTable() {
         return TTLootTables.EQUIPMENT_CULTIST_RANGER_CAPTAIN;
     }
 

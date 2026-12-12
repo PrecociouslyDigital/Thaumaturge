@@ -54,11 +54,15 @@ class ElementalSwordWhirlwindTest {
 
         try (MockedStatic<ClientEffects> clientEffects = mockStatic(ClientEffects.class)) {
             TTItems.ELEMENTAL_SWORD.get().onUseTick(level(true), user, stack, 72000);
-            verify(stack, never()).hurtAndBreak(anyInt(), any(LivingEntity.class), any(EquipmentSlot.class));
+            verify(stack, never())
+                    .hurtAndBreak(
+                            anyInt(),
+                            any(LivingEntity.class),
+                            broken -> broken.broadcastBreakEvent(any(EquipmentSlot.class)));
         }
 
         TTItems.ELEMENTAL_SWORD.get().onUseTick(level(false), user, stack, 72000);
-        verify(stack).hurtAndBreak(1, user, EquipmentSlot.MAINHAND);
+        verify(stack).hurtAndBreak(1, user, broken -> broken.broadcastBreakEvent(EquipmentSlot.MAINHAND));
     }
 
     @Test

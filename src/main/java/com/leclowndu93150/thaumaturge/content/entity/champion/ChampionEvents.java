@@ -135,7 +135,7 @@ public final class ChampionEvents {
                         event.getSource().getDirectEntity());
         params.withParameter(LootContextParams.LAST_DAMAGE_PLAYER, killer).withLuck(killer.getLuck());
         server.getServer()
-                .reloadableRegistries()
+                .getLootData()
                 .getLootTable(TTLootTables.CHAMPION_BAG)
                 .getRandomItems(
                         params.create(LootContextParamSets.ENTITY),

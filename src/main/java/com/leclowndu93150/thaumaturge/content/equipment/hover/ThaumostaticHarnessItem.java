@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.item.ComponentEssentia;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJar;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.JarItem;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import com.leclowndu93150.thaumaturge.platform.world.TooltipContext;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
@@ -95,7 +96,8 @@ public final class ThaumostaticHarnessItem extends ArmorItem implements IHoverGe
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(
+            Menus.openMenu(
+                    serverPlayer,
                     new SimpleMenuProvider(
                             (containerId, inventory, menuPlayer) ->
                                     new MenuThaumostaticHarness(containerId, inventory, hand),
