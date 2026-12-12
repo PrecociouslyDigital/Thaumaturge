@@ -56,6 +56,16 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.loot.CopyComponentsFunction
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.advancements.Advancement$Builder build(net.minecraft.resources.ResourceLocation)
+      template: "AdvancementHolder.of({select}, {0})"
+      imports: [com.leclowndu93150.thaumaturge.platform.data.AdvancementHolder]
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.data.recipes.RecipeOutput
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.data.RecipeOutput
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.advancements.AdvancementHolder
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.data.AdvancementHolder
   - com.leclowndu93150.thaumaturge.porting.LootTableKeys
   - org.openrewrite.java.ChangeMethodName:
       methodPattern: net.minecraft.server.MinecraftServer reloadableRegistries()
