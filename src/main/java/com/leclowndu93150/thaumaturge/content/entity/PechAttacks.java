@@ -7,8 +7,11 @@ import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.spell.TTSpellParts;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.component.PotionContents;
 import java.util.List;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import java.util.Optional;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -49,10 +52,7 @@ final class PechAttacks {
         }
         RandomSource random = pech.getRandom();
         ItemStack arrowStack = random.nextFloat() < POISON_CHANCE ? poisonedArrowStack() : new ItemStack(Items.ARROW);
-        Arrow arrow = new Arrow(level, pech);
-        if (!arrowStack.is(Items.ARROW)) {
-            arrow.setEffectsFromItem(arrowStack);
-        }
+        Arrow arrow = new Arrow(level, pech, arrowStack, heldBow(pech));
         arrow.setBaseDamage(power * 2.0
                 + random.nextGaussian() * 0.25
                 + level.getDifficulty().getId() * 0.11F);
@@ -71,7 +71,8 @@ final class PechAttacks {
     private static ItemStack poisonedArrowStack() {
         ItemStack stack = new ItemStack(Items.TIPPED_ARROW);
         List<MobEffectInstance> effects = List.of(new MobEffectInstance(MobEffects.POISON, POISON_TICKS));
-        PotionUtils.setCustomEffects(stack, effects);
+        Components.set(
+                stack, DataComponents.POTION_CONTENTS, new PotionContents(Optional.empty(), Optional.empty(), effects));
         return stack;
     }
 
@@ -84,6 +85,11 @@ final class PechAttacks {
         Spell spell = spellFor(pickEffect(pech.getRandom()));
         Spells.cast(pech, ItemStack.EMPTY, spell, List.of(SpellTarget.originTowards(pech, aim)), SPELL_POWER);
         pech.swing(pech.getUsedItemHand());
+    }
+
+    private static @Nullable ItemStack heldBow(EntityPech pech) {
+        ItemStack held = pech.getMainHandItem();
+        return held.is(Items.BOW) ? held : null;
     }
 
     private static Spell spellFor(ResourceKey<SpellPart> effect) {

@@ -9,10 +9,11 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -63,7 +64,7 @@ class ItemMagnetTest {
     void registeredElementalAxeRetainsNativeToolMaterialProperties() {
         ElementalAxeItem axe = TTItems.ELEMENTAL_AXE.get();
         ItemStack stack = new ItemStack(axe);
-        Tool tool = stack.get(DataComponents.TOOL);
+        Tool tool = Components.get(stack, DataComponents.TOOL);
 
         assertNotNull(tool);
         Tool.Rule axeRule = ruleFor(tool, BlockTags.MINEABLE_WITH_AXE);

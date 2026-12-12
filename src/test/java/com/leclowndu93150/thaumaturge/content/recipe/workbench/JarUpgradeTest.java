@@ -8,12 +8,12 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaList;
 import com.leclowndu93150.thaumaturge.api.recipe.IArcaneCraftingInput;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -30,7 +30,7 @@ class JarUpgradeTest {
         EssentiaList contents = new EssentiaList(AspectList.EMPTY.add(Holder.direct(mock(IAspect.class)), 48));
         Components.set(jar, TTDataComponents.ESSENTIA_CONTENTS, contents);
         Components.set(jar, TTDataComponents.ASPECT_FILTER, key);
-        jar.set(DataComponents.CUSTOM_NAME, Component.literal("Air supply"));
+        Components.set(jar, DataComponents.CUSTOM_NAME, Component.literal("Air supply"));
         IArcaneCraftingInput input = mock(IArcaneCraftingInput.class);
         when(input.size()).thenReturn(2);
         when(input.getItem(0)).thenReturn(ItemStack.EMPTY);
@@ -45,7 +45,8 @@ class JarUpgradeTest {
         assertEquals(1, result.getCount());
         assertEquals(contents, Components.get(result, TTDataComponents.ESSENTIA_CONTENTS));
         assertEquals(key, Components.get(result, TTDataComponents.ASPECT_FILTER));
-        assertEquals(jar.get(DataComponents.CUSTOM_NAME), result.get(DataComponents.CUSTOM_NAME));
+        assertEquals(
+                Components.get(jar, DataComponents.CUSTOM_NAME), Components.get(result, DataComponents.CUSTOM_NAME));
         assertEquals(3, jar.getCount());
         assertNull(Components.get(template, TTDataComponents.ESSENTIA_CONTENTS));
     }

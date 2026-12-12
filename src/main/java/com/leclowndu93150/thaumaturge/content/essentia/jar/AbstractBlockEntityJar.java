@@ -17,6 +17,9 @@ import com.leclowndu93150.thaumaturge.content.essentia.storage.SingleAspectEssen
 import com.leclowndu93150.thaumaturge.content.essentia.storage.SingleAspectStorage;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentInput;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentMap;
+import com.leclowndu93150.thaumaturge.platform.component.ImplicitComponents;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.Optional;
@@ -24,7 +27,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -33,7 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractBlockEntityJar extends AbstractSyncedBlockEntity
-        implements IEssentiaConduit, IAspectSource, SingleAspectEssentiaHost {
+        implements IEssentiaConduit, IAspectSource, SingleAspectEssentiaHost, ImplicitComponents {
     public static final int CAPACITY = IEssentiaJar.DEFAULT_CAPACITY;
 
     private static final String ASPECT_KEY = "Aspect";
@@ -380,7 +382,6 @@ public abstract class AbstractBlockEntityJar extends AbstractSyncedBlockEntity
 
     @Override
     public void collectImplicitComponents(DataComponentMap.Builder components) {
-        super.collectImplicitComponents(components);
         if (level != null && aspect != null && amount > 0) {
             AspectList held = getContents(level.registryAccess());
             if (!held.isEmpty()) {
@@ -393,8 +394,7 @@ public abstract class AbstractBlockEntityJar extends AbstractSyncedBlockEntity
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput components) {
-        super.applyImplicitComponents(components);
+    public void applyImplicitComponents(DataComponentInput components) {
         EssentiaList stored = components.get(TTDataComponents.ESSENTIA_CONTENTS.get());
         if (stored != null && !stored.isEmpty()) {
             AspectInstance first = stored.contents().entries().get(0);

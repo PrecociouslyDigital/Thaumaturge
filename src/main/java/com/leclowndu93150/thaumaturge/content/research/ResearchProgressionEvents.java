@@ -7,11 +7,12 @@ import com.leclowndu93150.thaumaturge.api.crucible.CrucibleEvent;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.crystal.BlockCrystal;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
 import net.minecraft.resources.ResourceKey;
@@ -148,7 +149,8 @@ public final class ResearchProgressionEvents {
         knowledge.markComplete(GOT_DREAM);
         knowledge.queueSync(player);
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
-        book.set(
+        Components.set(
+                book,
                 DataComponents.WRITTEN_BOOK_CONTENT,
                 new WrittenBookContent(
                         Filterable.passThrough(Component.translatable("book.thaumaturge.start.title")

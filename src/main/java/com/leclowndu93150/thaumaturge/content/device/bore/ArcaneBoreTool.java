@@ -2,7 +2,8 @@ package com.leclowndu93150.thaumaturge.content.device.bore;
 
 import com.leclowndu93150.thaumaturge.api.items.InfusionEnchantment;
 import com.leclowndu93150.thaumaturge.content.equipment.InfusionEnchantmentHelper;
-import net.minecraft.core.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -29,7 +30,7 @@ public final class ArcaneBoreTool {
         if (stack.is(ItemTags.PICKAXES)) {
             return true;
         }
-        Tool tool = stack.get(DataComponents.TOOL);
+        Tool tool = Components.get(stack, DataComponents.TOOL);
         if (tool == null) {
             return false;
         }

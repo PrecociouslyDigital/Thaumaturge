@@ -3,12 +3,14 @@ package com.leclowndu93150.thaumaturge.content.essentia.jar;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.mixin.world.entity.ExperienceOrbAccessor;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentInput;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentMap;
+import com.leclowndu93150.thaumaturge.platform.component.ImplicitComponents;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -23,7 +25,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-public final class BlockEntityJarBrain extends AbstractSyncedBlockEntity {
+public final class BlockEntityJarBrain extends AbstractSyncedBlockEntity implements ImplicitComponents {
     public static final int XP_MAX = 2000;
 
     private static final String XP_KEY = "XP";
@@ -217,15 +219,13 @@ public final class BlockEntityJarBrain extends AbstractSyncedBlockEntity {
 
     @Override
     public void collectImplicitComponents(DataComponentMap.Builder components) {
-        super.collectImplicitComponents(components);
         if (xp > 0) {
             components.set(TTDataComponents.STORED_XP.get(), xp);
         }
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput components) {
-        super.applyImplicitComponents(components);
+    public void applyImplicitComponents(DataComponentInput components) {
         Integer stored = components.get(TTDataComponents.STORED_XP.get());
         if (stored != null) {
             setXp(stored);

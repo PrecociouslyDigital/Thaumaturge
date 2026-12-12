@@ -4,10 +4,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -60,7 +61,7 @@ class ItemMatchCompatibilityTest {
     void componentSubsetIsDirectionalAndAnyComponentsCanIgnoreExtras() {
         ItemStack plain = new ItemStack(Items.IRON_SWORD);
         ItemStack named = plain.copy();
-        named.set(DataComponents.CUSTOM_NAME, Component.literal("named"));
+        Components.set(named, DataComponents.CUSTOM_NAME, Component.literal("named"));
 
         ItemMatch subset = ItemMatch.EXACT.withComponentSubset(true);
         assertTrue(subset.test(plain, named));
@@ -130,7 +131,7 @@ class ItemMatchCompatibilityTest {
 
     private static ItemStack namedIron() {
         ItemStack stack = plainIron();
-        stack.set(DataComponents.CUSTOM_NAME, Component.literal("named"));
+        Components.set(stack, DataComponents.CUSTOM_NAME, Component.literal("named"));
         return stack;
     }
 }

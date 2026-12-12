@@ -7,14 +7,15 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.pech.PechTradeTable;
 import com.leclowndu93150.thaumaturge.content.pech.PechTradeTable.PechTrade;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.component.ItemEnchantments;
+import com.leclowndu93150.thaumaturge.platform.component.PotionContents;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.resources.ResourceKey;
@@ -22,11 +23,9 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.ItemLike;
 
 public final class PechTradeBootstrap {
@@ -117,9 +116,9 @@ public final class PechTradeBootstrap {
         return new PechTrade(tier, stack);
     }
 
-    private static PechTrade potion(int tier, Holder<Potion> potion) {
+    private static PechTrade potion(int tier, Potion potion) {
         ItemStack stack = new ItemStack(Items.POTION);
-        stack.set(DataComponents.POTION_CONTENTS, new PotionContents(potion));
+        Components.set(stack, DataComponents.POTION_CONTENTS, new PotionContents(potion));
         return new PechTrade(tier, stack);
     }
 
@@ -128,7 +127,7 @@ public final class PechTradeBootstrap {
         ItemEnchantments.Mutable stored = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
         stored.set(enchantments.getOrThrow(enchantment), 1);
         ItemStack stack = new ItemStack(Items.ENCHANTED_BOOK);
-        stack.set(DataComponents.STORED_ENCHANTMENTS, stored.toImmutable());
+        Components.set(stack, DataComponents.STORED_ENCHANTMENTS, stored.toImmutable());
         return new PechTrade(tier, stack);
     }
 }

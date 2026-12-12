@@ -4,9 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.leclowndu93150.thaumaturge.api.research.ResearchRequirement;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentPatch;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.component.DataComponentPatch;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -26,7 +27,7 @@ class ItemRequirementWidgetTest {
 
         ItemStack displayed = ItemRequirementWidget.cycleItemStack(requirement, 0);
 
-        assertEquals(name, displayed.get(DataComponents.CUSTOM_NAME));
+        assertEquals(name, Components.get(displayed, DataComponents.CUSTOM_NAME));
         assertTrue(requirement.matches(displayed));
     }
 
@@ -37,7 +38,7 @@ class ItemRequirementWidgetTest {
         ResearchRequirement requirement = new ResearchRequirement(
                 HolderSet.direct(BuiltInRegistries.ITEM.wrapAsHolder(Items.WOODEN_SWORD)), components, 1);
         ItemStack expected = new ItemStack(Items.WOODEN_SWORD);
-        expected.applyComponents(components);
+        components.applyTo(expected);
 
         ItemStack displayed = ItemRequirementWidget.cycleItemStack(requirement, 0);
 

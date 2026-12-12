@@ -5,9 +5,10 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.content.infusion.InfusionRecipe;
 import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerMultiblockRecipe;
+import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
 import java.util.List;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +21,7 @@ class RecipeDisplayWidgetTest {
     void infusionHitKeepsSlotBoundsAndItemComponentsAsMouseMoves() {
         InfusionRecipe recipe = mock(InfusionRecipe.class);
         ItemStack result = new ItemStack(Items.STONE);
-        result.set(DataComponents.CUSTOM_NAME, Component.literal("Recipe variant"));
+        Components.set(result, DataComponents.CUSTOM_NAME, Component.literal("Recipe variant"));
         when(recipe.resultItem()).thenReturn(result);
         when(recipe.catalyst()).thenReturn(Ingredient.EMPTY);
         when(recipe.components()).thenReturn(List.of());
