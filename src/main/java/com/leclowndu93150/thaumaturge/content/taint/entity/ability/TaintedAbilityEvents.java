@@ -44,7 +44,7 @@ public final class TaintedAbilityEvents {
             event.setCancellationResult(harvest);
             return;
         }
-        if (MobTraitEngine.suppressesNativeAi(living) && !event.getItemStack().is(Tags.Items.TOOLS_SHEAR)) {
+        if (MobTraitEngine.suppressesNativeAi(living) && !event.getItemStack().is(Tags.Items.SHEARS)) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.PASS);
         }

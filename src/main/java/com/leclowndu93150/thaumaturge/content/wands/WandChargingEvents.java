@@ -21,9 +21,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class WandChargingEvents {
@@ -57,11 +57,11 @@ public final class WandChargingEvents {
     }
 
     @SubscribeEvent
-    public static void onBlockDrops(BlockDropsEvent event) {
-        if (!(event.getBreaker() instanceof Player player) || player.isCreative()) {
+    public static void onBlockDrops(BlockEvent.BreakEvent event) {
+        Player player = event.getPlayer();
+        if (player.isCreative() || !(event.getLevel() instanceof ServerLevel level)) {
             return;
         }
-        ServerLevel level = event.getLevel();
         if (!event.getState().is(TTBlockTags.MAGICAL_PLANTS)) {
             return;
         }

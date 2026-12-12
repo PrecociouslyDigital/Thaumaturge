@@ -11,9 +11,9 @@ import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import com.leclowndu93150.thaumaturge.registry.TTMobTraits;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.player.Player;
@@ -43,6 +43,8 @@ public final class TaintCreatureEvents {
     private static final int BROOD_EXPERIENCE = 2;
     private static final double BODY_MIDDLE = 0.5;
 
+    private static Explosion taintBlast;
+
     private TaintCreatureEvents() {}
 
     @SubscribeEvent
@@ -55,14 +57,16 @@ public final class TaintCreatureEvents {
             return;
         }
         event.setCanceled(true);
-        level.explode(
+        taintBlast = new Explosion(
+                level,
                 creeper,
                 creeper.getX(),
                 creeper.getY(BODY_MIDDLE),
                 creeper.getZ(),
                 BLAST_STRENGTH,
                 false,
-                Level.ExplosionInteraction.NONE);
+                Explosion.BlockInteraction.KEEP);
+        taintBlast.explode();
         AABB area = creeper.getBoundingBox().inflate(POISON_RANGE);
         for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, area)) {
             if (living.distanceTo(creeper) <= POISON_RANGE && !FluxTaintExposure.isImmune(living)) {
@@ -81,7 +85,7 @@ public final class TaintCreatureEvents {
             return;
         }
         if (victim.getHealth() < INFECTION_HEALTH
-                && !victim.getType().is(EntityTypeTags.UNDEAD)
+                && victim.getMobType() != MobType.UNDEAD
                 && victim.isAlive()
                 && !(victim instanceof EntityOwnedConstruct)
                 && victim.hasEffect(TTMobEffects.FLUX_TAINT)
@@ -118,8 +122,8 @@ public final class TaintCreatureEvents {
                 .withParameter(LootContextParams.THIS_ENTITY, entity)
                 .withParameter(LootContextParams.ORIGIN, entity.position())
                 .withParameter(LootContextParams.DAMAGE_SOURCE, source)
-                .withOptionalParameter(LootContextParams.ATTACKING_ENTITY, source.getEntity())
-                .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, source.getDirectEntity());
+                .withOptionalParameter(LootContextParams.KILLER_ENTITY, source.getEntity())
+                .withOptionalParameter(LootContextParams.DIRECT_KILLER_ENTITY, source.getDirectEntity());
         if (event.isRecentlyHit() && entity.getKillCredit() instanceof Player player) {
             params = params.withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player)
                     .withLuck(player.getLuck());
@@ -142,7 +146,7 @@ public final class TaintCreatureEvents {
     }
 
     private static @Nullable Creeper findBlastingCreeper(Explosion explosion) {
-        if (explosion.radius() == BLAST_STRENGTH || !(explosion.getDirectSourceEntity() instanceof Creeper creeper)) {
+        if (explosion == taintBlast || !(explosion.getDirectSourceEntity() instanceof Creeper creeper)) {
             return null;
         }
         return MobTraits.has(creeper, TTMobTraits.TAINT_BLAST.getKey()) ? creeper : null;

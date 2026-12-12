@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.ArrayList;
 import java.util.List;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,9 +35,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.minecraftforge.fluids.ForgeFlowingFluid;
 
-public abstract class FluxGooFluid extends BaseFlowingFluid {
+public abstract class FluxGooFluid extends ForgeFlowingFluid {
     private static final double MAX_DRAG = 0.5;
     private static final int GOO_DENSITY = 8;
     private static final int SLIME_SPAWN_CHANCE = 50;
@@ -59,7 +60,7 @@ public abstract class FluxGooFluid extends BaseFlowingFluid {
     private static final int FLOWING_DEFAULT_LEVEL = 7;
     private static final int MAX_PARTIES = 5;
 
-    protected FluxGooFluid(Properties properties) {
+    protected FluxGooFluid(ForgeFlowingFluid.Properties properties) {
         super(properties);
     }
 
@@ -183,11 +184,13 @@ public abstract class FluxGooFluid extends BaseFlowingFluid {
             return;
         }
 
-        Util.shuffle(parties, level.getRandom());
-        int share = total / parties.size();
-        int leftover = total % parties.size();
-        for (int index = 0; index < parties.size(); index++) {
-            BlockPos party = parties.get(index);
+        ObjectArrayList<BlockPos> order = new ObjectArrayList<>(parties);
+        Util.shuffle(order, level.getRandom());
+
+        int share = total / order.size();
+        int leftover = total % order.size();
+        for (int index = 0; index < order.size(); index++) {
+            BlockPos party = order.get(index);
             int wanted = share + (index < leftover ? 1 : 0);
             BlockState currentState = level.getBlockState(party);
             int current = currentState.is(TTBlocks.FLUX_GOO.get())
@@ -367,7 +370,7 @@ public abstract class FluxGooFluid extends BaseFlowingFluid {
     }
 
     public static final class Source extends FluxGooFluid {
-        public Source(Properties properties) {
+        public Source(ForgeFlowingFluid.Properties properties) {
             super(properties);
         }
 
@@ -383,7 +386,7 @@ public abstract class FluxGooFluid extends BaseFlowingFluid {
     }
 
     public static final class Flowing extends FluxGooFluid {
-        public Flowing(Properties properties) {
+        public Flowing(ForgeFlowingFluid.Properties properties) {
             super(properties);
             registerDefaultState(getStateDefinition().any().setValue(LEVEL, FLOWING_DEFAULT_LEVEL));
         }
