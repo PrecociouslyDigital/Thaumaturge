@@ -12,7 +12,8 @@
     "MobEffectRenderPropertiesAccessor",
     "EntityTypeBuilderMixin",
     "BlockItemImplicitComponentsMixin",
-    "BlockEntityImplicitComponentsMixin"
+    "BlockEntityImplicitComponentsMixin",
+    "SimpleContainerAccessor"
   ],
   "client": [
     "ClientLevelEntityTickMixin"

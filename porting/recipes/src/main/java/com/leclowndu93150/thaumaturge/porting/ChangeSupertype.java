@@ -18,8 +18,8 @@ import org.openrewrite.java.tree.TypeUtils;
 import org.openrewrite.marker.Markers;
 
 /**
- * Changes a supertype in the extends and implements clauses of declared types and leaves every other use of the old
- * type alone. Mod recipes move to PortRecipe this way, while RecipeManager and the registries keep vanilla's Recipe.
+ * Changes a supertype in the extends and implements clauses of declared types and of anonymous classes, and leaves
+ * every other use of the old type alone. Mod recipes move to PortRecipe this way, while RecipeManager and the registries keep vanilla's Recipe.
  */
 public class ChangeSupertype extends Recipe {
     @Option(displayName = "Old type", description = "The supertype to replace.")
@@ -59,6 +59,20 @@ public class ChangeSupertype extends Recipe {
                     maybeAddImport(newType, null, false);
                 }
                 return changed;
+            }
+
+            @Override
+            public J.NewClass visitNewClass(J.NewClass newClass, ExecutionContext ctx) {
+                J.NewClass n = super.visitNewClass(newClass, ctx);
+                if (n.getBody() == null || n.getClazz() == null) {
+                    return n;
+                }
+                TypeTree replaced = replace(n.getClazz());
+                if (replaced == n.getClazz()) {
+                    return n;
+                }
+                maybeAddImport(newType, null, false);
+                return n.withClazz(replaced);
             }
 
             private TypeTree replace(TypeTree tree) {

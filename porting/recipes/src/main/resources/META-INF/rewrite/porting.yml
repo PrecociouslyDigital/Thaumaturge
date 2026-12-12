@@ -19,6 +19,28 @@ recipeList:
       methodPattern: net.minecraft.world.entity.Mob equip(net.minecraft.resources.ResourceKey, java.util.Map)
       template: "MobEquipment.equip({select}, {0}, {1})"
       imports: [com.leclowndu93150.thaumaturge.platform.world.MobEquipment]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.item.crafting.RecipeManager getRecipes()
+      template: "Recipes.getRecipes({select})"
+      imports: [com.leclowndu93150.thaumaturge.platform.crafting.Recipes]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.item.crafting.Recipe getResultItem(net.minecraft.core.HolderLookup$Provider)
+      template: "Recipes.getResultItem({select}, {0})"
+      imports: [com.leclowndu93150.thaumaturge.platform.crafting.Recipes]
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.item.crafting.Recipe assemble(*, net.minecraft.core.HolderLookup$Provider)
+      template: "Recipes.assemble({select}, {0}, {1})"
+      imports: [com.leclowndu93150.thaumaturge.platform.crafting.Recipes]
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.item.crafting.CustomRecipe
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.crafting.CustomRecipe
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.crafting.SimpleCraftingRecipeSerializer
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.SimpleContainer getItems()
+      template: "SimpleContainers.getItems({select})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.SimpleContainers]
   - com.leclowndu93150.thaumaturge.porting.LootTableKeys
   - org.openrewrite.java.ChangeMethodName:
       methodPattern: net.minecraft.server.MinecraftServer reloadableRegistries()

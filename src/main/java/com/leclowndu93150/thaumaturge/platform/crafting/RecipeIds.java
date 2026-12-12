@@ -9,7 +9,7 @@ import net.minecraft.world.item.crafting.Recipe;
 
 /** 1.21 recipes have no id of their own. PortRecipeSerializer records the id each recipe was loaded under. */
 public final class RecipeIds {
-    private static final ResourceLocation UNKNOWN = new ResourceLocation(TTIds.MODID, "unknown_recipe");
+    static final ResourceLocation UNKNOWN = new ResourceLocation(TTIds.MODID, "unknown_recipe");
     private static final Map<Recipe<?>, ResourceLocation> IDS = Collections.synchronizedMap(new WeakHashMap<>());
 
     private RecipeIds() {}

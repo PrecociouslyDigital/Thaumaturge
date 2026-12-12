@@ -38,4 +38,28 @@ class ChangeSupertypeTest implements RewriteTest {
                         }
                         """));
     }
+
+    @Test
+    void changesAnonymousClasses() {
+        rewriteRun(
+                spec -> spec.recipe(new ChangeSupertype("vanilla.Serializer", "mod.PortSerializer"))
+                        .afterTypeValidationOptions(TypeValidation.none())
+                        .parser(JavaParser.fromJavaVersion().dependsOn("package vanilla; public interface Serializer<T> {}")),
+                java(
+                        """
+                        import vanilla.Serializer;
+
+                        class Dust {
+                            static final Serializer<Dust> SERIALIZER = new Serializer<>() {};
+                        }
+                        """,
+                        """
+                        import mod.PortSerializer;
+                        import vanilla.Serializer;
+
+                        class Dust {
+                            static final Serializer<Dust> SERIALIZER = new PortSerializer<>() {};
+                        }
+                        """));
+    }
 }
