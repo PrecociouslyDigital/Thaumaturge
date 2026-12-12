@@ -57,7 +57,10 @@ public final class FocusMineRenderer extends EntityRenderer<SpellMine> {
                 buffers.getBuffer(RenderType.entityCutout(TEXTURE)),
                 packedLight,
                 OverlayTexture.NO_OVERLAY,
-                tint);
+                (tint >> 16 & 0xFF) / 255.0F,
+                (tint >> 8 & 0xFF) / 255.0F,
+                (tint & 0xFF) / 255.0F,
+                (tint >>> 24) / 255.0F);
         poseStack.popPose();
     }
 

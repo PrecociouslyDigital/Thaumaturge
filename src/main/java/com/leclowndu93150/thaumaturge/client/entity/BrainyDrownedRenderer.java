@@ -35,13 +35,12 @@ public final class BrainyDrownedRenderer
             PoseStack poseStack,
             float bob,
             float yBodyRot,
-            float partialTick,
-            float scale) {
-        super.setupRotations(entity, poseStack, bob, yBodyRot, partialTick, scale);
+            float partialTick) {
+        super.setupRotations(entity, poseStack, bob, yBodyRot, partialTick);
         float swimAmount = entity.getSwimAmount(partialTick);
         if (swimAmount > 0.0F) {
             float tilt = Mth.lerp(swimAmount, 0.0F, -10.0F - entity.getXRot());
-            poseStack.rotateAround(Axis.XP.rotationDegrees(tilt), 0.0F, entity.getBbHeight() / 2.0F / scale, 0.0F);
+            poseStack.rotateAround(Axis.XP.rotationDegrees(tilt), 0.0F, entity.getBbHeight() / 2.0F, 0.0F);
         }
     }
 }

@@ -17,12 +17,12 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -31,7 +31,6 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class CultistArmorClientExtensions {
     private static final float DEG_TO_RAD = (float) (Math.PI / 180.0);
-    private static final int UNDYED_HIDDEN = 0;
 
     private CultistArmorClientExtensions() {}
 
@@ -144,57 +143,31 @@ public final class CultistArmorClientExtensions {
         @Override
         public HumanoidModel<?> getHumanoidArmorModel(
                 LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
+            HumanoidModel<?> model;
             if (slot == EquipmentSlot.LEGS) {
                 if (legs == null) {
                     legs = bake(legsLayer);
                 }
-                return legs;
-            }
-            if (slot == EquipmentSlot.HEAD) {
+                model = legs;
+            } else if (slot == EquipmentSlot.HEAD) {
                 if (head == null) {
                     head = bake(headLayer);
                 }
-                return head;
+                model = head;
+            } else {
+                if (chest == null) {
+                    chest = bake(chestLayer);
+                }
+                model = chest;
             }
-            if (chest == null) {
-                chest = bake(chestLayer);
-            }
-            return chest;
+            setupArmorAnimations(entity, slot, model);
+            return model;
         }
 
-        @Override
         public int getDefaultDyeColor(ItemStack stack) {
             return robeDyeable
                     ? RobeArmorClientExtension.DEFAULT_DYE_COLOR
-                    : IClientItemExtensions.super.getDefaultDyeColor(stack);
-        }
-
-        @Override
-        public int getArmorLayerTintColor(
-                ItemStack stack, LivingEntity entity, ArmorMaterial.Layer layer, int layerIdx, int fallbackColor) {
-            if (robeDyeable || !layer.dyeable()) {
-                return IClientItemExtensions.super.getArmorLayerTintColor(
-                        stack, entity, layer, layerIdx, fallbackColor);
-            }
-            return DyedItemColor.getOrDefault(stack, UNDYED_HIDDEN);
-        }
-
-        @Override
-        public void setupModelAnimations(
-                LivingEntity entity,
-                ItemStack stack,
-                EquipmentSlot slot,
-                Model model,
-                float limbSwing,
-                float limbSwingAmount,
-                float partialTick,
-                float ageInTicks,
-                float netHeadYaw,
-                float headPitch) {
-            if (model instanceof com.leclowndu93150.thaumaturge.client.model.gear.AbstractTTArmorModel armor) {
-                armor.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-            }
-            applyArmorStandHeadPose(entity, slot, model);
+                    : DyeableLeatherItem.DEFAULT_LEATHER_COLOR;
         }
 
         private HumanoidModel<LivingEntity> bake(ModelLayerLocation layer) {
@@ -222,24 +195,24 @@ public final class CultistArmorClientExtensions {
             if (model == null) {
                 model = factory.apply(Minecraft.getInstance().getEntityModels().bakeLayer(layer));
             }
+            setupArmorAnimations(entity, slot, model);
             return model;
         }
+    }
 
-        @Override
-        public void setupModelAnimations(
-                LivingEntity entity,
-                ItemStack stack,
-                EquipmentSlot slot,
-                Model model,
-                float limbSwing,
-                float limbSwingAmount,
-                float partialTick,
-                float ageInTicks,
-                float netHeadYaw,
-                float headPitch) {
-            if (model instanceof com.leclowndu93150.thaumaturge.client.model.gear.AbstractTTArmorModel armor) {
-                armor.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-            }
+    private static void setupArmorAnimations(LivingEntity entity, EquipmentSlot slot, Model model) {
+        if (model instanceof com.leclowndu93150.thaumaturge.client.model.gear.AbstractTTArmorModel armor) {
+            float partialTick = Minecraft.getInstance().getFrameTime();
+            float netHeadYaw = Mth.wrapDegrees(
+                    Mth.rotLerp(partialTick, entity.yHeadRotO, entity.yHeadRot)
+                            - Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot));
+            armor.setupAnim(
+                    entity,
+                    entity.walkAnimation.position(partialTick),
+                    entity.walkAnimation.speed(partialTick),
+                    entity.tickCount + partialTick,
+                    netHeadYaw,
+                    Mth.lerp(partialTick, entity.xRotO, entity.getXRot()));
             applyArmorStandHeadPose(entity, slot, model);
         }
     }

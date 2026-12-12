@@ -6,9 +6,11 @@ import com.leclowndu93150.thaumaturge.content.equipment.CultistArmorDyeing;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.client.color.item.ItemColor;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GrassColor;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
@@ -53,7 +55,7 @@ public final class TTColorHandlers {
                     constant(0xFF000000 | dye.getMapColor().col),
                     TTBlocks.CANDLES.get(dye).get());
             event.register(
-                    constant(0xFF000000 | (dye.getTextureDiffuseColor() & 0xFFFFFF)),
+                    constant(0xFF000000 | (textureDiffuseColor(dye) & 0xFFFFFF)),
                     TTItems.NITORS.get(dye).get());
         }
         event.register(constant(GREATWOOD_FOLIAGE_ARGB), TTItems.LEAVES_GREATWOOD.get());
@@ -97,8 +99,19 @@ public final class TTColorHandlers {
         return (stack, tintIndex) -> tintIndex == 0 ? argb : -1;
     }
 
+    private static int textureDiffuseColor(DyeColor dye) {
+        float[] diffuse = dye.getTextureDiffuseColors();
+        return Mth.color(diffuse[0], diffuse[1], diffuse[2]);
+    }
+
+    private static int dyedColor(ItemStack stack, int fallback) {
+        return stack.getItem() instanceof DyeableLeatherItem dyeable && dyeable.hasCustomColor(stack)
+                ? dyeable.getColor(stack)
+                : fallback;
+    }
+
     private static ItemColor dyedOverlay() {
-        return (stack, tintIndex) -> tintIndex == 1 ? DyedItemColor.getOrDefault(stack, UNDYED_HIDDEN) : -1;
+        return (stack, tintIndex) -> tintIndex == 1 ? dyedColor(stack, UNDYED_HIDDEN) : -1;
     }
 
     private static ItemColor trimmed(ItemColor base, int trimLayer) {
@@ -107,6 +120,6 @@ public final class TTColorHandlers {
     }
 
     private static ItemColor dyed(int fallbackArgb) {
-        return (stack, tintIndex) -> tintIndex == 0 ? DyedItemColor.getOrDefault(stack, fallbackArgb) : -1;
+        return (stack, tintIndex) -> tintIndex == 0 ? dyedColor(stack, fallbackArgb) : -1;
     }
 }
