@@ -140,11 +140,6 @@ public class EntityAspectOrb extends Entity {
     }
 
     @Override
-    protected double getDefaultGravity() {
-        return GRAVITY;
-    }
-
-    @Override
     protected void doWaterSplashEffect() {}
 
     @Override
@@ -180,7 +175,7 @@ public class EntityAspectOrb extends Entity {
                     Math.min(movement.y * WATER_DRAG + WATER_RISE, WATER_MAX_RISE),
                     movement.z * WATER_DRAG);
         } else {
-            applyGravity();
+            setDeltaMovement(movement.x, movement.y - GRAVITY, movement.z);
         }
     }
 

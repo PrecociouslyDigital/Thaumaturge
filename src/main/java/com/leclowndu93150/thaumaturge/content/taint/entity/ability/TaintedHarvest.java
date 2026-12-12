@@ -30,7 +30,7 @@ final class TaintedHarvest {
     private TaintedHarvest() {}
 
     static @Nullable InteractionResult interact(Player player, InteractionHand hand, ItemStack held, LivingEntity mob) {
-        if (held.is(Tags.Items.TOOLS_SHEAR)
+        if (held.is(Tags.Items.SHEARS)
                 && mob instanceof Sheep sheep
                 && MobTraits.has(sheep, TTMobTraits.TAINT_SHEARING.getKey())) {
             return shear(player, hand, held, sheep);
@@ -52,7 +52,7 @@ final class TaintedHarvest {
                 WOOL_DROP_HEIGHT);
         AuraHelper.polluteAura(level, sheep.blockPosition(), SHEARING_FLUX, true);
         sheep.gameEvent(GameEvent.SHEAR, player);
-        shears.hurtAndBreak(1, player, broken -> broken.broadcastBreakEvent(LivingEntity.getSlotForHand(hand)));
+        shears.hurtAndBreak(1, player, broken -> broken.broadcastBreakEvent(hand));
         return InteractionResult.SUCCESS;
     }
 

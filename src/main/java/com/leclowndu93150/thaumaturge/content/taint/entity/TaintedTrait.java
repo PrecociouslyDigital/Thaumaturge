@@ -92,7 +92,6 @@ public final class TaintedTrait implements MobTrait {
         modifiers.setBase(Attributes.MAX_HEALTH, 5.0);
         modifiers.setBase(Attributes.ATTACK_DAMAGE, 2.0);
         modifiers.setBase(Attributes.FOLLOW_RANGE, 12.0);
-        modifiers.setBase(Attributes.SCALE, 0.4);
     }
 
     @Override

@@ -24,7 +24,7 @@ public record TaintedProfile(
         boolean naturalSpawns,
         Optional<ResourceLocation> lootTable) {
     public static final Codec<TaintedProfile> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                    Codec.unboundedMap(Attribute.CODEC, Codec.DOUBLE)
+                    Codec.unboundedMap(BuiltInRegistries.ATTRIBUTE.byNameCodec(), Codec.DOUBLE)
                             .optionalFieldOf("attributes", Map.of())
                             .forGetter(TaintedProfile::attributes),
                     Codec.BOOL.optionalFieldOf("hunts_villagers", false).forGetter(TaintedProfile::huntsVillagers),

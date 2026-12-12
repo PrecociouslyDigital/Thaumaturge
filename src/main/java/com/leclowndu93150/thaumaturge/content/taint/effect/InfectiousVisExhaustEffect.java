@@ -19,13 +19,13 @@ public final class InfectiousVisExhaustEffect extends MobEffect {
     }
 
     @Override
-    public boolean shouldApplyEffectTickThisTick(int tickCount, int amplification) {
-        return tickCount % SPREAD_INTERVAL == 0;
+    public boolean isDurationEffectTick(int duration, int amplification) {
+        return duration % SPREAD_INTERVAL == 0;
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity mob, int amplification) {
-        if (!(mob.level() instanceof ServerLevel level)) return true;
+    public void applyEffectTick(LivingEntity mob, int amplification) {
+        if (!(mob.level() instanceof ServerLevel level)) return;
         AABB box = mob.getBoundingBox().inflate(SPREAD_RADIUS, SPREAD_RADIUS, SPREAD_RADIUS);
         List<LivingEntity> nearby = level.getEntitiesOfClass(
                 LivingEntity.class,
@@ -40,6 +40,5 @@ public final class InfectiousVisExhaustEffect extends MobEffect {
                         new MobEffectInstance(TTMobEffects.VIS_EXHAUST, EFFECT_DURATION, 0, false, true, false));
             }
         }
-        return true;
     }
 }

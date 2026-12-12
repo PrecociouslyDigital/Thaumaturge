@@ -18,7 +18,6 @@ public final class TaintBroodTrait implements MobTrait {
 
     @Override
     public void modifiers(LivingEntity mob, MobTraitModifiers modifiers) {
-        modifiers.setBase(Attributes.SCALE, SCALE);
         modifiers.setBase(Attributes.MAX_HEALTH, MAX_HEALTH);
         modifiers.setBase(Attributes.ATTACK_DAMAGE, ATTACK_DAMAGE);
         modifiers.setBase(Attributes.FOLLOW_RANGE, FOLLOW_RANGE);
