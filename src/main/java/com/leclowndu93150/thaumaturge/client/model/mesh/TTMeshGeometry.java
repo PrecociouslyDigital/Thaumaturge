@@ -60,7 +60,8 @@ public final class TTMeshGeometry implements IUnbakedGeometry<TTMeshGeometry> {
             ModelBaker baker,
             Function<Material, TextureAtlasSprite> spriteGetter,
             ModelState modelState,
-            ItemOverrides overrides) {
+            ItemOverrides overrides,
+            ResourceLocation modelLocation) {
         Transformation rootTransform = context.getRootTransform();
         if (!rootTransform.isIdentity()) {
             modelState = UnbakedGeometryHelper.composeRootTransformIntoModelState(modelState, rootTransform);
@@ -110,11 +111,11 @@ public final class TTMeshGeometry implements IUnbakedGeometry<TTMeshGeometry> {
         @Override
         public TTMeshGeometry read(JsonObject jsonObject, JsonDeserializationContext context)
                 throws JsonParseException {
-            ResourceLocation model = ResourceLocation.parse(GsonHelper.getAsString(jsonObject, "model"));
+            ResourceLocation model = new ResourceLocation(GsonHelper.getAsString(jsonObject, "model"));
             boolean flipV = GsonHelper.getAsBoolean(jsonObject, "flip_v", false);
             boolean cornerSpace = GsonHelper.getAsBoolean(jsonObject, "corner_space", false);
             ResourceLocation renderType = jsonObject.has("render_type")
-                    ? ResourceLocation.parse(GsonHelper.getAsString(jsonObject, "render_type"))
+                    ? new ResourceLocation(GsonHelper.getAsString(jsonObject, "render_type"))
                     : DEFAULT_RENDER_TYPE;
             Set<String> translucentSlots = new HashSet<>();
             if (jsonObject.has("translucent_slots")) {

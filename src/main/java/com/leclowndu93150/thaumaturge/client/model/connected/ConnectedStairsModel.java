@@ -42,7 +42,8 @@ public record ConnectedStairsModel(
             ModelBaker models,
             Function<Material, TextureAtlasSprite> sprites,
             ModelState modelState,
-            ItemOverrides overrides) {
+            ItemOverrides overrides,
+            ResourceLocation modelLocation) {
         ConnectedBakeContext baker = new ConnectedBakeContext(models, sprites);
         StairCellQuads[] quads = new StairCellQuads[FACES.length];
         for (Direction face : FACES) {

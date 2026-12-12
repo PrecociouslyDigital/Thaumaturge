@@ -80,7 +80,8 @@ public record ConnectedSheetModel(
             ModelBaker models,
             Function<Material, TextureAtlasSprite> sprites,
             ModelState modelState,
-            ItemOverrides overrides) {
+            ItemOverrides overrides,
+            ResourceLocation modelLocation) {
         ConnectedBakeContext baker = new ConnectedBakeContext(models, sprites);
         float[] insets = new float[DIRECTIONS.length];
         if (model.isEmpty()) {

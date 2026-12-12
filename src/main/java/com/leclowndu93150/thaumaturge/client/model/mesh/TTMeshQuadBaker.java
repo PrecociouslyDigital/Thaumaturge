@@ -43,7 +43,6 @@ public final class TTMeshQuadBaker {
             int blockLight,
             int skyLight,
             List<BakedQuad> output) {
-        QuadBakingVertexConsumer consumer = new QuadBakingVertexConsumer();
         Matrix3f normalTransform = transform.normal(new Matrix3f());
         for (int quad = 0; quad < part.quadCount(); quad++) {
             output.add(bakeQuad(
@@ -56,8 +55,7 @@ public final class TTMeshQuadBaker {
                     flipV,
                     shade,
                     blockLight,
-                    skyLight,
-                    consumer));
+                    skyLight));
         }
     }
 
@@ -71,8 +69,9 @@ public final class TTMeshQuadBaker {
             boolean flipV,
             boolean shade,
             int blockLight,
-            int skyLight,
-            QuadBakingVertexConsumer consumer) {
+            int skyLight) {
+        BakedQuad[] holder = new BakedQuad[1];
+        QuadBakingVertexConsumer consumer = new QuadBakingVertexConsumer(baked -> holder[0] = baked);
         Vector3f[] positions = new Vector3f[CORNERS_PER_QUAD];
         Vector3f[] normals = new Vector3f[CORNERS_PER_QUAD];
         float[] us = new float[CORNERS_PER_QUAD];
@@ -121,7 +120,7 @@ public final class TTMeshQuadBaker {
                     .normal(vertexNormal.x, vertexNormal.y, vertexNormal.z)
                     .endVertex();
         }
-        return consumer.bakeQuad();
+        return holder[0];
     }
 
     private static void contractUvs(float[] us, float[] vs, TextureAtlasSprite sprite) {
