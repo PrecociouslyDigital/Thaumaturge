@@ -25,7 +25,7 @@ recipeList:
       parameterName: tag
       argument: "null"
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
-      methodPattern: net.neoforged.neoforge.common.extensions.IPlayerExtension openMenu(..)
+      methodPattern: net.neoforged.neoforge.common.extensions.IPlayerExtension openMenu(net.minecraft.world.MenuProvider, *)
       template: "Menus.openMenu({select}, {0}, {1})"
       imports: [com.leclowndu93150.thaumaturge.platform.world.Menus]
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
