@@ -16,13 +16,18 @@ import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.TickTask;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -53,7 +58,6 @@ import net.minecraftforge.event.level.BlockEvent.BreakEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class InfusionEnchantmentEvents {
@@ -62,7 +66,12 @@ public final class InfusionEnchantmentEvents {
     private static final float ARCING_DAMAGE_FRACTION = 0.5F;
     private static final int SLASH_LIFE = 8;
     private static final int GLIMMER_LIGHT_THRESHOLD = 10;
+    private static final double DROP_SEARCH_RADIUS = 0.4;
+    private static final ArrayDeque<PendingDrop> PENDING_DROPS = new ArrayDeque<>();
+    private static boolean pendingDropsScheduled;
     private static final ThreadLocal<Boolean> DESTRUCTIVE_RECURSION = ThreadLocal.withInitial(() -> false);
+
+    private record PendingDrop(ServerLevel level, BlockPos pos, BlockState state, Player player) {}
 
     private InfusionEnchantmentEvents() {}
 
@@ -95,8 +104,7 @@ public final class InfusionEnchantmentEvents {
             }
             float damage = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE);
             if (living.hurt(level.damageSources().playerAttack(player), damage * ARCING_DAMAGE_FRACTION)) {
-                EnchantmentHelper.doPostAttackEffects(
-                        level, living, level.damageSources().playerAttack(player));
+                EnchantmentHelper.doPostDamageEffects(living, player);
                 float yaw = player.getYRot() * ((float) Math.PI / 180.0F);
                 living.push(-Mth.sin(yaw) * 0.5F, 0.1, Mth.cos(yaw) * 0.5F);
                 Effects.slash(
@@ -169,7 +177,7 @@ public final class InfusionEnchantmentEvents {
                 event.getPos().getX() + 0.5,
                 event.getPos().getY() + 0.5,
                 event.getPos().getZ() + 0.5,
-                SoundEvents.NOTE_BLOCK_BASEDRUM,
+                SoundEvents.NOTE_BLOCK_BASEDRUM.value(),
                 SoundSource.BLOCKS,
                 0.4F,
                 pitch);
@@ -183,21 +191,19 @@ public final class InfusionEnchantmentEvents {
         }
         Player player = event.getPlayer();
         ItemStack held = player.getMainHandItem();
-        if (!InfusionEnchantmentHelper.has(held, InfusionEnchantment.BURROWING) || player.isShiftKeyDown()) {
-            return;
-        }
         ServerLevel level = (ServerLevel) event.getLevel();
         BlockPos pos = event.getPos();
         BlockState state = event.getState();
-        if (!held.isCorrectToolForDrops(state)) {
+        if (InfusionEnchantmentHelper.has(held, InfusionEnchantment.BURROWING)
+                && !player.isShiftKeyDown()
+                && held.isCorrectToolForDrops(state)
+                && (EnchantMining.isLog(level, pos) || EnchantMining.isOre(level, pos))) {
+            event.setCanceled(true);
+            EnchantMining.breakFurthest(level, pos, state, player);
+            held.hurtAndBreak(1, player, broken -> broken.broadcastBreakEvent(EquipmentSlot.MAINHAND));
             return;
         }
-        if (!(EnchantMining.isLog(level, pos) || EnchantMining.isOre(level, pos))) {
-            return;
-        }
-        event.setCanceled(true);
-        EnchantMining.breakFurthest(level, pos, state, player);
-        held.hurtAndBreak(1, player, broken -> broken.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        recordPendingDrops(level, pos, state, player);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -245,16 +251,39 @@ public final class InfusionEnchantmentEvents {
                 .remember(event.getLevel().dimension(), event.getPos(), event.getFace());
     }
 
-    @SubscribeEvent
-    public static void onBlockDrops(BlockDropsEvent event) {
-        ServerLevel level = event.getLevel();
-        BlockState state = event.getState();
-        BlockPos pos = event.getPos();
-        Entity breaker = event.getBreaker();
-        if (!(breaker instanceof Player player)) {
-            addRareNugget(event, level, state);
+    private static void recordPendingDrops(ServerLevel level, BlockPos pos, BlockState state, Player player) {
+        PENDING_DROPS.add(new PendingDrop(level, pos.immutable(), state, player));
+        if (!pendingDropsScheduled) {
+            pendingDropsScheduled = true;
+            MinecraftServer server = level.getServer();
+            server.tell(new TickTask(server.getTickCount(), () -> {
+                pendingDropsScheduled = false;
+                processPendingDrops();
+            }));
+        }
+    }
+
+    private static void processPendingDrops() {
+        Set<ItemEntity> claimed = new HashSet<>();
+        PendingDrop pending;
+        while ((pending = PENDING_DROPS.poll()) != null) {
+            processDrops(pending, claimed);
+        }
+    }
+
+    private static void processDrops(PendingDrop pending, Set<ItemEntity> claimed) {
+        ServerLevel level = pending.level();
+        BlockState state = pending.state();
+        BlockPos pos = pending.pos();
+        Player player = pending.player();
+        if (!level.isLoaded(pos)) {
             return;
         }
+        List<ItemEntity> drops = new ArrayList<>(level.getEntitiesOfClass(
+                ItemEntity.class,
+                new AABB(pos).inflate(DROP_SEARCH_RADIUS),
+                drop -> drop.isAlive() && !drop.isRemoved() && !claimed.contains(drop)));
+        claimed.addAll(drops);
         DestructiveSwingMemory swingMemory =
                 Attachments.getExistingDataOrNull(player, TTAttachments.DESTRUCTIVE_SWING.get());
         Direction swungFace = swingMemory == null ? null : swingMemory.takeFace(level.dimension(), pos);
@@ -266,7 +295,7 @@ public final class InfusionEnchantmentEvents {
             if (cluster != null) {
                 float chance = (1 + rank) * REFINING_CHANCE_PER_LEVEL;
                 boolean changed = false;
-                for (ItemEntity drop : event.getDrops()) {
+                for (ItemEntity drop : drops) {
                     if (level.getRandom().nextFloat() <= chance) {
                         drop.setItem(new ItemStack(cluster, drop.getItem().getCount()));
                         changed = true;
@@ -285,12 +314,12 @@ public final class InfusionEnchantmentEvents {
                 }
             }
         }
-        addRareNugget(event, level, state);
+        addRareNugget(player, level, pos, state);
 
         boolean sneaking = player.isShiftKeyDown();
         if (InfusionEnchantmentHelper.has(held, InfusionEnchantment.COLLECTOR) && !sneaking) {
-            List<ItemEntity> followers = new ArrayList<>(event.getDrops().size());
-            for (ItemEntity drop : event.getDrops()) {
+            List<EntityFollowingItem> followers = new ArrayList<>(drops.size());
+            for (ItemEntity drop : drops) {
                 EntityFollowingItem follow = new EntityFollowingItem(
                         level,
                         drop.getX(),
@@ -301,9 +330,13 @@ public final class InfusionEnchantmentEvents {
                 follow.setDeltaMovement(drop.getDeltaMovement());
                 follow.setDefaultPickUpDelay();
                 followers.add(follow);
+                drop.discard();
             }
-            event.getDrops().clear();
-            event.getDrops().addAll(followers);
+            for (EntityFollowingItem follower : followers) {
+                if (follower.isAlive()) {
+                    level.addFreshEntity(follower);
+                }
+            }
         }
 
         if (InfusionEnchantmentHelper.has(held, InfusionEnchantment.LAMPLIGHT) && !sneaking) {
@@ -449,17 +482,16 @@ public final class InfusionEnchantmentEvents {
         return Math.min(InfusionEnchantmentHelper.level(stack, enchantment), enchantment.maxLevel());
     }
 
-    private static void addRareNugget(BlockDropsEvent event, ServerLevel level, BlockState state) {
-        if (event.getBreaker() instanceof Player player && hasSilkTouch(level, player.getMainHandItem())) {
+    private static void addRareNugget(Player breaker, ServerLevel level, BlockPos pos, BlockState state) {
+        if (breaker != null && hasSilkTouch(level, breaker.getMainHandItem())) {
             return;
         }
         double chance = rareNuggetChance(state);
         if (chance <= 0.0 || level.getRandom().nextDouble() >= chance) {
             return;
         }
-        BlockPos pos = event.getPos();
-        event.getDrops()
-                .add(new ItemEntity(
+        level.addFreshEntity(
+                new ItemEntity(
                         level,
                         pos.getX() + 0.5,
                         pos.getY() + 0.5,
@@ -468,10 +500,7 @@ public final class InfusionEnchantmentEvents {
     }
 
     private static boolean hasSilkTouch(ServerLevel level, ItemStack stack) {
-        return stack.getEnchantmentLevel(level.registryAccess()
-                        .lookupOrThrow(Registries.ENCHANTMENT)
-                        .getOrThrow(Enchantments.SILK_TOUCH))
-                > 0;
+        return stack.getEnchantmentLevel(Enchantments.SILK_TOUCH) > 0;
     }
 
     private static double rareNuggetChance(BlockState state) {

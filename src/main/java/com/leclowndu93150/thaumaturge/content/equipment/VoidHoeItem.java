@@ -4,10 +4,19 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
-public final class VoidHoeItem extends HoeItem {
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
+import com.leclowndu93150.thaumaturge.platform.component.DefaultComponents;
+
+public final class VoidHoeItem extends HoeItem implements DefaultComponents {
     public VoidHoeItem(Properties properties) {
-        super(TTMaterials.TOOL_VOID, GearWarp.with(properties, VoidGearItem.VOID_GEAR_WARP));
+        super(TTMaterials.TOOL_VOID, 0, -3.0F, properties);
+    }
+
+    @Override
+    public <T> @Nullable T defaultComponent(DataComponentType<T> type) {
+        return GearWarp.defaultComponent(type, VoidGearItem.VOID_GEAR_WARP);
     }
 
     @Override

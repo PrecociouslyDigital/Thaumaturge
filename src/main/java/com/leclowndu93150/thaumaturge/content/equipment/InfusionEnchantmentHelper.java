@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.equipment;
 import com.leclowndu93150.thaumaturge.api.items.InfusionEnchantment;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
-import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
 import java.util.Set;
@@ -12,7 +11,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 public final class InfusionEnchantmentHelper {
     private InfusionEnchantmentHelper() {}
@@ -77,14 +75,9 @@ public final class InfusionEnchantmentHelper {
     }
 
     private static boolean dealsAttackDamage(ItemStack stack) {
-        ItemAttributeModifiers modifiers =
-                Components.getOrDefault(stack, DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
-        for (ItemAttributeModifiers.Entry entry : modifiers.modifiers()) {
-            if (entry.attribute().is(Attributes.ATTACK_DAMAGE) && entry.slot().test(EquipmentSlot.MAINHAND)) {
-                return true;
-            }
-        }
-        return false;
+        return !stack.getAttributeModifiers(EquipmentSlot.MAINHAND)
+                .get(Attributes.ATTACK_DAMAGE)
+                .isEmpty();
     }
 
     private static String armorSlotToken(EquipmentSlot slot) {

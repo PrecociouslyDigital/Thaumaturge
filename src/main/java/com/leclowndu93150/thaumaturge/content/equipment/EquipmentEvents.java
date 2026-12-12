@@ -34,7 +34,7 @@ public final class EquipmentEvents {
 
     @SubscribeEvent
     public static void onVanillaGameEvent(VanillaGameEvent event) {
-        if (event.getVanillaEvent().is(GameEvent.ITEM_INTERACT_FINISH.key())
+        if (event.getVanillaEvent() == GameEvent.ITEM_INTERACT_FINISH
                 && event.getCause() instanceof LivingEntity living
                 && living.getUseItem().getItem() instanceof ElementalSwordItem) {
             event.setCanceled(true);

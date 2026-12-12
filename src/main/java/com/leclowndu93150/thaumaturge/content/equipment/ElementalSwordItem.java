@@ -41,7 +41,7 @@ public final class ElementalSwordItem extends SwordItem implements IChanneledIte
     private static final int PULSE_INTERVAL_TICKS = 20;
 
     public ElementalSwordItem(Properties properties) {
-        super(TTMaterials.TOOL_ELEMENTAL, properties);
+        super(TTMaterials.TOOL_ELEMENTAL, 3, -2.4F, properties);
     }
 
     @Override
@@ -56,7 +56,7 @@ public final class ElementalSwordItem extends SwordItem implements IChanneledIte
     }
 
     @Override
-    public int getUseDuration(ItemStack stack, LivingEntity user) {
+    public int getUseDuration(ItemStack stack) {
         return USE_DURATION;
     }
 
@@ -178,7 +178,8 @@ public final class ElementalSwordItem extends SwordItem implements IChanneledIte
                         && candidate.isAlive())) {
             Vec3 away = target.position().subtract(origin);
             double distance = away.length();
-            target.push(away.scale(1.0 / (FIELD_REACH * (distance + DISTANCE_SOFTENING))));
+            Vec3 push = away.scale(1.0 / (FIELD_REACH * (distance + DISTANCE_SOFTENING)));
+            target.push(push.x, push.y, push.z);
         }
     }
 }
