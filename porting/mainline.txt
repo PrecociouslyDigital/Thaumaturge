@@ -3,19 +3,6 @@ src/main/java/com/leclowndu93150/thaumaturge/platform/
 src/main/java/com/leclowndu93150/thaumaturge/mixin/
 src/main/java/com/leclowndu93150/thaumaturge/compat/
 src/main/java/com/leclowndu93150/thaumaturge/Thaumaturge.java
-# Eldritch portal: rewritten in the mainline pass (see decisions.md).
-src/main/java/com/leclowndu93150/thaumaturge/content/eldritch/portal/
-# Damage pipeline: follows Thaumcraft 6's event order.
-src/main/java/com/leclowndu93150/thaumaturge/content/eldritch/encounter/EncounterCombatEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/content/entity/champion/ChampionEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/content/entity/trait/MobTraitEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/content/equipment/EquipmentEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/content/equipment/FortressArmorEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/content/equipment/runic/RunicShieldingEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/content/equipment/shield/ShieldEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/content/research/ResearchProgressionEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/content/taint/entity/TaintCreatureEvents.java
-src/main/java/com/leclowndu93150/thaumaturge/server/command/admin/ShowcaseEntities.java
 # Datagen providers.
 src/main/java/com/leclowndu93150/thaumaturge/data/
 # Custom recipe types: RecipeInput and RecipeHolder have no 1.20.1 form.
