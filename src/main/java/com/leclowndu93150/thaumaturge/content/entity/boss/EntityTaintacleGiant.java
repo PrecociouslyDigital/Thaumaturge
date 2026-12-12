@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.entity.boss;
 import com.leclowndu93150.thaumaturge.content.entity.AbstractTaintacle;
 import com.leclowndu93150.thaumaturge.content.entity.champion.ChampionHelper;
 import com.leclowndu93150.thaumaturge.server.command.admin.ShowcaseEntities;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -66,9 +67,9 @@ public class EntityTaintacleGiant extends AbstractTaintacle {
             DifficultyInstance difficulty,
             MobSpawnType reason,
             @Nullable SpawnGroupData data,
-            @Nullable CompoundTag extraData) {
+            CompoundTag tag) {
         ChampionHelper.makeChampion(this, true);
-        return super.finalizeSpawn(level, difficulty, reason, data, extraData);
+        return super.finalizeSpawn(level, difficulty, reason, data, tag);
     }
 
     @Override

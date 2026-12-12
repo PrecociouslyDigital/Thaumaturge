@@ -44,7 +44,11 @@ class InfusionBurrowingOrderTest {
             mining.when(() -> EnchantMining.isOre(level, pos)).thenReturn(false);
             mining.when(() -> EnchantMining.breakFurthest(level, pos, state, player))
                     .thenAnswer(invocation -> {
-                        verify(tool, never()).hurtAndBreak(anyInt(), eq(player), eq(EquipmentSlot.MAINHAND));
+                        verify(tool, never())
+                                .hurtAndBreak(
+                                        anyInt(),
+                                        eq(player),
+                                        broken -> broken.broadcastBreakEvent(eq(EquipmentSlot.MAINHAND)));
                         return true;
                     });
 
@@ -52,6 +56,6 @@ class InfusionBurrowingOrderTest {
         }
 
         verify(event).setCanceled(true);
-        verify(tool).hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+        verify(tool).hurtAndBreak(1, player, broken -> broken.broadcastBreakEvent(EquipmentSlot.MAINHAND));
     }
 }

@@ -5,9 +5,8 @@ import com.leclowndu93150.thaumaturge.registry.TTLootTables;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
-import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraftforge.common.data.GlobalLootModifierProvider;
@@ -51,15 +50,15 @@ public final class TTGlobalLootModifierProvider extends GlobalLootModifierProvid
                         TTLootTables.TREASURE_SMITH));
     }
 
-    private static AddTableLootModifier modifier(LootItemCondition[] conditions, ResourceKey<LootTable> table) {
+    private static AddTableLootModifier modifier(LootItemCondition[] conditions, ResourceLocation table) {
         return new AddTableLootModifier(conditions, table);
     }
 
     @SafeVarargs
-    private static LootItemCondition anyOf(ResourceKey<LootTable>... targets) {
+    private static LootItemCondition anyOf(ResourceLocation... targets) {
         AnyOfCondition.Builder builder = null;
-        for (ResourceKey<LootTable> target : targets) {
-            LootTableIdCondition.Builder condition = LootTableIdCondition.builder(target.location());
+        for (ResourceLocation target : targets) {
+            LootTableIdCondition.Builder condition = LootTableIdCondition.builder(target);
             builder = builder == null ? AnyOfCondition.anyOf(condition) : builder.or(condition);
         }
         return builder.build();

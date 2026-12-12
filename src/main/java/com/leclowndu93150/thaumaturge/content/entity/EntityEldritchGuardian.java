@@ -137,7 +137,7 @@ public class EntityEldritchGuardian extends Monster implements RangedAttackMob {
             DifficultyInstance difficulty,
             MobSpawnType reason,
             @Nullable SpawnGroupData groupData,
-            @Nullable CompoundTag tag) {
+            CompoundTag tag) {
         SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, groupData, tag);
         GuardianShield.grant(this);
         return data;

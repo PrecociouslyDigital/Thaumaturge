@@ -7,7 +7,6 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -101,27 +100,11 @@ public class EntityInhabitedZombie extends Zombie {
             DifficultyInstance difficulty,
             MobSpawnType reason,
             @Nullable SpawnGroupData groupData,
-            @Nullable CompoundTag tag) {
+            CompoundTag tag) {
 
         this.equip(TTLootTables.EQUIPMENT_INHABITED_ZOMBIE, NO_DROP_OVERRIDES);
 
         return super.finalizeSpawn(level, difficulty, reason, groupData, tag);
-    }
-
-    private void equip(ResourceKey<LootTable> table, Map<EquipmentSlot, Float> dropChances) {
-        dropChances.forEach((slot, chance) -> this.setDropChance(slot, chance));
-        if (this.level() instanceof ServerLevel server) {
-            LootParams params = new LootParams.Builder(server)
-                    .withParameter(LootContextParams.ORIGIN, this.position())
-                    .withParameter(LootContextParams.THIS_ENTITY, this)
-                    .create(LootContextParamSets.EMPTY);
-            for (ItemStack stack : server.getServer()
-                    .getLootData()
-                    .getLootTable(table.location())
-                    .getRandomItems(params)) {
-                this.equipItemIfPossible(stack);
-            }
-        }
     }
 
     @Override

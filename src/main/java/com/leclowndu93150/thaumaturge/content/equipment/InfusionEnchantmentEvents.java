@@ -161,7 +161,8 @@ public final class InfusionEnchantmentEvents {
         held.hurtAndBreak(
                 SOUNDING_DAMAGE,
                 serverPlayer,
-                event.getHand() == InteractionHand.OFF_HAND ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND);
+                broken -> broken.broadcastBreakEvent(
+                        event.getHand() == InteractionHand.OFF_HAND ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND));
         float pitch = 0.45F + level.getRandom().nextFloat() * 0.1F;
         level.playSound(
                 null,
@@ -196,7 +197,7 @@ public final class InfusionEnchantmentEvents {
         }
         event.setCanceled(true);
         EnchantMining.breakFurthest(level, pos, state, player);
-        held.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+        held.hurtAndBreak(1, player, broken -> broken.broadcastBreakEvent(EquipmentSlot.MAINHAND));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -354,7 +355,7 @@ public final class InfusionEnchantmentEvents {
                     BlockState neighbour = level.getBlockState(offset);
                     if (neighbour.getDestroySpeed(level, offset) >= 0.0F && held.getDestroySpeed(neighbour) > 1.0F) {
                         if (!player.isCreative()) {
-                            held.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+                            held.hurtAndBreak(1, player, broken -> broken.broadcastBreakEvent(EquipmentSlot.MAINHAND));
                         }
                         EnchantMining.harvestBlock(level, player, offset, false);
                     }

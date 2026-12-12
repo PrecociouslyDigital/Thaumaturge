@@ -10,7 +10,7 @@ import java.util.function.BiConsumer;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.network.Filterable;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -62,7 +62,7 @@ public final class TTGameplayLootSubProvider implements LootTableSubProvider {
     }
 
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    public void generate(BiConsumer<ResourceLocation, LootTable.Builder> output) {
         output.accept(
                 TTLootTables.LOOT_BAG_COMMON,
                 bagTable(TreasureLootPools.COMMON)
@@ -153,7 +153,7 @@ public final class TTGameplayLootSubProvider implements LootTableSubProvider {
                         UniformGenerator.between(KEY_ROOM_POOL_MIN, KEY_ROOM_POOL_MAX),
                         KEY_ROOM_CHEST_ROLLS,
                         TTLootTables.TREASURE_UNCOMMON));
-        for (ResourceKey<LootTable> boss : List.of(
+        for (ResourceLocation boss : List.of(
                 TTLootTables.LABYRINTH_WARDEN,
                 TTLootTables.LABYRINTH_GOLEM,
                 TTLootTables.LABYRINTH_CRIMSON_PORTAL,
@@ -197,7 +197,7 @@ public final class TTGameplayLootSubProvider implements LootTableSubProvider {
             int rarity,
             NumberProvider treasureRolls,
             float chestRolls,
-            ResourceKey<LootTable> chest) {
+            ResourceLocation chest) {
         return LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))

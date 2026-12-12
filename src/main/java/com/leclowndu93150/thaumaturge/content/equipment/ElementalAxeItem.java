@@ -56,7 +56,7 @@ public final class ElementalAxeItem extends AxeItem implements IChanneledItem {
 
     @Override
     public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        stack.hurtAndBreak(2, attacker, EquipmentSlot.MAINHAND);
+        stack.hurtAndBreak(2, attacker, broken -> broken.broadcastBreakEvent(EquipmentSlot.MAINHAND));
     }
 
     @Override

@@ -9,9 +9,9 @@ import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.random.SimpleWeightedRandomList;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 public final class EncounterResolver {
     private EncounterResolver() {}
@@ -30,7 +30,7 @@ public final class EncounterResolver {
         return chosen;
     }
 
-    public static Optional<ResourceKey<LootTable>> rewardTable(ServerLevel level, MazeRecord record) {
+    public static Optional<ResourceLocation> rewardTable(ServerLevel level, MazeRecord record) {
         return active(level, record).map(holder -> holder.value().settings().reward());
     }
 

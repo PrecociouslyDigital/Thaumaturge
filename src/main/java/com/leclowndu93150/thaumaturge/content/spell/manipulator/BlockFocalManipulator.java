@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.content.workbench.BlockArcaneWorkbench;
 import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -64,7 +65,7 @@ public final class BlockFocalManipulator extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
         if (level.getBlockEntity(pos) instanceof BlockEntityFocalManipulator table) {
-            player.openMenu(table, buf -> buf.writeBlockPos(pos));
+            Menus.openMenu(player, table, buf -> buf.writeBlockPos(pos));
         }
         return InteractionResult.SUCCESS;
     }

@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.entity.construct;
 
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import com.leclowndu93150.thaumaturge.registry.TTMenus;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -68,7 +69,7 @@ public class MenuTurretBasic extends AbstractContainerMenu {
 
     public static void open(Player player, EntityTurretCrossbow turret) {
         if (player instanceof ServerPlayer serverPlayer) {
-            NetworkHooks.openScreen(
+            Menus.openMenu(
                     serverPlayer,
                     new SimpleMenuProvider(
                             (id, inv, p) ->

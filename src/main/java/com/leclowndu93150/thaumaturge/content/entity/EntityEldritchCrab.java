@@ -137,7 +137,7 @@ public class EntityEldritchCrab extends Monster implements ISidedHurt {
             DifficultyInstance difficulty,
             MobSpawnType reason,
             @Nullable SpawnGroupData groupData,
-            @Nullable CompoundTag tag) {
+            CompoundTag tag) {
         if (level.getDifficulty() == Difficulty.HARD) {
             this.setHelm(true);
         } else {

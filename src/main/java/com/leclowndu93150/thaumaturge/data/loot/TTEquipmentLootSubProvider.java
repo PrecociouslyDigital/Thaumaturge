@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -35,7 +35,7 @@ public final class TTEquipmentLootSubProvider implements LootTableSubProvider {
     public TTEquipmentLootSubProvider(HolderLookup.Provider registries) {}
 
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    public void generate(BiConsumer<ResourceLocation, LootTable.Builder> output) {
         output.accept(
                 TTLootTables.EQUIPMENT_CULTIST_CLERIC,
                 withEach(

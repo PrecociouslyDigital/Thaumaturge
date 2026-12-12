@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -61,7 +62,8 @@ public final class FocusPouchItem extends Item {
             return new InteractionResultHolder<>(InteractionResult.CONSUME, player.getItemInHand(hand));
         }
         if (player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(
+            Menus.openMenu(
+                    serverPlayer,
                     new MenuProvider() {
                         @Override
                         public Component getDisplayName() {

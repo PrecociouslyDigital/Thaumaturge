@@ -93,7 +93,8 @@ public final class ElementalShovelItem extends ShovelItem implements AreaPreview
                     .side(context.getClickedFace())
                     .send();
             player.swing(context.getHand(), true);
-            shovel.hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));
+            shovel.hurtAndBreak(
+                    1, player, broken -> broken.broadcastBreakEvent(LivingEntity.getSlotForHand(context.getHand())));
             if (shovel.isEmpty()) {
                 break;
             }

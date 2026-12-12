@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.research.table;
 
 import com.leclowndu93150.thaumaturge.content.device.DeviceShapes;
 import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import java.util.Map;
@@ -150,7 +151,7 @@ public final class BlockResearchTable extends BaseEntityBlock {
             BlockPos main = mainPos(state, pos);
             MenuProvider provider = getMenuProvider(state, level, pos);
             if (provider != null) {
-                player.openMenu(provider, buf -> buf.writeBlockPos(main));
+                Menus.openMenu(player, provider, buf -> buf.writeBlockPos(main));
             }
         }
         return InteractionResult.SUCCESS;

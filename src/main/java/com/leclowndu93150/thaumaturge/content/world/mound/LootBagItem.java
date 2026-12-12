@@ -4,7 +4,7 @@ import com.leclowndu93150.thaumaturge.platform.world.TooltipContext;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.List;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -22,9 +22,9 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 public final class LootBagItem extends Item {
     private static final float OPEN_VOLUME = 0.75F;
 
-    private final ResourceKey<LootTable> lootTable;
+    private final ResourceLocation lootTable;
 
-    public LootBagItem(ResourceKey<LootTable> lootTable, Properties properties) {
+    public LootBagItem(ResourceLocation lootTable, Properties properties) {
         super(properties);
         this.lootTable = lootTable;
     }
@@ -39,7 +39,7 @@ public final class LootBagItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (level instanceof ServerLevel server) {
-            LootTable table = server.getServer().getLootData().getLootTable(lootTable.location());
+            LootTable table = server.getServer().getLootData().getLootTable(lootTable);
             LootParams params = new LootParams.Builder(server)
                     .withParameter(LootContextParams.ORIGIN, player.position())
                     .create(LootContextParamSets.CHEST);

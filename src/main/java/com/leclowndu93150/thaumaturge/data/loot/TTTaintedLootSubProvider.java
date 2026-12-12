@@ -5,7 +5,7 @@ import com.leclowndu93150.thaumaturge.registry.TTLootTables;
 import java.util.function.BiConsumer;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -27,7 +27,7 @@ public final class TTTaintedLootSubProvider implements LootTableSubProvider {
     }
 
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    public void generate(BiConsumer<ResourceLocation, LootTable.Builder> output) {
         output.accept(TTLootTables.TAINTED_COW, LootTable.lootTable().withPool(taintPool(1)));
         output.accept(TTLootTables.TAINTED_CREEPER, LootTable.lootTable().withPool(taintPool(1)));
         output.accept(

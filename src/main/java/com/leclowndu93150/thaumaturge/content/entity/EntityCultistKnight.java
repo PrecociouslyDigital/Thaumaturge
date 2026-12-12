@@ -1,8 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.entity;
 
 import com.leclowndu93150.thaumaturge.registry.TTLootTables;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.Mth;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
@@ -12,7 +11,7 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.ServerLevelAccessor;
 
 public class EntityCultistKnight extends EntityCultist {
 
@@ -34,7 +33,7 @@ public class EntityCultistKnight extends EntityCultist {
     }
 
     @Override
-    protected ResourceKey<LootTable> equipmentTable() {
+    protected ResourceLocation equipmentTable() {
         return TTLootTables.EQUIPMENT_CULTIST_KNIGHT;
     }
 

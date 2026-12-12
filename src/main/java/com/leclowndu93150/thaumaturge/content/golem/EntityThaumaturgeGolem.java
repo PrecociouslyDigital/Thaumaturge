@@ -544,7 +544,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
             DifficultyInstance difficulty,
             MobSpawnType spawnReason,
             @Nullable SpawnGroupData spawnGroupData,
-            @Nullable CompoundTag data) {
+            CompoundTag tag) {
         restrictTo(LevelSpaces.localBlock(this), HOME_RANGE);
         updateEntityAttributes();
         return spawnGroupData;

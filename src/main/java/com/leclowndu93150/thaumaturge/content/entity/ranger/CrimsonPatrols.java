@@ -152,7 +152,7 @@ public final class CrimsonPatrols {
         } else {
             ranger.setPatrolling(true);
         }
-        ranger.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), reason, null);
+        ranger.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), reason, null, null);
         level.addFreshEntityWithPassengers(ranger);
         return true;
     }

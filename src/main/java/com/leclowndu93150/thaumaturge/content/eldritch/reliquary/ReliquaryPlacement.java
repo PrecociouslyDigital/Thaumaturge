@@ -11,10 +11,9 @@ import java.util.Optional;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 public final class ReliquaryPlacement {
     private ReliquaryPlacement() {}
@@ -55,7 +54,7 @@ public final class ReliquaryPlacement {
             BlockPos pos,
             Direction facing,
             ReliquaryRole role,
-            Optional<ResourceKey<LootTable>> loot) {
+            Optional<ResourceLocation> loot) {
         BlockState state = TTBlocks.ELDRITCH_RELIQUARY
                 .get()
                 .defaultBlockState()

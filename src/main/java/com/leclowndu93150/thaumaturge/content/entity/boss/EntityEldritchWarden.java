@@ -145,12 +145,12 @@ public class EntityEldritchWarden extends EntityThaumaturgeBoss implements Range
             DifficultyInstance difficulty,
             MobSpawnType reason,
             @Nullable SpawnGroupData data,
-            @Nullable CompoundTag extraData) {
+            CompoundTag tag) {
         spawnTimer = EMERGENCE;
         title = TITLES.roll(random);
         shield.raise();
         ChampionHelper.makeChampion(this, true);
-        return super.finalizeSpawn(level, difficulty, reason, data, extraData);
+        return super.finalizeSpawn(level, difficulty, reason, data, tag);
     }
 
     @Override

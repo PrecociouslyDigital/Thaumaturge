@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.entity.ai.HoldsStill;
 import com.leclowndu93150.thaumaturge.content.entity.ai.ItemCollector;
 import com.leclowndu93150.thaumaturge.content.pech.MenuPech;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -195,7 +196,7 @@ public class EntityPech extends Monster implements RangedAttackMob, HoldsStill, 
             DifficultyInstance difficulty,
             MobSpawnType reason,
             @Nullable SpawnGroupData groupData,
-            @Nullable CompoundTag tag) {
+            CompoundTag tag) {
         RandomSource random = level.getRandom();
         ItemStack held = new ItemStack(PechLoadout.roll(random));
         boolean wand = held.is(TTItems.PECH_WAND.get());
@@ -382,7 +383,7 @@ public class EntityPech extends Monster implements RangedAttackMob, HoldsStill, 
         }
         if (this.isDomesticated()) {
             if (player instanceof ServerPlayer serverPlayer) {
-                NetworkHooks.openScreen(
+                Menus.openMenu(
                         serverPlayer,
                         new SimpleMenuProvider(
                                 (id, inventory, p) -> new MenuPech(id, inventory, this), this.getDisplayName()),

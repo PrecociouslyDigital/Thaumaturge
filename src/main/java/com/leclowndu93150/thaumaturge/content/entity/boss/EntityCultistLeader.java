@@ -119,8 +119,8 @@ public class EntityCultistLeader extends EntityThaumaturgeBoss implements Ranged
             DifficultyInstance difficulty,
             MobSpawnType reason,
             @Nullable SpawnGroupData data,
-            @Nullable CompoundTag extraData) {
-        equipFromLootTable(TTLootTables.EQUIPMENT_CULTIST_LEADER, Map.of());
+            CompoundTag tag) {
+        equip(TTLootTables.EQUIPMENT_CULTIST_LEADER, Map.of());
         if (random.nextFloat() < BLADE_ENCHANT_CHANCE * difficulty.getSpecialMultiplier()) {
             setItemSlot(
                     EquipmentSlot.MAINHAND,
@@ -128,22 +128,7 @@ public class EntityCultistLeader extends EntityThaumaturgeBoss implements Ranged
         }
         title = TITLES.roll(random);
         ChampionHelper.makeChampion(this, true);
-        return super.finalizeSpawn(level, difficulty, reason, data, extraData);
-    }
-
-    private void equipFromLootTable(ResourceKey<LootTable> tableKey, Map<EquipmentSlot, Float> dropChances) {
-        if (this.level() instanceof ServerLevel serverLevel) {
-            LootTable table = serverLevel.getServer().getLootData().getLootTable(tableKey.location());
-            LootParams params = new LootParams.Builder(serverLevel)
-                    .withParameter(LootContextParams.THIS_ENTITY, this)
-                    .withParameter(LootContextParams.ORIGIN, this.position())
-                    .create(LootContextParamSets.ALL_PARAMS);
-            for (ItemStack stack : table.getRandomItems(params)) {
-                EquipmentSlot slot = LivingEntity.getEquipmentSlotForItem(stack);
-                this.setItemSlot(slot, stack);
-                this.setDropChance(slot, dropChances.getOrDefault(slot, Mob.DEFAULT_EQUIPMENT_DROP_CHANCE));
-            }
-        }
+        return super.finalizeSpawn(level, difficulty, reason, data, tag);
     }
 
     @Override

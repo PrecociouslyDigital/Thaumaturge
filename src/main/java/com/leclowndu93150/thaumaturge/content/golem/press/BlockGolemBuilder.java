@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.golem.press;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.core.BlockPos;
@@ -76,9 +77,8 @@ public final class BlockGolemBuilder extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
         if (DeviceGate.passes(player, RESEARCH)
-                && level.getBlockEntity(core) instanceof BlockEntityGolemBuilder builder
-                && player instanceof ServerPlayer serverPlayer) {
-            NetworkHooks.openScreen(serverPlayer, builder, buf -> buf.writeBlockPos(core));
+                && level.getBlockEntity(core) instanceof BlockEntityGolemBuilder builder) {
+            Menus.openMenu(player, builder, buf -> buf.writeBlockPos(core));
         }
         return InteractionResult.CONSUME;
     }

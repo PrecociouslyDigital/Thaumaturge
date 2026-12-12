@@ -136,7 +136,7 @@ public class EntityThaumaturgeBoss extends Monster {
             DifficultyInstance difficulty,
             MobSpawnType reason,
             @Nullable SpawnGroupData data,
-            @Nullable CompoundTag extraData) {
+            CompoundTag tag) {
         this.restrictTo(this.blockPosition(), HOME_RADIUS);
         this.generateName();
         this.bossBar.rename();

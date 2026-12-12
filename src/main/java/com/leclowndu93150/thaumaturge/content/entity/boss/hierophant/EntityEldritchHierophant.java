@@ -159,8 +159,8 @@ public final class EntityEldritchHierophant extends EntityThaumaturgeBoss {
             DifficultyInstance difficulty,
             MobSpawnType reason,
             @Nullable SpawnGroupData data,
-            @Nullable CompoundTag extraData) {
-        final SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data, extraData);
+            CompoundTag tag) {
+        final SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, data, tag);
         arenaOrigin = position();
         if (level instanceof ServerLevel server) {
             begin(server, HierophantAction.SUMMON);

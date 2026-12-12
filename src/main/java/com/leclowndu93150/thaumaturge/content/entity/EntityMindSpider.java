@@ -70,7 +70,7 @@ public final class EntityMindSpider extends Spider {
             DifficultyInstance difficulty,
             MobSpawnType reason,
             @Nullable SpawnGroupData groupData,
-            @Nullable CompoundTag tag) {
+            CompoundTag tag) {
         SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, groupData, tag);
         for (Entity passenger : List.copyOf(this.getPassengers())) {
             passenger.stopRiding();

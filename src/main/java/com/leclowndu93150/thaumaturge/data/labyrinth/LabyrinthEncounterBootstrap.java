@@ -16,7 +16,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 public final class LabyrinthEncounterBootstrap {
     public static final ResourceKey<LabyrinthEncounter> WARDEN = key("warden");
@@ -86,7 +85,7 @@ public final class LabyrinthEncounterBootstrap {
     private static void single(
             BootstapContext<LabyrinthEncounter> context,
             ResourceKey<LabyrinthEncounter> key,
-            ResourceKey<LootTable> reward,
+            ResourceLocation reward,
             BossEvent.BossBarColor color,
             EntityType<?> boss) {
         context.register(
@@ -98,7 +97,7 @@ public final class LabyrinthEncounterBootstrap {
     private static EncounterSettings settings(
             ResourceKey<LabyrinthEncounter> key,
             Optional<ResourceLocation> arena,
-            ResourceKey<LootTable> reward,
+            ResourceLocation reward,
             EncounterScaling scaling,
             BossEvent.BossBarColor color) {
         return new EncounterSettings(

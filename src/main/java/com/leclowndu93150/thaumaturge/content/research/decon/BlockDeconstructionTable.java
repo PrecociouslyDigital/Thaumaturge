@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.research.decon;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
+import com.leclowndu93150.thaumaturge.platform.world.Menus;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -69,7 +70,7 @@ public final class BlockDeconstructionTable extends BaseEntityBlock {
                 return InteractionResult.SUCCESS;
             }
             if (level.getBlockEntity(pos) instanceof BlockEntityDeconstructionTable table) {
-                player.openMenu(table, pos);
+                Menus.openMenu(player, table, pos);
             }
         }
         return InteractionResult.SUCCESS;
