@@ -79,7 +79,6 @@ public class BlockCodecRemoval extends Recipe {
                 && TypeUtils.isOfClassType(v.getType(), MAP_CODEC);
     }
 
-    /** Counts reads of CODEC outside its own declaration. */
     private static int codecReads(J.ClassDeclaration c) {
         AtomicInteger reads = new AtomicInteger();
         new JavaIsoVisitor<AtomicInteger>() {

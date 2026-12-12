@@ -105,7 +105,6 @@ public class BlockUseDispatch extends Recipe {
         return stripped;
     }
 
-    /** The class declares the method, and the nearest declaration above it is vanilla. */
     private static boolean declaresOverOnlyVanilla(J.ClassDeclaration c, JavaType.FullyQualified type, String name) {
         boolean declares = c.getBody().getStatements().stream()
                 .anyMatch(s -> s instanceof J.MethodDeclaration m && m.getSimpleName().equals(name));
@@ -132,7 +131,7 @@ public class BlockUseDispatch extends Recipe {
     }
 
     /**
-     * super.useItemOn and super.useWithoutItem, where the super method is BlockBehaviour's default. The class already
+     * super.useItemOn and super.useWithoutItem where the super method is BlockBehaviour's default. The class already
      * imports both result types, because the two methods return them.
      */
     private static final class VanillaSuperCalls extends JavaVisitor<ExecutionContext> {

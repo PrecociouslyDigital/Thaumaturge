@@ -42,7 +42,6 @@ public final class AttachmentSync {
         }
     }
 
-    /** Sends every synced value of the holder that the player may see. */
     static void sendAll(ICapabilityProvider holder, ServerPlayer player) {
         for (AttachmentType<?> type :
                 List.copyOf(Attachments.storage(holder).values().keySet())) {

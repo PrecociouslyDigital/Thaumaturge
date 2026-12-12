@@ -180,7 +180,6 @@ public final class CapabilityLookups {
         attach(event, ENTITIES, entity.getType(), entity, cap -> ((EntityCapability<?, ?>) cap).forge());
     }
 
-    /** Offers this object's registrations for Forge-backed capabilities through Forge's getCapability. */
     @SuppressWarnings("unchecked")
     private static <K> void attach(
             AttachCapabilitiesEvent<?> event,

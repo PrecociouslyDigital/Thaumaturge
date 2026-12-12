@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Lists the fields, types and supertypes that a batch's diff adds. Run it from the batch's worktree.
 # A batch that adds any goes to mainline review before it merges, because new state can change behaviour
-# while still compiling. The POC's eldritch portal batch swapped vanilla's Portal handling for a tick counter.
+# while still compiling.
 #
 # Usage: porting/new-state.sh <batch.files> <base commit>
 #   Prints one line per addition and exits 1 when there is any.

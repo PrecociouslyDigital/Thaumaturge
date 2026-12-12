@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.capabilities.Capability;
 import org.jspecify.annotations.Nullable;
 
-/** A item capability. One backed by a Forge capability is also visible to other mods through Forge. */
+/** An item capability. One backed by a Forge capability is also visible to other mods through Forge. */
 public final class ItemCapability<T, C> {
     private final ResourceLocation name;
     private final Class<T> typeClass;

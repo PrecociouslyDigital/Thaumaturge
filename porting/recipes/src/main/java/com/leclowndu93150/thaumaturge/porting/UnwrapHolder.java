@@ -142,7 +142,6 @@ public class UnwrapHolder extends Recipe {
                         i < parameters.size() && isPlainHolder(parameters.get(i)) ? unwrapped(arg, ctx) : arg));
             }
 
-            /** A DeferredHolder or other Holder subtype becomes holder.value(). Anything else stays. */
             private Expression unwrapped(Expression expression, ExecutionContext ctx) {
                 if (!isHolderSubtype(expression.getType())) {
                     return expression;
@@ -154,7 +153,6 @@ public class UnwrapHolder extends Recipe {
         };
     }
 
-    /** Holder&lt;E&gt; itself, as vanilla 1.21 declares it in signatures. */
     private boolean isPlainHolder(@Nullable JavaType type) {
         return type instanceof JavaType.Parameterized p
                 && p.getFullyQualifiedName().equals(HOLDER)
@@ -162,7 +160,6 @@ public class UnwrapHolder extends Recipe {
                 && TypeUtils.isOfClassType(p.getTypeParameters().get(0), elementType);
     }
 
-    /** A class that implements Holder&lt;E&gt;, such as DeferredHolder&lt;E, X&gt;. */
     private boolean isHolderSubtype(@Nullable JavaType type) {
         JavaType.FullyQualified fq = TypeUtils.asFullyQualified(type);
         if (fq == null || fq.getFullyQualifiedName().equals(HOLDER) || !TypeUtils.isAssignableTo(HOLDER, fq)) {
