@@ -6,6 +6,8 @@ import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -21,6 +23,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
@@ -86,18 +93,35 @@ public class EntityInhabitedZombie extends Zombie {
     }
 
     @Override
-    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {}
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {}
 
     @Override
-    public @Nullable SpawnGroupData finalizeSpawn(
+    public SpawnGroupData finalizeSpawn(
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData groupData) {
+            @Nullable SpawnGroupData groupData,
+            @Nullable CompoundTag tag) {
 
         this.equip(TTLootTables.EQUIPMENT_INHABITED_ZOMBIE, NO_DROP_OVERRIDES);
 
-        return super.finalizeSpawn(level, difficulty, reason, groupData);
+        return super.finalizeSpawn(level, difficulty, reason, groupData, tag);
+    }
+
+    private void equip(ResourceKey<LootTable> table, Map<EquipmentSlot, Float> dropChances) {
+        dropChances.forEach((slot, chance) -> this.setDropChance(slot, chance));
+        if (this.level() instanceof ServerLevel server) {
+            LootParams params = new LootParams.Builder(server)
+                    .withParameter(LootContextParams.ORIGIN, this.position())
+                    .withParameter(LootContextParams.THIS_ENTITY, this)
+                    .create(LootContextParamSets.EMPTY);
+            for (ItemStack stack : server.getServer()
+                    .getLootData()
+                    .getLootTable(table.location())
+                    .getRandomItems(params)) {
+                this.equipItemIfPossible(stack);
+            }
+        }
     }
 
     @Override
@@ -122,7 +146,8 @@ public class EntityInhabitedZombie extends Zombie {
 
     protected @Nullable EntityEldritchCrab createConversionCrab(ServerLevel level) {
         BlockPos spawnPos = this.blockPosition();
-        return TTEntities.ELDRITCH_CRAB.get().create(level, null, spawnPos, MobSpawnType.CONVERSION, false, false);
+        return TTEntities.ELDRITCH_CRAB.get()
+                .create(level, null, null, spawnPos, MobSpawnType.CONVERSION, false, false);
     }
 
     protected void puffOfSmoke(ServerLevel level) {

@@ -132,11 +132,12 @@ public class EntityEldritchCrab extends Monster implements ISidedHurt {
     }
 
     @Override
-    public @Nullable SpawnGroupData finalizeSpawn(
+    public SpawnGroupData finalizeSpawn(
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData groupData) {
+            @Nullable SpawnGroupData groupData,
+            @Nullable CompoundTag tag) {
         if (level.getDifficulty() == Difficulty.HARD) {
             this.setHelm(true);
         } else {
@@ -148,7 +149,7 @@ public class EntityEldritchCrab extends Monster implements ISidedHurt {
             var effect = randomGroupEffect(rand);
             this.addEffect(new MobEffectInstance(effect, MobEffectInstance.INFINITE_DURATION));
         }
-        return super.finalizeSpawn(level, difficulty, reason, groupData);
+        return super.finalizeSpawn(level, difficulty, reason, groupData, tag);
     }
 
     private static MobEffect randomGroupEffect(RandomSource rand) {
@@ -178,14 +179,15 @@ public class EntityEldritchCrab extends Monster implements ISidedHurt {
         }
     }
 
-    @Override
     public Vec3 getVehicleAttachmentPoint(Entity vehicle) {
+        Vec3 defaultRidingPosition =
+                new Vec3(vehicle.getX(), vehicle.getY() + vehicle.getPassengersRidingOffset() + this.getMyRidingOffset(), vehicle.getZ());
         if (!(vehicle instanceof LivingEntity host)) {
-            return super.getVehicleAttachmentPoint(vehicle);
+            return defaultRidingPosition;
         }
         double reach = host.getBbWidth() * 0.5 + getBbWidth() * 0.25;
         Vec3 face = host.getEyePosition().add(host.getLookAngle().scale(reach)).add(0.0, -getBbHeight() * 0.5, 0.0);
-        return vehicle.getPassengerRidingPosition(this).subtract(face);
+        return defaultRidingPosition.subtract(face);
     }
 
     @Override
@@ -322,7 +324,7 @@ public class EntityEldritchCrab extends Monster implements ISidedHurt {
 
     @Override
     public boolean canBeAffected(MobEffectInstance effect) {
-        return !effect.is(MobEffects.POISON) && super.canBeAffected(effect);
+        return effect.getEffect() != MobEffects.POISON && super.canBeAffected(effect);
     }
 
     @Override

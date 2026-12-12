@@ -83,8 +83,8 @@ public class EntityGolemOrb extends ThrowableProjectile implements ISidedHurt {
     }
 
     @Override
-    protected double getDefaultGravity() {
-        return 0.0;
+    protected float getGravity() {
+        return 0.0F;
     }
 
     @Override

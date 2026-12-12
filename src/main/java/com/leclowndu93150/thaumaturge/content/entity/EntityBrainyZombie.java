@@ -29,7 +29,7 @@ public class EntityBrainyZombie extends Zombie {
     @Override
     protected void doUnderWaterConversion() {
         if (!ForgeEventFactory.canLivingConvert(
-                this, TTEntities.BRAINY_DROWNED.get(), timer -> this.conversionTime = timer)) {
+                this, TTEntities.BRAINY_DROWNED.get(), timer -> {})) {
             return;
         }
         this.convertToZombieType(TTEntities.BRAINY_DROWNED.get());

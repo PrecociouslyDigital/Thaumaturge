@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.network.ClientboundWarpFXPayload;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -67,8 +68,7 @@ public class EntityEldritchGuardian extends Monster implements RangedAttackMob {
                 .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.28)
                 .add(Attributes.ATTACK_DAMAGE, 7.0)
-                .add(Attributes.ARMOR, 4.0)
-                .add(Attributes.MAX_ABSORPTION, GuardianShield.capacityFor(MAX_HEALTH));
+                .add(Attributes.ARMOR, 4.0);
     }
 
     public static boolean checkGuardianSpawnRules(
@@ -132,12 +132,13 @@ public class EntityEldritchGuardian extends Monster implements RangedAttackMob {
     }
 
     @Override
-    public @Nullable SpawnGroupData finalizeSpawn(
+    public SpawnGroupData finalizeSpawn(
             ServerLevelAccessor level,
             DifficultyInstance difficulty,
             MobSpawnType reason,
-            @Nullable SpawnGroupData groupData) {
-        SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, groupData);
+            @Nullable SpawnGroupData groupData,
+            @Nullable CompoundTag tag) {
+        SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, groupData, tag);
         GuardianShield.grant(this);
         return data;
     }
@@ -153,7 +154,7 @@ public class EntityEldritchGuardian extends Monster implements RangedAttackMob {
         if (result) {
             int difficultyId = this.level().getDifficulty().getId();
             if (this.getMainHandItem().isEmpty() && this.isOnFire() && this.random.nextFloat() < difficultyId * 0.3F) {
-                target.igniteForSeconds(2 * difficultyId);
+                target.setSecondsOnFire(2 * difficultyId);
             }
         }
         return result;

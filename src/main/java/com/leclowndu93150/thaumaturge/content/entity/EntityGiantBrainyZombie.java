@@ -5,7 +5,9 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -65,14 +67,16 @@ public final class EntityGiantBrainyZombie extends EntityBrainyZombie implements
         if (anger > 1.0F) {
             setAnger(anger - ANGER_DECAY);
         }
-        AttributeInstance scale = this.getAttribute(Attributes.SCALE);
-        if (scale != null) {
-            scale.setBaseValue(1.0 + getAnger());
-        }
+        refreshDimensions();
         AttributeInstance attack = this.getAttribute(Attributes.ATTACK_DAMAGE);
         if (attack != null) {
             attack.setBaseValue(BASE_ATTACK + (getAnger() - 1.0F) * ANGER_ATTACK_BONUS);
         }
+    }
+
+    @Override
+    public EntityDimensions getDimensions(Pose pose) {
+        return super.getDimensions(pose).scale(1.0F + getAnger());
     }
 
     @Override
