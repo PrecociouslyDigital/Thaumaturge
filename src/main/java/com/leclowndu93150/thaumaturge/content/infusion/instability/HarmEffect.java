@@ -5,14 +5,18 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 
 public record HarmEffect(boolean everyone, List<MobEffectInstance> effects) implements InstabilityEffect {
+    private static final Codec<MobEffectInstance> EFFECT_CODEC =
+            CompoundTag.CODEC.xmap(MobEffectInstance::load, effect -> effect.save(new CompoundTag()));
+
     public static final MapCodec<HarmEffect> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                     Codec.BOOL.optionalFieldOf("everyone", false).forGetter(HarmEffect::everyone),
-                    ExtraCodecs.nonEmptyList(MobEffectInstance.CODEC.listOf())
+                    ExtraCodecs.nonEmptyList(EFFECT_CODEC.listOf())
                             .fieldOf("effects")
                             .forGetter(HarmEffect::effects))
             .apply(instance, HarmEffect::new));

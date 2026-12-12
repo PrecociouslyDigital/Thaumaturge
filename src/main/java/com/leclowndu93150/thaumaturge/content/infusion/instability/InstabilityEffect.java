@@ -7,7 +7,7 @@ import net.minecraft.util.ExtraCodecs;
 public interface InstabilityEffect {
     Codec<InstabilityEffect> CODEC = ExtraCodecs.lazyInitializedCodec(() -> TTInstabilityEffects.registry()
             .byNameCodec()
-            .dispatch("type", InstabilityEffect::type, InstabilityEffectType::codec));
+            .dispatch("type", InstabilityEffect::type, type -> type.codec().codec()));
 
     InstabilityEffectType<?> type();
 

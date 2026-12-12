@@ -2,12 +2,9 @@ package com.leclowndu93150.thaumaturge.content.item.equipment;
 
 import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
 import com.leclowndu93150.thaumaturge.content.equipment.TTMaterials;
-import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -18,10 +15,7 @@ import net.minecraft.world.level.Level;
 
 public final class GogglesItem extends ArmorItem implements IVisDiscountGear {
     public GogglesItem(Properties properties) {
-        super(
-                TTMaterials.ARMOR_GOGGLES,
-                Type.HELMET,
-                properties.component(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE));
+        super(TTMaterials.ARMOR_GOGGLES, Type.HELMET, properties);
     }
 
     @Override
@@ -30,7 +24,7 @@ public final class GogglesItem extends ArmorItem implements IVisDiscountGear {
     }
 
     @Override
-    public Holder<SoundEvent> getEquipSound() {
+    public SoundEvent getEquipSound() {
         return SoundEvents.ARMOR_EQUIP_LEATHER;
     }
 

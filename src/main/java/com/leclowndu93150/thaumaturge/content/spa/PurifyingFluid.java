@@ -14,15 +14,16 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.minecraftforge.fluids.ForgeFlowingFluid;
 
-public abstract class PurifyingFluid extends BaseFlowingFluid {
+public abstract class PurifyingFluid extends ForgeFlowingFluid {
     private static final float MAX_AMOUNT = 8.0F;
     private static final int WARD_BUDGET_TICKS = 200000;
     private static final int WARD_MAX_TICKS = 32000;
 
-    protected PurifyingFluid(Properties properties) {
+    protected PurifyingFluid(ForgeFlowingFluid.Properties properties) {
         super(properties);
     }
 
@@ -47,7 +48,7 @@ public abstract class PurifyingFluid extends BaseFlowingFluid {
     }
 
     public static final class Source extends PurifyingFluid {
-        public Source(Properties properties) {
+        public Source(ForgeFlowingFluid.Properties properties) {
             super(properties);
         }
 
@@ -63,19 +64,19 @@ public abstract class PurifyingFluid extends BaseFlowingFluid {
     }
 
     public static final class Flowing extends PurifyingFluid {
-        public Flowing(Properties properties) {
+        public Flowing(ForgeFlowingFluid.Properties properties) {
             super(properties);
         }
 
         @Override
         protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
             super.createFluidStateDefinition(builder);
-            builder.add(LEVEL);
+            builder.add(FlowingFluid.LEVEL);
         }
 
         @Override
         public int getAmount(FluidState state) {
-            return state.getValue(LEVEL);
+            return state.getValue(FlowingFluid.LEVEL);
         }
 
         @Override
