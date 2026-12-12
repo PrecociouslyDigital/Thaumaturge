@@ -20,7 +20,7 @@ public record ChargeTrail(int color, float shade, float alpha, float scale) {
 
     public void emit(Entity charge) {
         Level level = charge.level();
-        RandomSource random = charge.getRandom();
+        RandomSource random = level.random;
         Vec3 from = new Vec3(charge.xo, charge.yo, charge.zo);
         Vec3 to = charge.position();
         double lift = charge.getBbHeight() * 0.5;

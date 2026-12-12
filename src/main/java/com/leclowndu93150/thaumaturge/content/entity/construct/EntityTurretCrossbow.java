@@ -108,7 +108,7 @@ public class EntityTurretCrossbow extends EntityOwnedConstruct implements Ranged
             return;
         }
         ItemStack arrowStack = held.copyWithCount(1);
-        Arrow arrow = new Arrow(level(), this, arrowStack, null);
+        Arrow arrow = new Arrow(level(), this);
         arrow.setBaseDamage(BASE_ARROW_DAMAGE + distanceFactor * 2.0F + random.nextGaussian() * 0.25);
         arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
         Vec3 look = getViewVector(1.0F);
