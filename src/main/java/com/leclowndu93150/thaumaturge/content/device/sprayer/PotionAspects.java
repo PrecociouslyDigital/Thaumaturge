@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
@@ -97,16 +98,25 @@ final class PotionAspects {
     private static List<ItemStack> reagentsAlongRoute(ServerLevel level, Potion target) {
         List<?> mixes = PotionBrewingAccessor.thaumaturge$getPotionMixes();
         Map<Item, ItemStack> reagents = new LinkedHashMap<>();
-        collectReagents(mixes, target, 0, new HashSet<>(), reagents);
+        collectReagents(
+                mixes,
+                BuiltInRegistries.POTION.getResourceKey(target),
+                0,
+                new HashSet<>(),
+                reagents);
         return new ArrayList<>(reagents.values());
     }
 
     private static void collectReagents(
-            List<?> mixes, Holder<?> potion, int level, Set<ResourceKey<?>> searched, Map<Item, ItemStack> reagents) {
+            List<?> mixes,
+            Optional<? extends ResourceKey<?>> potion,
+            int level,
+            Set<ResourceKey<?>> searched,
+            Map<Item, ItemStack> reagents) {
         if (level > MAX_SEARCH_LEVEL) {
             return;
         }
-        Optional<? extends ResourceKey<?>> key = potion.unwrapKey();
+        Optional<? extends ResourceKey<?>> key = potion;
         if (key.isEmpty() || !searched.add(key.get())) {
             return;
         }
@@ -116,7 +126,7 @@ final class PotionAspects {
                 continue;
             }
             reagentItem(mix).ifPresent(item -> reagents.putIfAbsent(item, new ItemStack(item)));
-            collectReagents(mixes, mix.thaumaturge$getFrom(), level + 1, searched, reagents);
+            collectReagents(mixes, mix.thaumaturge$getFrom().unwrapKey(), level + 1, searched, reagents);
         }
     }
 

@@ -52,7 +52,8 @@ final class PechAttacks {
         }
         RandomSource random = pech.getRandom();
         ItemStack arrowStack = random.nextFloat() < POISON_CHANCE ? poisonedArrowStack() : new ItemStack(Items.ARROW);
-        Arrow arrow = new Arrow(level, pech, arrowStack, heldBow(pech));
+        Arrow arrow = new Arrow(level, pech);
+        arrow.setEffectsFromItem(arrowStack);
         arrow.setBaseDamage(power * 2.0
                 + random.nextGaussian() * 0.25
                 + level.getDifficulty().getId() * 0.11F);

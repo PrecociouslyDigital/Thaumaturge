@@ -15,7 +15,9 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.room.CompiledRo
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.room.RoomTransform;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
+import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -28,6 +30,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
@@ -35,6 +38,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.phys.AABB;
 
 public final class RoomStamper {
+    private static final Map<Long, MazeStamp> WORLDGEN_STAMPS = new ConcurrentHashMap<>();
+
     private RoomStamper() {}
 
     public static void stamp(WorldGenLevel level, ChunkAccess chunk, MazePlan plan, LabyrinthRuntime runtime) {
@@ -45,19 +50,43 @@ public final class RoomStamper {
         if (placed.isPresent()) {
             place(level, chunkPos, plan, runtime, placed.get());
         }
-        Attachments.setData(chunk, TTAttachments.LABYRINTH_STAMP, MazeStamp.of(plan));
+        setStamp(chunk, MazeStamp.of(plan));
     }
 
     public static boolean isStamped(ChunkAccess chunk, MazePlan plan) {
-        return Attachments.getData(chunk, TTAttachments.LABYRINTH_STAMP).matches(plan);
+        return stamp(chunk).matches(plan);
     }
 
     public static boolean isStale(ChunkAccess chunk, MazePlan plan) {
-        return Attachments.getData(chunk, TTAttachments.LABYRINTH_STAMP).staleFor(plan);
+        return stamp(chunk).staleFor(plan);
     }
 
     public static void unstamp(ChunkAccess chunk) {
-        Attachments.setData(chunk, TTAttachments.LABYRINTH_STAMP, MazeStamp.NONE);
+        setStamp(chunk, MazeStamp.NONE);
+    }
+
+    private static void setStamp(ChunkAccess chunk, MazeStamp value) {
+        if (chunk instanceof LevelChunk loaded) {
+            Attachments.setData(loaded, TTAttachments.LABYRINTH_STAMP, value);
+        } else {
+            WORLDGEN_STAMPS.put(chunk.getPos().toLong(), value);
+        }
+    }
+
+    private static MazeStamp stamp(ChunkAccess chunk) {
+        if (chunk instanceof LevelChunk loaded) {
+            MazeStamp existing = Attachments.getExistingDataOrNull(loaded, TTAttachments.LABYRINTH_STAMP);
+            if (existing != null) {
+                return existing;
+            }
+            MazeStamp pending = WORLDGEN_STAMPS.remove(chunk.getPos().toLong());
+            if (pending != null) {
+                Attachments.setData(loaded, TTAttachments.LABYRINTH_STAMP, pending);
+                return pending;
+            }
+            return Attachments.getData(loaded, TTAttachments.LABYRINTH_STAMP);
+        }
+        return WORLDGEN_STAMPS.getOrDefault(chunk.getPos().toLong(), MazeStamp.NONE);
     }
 
     public static boolean ensureStamped(

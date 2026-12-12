@@ -8,8 +8,7 @@ import net.minecraft.world.level.block.Rotation;
 public record RoomTransforms(List<Rotation> rotations, boolean mirror) {
     public static final RoomTransforms ALL = new RoomTransforms(List.of(Rotation.values()), true);
     public static final Codec<RoomTransforms> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                    Rotation.CODEC
-                            .listOf(1, Rotation.values().length)
+                    Rotation.CODEC.listOf()
                             .optionalFieldOf("rotations", ALL.rotations)
                             .forGetter(RoomTransforms::rotations),
                     Codec.BOOL.optionalFieldOf("mirror", true).forGetter(RoomTransforms::mirror))

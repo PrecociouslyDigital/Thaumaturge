@@ -4,10 +4,12 @@ import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.LabyrinthIndex;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.LabyrinthRuntime;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeGeometry;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazePlan;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
@@ -57,13 +59,17 @@ public final class OuterLandsChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    protected MapCodec<? extends ChunkGenerator> codec() {
-        return CODEC;
+    protected Codec<? extends ChunkGenerator> codec() {
+        return CODEC.codec();
     }
 
     @Override
     public CompletableFuture<ChunkAccess> fillFromNoise(
-            Blender blender, RandomState randomState, StructureManager structureManager, ChunkAccess chunk) {
+            Executor executor,
+            Blender blender,
+            RandomState randomState,
+            StructureManager structureManager,
+            ChunkAccess chunk) {
         ChunkPos pos = chunk.getPos();
         if (runtime.index().planAt(pos.x, pos.z, LabyrinthIndex.MARGIN_CHUNKS) != null) {
             BandFiller.fill(chunk, band);
