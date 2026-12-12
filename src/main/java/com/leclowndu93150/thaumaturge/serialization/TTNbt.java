@@ -15,7 +15,7 @@ public final class TTNbt {
     private TTNbt() {}
 
     public static <T> Optional<T> read(CompoundTag tag, String key, Codec<T> codec, HolderLookup.Provider registries) {
-        return read(tag, key, codec, registries.createSerializationContext(NbtOps.INSTANCE));
+        return read(tag, key, codec, NbtOps.INSTANCE);
     }
 
     public static <T> Optional<T> read(CompoundTag tag, String key, Codec<T> codec) {
@@ -33,7 +33,7 @@ public final class TTNbt {
 
     public static <T> void store(
             CompoundTag tag, String key, Codec<T> codec, HolderLookup.Provider registries, T value) {
-        store(tag, key, codec, registries.createSerializationContext(NbtOps.INSTANCE), value);
+        store(tag, key, codec, NbtOps.INSTANCE, value);
     }
 
     public static <T> void store(CompoundTag tag, String key, Codec<T> codec, T value) {

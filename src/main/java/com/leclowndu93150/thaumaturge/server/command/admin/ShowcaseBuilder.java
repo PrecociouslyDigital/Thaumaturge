@@ -129,7 +129,7 @@ final class ShowcaseBuilder {
 
     void build() {
         removeDisplayEntities();
-        AABB area = AABB.encapsulatingFullBlocks(at(0, 0, -1), at(width - 1, wallRow, clearHeight));
+        AABB area = encapsulatingFullBlocks(at(0, 0, -1), at(width - 1, wallRow, clearHeight));
         Set<UUID> existing = level.getEntities((Entity) null, area, entity -> true).stream()
                 .map(Entity::getUUID)
                 .collect(Collectors.toSet());
@@ -148,7 +148,7 @@ final class ShowcaseBuilder {
     }
 
     private void removeDisplayEntities() {
-        AABB area = AABB.encapsulatingFullBlocks(at(0, 0, -1), at(width - 1, wallRow, clearHeight));
+        AABB area = encapsulatingFullBlocks(at(0, 0, -1), at(width - 1, wallRow, clearHeight));
         for (Entity entity : level.getEntities(
                 (Entity) null, area, entity -> entity instanceof HangingEntity || ShowcaseEntities.isDisplay(entity))) {
             entity.discard();
@@ -354,6 +354,22 @@ final class ShowcaseBuilder {
 
     private BlockPos at(int column, int row, int up) {
         return origin.relative(right, column).relative(forward, row).above(up);
+    }
+
+    private static AABB encapsulatingFullBlocks(BlockPos startPos, BlockPos endPos) {
+        double x0 = startPos.getX();
+        double y0 = startPos.getY();
+        double z0 = startPos.getZ();
+        double x1 = endPos.getX();
+        double y1 = endPos.getY();
+        double z1 = endPos.getZ();
+        return new AABB(
+                Math.min(x0, x1),
+                Math.min(y0, y1),
+                Math.min(z0, z1),
+                Math.max(x0, x1) + 1.0,
+                Math.max(y0, y1) + 1.0,
+                Math.max(z0, z1) + 1.0);
     }
 
     private void set(BlockPos pos, BlockState state) {
