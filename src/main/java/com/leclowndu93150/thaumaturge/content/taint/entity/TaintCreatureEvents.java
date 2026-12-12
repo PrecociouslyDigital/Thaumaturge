@@ -43,7 +43,7 @@ public final class TaintCreatureEvents {
     private static final int BROOD_EXPERIENCE = 2;
     private static final double BODY_MIDDLE = 0.5;
 
-    private static Explosion taintBlast;
+    private static boolean blasting;
 
     private TaintCreatureEvents() {}
 
@@ -57,16 +57,19 @@ public final class TaintCreatureEvents {
             return;
         }
         event.setCanceled(true);
-        taintBlast = new Explosion(
-                level,
-                creeper,
-                creeper.getX(),
-                creeper.getY(BODY_MIDDLE),
-                creeper.getZ(),
-                BLAST_STRENGTH,
-                false,
-                Explosion.BlockInteraction.KEEP);
-        taintBlast.explode();
+        blasting = true;
+        try {
+            level.explode(
+                    creeper,
+                    creeper.getX(),
+                    creeper.getY(BODY_MIDDLE),
+                    creeper.getZ(),
+                    BLAST_STRENGTH,
+                    false,
+                    Level.ExplosionInteraction.NONE);
+        } finally {
+            blasting = false;
+        }
         AABB area = creeper.getBoundingBox().inflate(POISON_RANGE);
         for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, area)) {
             if (living.distanceTo(creeper) <= POISON_RANGE && !FluxTaintExposure.isImmune(living)) {
@@ -146,7 +149,7 @@ public final class TaintCreatureEvents {
     }
 
     private static @Nullable Creeper findBlastingCreeper(Explosion explosion) {
-        if (explosion == taintBlast || !(explosion.getDirectSourceEntity() instanceof Creeper creeper)) {
+        if (blasting || !(explosion.getDirectSourceEntity() instanceof Creeper creeper)) {
             return null;
         }
         return MobTraits.has(creeper, TTMobTraits.TAINT_BLAST.getKey()) ? creeper : null;
