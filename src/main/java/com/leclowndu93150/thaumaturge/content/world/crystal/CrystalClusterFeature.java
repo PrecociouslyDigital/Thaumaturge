@@ -119,7 +119,7 @@ public final class CrystalClusterFeature extends Feature<CrystalClusterConfig> {
         for (Direction direction : DIRECTIONS) {
             BlockState neighbor = level.getBlockState(neighborPos.set(pos).move(direction));
             if (neighbor.is(BlockTags.BASE_STONE_OVERWORLD)
-                    || neighbor.is(Tags.Blocks.STONES)
+                    || neighbor.is(Tags.Blocks.STONE)
                     || neighbor.is(Tags.Blocks.ORES)
                     || neighbor.is(BlockTags.BASE_STONE_NETHER)) {
                 return true;

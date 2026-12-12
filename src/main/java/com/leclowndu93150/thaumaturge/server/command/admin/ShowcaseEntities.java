@@ -26,7 +26,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 /** Keeps command-created specimens inert on both sides, including entities with custom lifetimes. */
@@ -160,9 +161,9 @@ public final class ShowcaseEntities {
     }
 
     @SubscribeEvent
-    public static void onDespawn(EntityJoinLevelEvent event) {
-        if (isDisplay(event.getEntity()) && event.getEntity() instanceof Mob mob) {
-            mob.setPersistenceRequired();
+    public static void onDespawn(MobSpawnEvent.AllowDespawn event) {
+        if (isDisplay(event.getEntity())) {
+            event.setResult(Event.Result.DENY);
         }
     }
 }

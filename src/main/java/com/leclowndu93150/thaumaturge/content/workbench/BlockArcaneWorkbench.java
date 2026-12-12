@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -18,6 +19,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.network.NetworkHooks;
 import org.jspecify.annotations.Nullable;
 
 public class BlockArcaneWorkbench extends BaseEntityBlock {
@@ -65,8 +67,9 @@ public class BlockArcaneWorkbench extends BaseEntityBlock {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
-        if (level.getBlockEntity(pos) instanceof BlockEntityArcaneWorkbench be) {
-            player.openMenu(be, buf -> buf.writeBlockPos(pos));
+        if (level.getBlockEntity(pos) instanceof BlockEntityArcaneWorkbench be
+                && player instanceof ServerPlayer serverPlayer) {
+            NetworkHooks.openScreen(serverPlayer, be, pos);
         }
         return InteractionResult.CONSUME;
     }
