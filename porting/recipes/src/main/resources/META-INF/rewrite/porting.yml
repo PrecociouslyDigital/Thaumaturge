@@ -41,6 +41,12 @@ recipeList:
       methodPattern: net.minecraft.world.SimpleContainer getItems()
       template: "SimpleContainers.getItems({select})"
       imports: [com.leclowndu93150.thaumaturge.platform.world.SimpleContainers]
+  - com.leclowndu93150.thaumaturge.porting.ChangeSupertype:
+      oldType: net.minecraft.client.particle.SingleQuadParticle
+      newType: com.leclowndu93150.thaumaturge.platform.client.PortSingleQuadParticle
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.client.particle.SingleQuadParticle$FacingCameraMode
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.client.FacingCameraMode
   - com.leclowndu93150.thaumaturge.porting.LootTableKeys
   - org.openrewrite.java.ChangeMethodName:
       methodPattern: net.minecraft.server.MinecraftServer reloadableRegistries()
