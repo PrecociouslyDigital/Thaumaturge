@@ -175,7 +175,6 @@ public final class VisRelayRenderer implements BlockEntityRenderer<BlockEntityVi
         return true;
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityVisRelay relay) {
         AABB self = new AABB(relay.getBlockPos());
         BlockPos parent = relay.parentPos();

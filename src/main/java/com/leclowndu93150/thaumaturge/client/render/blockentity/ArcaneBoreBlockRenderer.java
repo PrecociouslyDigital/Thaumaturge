@@ -56,7 +56,10 @@ public final class ArcaneBoreBlockRenderer implements BlockEntityRenderer<BlockE
                 buffers.getBuffer(RenderType.entityTranslucent(TEXTURE)),
                 packedLight,
                 OverlayTexture.NO_OVERLAY,
-                -1);
+                1.0F,
+                1.0F,
+                1.0F,
+                1.0F);
         poseStack.popPose();
 
         if (bore.digging() && bore.boreActive()) {
@@ -84,7 +87,6 @@ public final class ArcaneBoreBlockRenderer implements BlockEntityRenderer<BlockE
         return true;
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityArcaneBore bore) {
         BlockPos pos = bore.getBlockPos();
         return new AABB(pos).inflate(BEAM_REACH);

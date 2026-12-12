@@ -25,9 +25,9 @@ import net.minecraftforge.client.model.data.ModelData;
 
 public final class MirrorRenderer implements BlockEntityRenderer<BlockEntityMirrorBase> {
     public static final ModelResourceLocation FRAME_MODEL_ID =
-            ModelResourceLocation.standalone(TTIds.rl("block/mirror"));
+            new ModelResourceLocation(TTIds.rl("block/mirror"), "standalone");
     public static final ModelResourceLocation FRAME_ESSENTIA_MODEL_ID =
-            ModelResourceLocation.standalone(TTIds.rl("block/mirror_essentia"));
+            new ModelResourceLocation(TTIds.rl("block/mirror_essentia"), "standalone");
 
     private static final ResourceLocation PANE_TEXTURE = TTIds.rl("textures/block/mirrorpane.png");
     private static final ResourceLocation PANE_TRANS_TEXTURE = TTIds.rl("textures/block/mirrorpanetrans.png");

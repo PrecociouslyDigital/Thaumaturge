@@ -84,7 +84,6 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode> 
         return true;
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityNode node) {
         AABB bounds = new AABB(node.getBlockPos()).inflate(ORB_SWEEP);
         UUID drainId = node.getDrainPlayer();
@@ -185,9 +184,9 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode> 
         state.time = player.level().getGameTime();
         state.frameSeed = node.getBlockPos().getX();
         state.draining = false;
-        if (node.getDrainPlayer() != null
-                && player.level().getPlayerByUUID(node.getDrainPlayer()) instanceof Player drainer
-                && drainer.isUsingItem()) {
+        Player drainer =
+                node.getDrainPlayer() == null ? null : player.level().getPlayerByUUID(node.getDrainPlayer());
+        if (drainer != null && drainer.isUsingItem()) {
             float useTicks = drainer.getTicksUsingItem() + partialTicks;
             Vec3 hand = drainHand(drainer, player, partialTicks);
             Vec3 nodeCenter = ClientSpaces.renderPosition(node.getLevel(), Vec3.atCenterOf(node.getBlockPos()));

@@ -146,15 +146,27 @@ public final class InfusionMatrixRenderer implements BlockEntityRenderer<BlockEn
             float animationTime,
             float startUp,
             int phase) {
-        model.cube.render(poseStack, buffers.getBuffer(type), light, OverlayTexture.NO_OVERLAY, -1);
+        model.cube.render(
+                poseStack,
+                buffers.getBuffer(type),
+                light,
+                OverlayTexture.NO_OVERLAY,
+                1.0F,
+                1.0F,
+                1.0F,
+                1.0F);
         float glowAlpha = InfusionMatrixRenderMath.glow(animationTime, startUp, phase);
         if (glowAlpha > 0.0F) {
+            int glowColor = ColorMath.color(Math.round(Mth.clamp(glowAlpha, 0.0F, 1.0F) * 255.0F), 0xC54CFF);
             model.glow.render(
                     poseStack,
                     buffers.getBuffer(glowType),
                     LightTexture.FULL_BRIGHT,
                     OverlayTexture.NO_OVERLAY,
-                    ColorMath.color(Math.round(Mth.clamp(glowAlpha, 0.0F, 1.0F) * 255.0F), 0xC54CFF));
+                    ((glowColor >> 16) & 0xFF) / 255.0F,
+                    ((glowColor >> 8) & 0xFF) / 255.0F,
+                    (glowColor & 0xFF) / 255.0F,
+                    ((glowColor >> 24) & 0xFF) / 255.0F);
         }
     }
 

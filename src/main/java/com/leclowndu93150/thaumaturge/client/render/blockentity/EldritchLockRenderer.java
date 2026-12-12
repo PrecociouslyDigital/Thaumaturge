@@ -158,7 +158,6 @@ public final class EldritchLockRenderer implements BlockEntityRenderer<BlockEnti
         return true;
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityEldritchLock lock) {
         return new AABB(lock.getBlockPos()).inflate(BOUNDS_MARGIN);
     }

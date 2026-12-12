@@ -65,7 +65,6 @@ public final class NodeStabilizerRenderer implements BlockEntityRenderer<BlockEn
         return true;
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityNodeStabilizer stabilizer) {
         Vec3 center = Vec3.atCenterOf(stabilizer.getBlockPos()).add(0.0, BUBBLE_LIFT - 0.5, 0.0);
         double boundsHalf = BUBBLE_HALF * Math.sqrt(2.0);

@@ -348,7 +348,6 @@ public final class AdvancedAlchemicalFurnaceRenderer
         }
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityAdvancedAlchemicalFurnace furnace) {
         var pos = furnace.getBlockPos();
         return new AABB(

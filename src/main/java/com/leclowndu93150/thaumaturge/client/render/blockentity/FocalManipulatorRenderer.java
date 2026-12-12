@@ -225,7 +225,6 @@ public final class FocalManipulatorRenderer implements BlockEntityRenderer<Block
         return 64;
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityFocalManipulator table) {
         var pos = table.getBlockPos();
         return new AABB(

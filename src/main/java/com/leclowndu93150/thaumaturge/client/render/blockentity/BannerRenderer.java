@@ -47,7 +47,6 @@ public final class BannerRenderer implements BlockEntityRenderer<BlockEntityBann
         this.cloth = new TTBannerModel(context.bakeLayer(TTModelLayers.TT_BANNER), true);
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityBanner banner) {
         boolean onWall = banner.getBlockState().getBlock() instanceof BannerWallBlock;
         return new AABB(banner.getBlockPos())
@@ -83,7 +82,8 @@ public final class BannerRenderer implements BlockEntityRenderer<BlockEntityBann
             yawDegrees = blockState.getValue(BannerStandingBlock.ROTATION) * 22.5F;
         }
         DyeColor dye = blockState.getBlock() instanceof AbstractBannerBlock bannerBlock ? bannerBlock.dye() : null;
-        int color = dye == null ? -1 : 0xFF000000 | dye.getTextureDiffuseColor();
+        float[] dyeChannels = dye == null ? null : dye.getTextureDiffuseColors();
+        int color = dyeChannels == null ? -1 : ColorMath.colorFromFloat(1.0F, dyeChannels[0], dyeChannels[1], dyeChannels[2]);
         ResourceLocation aspectTexture = null;
         ResourceKey<IAspect> aspect = banner.aspect();
         if (aspect != null && banner.getLevel() != null) {
@@ -114,8 +114,16 @@ public final class BannerRenderer implements BlockEntityRenderer<BlockEntityBann
         poseStack.mulPose(Axis.YP.rotationDegrees(MODEL_FLIP));
         frame.setupAnim(onWall, phase);
         cloth.setupAnim(onWall, phase);
-        frame.root.render(poseStack, cutout, light, overlay, -1);
-        cloth.root.render(poseStack, cutout, light, overlay, color);
+        frame.root.render(poseStack, cutout, light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
+        cloth.root.render(
+                poseStack,
+                cutout,
+                light,
+                overlay,
+                ((color >> 16) & 0xFF) / 255.0F,
+                ((color >> 8) & 0xFF) / 255.0F,
+                (color & 0xFF) / 255.0F,
+                ((color >> 24) & 0xFF) / 255.0F);
         if (aspectTexture != null) {
             submitAspect(poseStack, buffers, aspectTexture, light);
         }

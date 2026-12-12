@@ -68,7 +68,6 @@ public final class EldritchPortalRenderer implements BlockEntityRenderer<BlockEn
         buffer.vertex(mat, sx, -sy, 0.0F).uv(u0, 0.0F).color(-1).uv2(LIGHT).endVertex();
     }
 
-    @Override
     public AABB getRenderBoundingBox(BlockEntityEldritchPortal portal) {
         return new AABB(portal.getBlockPos()).inflate(1.5);
     }

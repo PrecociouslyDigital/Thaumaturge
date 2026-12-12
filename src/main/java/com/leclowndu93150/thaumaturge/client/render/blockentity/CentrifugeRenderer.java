@@ -18,7 +18,7 @@ public final class CentrifugeRenderer implements BlockEntityRenderer<BlockEntity
     private static final float BLOCK_CENTER = 0.5F;
 
     public static final ModelResourceLocation SPINNER_MODEL_ID =
-            ModelResourceLocation.standalone(TTIds.rl("block/centrifuge_spinner"));
+            new ModelResourceLocation(TTIds.rl("block/centrifuge_spinner"), "standalone");
 
     private final RandomSource random = RandomSource.create();
 
