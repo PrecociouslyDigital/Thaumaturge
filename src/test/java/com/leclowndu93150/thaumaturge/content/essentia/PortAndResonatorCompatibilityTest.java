@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.essentia;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+import com.google.common.collect.Iterables;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectCapabilities;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
@@ -231,7 +232,7 @@ class PortAndResonatorCompatibilityTest {
             verify(tube, never()).extract(any(), anyInt(), any(), anyBoolean());
             verify(sources, never()).insert(any(), any(), anyInt());
             var output = port(false);
-            var outputSources = intercepted.constructed().getLast();
+            var outputSources = Iterables.getLast(intercepted.constructed());
             requestOutput();
             when(tube.insert(aspect, 1, Direction.EAST, true)).thenReturn(0);
             tick(output, 5);
@@ -320,7 +321,8 @@ class PortAndResonatorCompatibilityTest {
         var messages = ArgumentCaptor.forClass(Component.class);
         verify(player, times(2)).sendSystemMessage(messages.capture());
         var contents = (TranslatableContents) messages.getAllValues().get(0).getContents();
-        var suction = (TranslatableContents) messages.getAllValues().getLast().getContents();
+        var suction = (TranslatableContents)
+                Iterables.getLast(messages.getAllValues()).getContents();
         assertEquals("message.thaumaturge.resonator.contents", contents.getKey());
         assertEquals("7", contents.getArgs()[0]);
         assertEquals("message.thaumaturge.resonator.suction", suction.getKey());

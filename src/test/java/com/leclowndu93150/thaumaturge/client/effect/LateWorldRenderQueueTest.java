@@ -78,8 +78,11 @@ class LateWorldRenderQueueTest {
     void finalOverlayRestoresWorldViewWithoutChangingTheEventPose() {
         RenderLevelStageEvent event = event(RenderLevelStageEvent.Stage.AFTER_LEVEL);
         Matrix4f view = new Matrix4f().rotationY(0.7F).rotateX(-0.2F);
-        when(event.getModelViewMatrix()).thenReturn(view);
+        PoseStack worldView = new PoseStack();
+        worldView.mulPoseMatrix(view);
+        when(event.getPoseStack()).thenReturn(worldView);
         PoseStack pose = LateWorldRenderQueue.renderPose(event);
+        pose.pushPose();
         Vec3 relative = new Vec3(3, 4, 5);
         pose.translate(relative.x, relative.y, relative.z);
         pose.mulPose(view.getUnnormalizedRotation(new Quaternionf()).conjugate());
@@ -92,14 +95,14 @@ class LateWorldRenderQueueTest {
         assertEquals(1.0F, pose.last().pose().m00(), 0.00001F);
         assertEquals(1.0F, pose.last().pose().m11(), 0.00001F);
         assertEquals(1.0F, pose.last().pose().m22(), 0.00001F);
-        assertTrue(event.getPoseStack().last().pose().equals(new Matrix4f()));
+        pose.popPose();
+        assertTrue(event.getPoseStack().last().pose().equals(view));
     }
 
     private static RenderLevelStageEvent event(RenderLevelStageEvent.Stage stage) {
         RenderLevelStageEvent event = mock(RenderLevelStageEvent.class);
         when(event.getStage()).thenReturn(stage);
         when(event.getPoseStack()).thenReturn(new PoseStack());
-        when(event.getModelViewMatrix()).thenReturn(new Matrix4f());
         return event;
     }
 }

@@ -2,40 +2,28 @@ package com.leclowndu93150.thaumaturge.content.equipment;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Answers.CALLS_REAL_METHODS;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 
-import com.leclowndu93150.thaumaturge.platform.component.Components;
-import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
-import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
 class ItemMagnetTest {
-    private static Tool.Rule ruleFor(Tool tool, TagKey<Block> tag) {
-        return tool.rules().stream()
-                .filter(rule -> rule.blocks().unwrapKey().filter(tag::equals).isPresent())
-                .findFirst()
-                .orElseThrow();
-    }
-
     @Test
     void pullsAlongNormalizedOffsetAddsLiftAndClampsEachAxis() {
         Vec3 velocity = new Vec3(0.1, 0.0, 0.0);
@@ -64,15 +52,11 @@ class ItemMagnetTest {
     void registeredElementalAxeRetainsNativeToolMaterialProperties() {
         ElementalAxeItem axe = TTItems.ELEMENTAL_AXE.get();
         ItemStack stack = new ItemStack(axe);
-        Tool tool = Components.get(stack, DataComponents.TOOL);
+        Tier tier = axe.getTier();
 
-        assertNotNull(tool);
-        Tool.Rule axeRule = ruleFor(tool, BlockTags.MINEABLE_WITH_AXE);
-        assertEquals(9.0F, axeRule.speed().orElseThrow());
-        assertTrue(axeRule.correctForDrops().orElseThrow());
-        Tool.Rule restriction = ruleFor(tool, BlockTags.INCORRECT_FOR_DIAMOND_TOOL);
-        assertFalse(restriction.correctForDrops().orElseThrow());
-        assertTrue(restriction.speed().isEmpty());
+        assertEquals(9.0F, tier.getSpeed());
+        assertEquals(3, tier.getLevel());
+        assertEquals(BlockTags.NEEDS_DIAMOND_TOOL, tier.getTag());
         assertEquals(1500, stack.getMaxDamage());
         assertEquals(1, stack.getMaxStackSize());
         assertEquals(18, axe.getEnchantmentValue());
@@ -101,10 +85,9 @@ class ItemMagnetTest {
         Player attacker = mock(Player.class);
         LivingEntity target = mock(LivingEntity.class);
         when(attacker.level()).thenReturn(level);
-        when(ItemStacks.hasInfiniteMaterials(attacker)).thenReturn(false);
+        when(attacker.getAbilities()).thenReturn(new Abilities());
 
-        assertTrue(stack.hurtEnemy(target, attacker));
-        stack.postHurtEnemy(target, attacker);
+        assertTrue(axe.hurtEnemy(stack, target, attacker));
 
         assertEquals(2, stack.getDamageValue());
     }

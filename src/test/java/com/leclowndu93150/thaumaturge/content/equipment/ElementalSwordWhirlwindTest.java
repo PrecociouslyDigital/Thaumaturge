@@ -118,11 +118,11 @@ class ElementalSwordWhirlwindTest {
 
         assertEquals(List.of(valid), accepted);
         verify(level).getEntitiesOfClass(eq(LivingEntity.class), eq(field), any());
-        verify(valid).push(new Vec3(1.0 / 2.75, 0.0, 0.0));
-        verify(dead, never()).push(any(Vec3.class));
-        verify(player, never()).push(any(Vec3.class));
-        verify(mount, never()).push(any(Vec3.class));
-        verify(user, never()).push(any(Vec3.class));
+        verify(valid).push(1.0 / 2.75, 0.0, 0.0);
+        verify(dead, never()).push(anyDouble(), anyDouble(), anyDouble());
+        verify(player, never()).push(anyDouble(), anyDouble(), anyDouble());
+        verify(mount, never()).push(anyDouble(), anyDouble(), anyDouble());
+        verify(user, never()).push(anyDouble(), anyDouble(), anyDouble());
     }
 
     @Test

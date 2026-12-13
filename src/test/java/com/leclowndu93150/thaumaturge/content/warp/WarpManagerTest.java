@@ -23,7 +23,7 @@ class WarpManagerTest {
     void onlyHumanoidArmorSlotsContributeAsPlayerArmor() {
         assertTrue(WarpManager.isHumanoidArmorSlot(EquipmentSlot.HEAD));
         assertTrue(WarpManager.isHumanoidArmorSlot(EquipmentSlot.FEET));
-        assertFalse(WarpManager.isHumanoidArmorSlot(EquipmentSlot.BODY));
+        assertFalse(WarpManager.isHumanoidArmorSlot(EquipmentSlot.OFFHAND));
         assertFalse(WarpManager.isHumanoidArmorSlot(EquipmentSlot.MAINHAND));
     }
 

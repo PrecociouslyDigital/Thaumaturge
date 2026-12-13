@@ -29,6 +29,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.EventPriority;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -162,7 +163,7 @@ final class ResearchManagerIntegrationTest {
                 event.setCanceled(true);
             }
         };
-        MinecraftForge.EVENT_BUS.addListener(ResearchEvent.Completed.class, veto);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, ResearchEvent.Completed.class, veto);
         try {
             assertFalse(ResearchManager.complete(player, CHILD));
             assertTrue(knowledge.knows(CHILD));

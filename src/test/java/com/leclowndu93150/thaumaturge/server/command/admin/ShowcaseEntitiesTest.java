@@ -26,8 +26,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
-import net.neoforged.neoforge.event.entity.living.MobDespawnEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
+import net.minecraftforge.eventbus.api.Event;
 import org.junit.jupiter.api.Test;
 
 class ShowcaseEntitiesTest {
@@ -99,31 +101,37 @@ class ShowcaseEntitiesTest {
 
     @Test
     void ordinaryEntitiesStillTickAndTakeDamage() {
-        Entity entity = mock(Entity.class);
+        LivingEntity entity = mock(LivingEntity.class);
         when(entity.getTags()).thenReturn(Set.of());
         when(entity.getCustomName()).thenReturn(Component.literal("Specimen"));
         EntityTickEvent.Pre tick = new EntityTickEvent.Pre(entity);
-        EntityInvulnerabilityCheckEvent damage = new EntityInvulnerabilityCheckEvent(entity, null, false);
+        LivingAttackEvent attack = new LivingAttackEvent(entity, null, 1.0F);
+        LivingHurtEvent hurt = new LivingHurtEvent(entity, null, 1.0F);
 
         ShowcaseEntities.onTick(tick);
-        ShowcaseEntities.onInvulnerability(damage);
+        ShowcaseEntities.onDamage(attack);
+        ShowcaseEntities.onInvulnerability(hurt);
 
         assertFalse(tick.isCanceled());
-        assertFalse(damage.isInvulnerable());
+        assertFalse(attack.isCanceled());
+        assertFalse(hurt.isCanceled());
     }
 
     @Test
     void savedSpecimensRemainInvulnerableAndCannotDespawnInPeaceful() {
         Mob entity = mock(Mob.class);
         when(entity.getTags()).thenReturn(Set.of("thaumaturge_showcase"));
-        EntityInvulnerabilityCheckEvent damage = new EntityInvulnerabilityCheckEvent(entity, null, false);
-        MobDespawnEvent despawn = new MobDespawnEvent(entity, mock(ServerLevel.class));
+        LivingAttackEvent attack = new LivingAttackEvent(entity, null, 1.0F);
+        LivingHurtEvent hurt = new LivingHurtEvent(entity, null, 1.0F);
+        MobSpawnEvent.AllowDespawn despawn = new MobSpawnEvent.AllowDespawn(entity, mock(ServerLevel.class));
 
-        ShowcaseEntities.onInvulnerability(damage);
+        ShowcaseEntities.onDamage(attack);
+        ShowcaseEntities.onInvulnerability(hurt);
         ShowcaseEntities.onDespawn(despawn);
 
-        assertTrue(damage.isInvulnerable());
-        assertEquals(MobDespawnEvent.Result.DENY, despawn.getResult());
+        assertTrue(attack.isCanceled());
+        assertTrue(hurt.isCanceled());
+        assertEquals(Event.Result.DENY, despawn.getResult());
     }
 
     @Test

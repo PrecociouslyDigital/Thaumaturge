@@ -25,7 +25,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -168,7 +167,7 @@ class InfusionHarvestPerkEventTest {
                     return null;
                 })
                 .when(held)
-                .hurtAndBreak(anyInt(), eq(player), broken -> broken.broadcastBreakEvent(eq(EquipmentSlot.MAINHAND)));
+                .hurtAndBreak(anyInt(), eq(player), any());
 
         BlockState state = mock(BlockState.class);
         BlockState neighbour = mock(BlockState.class);

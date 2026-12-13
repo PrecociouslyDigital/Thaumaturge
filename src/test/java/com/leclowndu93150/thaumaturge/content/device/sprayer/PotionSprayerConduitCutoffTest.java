@@ -251,8 +251,8 @@ class PotionSprayerConduitCutoffTest {
         var instant = mock(MobEffect.class);
         when(instant.isInstantenous()).thenReturn(true);
         var lasting = mock(MobEffect.class);
-        var instantInstance = new MobEffectInstance(Holder.direct(instant), 1, 2);
-        var lastingInstance = new MobEffectInstance(Holder.direct(lasting), 123, 3, true, false, false);
+        var instantInstance = new MobEffectInstance(instant, 1, 2);
+        var lastingInstance = new MobEffectInstance(lasting, 123, 3, true, false, false);
         doAnswer(call -> {
                     Consumer<MobEffectInstance> consumer = call.getArgument(0);
                     consumer.accept(instantInstance);

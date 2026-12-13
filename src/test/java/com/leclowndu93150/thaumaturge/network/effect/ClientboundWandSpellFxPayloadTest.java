@@ -8,7 +8,6 @@ import java.util.List;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.ConnectionType;
 import org.junit.jupiter.api.Test;
 
 class ClientboundWandSpellFxPayloadTest {
@@ -17,7 +16,7 @@ class ClientboundWandSpellFxPayloadTest {
         var effects = new ClientboundSpellFxPayload(new Vec3(1, 2, 3), List.of());
         int wandEvents = 1 | (1 << 23);
         var payload = new ClientboundWandSpellFxPayload(effects, true, wandEvents);
-        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), RegistryAccess.EMPTY, ConnectionType.OTHER);
+        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), RegistryAccess.EMPTY);
         try {
             ClientboundWandSpellFxPayload.STREAM_CODEC.encode(buffer, payload);
             var decoded = ClientboundWandSpellFxPayload.STREAM_CODEC.decode(buffer);

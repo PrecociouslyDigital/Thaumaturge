@@ -39,8 +39,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraftforge.network.ConnectionType;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.fml.LogicalSide;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -65,7 +65,6 @@ class AuraCompatibilityTest {
         when(level.getChunkSource()).thenReturn(chunkSource);
         when(level.getRandom()).thenReturn(random);
         when(level.getGameTime()).thenReturn(20L);
-        when(level.tickRateManager().runsNormally()).thenReturn(true);
         when(chunkSource.getChunkNow(anyInt(), anyInt()))
                 .thenAnswer(call -> chunks.get(new ChunkPos(call.getArgument(0), call.getArgument(1))));
         MappedRegistry<Biome> biomes = new MappedRegistry<>(Registries.BIOME, Lifecycle.stable());
@@ -93,7 +92,8 @@ class AuraCompatibilityTest {
                 MockedStatic<PhysicalFluxAuraFloor> floor = mockStatic(PhysicalFluxAuraFloor.class)) {
             floor.when(() -> PhysicalFluxAuraFloor.replenish(any(), any(), anyFloat(), anyFloat()))
                     .thenReturn(convertedFlux);
-            AuraTickHandler.onLevelTick(new LevelTickEvent.Post(() -> true, level));
+            AuraTickHandler.onLevelTick(
+                    new TickEvent.LevelTickEvent(LogicalSide.SERVER, TickEvent.Phase.END, level, () -> true));
         }
     }
 
@@ -137,8 +137,7 @@ class AuraCompatibilityTest {
 
     @Test
     void streamCodecKeepsTheExactNativeFieldOrderAndWidths() {
-        RegistryFriendlyByteBuf buffer =
-                new RegistryFriendlyByteBuf(Unpooled.buffer(), RegistryAccess.EMPTY, ConnectionType.OTHER);
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), RegistryAccess.EMPTY);
         try {
             AuraData data = new AuraData((short) 120, 25.5F, 8.5F);
             AuraData.STREAM_CODEC.encode(buffer, data);
@@ -375,9 +374,6 @@ class AuraCompatibilityTest {
         AuraManager.onChunkLoaded(level, chunk.getPos());
         when(level.getGameTime()).thenReturn(19L);
         tick(0);
-        when(level.getGameTime()).thenReturn(20L);
-        when(level.tickRateManager().runsNormally()).thenReturn(false);
-        tick(0);
         assertEquals(30.0F, data.getVis());
         verifyNoInteractions(chunkSource);
     }
@@ -444,7 +440,8 @@ class AuraCompatibilityTest {
     @Test
     void clientLevelTicksAndEmptyServerSessionsDoNoAuraWork() {
         Level client = mock(Level.class);
-        AuraTickHandler.onLevelTick(new LevelTickEvent.Post(() -> true, client));
+        AuraTickHandler.onLevelTick(
+                new TickEvent.LevelTickEvent(LogicalSide.CLIENT, TickEvent.Phase.END, client, () -> true));
         tick(0);
         verifyNoInteractions(client, chunkSource, random);
     }
@@ -513,7 +510,8 @@ class AuraCompatibilityTest {
         AuraManager.onChunkLoaded(level, pos);
         try (MockedStatic<PhysicalFluxOutbreaks> outbreaks = mockStatic(PhysicalFluxOutbreaks.class);
                 MockedStatic<PhysicalFluxAuraFloor> floor = mockStatic(PhysicalFluxAuraFloor.class)) {
-            AuraTickHandler.onLevelTick(new LevelTickEvent.Post(() -> true, level));
+            AuraTickHandler.onLevelTick(
+                    new TickEvent.LevelTickEvent(LogicalSide.SERVER, TickEvent.Phase.END, level, () -> true));
             outbreaks.verify(() -> PhysicalFluxOutbreaks.tryOutbreak(level, chunk, random));
             floor.verifyNoInteractions();
             assertEquals(0.0F, data.getVis());

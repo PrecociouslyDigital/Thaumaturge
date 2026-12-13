@@ -19,12 +19,12 @@ import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -61,7 +61,7 @@ class FluxTaintExposurePortTest {
         when(level.isClientSide()).thenReturn(false);
         when(level.getRandom()).thenReturn(random);
         doReturn(type).when(living).getType();
-        when(type.is(EntityTypeTags.UNDEAD)).thenReturn(false);
+        when(living.getMobType()).thenReturn(MobType.UNDEFINED);
 
         when(living.blockPosition()).thenReturn(feet.above());
         fibre.entityInside(state, level, feet, living);
@@ -100,7 +100,7 @@ class FluxTaintExposurePortTest {
         LivingEntity undead = mock(LivingEntity.class);
         EntityType<?> undeadType = mock(EntityType.class);
         doReturn(undeadType).when(undead).getType();
-        when(undeadType.is(EntityTypeTags.UNDEAD)).thenReturn(true);
+        when(undead.getMobType()).thenReturn(MobType.UNDEAD);
         LivingEntity tainted = mock(LivingEntity.class);
 
         try (MockedStatic<MobTraits> traits = mockStatic(MobTraits.class)) {
@@ -130,7 +130,7 @@ class FluxTaintExposurePortTest {
         when(level.getRandom()).thenReturn(random);
         when(living.blockPosition()).thenReturn(feet);
         doReturn(type).when(living).getType();
-        when(type.is(EntityTypeTags.UNDEAD)).thenReturn(false);
+        when(living.getMobType()).thenReturn(MobType.UNDEFINED);
         when(random.nextInt(750)).thenReturn(1);
 
         try (MockedStatic<MobTraits> traits = mockStatic(MobTraits.class)) {
@@ -154,7 +154,7 @@ class FluxTaintExposurePortTest {
         when(victim.level()).thenReturn(level);
         when(victim.getHealth()).thenReturn(1.0F);
         doReturn(victimType).when(victim).getType();
-        when(victimType.is(EntityTypeTags.UNDEAD)).thenReturn(false);
+        when(victim.getMobType()).thenReturn(MobType.UNDEFINED);
         when(victim.isInvertedHealAndHarm()).thenReturn(true);
         when(victim.isAlive()).thenReturn(true);
         when(victim.hasEffect(TTMobEffects.FLUX_TAINT)).thenReturn(true);

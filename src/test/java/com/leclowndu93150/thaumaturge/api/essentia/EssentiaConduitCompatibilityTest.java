@@ -203,6 +203,6 @@ class EssentiaConduitCompatibilityTest {
         ItemStack cleared = EssentiaAccess.withAspectFilter(labelled, null);
         assertNull(EssentiaAccess.aspectFilter(cleared));
         assertEquals(TTAspects.ORDO, EssentiaAccess.aspectFilter(labelled));
-        assertThrows(IllegalStateException.class, () -> EssentiaAccess.bind(TTDataComponents.ASPECT_FILTER));
+        assertThrows(IllegalStateException.class, () -> EssentiaAccess.bind(TTDataComponents.ASPECT_FILTER::get));
     }
 }

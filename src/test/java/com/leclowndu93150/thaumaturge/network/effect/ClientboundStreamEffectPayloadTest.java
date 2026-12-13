@@ -9,7 +9,6 @@ import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.InteractionHand;
-import net.minecraftforge.network.ConnectionType;
 import org.junit.jupiter.api.Test;
 
 class ClientboundStreamEffectPayloadTest {
@@ -74,7 +73,7 @@ class ClientboundStreamEffectPayloadTest {
     }
 
     private static ClientboundStreamEffectPayload roundTrip(ClientboundStreamEffectPayload payload) {
-        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), RegistryAccess.EMPTY, ConnectionType.OTHER);
+        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), RegistryAccess.EMPTY);
         try {
             ClientboundStreamEffectPayload.STREAM_CODEC.encode(buffer, payload);
             ClientboundStreamEffectPayload decoded = ClientboundStreamEffectPayload.STREAM_CODEC.decode(buffer);

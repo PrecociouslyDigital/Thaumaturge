@@ -5,12 +5,12 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.item.LabelItem;
-import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -62,7 +62,7 @@ class LabelTargetTest {
         assertEquals(accepted ? InteractionResult.SUCCESS : InteractionResult.PASS, result);
         assertEquals(accepted, result.shouldSwing());
         assertEquals(accepted, result.consumesAction());
-        assertEquals(accepted, result.indicateItemUse());
+        assertEquals(accepted, result.shouldAwardStats());
         assertEquals(accepted ? 1 : 2, labels.getCount());
         verify(target).attachLabel(level, BlockPos.ZERO, Direction.EAST, player, labels);
         verify(level, never()).getBlockEntity(any());
@@ -77,7 +77,9 @@ class LabelTargetTest {
         LabelTarget target = (LabelTarget) entity;
         when(target.attachLabel(level, BlockPos.ZERO, Direction.EAST, player, labels))
                 .thenReturn(true);
-        when(ItemStacks.hasInfiniteMaterials(player)).thenReturn(creative);
+        Abilities abilities = new Abilities();
+        abilities.instabuild = creative;
+        when(player.getAbilities()).thenReturn(abilities);
         assertEquals(InteractionResult.SUCCESS, TTItems.LABEL.get().useOn(context));
         assertEquals(creative ? 2 : 1, labels.getCount());
         verify(target).attachLabel(level, BlockPos.ZERO, Direction.EAST, player, labels);

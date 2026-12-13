@@ -17,7 +17,6 @@ class LevitatorPhysicsTest {
     void horizontalFlightCountersTheRidersGravity() {
         Entity rider = mock(Entity.class);
         when(rider.getDeltaMovement()).thenReturn(Vec3.ZERO);
-        when(rider.getGravity()).thenReturn(0.08);
         when(rider.onGround()).thenReturn(false);
 
         BlockEntityLevitator.push(rider, Direction.EAST);

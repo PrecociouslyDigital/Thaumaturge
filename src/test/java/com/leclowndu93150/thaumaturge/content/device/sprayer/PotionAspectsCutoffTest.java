@@ -26,14 +26,16 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 
 class PotionAspectsCutoffTest {
     private ServerLevel level;
+    private MockedStatic<PotionBrewingAccessor> brewing;
     private Holder<IAspect> aqua;
     private Holder<IAspect> magic;
     private Holder<IAspect> alkimia;
@@ -77,9 +79,15 @@ class PotionAspectsCutoffTest {
     }
 
     private void brewing(List<?> mixes) {
-        PotionBrewing brewing = mock(PotionBrewing.class, withSettings().extraInterfaces(PotionBrewingAccessor.class));
-        doReturn(mixes).when((PotionBrewingAccessor) brewing).thaumaturge$getPotionMixes();
-        when(level.potionBrewing()).thenReturn(brewing);
+        brewing = mockStatic(PotionBrewingAccessor.class);
+        brewing.when(PotionBrewingAccessor::thaumaturge$getPotionMixes).thenReturn(mixes);
+    }
+
+    @AfterEach
+    void closeBrewing() {
+        if (brewing != null) {
+            brewing.close();
+        }
     }
 
     @Test
@@ -90,7 +98,7 @@ class PotionAspectsCutoffTest {
         assertEquals(5, water.amountOf(magic));
         assertEquals(5, water.amountOf(alkimia));
         assertEquals(0, water.amountOf(aqua));
-        verify(level).potionBrewing();
+        brewing.verify(PotionBrewingAccessor::thaumaturge$getPotionMixes);
         AspectList fallback = PotionAspects.of(level, new ItemStack(Items.POTION));
         assertEquals(2, fallback.size());
         assertEquals(5, fallback.amountOf(magic));

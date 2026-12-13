@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.server.command;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.common.collect.Iterables;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
@@ -19,14 +20,14 @@ class AspectPairArgumentsTest {
         dispatcher.register(LiteralArgumentBuilder.<Object>literal("reservoir").then(arguments(context -> 1)));
 
         var parse = dispatcher.parse("reservoir aer ", new Object());
-        var activeNode = parse.getContext().getNodes().getLast().getNode();
+        var activeNode = Iterables.getLast(parse.getContext().getNodes()).getNode();
 
         assertTrue(activeNode.getChild("amount") != null);
         assertTrue(dispatcher.getSmartUsage(activeNode, new Object()).values().stream()
                 .anyMatch(usage -> usage.contains("<amount>")));
 
         var secondPair = dispatcher.parse("reservoir aer 5 ignis ", new Object());
-        var secondAspect = secondPair.getContext().getNodes().getLast().getNode();
+        var secondAspect = Iterables.getLast(secondPair.getContext().getNodes()).getNode();
         assertTrue(secondAspect.getChild("amount_2") != null);
         assertTrue(dispatcher.getSmartUsage(secondAspect, new Object()).values().stream()
                 .anyMatch(usage -> usage.contains("<amount_2>")));

@@ -3,9 +3,9 @@ package com.leclowndu93150.thaumaturge.config;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.google.gson.JsonParser;
-import com.mojang.serialization.JsonOps;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.common.crafting.conditions.ICondition;
 import org.junit.jupiter.api.Test;
 
@@ -13,7 +13,8 @@ class BiomeGenerationConditionTest {
     private boolean included(String path) throws Exception {
         var file = Path.of(
                 System.getProperty("thaumaturge.testResourceRoot"), "data/thaumaturge/lithostitched", path + ".json");
-        return ICondition.conditionsMatched(JsonOps.INSTANCE, JsonParser.parseString(Files.readString(file)));
+        var json = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+        return CraftingHelper.processConditions(json, "neoforge:conditions", ICondition.IContext.EMPTY);
     }
 
     @Test
