@@ -111,7 +111,8 @@ prism {
                     add("testImplementation", "maven.modrinth:jade:${prop("jade_version")}")
                     add("testImplementation", "mezz.jei:jei-$minecraftVersion-common-api:${prop("jei_version")}")
                     add("testRuntimeOnly", "mezz.jei:jei-$minecraftVersion-forge:${prop("jei_version")}")
-                    add("testRuntimeOnly", "org.junit.platform:junit-platform-launcher")
+                    add("testImplementation", "org.junit.platform:junit-platform-launcher")
+                    add("testImplementation", "org.junit.jupiter:junit-jupiter-engine")
                 }
                 tasks.withType<Test>().configureEach {
                     useJUnitPlatform()
@@ -127,14 +128,14 @@ prism {
                     mustRunAfter(tasks.named("compileJava"))
                 }
                 tasks.matching {
-                    it.name in listOf("runClient", "runServer", "runGameTestServer", "runData", "compileTestJava", "javadoc")
+                    it.name in listOf("runClient", "runServer", "runGameTestServer", "runJunit", "runData", "compileTestJava", "javadoc")
                 }.configureEach {
                     dependsOn(syncDynamicTreesTreePack)
                 }
                 val removeDynamicTreesTreePackForJar = tasks.register<Delete>("removeDynamicTreesTreePackForJar") {
                     dependsOn(syncDynamicTreesTreePack)
                     mustRunAfter(tasks.matching {
-                        it.name in listOf("runClient", "runServer", "runGameTestServer", "runData", "compileTestJava", "javadoc")
+                        it.name in listOf("runClient", "runServer", "runGameTestServer", "runJunit", "runData", "compileTestJava", "javadoc")
                     })
                     delete(layout.buildDirectory.dir("classes/java/main/trees"))
                 }
@@ -161,6 +162,25 @@ prism {
                     type.set("gameTestServer")
                     gameDirectory.set(file("run-gametest"))
                 }
+                // Most tests need a loaded game, so runJunit runs the JUnit suite as a game test (see JUnitGameTest).
+                val testSourceSet = project.extensions.getByType<SourceSetContainer>()["test"]
+                mods.named(prop("mod_id")) { sourceSet(testSourceSet) }
+                runs.create("junit") {
+                    type.set("gameTestServer")
+                    sourceSet.set(testSourceSet)
+                    gameDirectory.set(file("run-gametest"))
+                    systemProperty("thaumaturge.junit.classes", file("build/classes/java/test").absolutePath)
+                    systemProperty("thaumaturge.junit.report", file("build/junit-in-game/results.tsv").absolutePath)
+                    providers.gradleProperty("junitInclude").orNull?.let { systemProperty("thaumaturge.junit.include", it) }
+                    systemProperty("thaumaturge.testResourceRoot", file("src/main/resources").absolutePath)
+                }
+                // Libraries outside the game's module layers must be on the run's legacy classpath to be visible.
+                listOf(
+                    project.dependencies.platform("org.junit:junit-bom:5.11.4"),
+                    "org.junit.jupiter:junit-jupiter",
+                    "org.junit.platform:junit-platform-launcher",
+                    "org.mockito:mockito-core:5.15.2",
+                ).forEach { project.dependencies.add("junitAdditionalRuntimeClasspath", it) }
                 runs.configureEach {
                     systemProperty("forge.enabledGameTestNamespaces", prop("mod_id"))
                     systemProperty("forge.logging.markers", "REGISTRIES")
