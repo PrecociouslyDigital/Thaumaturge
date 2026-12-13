@@ -646,6 +646,11 @@ recipeList:
       methodPattern: net.minecraft.world.entity.Entity registryAccess()
       template: "Entities.registryAccess({select})"
       imports: [com.leclowndu93150.thaumaturge.platform.world.Entities]
+  # NeoForge's ItemStack.getBurnTime reads the fuel data map. Forge 47's answers only an item's own override, else -1.
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.neoforged.neoforge.common.extensions.IItemStackExtension getBurnTime(..)
+      template: "ForgeHooks.getBurnTime({select}, {0})"
+      imports: [net.minecraftforge.common.ForgeHooks]
   # 1.20.1 Mth has no long overload, so a long clamp would pick the float one and lose precision.
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: net.minecraft.util.Mth clamp(long, long, long)

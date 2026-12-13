@@ -26,6 +26,7 @@ class MockedHolderShimCallsTest implements RewriteTest {
             public class Mockito extends ArgumentMatchers {
                 public static <T> T verify(T mock) { return mock; }
                 public static <T> T verify(T mock, VerificationMode mode) { return mock; }
+                public static <T> Stubbing<T> when(T call) { return null; }
                 public static VerificationMode never() { return null; }
                 public static InOrder inOrder(Object... mocks) { return null; }
             }
@@ -35,6 +36,27 @@ class MockedHolderShimCallsTest implements RewriteTest {
             package org.mockito;
             public interface InOrder {
                 <T> T verify(T mock);
+            }
+            """;
+    private static final String STUBBING =
+            """
+            package org.mockito;
+            public interface Stubbing<T> {
+                Stubbing<T> thenAnswer(Answer answer);
+            }
+            """;
+    private static final String ANSWER =
+            """
+            package org.mockito;
+            public interface Answer {
+                Object answer(Call call);
+            }
+            """;
+    private static final String CALL =
+            """
+            package org.mockito;
+            public interface Call {
+                <T> T getArgument(int index);
             }
             """;
     private static final String MODE =
@@ -55,7 +77,7 @@ class MockedHolderShimCallsTest implements RewriteTest {
     public void defaults(RecipeSpec spec) {
         spec.recipe(new MockedHolderShimCalls(List.of("com.example.Shim")))
                 .afterTypeValidationOptions(TypeValidation.none())
-                .parser(JavaParser.fromJavaVersion().dependsOn(MOCKITO, MOCKITO_CLASS, IN_ORDER, MODE, SHIM));
+                .parser(JavaParser.fromJavaVersion().dependsOn(MOCKITO, MOCKITO_CLASS, IN_ORDER, STUBBING, ANSWER, CALL, MODE, SHIM));
     }
 
     @Test
@@ -132,6 +154,35 @@ class MockedHolderShimCallsTest implements RewriteTest {
                         Shim.lookup(ArgumentMatchers.eq(level), eq("conduit"), any(Integer.class));
                         HolderShimMocks.verify(Shim.class, () -> Shim.lookup(ArgumentMatchers.eq(level), eq("conduit"), any()), never());
                         Shim.lookup(level, "conduit", 1);
+                    }
+                }
+                """));
+    }
+
+    @Test
+    void shiftsAnswerArgumentsPastTheHolder() {
+        rewriteRun(java(
+                """
+                import static org.mockito.Mockito.when;
+
+                import com.example.Shim;
+                import java.util.Map;
+
+                class ShimTest {
+                    void check(Object level, Map<Integer, Object> peers) {
+                        when(Shim.lookup(level, "conduit", 1)).thenAnswer(call -> peers.get(call.getArgument(2)));
+                    }
+                }
+                """,
+                """
+                import static org.mockito.Mockito.when;
+
+                import com.example.Shim;
+                import java.util.Map;
+
+                class ShimTest {
+                    void check(Object level, Map<Integer, Object> peers) {
+                        when(Shim.lookup(level, "conduit", 1)).thenAnswer(call -> peers.get(call.getArgument(3)));
                     }
                 }
                 """));

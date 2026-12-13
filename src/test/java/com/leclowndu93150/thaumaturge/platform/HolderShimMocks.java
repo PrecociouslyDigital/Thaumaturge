@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
+import com.leclowndu93150.thaumaturge.platform.world.PotionMixes;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.extension.AfterEachCallback;
@@ -36,6 +37,7 @@ public final class HolderShimMocks implements BeforeEachCallback, AfterEachCallb
             Components.class,
             Entities.class,
             ItemStacks.class,
+            PotionMixes.class,
             Recipes.class,
             DataMaps.class);
 

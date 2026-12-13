@@ -5,17 +5,22 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import org.jspecify.annotations.Nullable;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Option;
 import org.openrewrite.Recipe;
+import org.openrewrite.Tree;
 import org.openrewrite.TreeVisitor;
+import org.openrewrite.internal.ListUtils;
+import org.openrewrite.java.JavaIsoVisitor;
 import org.openrewrite.java.JavaTemplate;
 import org.openrewrite.java.JavaVisitor;
 import org.openrewrite.java.tree.Expression;
 import org.openrewrite.java.tree.J;
 import org.openrewrite.java.tree.JavaType;
 import org.openrewrite.java.tree.TypeUtils;
+import org.openrewrite.marker.Marker;
 
 /**
  * 1.21 tests stub and verify holder methods on mocks, as in {@code verify(chunk).setData(TYPE, value)} or
@@ -56,6 +61,9 @@ public class MockedHolderShimCalls extends Recipe {
                 J j = super.visitMethodInvocation(method, ctx);
                 if (!(j instanceof J.MethodInvocation m) || m.getArguments().isEmpty()) {
                     return j;
+                }
+                if (answersShimCall(m)) {
+                    return m.withArguments(ListUtils.map(m.getArguments(), MockedHolderShimCalls::shiftArguments));
                 }
                 String shim = shimName(m.getSelect());
                 if (shim == null) {
@@ -113,6 +121,64 @@ public class MockedHolderShimCalls extends Recipe {
                         .apply(updateCursor(m), m.getCoordinates().replace(), parameters.toArray());
             }
         };
+    }
+
+    /** {@code when(Shim.m(holder, ...)).thenAnswer(call -> ...)}. */
+    private boolean answersShimCall(J.MethodInvocation m) {
+        return Set.of("thenAnswer", "then").contains(m.getSimpleName())
+                && m.getSelect() instanceof J.MethodInvocation when
+                && when.getSimpleName().equals("when")
+                && when.getArguments().size() == 1
+                && when.getArguments().get(0) instanceof J.MethodInvocation stubbed
+                && shimName(stubbed.getSelect()) != null;
+    }
+
+    /**
+     * The holder used to be the receiver and is now argument 0, so the answer's {@code call.getArgument(n)} moves to
+     * {@code n + 1}. A marker keeps later cycles from moving it again.
+     */
+    private static Expression shiftArguments(Expression argument) {
+        if (!(argument instanceof J.Lambda lambda)
+                || lambda.getMarkers().findFirst(ArgumentsShifted.class).isPresent()
+                || lambda.getParameters().getParameters().size() != 1
+                || !(lambda.getParameters().getParameters().get(0) instanceof J.VariableDeclarations declarations
+                        || lambda.getParameters().getParameters().get(0) instanceof J.Identifier)) {
+            return argument;
+        }
+        J parameter = lambda.getParameters().getParameters().get(0);
+        String name = parameter instanceof J.Identifier identifier
+                ? identifier.getSimpleName()
+                : ((J.VariableDeclarations) parameter).getVariables().get(0).getSimpleName();
+        J.Lambda shifted = (J.Lambda) new JavaIsoVisitor<Integer>() {
+            @Override
+            public J.MethodInvocation visitMethodInvocation(J.MethodInvocation call, Integer p) {
+                J.MethodInvocation c = super.visitMethodInvocation(call, p);
+                if (c.getSimpleName().equals("getArgument")
+                        && c.getSelect() instanceof J.Identifier select
+                        && select.getSimpleName().equals(name)
+                        && !c.getArguments().isEmpty()
+                        && c.getArguments().get(0) instanceof J.Literal literal
+                        && literal.getValue() instanceof Integer index) {
+                    return c.withArguments(ListUtils.mapFirst(c.getArguments(), first -> literal
+                            .withValue(index + 1)
+                            .withValueSource(String.valueOf(index + 1))));
+                }
+                return c;
+            }
+        }.visitNonNull(lambda, 0);
+        return shifted.withMarkers(shifted.getMarkers().add(new ArgumentsShifted(Tree.randomId())));
+    }
+
+    private record ArgumentsShifted(UUID id) implements Marker {
+        @Override
+        public ArgumentsShifted withId(UUID id) {
+            return new ArgumentsShifted(id);
+        }
+
+        @Override
+        public UUID getId() {
+            return id;
+        }
     }
 
     private @Nullable String shimName(@Nullable Expression select) {

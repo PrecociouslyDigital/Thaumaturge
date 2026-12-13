@@ -42,6 +42,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -144,6 +145,10 @@ class InfusionEnchantmentRankCapTest {
         when(player.getItemInHand(InteractionHand.MAIN_HAND)).thenReturn(tool);
         when(level.isClientSide()).thenReturn(false);
         when(level.getRandom()).thenReturn(mock(RandomSource.class));
+        // 1.20.1's hurtAndBreak reads the level, abilities and random from the player, where 1.21 takes the level.
+        when(player.level()).thenReturn(level);
+        when(player.getAbilities()).thenReturn(new Abilities());
+        when(player.getRandom()).thenReturn(mock(RandomSource.class));
         PlayerInteractEvent.RightClickBlock event = mock(PlayerInteractEvent.RightClickBlock.class);
         when(event.getEntity()).thenReturn(player);
         when(event.getLevel()).thenReturn(level);
