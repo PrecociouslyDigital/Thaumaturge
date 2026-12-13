@@ -57,7 +57,8 @@ public final class GolemRenderer extends EntityRenderer<EntityThaumaturgeGolem> 
 
     @Override
     public ResourceLocation getTextureLocation(EntityThaumaturgeGolem entity) {
-        return entity.properties().material().texture();
+        GolemProperties props = entity.properties();
+        return props != null ? props.material().texture() : FALLBACK_TEXTURE;
     }
 
     @Override
