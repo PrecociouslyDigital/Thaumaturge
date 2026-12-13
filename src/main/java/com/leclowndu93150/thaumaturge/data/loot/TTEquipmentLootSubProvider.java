@@ -1,6 +1,8 @@
 package com.leclowndu93150.thaumaturge.data.loot;
 
 import com.leclowndu93150.thaumaturge.content.entity.loot.DifficultyValue;
+import com.leclowndu93150.thaumaturge.platform.loot.NestedLootTable;
+import com.leclowndu93150.thaumaturge.platform.loot.RandomChance;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTLootTables;
 import java.util.Map;
@@ -16,8 +18,6 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
-import com.leclowndu93150.thaumaturge.platform.loot.NestedLootTable;
-import com.leclowndu93150.thaumaturge.platform.loot.RandomChance;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 
@@ -106,8 +106,7 @@ public final class TTEquipmentLootSubProvider implements LootTableSubProvider {
                 .build();
         return single(AlternativesEntry.alternatives(
                 NestedLootTable.inlineLootTable(special)
-                        .when(RandomChance.randomChance(
-                                hardOr(KNIGHT_SPECIAL_CHANCE_HARD, KNIGHT_SPECIAL_CHANCE))),
+                        .when(RandomChance.randomChance(hardOr(KNIGHT_SPECIAL_CHANCE_HARD, KNIGHT_SPECIAL_CHANCE))),
                 NestedLootTable.inlineLootTable(kit(Items.IRON_SWORD, TTItems.CRIMSON_PLATE_HELM.get()))));
     }
 

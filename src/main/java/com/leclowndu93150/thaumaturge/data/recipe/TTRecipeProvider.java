@@ -37,7 +37,9 @@ import com.leclowndu93150.thaumaturge.data.recipe.builders.workbench.ArcaneWorkb
 import com.leclowndu93150.thaumaturge.platform.component.DataComponentPatch;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.platform.component.PotionContents;
+import com.leclowndu93150.thaumaturge.platform.crafting.DataComponentIngredient;
 import com.leclowndu93150.thaumaturge.platform.data.RecipeOutput;
+import com.leclowndu93150.thaumaturge.platform.data.SpecialRecipeBuilder;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredItem;
 import com.leclowndu93150.thaumaturge.registry.TTBlockFamilies;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
