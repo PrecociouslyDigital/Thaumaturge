@@ -181,7 +181,10 @@ public final class DataMaps {
 
     private record Entry<T>(T value, boolean replace) {}
 
-    /** An entry is {"value": ..., "replace": ...} or the value itself. As in NeoForge, the wrapped form is tried first. */
+    /**
+     * An entry is either {"value": ..., "replace": ...} or the value itself.
+     * The wrapped form is tried first, as in NeoForge.
+     */
     private static <T> DataResult<Entry<T>> decode(Codec<T> codec, RegistryOps<JsonElement> ops, JsonElement json) {
         if (json instanceof JsonObject object && object.has("value")) {
             boolean replace = object.has("replace") && object.get("replace").getAsBoolean();

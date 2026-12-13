@@ -7,7 +7,7 @@ import net.minecraftforge.fml.event.IModBusEvent;
 
 /**
  * Posted on the mod bus during common setup. Listeners register every payload the mod sends.
- * NeoForge versions each payload on its own, and Forge versions a whole channel, so each version gets its own channel.
+ * Forge versions a whole channel where NeoForge versions each payload, so each version string gets its own channel.
  */
 public final class RegisterPayloadHandlersEvent extends Event implements IModBusEvent {
     public PayloadRegistrar registrar(String version) {

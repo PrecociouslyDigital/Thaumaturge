@@ -30,7 +30,7 @@ final class RiftSegmentSweep {
             return;
         }
         if (this.cursor == UNSET_CURSOR) {
-            this.cursor = level.getRandom().nextInt(segments);
+            this.cursor = rift.getRandom().nextInt(segments);
         }
         int index = this.cursor % segments;
         this.cursor = index + 1;

@@ -8,6 +8,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 public final class CultistPlateItem extends ArmorItem {
     private static final ResourceLocation ZOMBIE_PLATE_OUTER =
@@ -20,10 +21,10 @@ public final class CultistPlateItem extends ArmorItem {
     }
 
     @Override
-    public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String armorTexture) {
+    public @Nullable String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
         if (entity instanceof EntityInhabitedZombie) {
             return (slot == EquipmentSlot.LEGS ? ZOMBIE_PLATE_INNER : ZOMBIE_PLATE_OUTER).toString();
         }
-        return armorTexture;
+        return null;
     }
 }

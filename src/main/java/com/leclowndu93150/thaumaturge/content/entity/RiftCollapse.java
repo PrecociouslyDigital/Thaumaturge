@@ -32,7 +32,7 @@ final class RiftCollapse {
     private static final int TICKS_PER_SECOND = 20;
 
     boolean tick(ServerLevel level, EntityFluxRift rift) {
-        RandomSource random = level.getRandom();
+        RandomSource random = rift.getRandom();
         shrink(rift);
         release(level, rift, random);
         detonate(level, rift, random);

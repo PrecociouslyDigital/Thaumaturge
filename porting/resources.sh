@@ -121,8 +121,8 @@ for stats_dir in tree.glob("src/*/resources/data/*/apothic_enchanting/enchanting
     if not any(stats_dir.parent.iterdir()):
         stats_dir.parent.rmdir()
 
-# 1.21 item predicates name one item or tag in "items" and put enchantments under "predicates". 1.20.1 item
-# predicates take a list of items or a "tag", and an "enchantments" list whose entries name one "enchantment".
+# 1.21 item predicates put one item or tag in "items" and nest enchantments under "predicates".
+# 1.20.1 predicates use an "items" list or a "tag", and an "enchantments" list whose entries have an "enchantment".
 def item_predicate(predicate):
     items = predicate.get("items")
     if isinstance(items, str):

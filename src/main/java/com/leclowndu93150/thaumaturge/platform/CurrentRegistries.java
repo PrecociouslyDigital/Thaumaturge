@@ -32,8 +32,8 @@ public final class CurrentRegistries {
     }
 
     /**
-     * A world's first datapack load runs before its server exists, and recipes decode with registries.
-     * AddReloadListenerEvent hands each load's registries over here.
+     * A world's first datapack load runs before its server exists, and recipes need registries to decode.
+     * Each load's registries arrive through AddReloadListenerEvent.
      */
     public static void init(IEventBus gameBus) {
         gameBus.addListener((AddReloadListenerEvent event) -> reloading = event.getRegistryAccess());

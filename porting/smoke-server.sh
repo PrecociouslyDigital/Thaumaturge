@@ -28,12 +28,12 @@ if grep -qE "$ready" "$log"; then
 fi
 wait "$gradle_pid" || true
 
-# grep finds nothing in a clean log, which is not a failure here.
+# grep exits nonzero on a clean log, so the summary runs without errexit.
 set +e +o pipefail
 {
     if grep -qE "$ready" "$log"; then echo "world loaded"; else echo "world did not load"; fi
     echo "errors: $(grep -cE '/(ERROR|FATAL)\]' "$log" || true)"
-    # Ids and numbers are masked, so one problem with many entries shows as one line.
+    # Ids and numbers are masked, so entries that differ only in those count as one line.
     grep -E '/(ERROR|FATAL)\]' "$log" | sed -E 's/^\[[^]]*\] //; s/Worker-Main-[0-9]+/Worker-Main/; s/[a-z0-9_.-]+:[a-z0-9_.\/-]+/<id>/g; s/[0-9]+(\.[0-9]+)?/<n>/g' \
         | sort | uniq -c | sort -rn | head -40
     echo "root causes:"

@@ -81,12 +81,12 @@ public class DeferredHolder<R, T extends R> implements Holder<R> {
 
     @Override
     public boolean is(TagKey<R> tag) {
-        return bound().is(tag);
+        return getDelegate().is(tag);
     }
 
     @Override
     public Stream<TagKey<R>> tags() {
-        return bound().tags();
+        return getDelegate().tags();
     }
 
     @Override
@@ -106,12 +106,12 @@ public class DeferredHolder<R, T extends R> implements Holder<R> {
 
     @Override
     public boolean canSerializeIn(HolderOwner<R> owner) {
-        return bound().canSerializeIn(owner);
+        return getDelegate().canSerializeIn(owner);
     }
 
-    /** The registry's own holder for this entry. Exists once the registry has filled in. */
+    /** The registry's own holder for this entry. Throws until the registry has been filled. */
     @SuppressWarnings("unchecked")
-    public Holder<R> bound() {
+    public Holder<R> getDelegate() {
         return (Holder<R>) object.getHolder()
                 .orElseThrow(() -> new IllegalStateException("Registry entry " + key + " is not registered yet"));
     }
