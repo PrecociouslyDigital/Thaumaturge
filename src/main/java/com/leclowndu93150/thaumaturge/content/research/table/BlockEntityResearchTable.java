@@ -386,7 +386,7 @@ public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity im
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         inventory.deserializeNBT(input.getCompound("inventory"));
         bonusAspects =
@@ -395,7 +395,7 @@ public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity im
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         output.put("inventory", inventory.serializeNBT());
         TTNbt.store(output, "bonus_aspects", AspectList.CODEC, registries, bonusAspects);

@@ -23,7 +23,7 @@ public abstract class AbstractSyncedBlockEntity extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag() {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         CompoundTag output = new CompoundTag();
         writeClientData(output, registries);
         return output;

@@ -907,7 +907,7 @@ public class BlockEntityNode extends AbstractSyncedBlockEntity implements IAspec
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         TTNbt.store(output, "Type", NodeType.CODEC, registries, nodeType);
         if (nodeModifier != null) {
@@ -938,7 +938,7 @@ public class BlockEntityNode extends AbstractSyncedBlockEntity implements IAspec
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         nodeType = TTNbt.read(input, "Type", NodeType.CODEC, registries).orElse(NodeType.NORMAL);
         energized = input.getBoolean("Energized");

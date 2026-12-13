@@ -218,7 +218,7 @@ public final class BlockEntityArcaneBore extends AbstractSyncedBlockEntity imple
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         if (!tool.isEmpty()) {
             TTNbt.store(output, "Tool", ItemStack.CODEC, registries, tool);
@@ -237,7 +237,7 @@ public final class BlockEntityArcaneBore extends AbstractSyncedBlockEntity imple
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         tool = TTNbt.read(input, "Tool", ItemStack.CODEC, registries).orElse(ItemStack.EMPTY);
         core.setCharge(input.getFloat("Charge"));

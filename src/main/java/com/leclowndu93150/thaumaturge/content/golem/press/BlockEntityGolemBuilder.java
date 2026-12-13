@@ -331,7 +331,7 @@ public final class BlockEntityGolemBuilder extends AbstractSyncedBlockEntity imp
 
     @Override
     protected void saveAdditional(CompoundTag out) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(out);
         out.putInt(KEY_MAX_COST, totalCost);
         out.putInt(KEY_COST, cost);
@@ -341,7 +341,7 @@ public final class BlockEntityGolemBuilder extends AbstractSyncedBlockEntity imp
 
     @Override
     public void load(CompoundTag in) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(in);
         totalCost = in.getInt(KEY_MAX_COST);
         cost = in.getInt(KEY_COST);

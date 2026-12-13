@@ -143,7 +143,7 @@ public final class BlockEntityDeconstructionTable extends AbstractSyncedBlockEnt
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         inventory.deserializeNBT(input.getCompound("inventory"));
         resultAspect = TTNbt.read(input, "result_aspect", LegacyIds.IDENTIFIER_CODEC, registries)
@@ -153,7 +153,7 @@ public final class BlockEntityDeconstructionTable extends AbstractSyncedBlockEnt
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         output.put("inventory", inventory.serializeNBT());
         if (resultAspect != null) {

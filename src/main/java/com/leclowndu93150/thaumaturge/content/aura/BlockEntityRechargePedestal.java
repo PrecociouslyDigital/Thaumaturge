@@ -202,7 +202,7 @@ public final class BlockEntityRechargePedestal extends BlockEntityPedestal imple
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         if (drainPos != null) {
             TTNbt.store(output, "DrainPos", BlockPos.CODEC, registries, drainPos);
@@ -212,7 +212,7 @@ public final class BlockEntityRechargePedestal extends BlockEntityPedestal imple
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         drainPos = TTNbt.read(input, "DrainPos", BlockPos.CODEC, registries).orElse(null);
         drainColor = input.contains("DrainColor") ? input.getInt("DrainColor") : 0xFFFFFF;

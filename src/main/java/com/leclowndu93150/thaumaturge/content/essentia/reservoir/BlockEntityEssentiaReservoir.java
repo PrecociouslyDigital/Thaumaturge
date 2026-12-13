@@ -264,7 +264,7 @@ public final class BlockEntityEssentiaReservoir extends BlockEntity implements I
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         AspectList loaded =
                 TTNbt.read(input, ESSENTIA_KEY, AspectList.CODEC, registries).orElse(AspectList.EMPTY);
@@ -273,14 +273,14 @@ public final class BlockEntityEssentiaReservoir extends BlockEntity implements I
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         TTNbt.store(output, ESSENTIA_KEY, AspectList.CODEC, registries, contents);
     }
 
     @Override
     public CompoundTag getUpdateTag() {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         return saveWithoutMetadata();
     }
 

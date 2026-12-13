@@ -349,7 +349,7 @@ public final class BlockEntityPotionSprayer extends AbstractSyncedBlockEntity im
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         potion = TTNbt.read(input, POTION_KEY, ItemStack.CODEC, registries).orElse(ItemStack.EMPTY);
         needed = TTNbt.read(input, RECIPE_KEY, AspectList.CODEC, registries).orElse(AspectList.EMPTY);
@@ -360,7 +360,7 @@ public final class BlockEntityPotionSprayer extends AbstractSyncedBlockEntity im
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         if (!potion.isEmpty()) TTNbt.store(output, POTION_KEY, ItemStack.CODEC, registries, potion);
         TTNbt.store(output, RECIPE_KEY, AspectList.CODEC, registries, needed);

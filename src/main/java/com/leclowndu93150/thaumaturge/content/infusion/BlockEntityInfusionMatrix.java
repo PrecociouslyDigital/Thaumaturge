@@ -560,7 +560,7 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity
         long now = level.getGameTime();
         clientStartUp = !active ? 0.0F : activeSince < 0 ? 1.0F : InfusionClientAnimator.startUpAt(now - activeSince);
         if (isCrafting() && craftStartedAt >= 0) {
-            clientCraftTicks = (int) Mth.clamp(now - craftStartedAt, 0L, Integer.MAX_VALUE - 1L);
+            clientCraftTicks = (int) Math.min(Math.max(now - craftStartedAt, 0L), Integer.MAX_VALUE - 1L);
         }
     }
 
@@ -645,7 +645,7 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         output.putBoolean("Active", active);
         if (active && activeSince >= 0) output.putLong("ActiveSince", activeSince);
@@ -659,7 +659,7 @@ public final class BlockEntityInfusionMatrix extends AbstractSyncedBlockEntity
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         active = (input.contains("Active") ? input.getBoolean("Active") : false);
         activeSince = input.contains("ActiveSince") ? input.getLong("ActiveSince") : -1L;

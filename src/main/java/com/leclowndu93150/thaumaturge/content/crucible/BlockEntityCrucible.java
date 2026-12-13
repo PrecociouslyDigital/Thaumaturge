@@ -163,7 +163,7 @@ public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements Re
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         TTNbt.store(output, "Aspects", AspectList.CODEC, registries, aspects);
         output.put("Tank", tank.writeToNBT(new CompoundTag()));
@@ -172,7 +172,7 @@ public class BlockEntityCrucible extends AbstractSyncedBlockEntity implements Re
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         if (input.contains("Tank")) {
             tank.readFromNBT(input.getCompound("Tank"));
