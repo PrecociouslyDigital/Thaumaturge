@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.mockito.MockedStatic;
 
 class ElementalSwordWhirlwindTest {
@@ -56,15 +58,14 @@ class ElementalSwordWhirlwindTest {
 
         try (MockedStatic<ClientEffects> clientEffects = mockStatic(ClientEffects.class)) {
             TTItems.ELEMENTAL_SWORD.get().onUseTick(level(true), user, stack, 72000);
-            verify(stack, never())
-                    .hurtAndBreak(
-                            anyInt(),
-                            any(LivingEntity.class),
-                            broken -> broken.broadcastBreakEvent(any(EquipmentSlot.class)));
+            verify(stack, never()).hurtAndBreak(anyInt(), any(LivingEntity.class), any());
         }
 
         TTItems.ELEMENTAL_SWORD.get().onUseTick(level(false), user, stack, 72000);
-        verify(stack).hurtAndBreak(1, user, broken -> broken.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        ArgumentCaptor<Consumer<LivingEntity>> onBroken = ArgumentCaptor.forClass(Consumer.class);
+        verify(stack).hurtAndBreak(eq(1), eq(user), onBroken.capture());
+        onBroken.getValue().accept(user);
+        verify(user).broadcastBreakEvent(EquipmentSlot.MAINHAND);
     }
 
     @Test

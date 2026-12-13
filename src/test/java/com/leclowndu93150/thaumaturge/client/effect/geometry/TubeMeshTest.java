@@ -32,7 +32,7 @@ class TubeMeshTest {
         TubeMesh.draw(new PoseStack(), consumer, points, COLOURS, RADII, 0x00F000F0, 1.0F, 0.0F);
 
         List<Invocation> vertices = mockingDetails(consumer).getInvocations().stream()
-                .filter(invocation -> invocation.getMethod().getName().equals("addVertex"))
+                .filter(invocation -> invocation.getMethod().getName().equals("vertex"))
                 .toList();
         assertEquals((points.length - 3) * TubeMesh.ROUND_SIDES * 4, vertices.size());
         assertTrue(vertices.stream().allMatch(TubeMeshTest::hasFinitePosition));
@@ -48,7 +48,7 @@ class TubeMeshTest {
         TubeMesh.draw(new PoseStack(), consumer, repeated, colours, radii, 0, 1.0F, 0.0F);
 
         List<Invocation> vertices = mockingDetails(consumer).getInvocations().stream()
-                .filter(invocation -> invocation.getMethod().getName().equals("addVertex"))
+                .filter(invocation -> invocation.getMethod().getName().equals("vertex"))
                 .toList();
         assertEquals((4 - 3) * TubeMesh.ROUND_SIDES * 4, vertices.size());
         assertTrue(vertices.stream().allMatch(TubeMeshTest::hasFinitePosition));
@@ -57,7 +57,7 @@ class TubeMeshTest {
         double[][] invalid = {{0.0, 0.0, 0.0}, {Double.NaN, 1.0, 0.0}, {1.0, 2.0, 0.0}};
         TubeMesh.draw(new PoseStack(), invalidConsumer, invalid, COLOURS, RADII, 0, 1.0F, 0.0F);
         assertFalse(mockingDetails(invalidConsumer).getInvocations().stream()
-                .anyMatch(invocation -> invocation.getMethod().getName().equals("addVertex")));
+                .anyMatch(invocation -> invocation.getMethod().getName().equals("vertex")));
     }
 
     private static boolean hasFinitePosition(Invocation invocation) {
