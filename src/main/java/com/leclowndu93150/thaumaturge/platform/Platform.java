@@ -45,6 +45,7 @@ public final class Platform {
         attachmentTypes.makeRegistry(builder -> builder.sync(false));
         attachmentTypes.register(modBus);
         AttachmentEvents.register(modBus, MinecraftForge.EVENT_BUS);
+        CurrentRegistries.init(MinecraftForge.EVENT_BUS);
         DataMaps.init(MinecraftForge.EVENT_BUS);
         NeoForgeDataMaps.init(modBus, MinecraftForge.EVENT_BUS);
         CopyComponentsFunction.register(modBus);

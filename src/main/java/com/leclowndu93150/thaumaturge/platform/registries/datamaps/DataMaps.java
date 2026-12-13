@@ -6,6 +6,7 @@ import com.google.gson.JsonParser;
 import com.mojang.datafixers.util.Either;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import java.io.Reader;
 import java.util.ArrayList;
@@ -119,16 +120,15 @@ public final class DataMaps {
                 for (Map.Entry<String, JsonElement> entry :
                         file.getAsJsonObject("values").entrySet()) {
                     Either<TagKey<R>, ResourceKey<R>> source = source(type, entry.getKey());
-                    boolean replace = replaces(entry.getValue());
-                    type.codec()
-                            .parse(ops, unwrap(entry.getValue()))
+                    decode(type.codec(), ops, entry.getValue())
                             .resultOrPartial(
                                     error -> LOGGER.error("Data map {} entry {}: {}", type.id(), entry.getKey(), error))
-                            .ifPresent(value -> keys(registry, source).forEach(key -> {
+                            .ifPresent(decoded -> keys(registry, source).forEach(key -> {
                                 T previous = values.get(key);
+                                T value = decoded.value();
                                 values.put(
                                         key,
-                                        previous == null || replace
+                                        previous == null || decoded.replace()
                                                 ? value
                                                 : type.merger()
                                                         .merge(registry, sources.get(key), previous, source, value));
@@ -179,21 +179,19 @@ public final class DataMaps {
                 });
     }
 
-    /** An entry is the value itself, or {"value": ..., "replace": ...}. */
-    private static JsonElement unwrap(JsonElement json) {
-        return isWrapped(json) ? json.getAsJsonObject().get("value") : json;
-    }
+    private record Entry<T>(T value, boolean replace) {}
 
-    private static boolean replaces(JsonElement json) {
-        return isWrapped(json)
-                && json.getAsJsonObject().has("replace")
-                && json.getAsJsonObject().get("replace").getAsBoolean();
-    }
-
-    private static boolean isWrapped(JsonElement json) {
-        return json instanceof JsonObject object
-                && object.has("value")
-                && object.keySet().stream().allMatch(key -> key.equals("value") || key.equals("replace"));
+    /** An entry is {"value": ..., "replace": ...} or the value itself. As in NeoForge, the wrapped form is tried first. */
+    private static <T> DataResult<Entry<T>> decode(Codec<T> codec, RegistryOps<JsonElement> ops, JsonElement json) {
+        if (json instanceof JsonObject object && object.has("value")) {
+            boolean replace = object.has("replace") && object.get("replace").getAsBoolean();
+            DataResult<Entry<T>> wrapped =
+                    codec.parse(ops, object.get("value")).map(value -> new Entry<>(value, replace));
+            if (wrapped.result().isPresent()) {
+                return wrapped;
+            }
+        }
+        return codec.parse(ops, json).map(value -> new Entry<>(value, false));
     }
 
     private static <R> Either<TagKey<R>, ResourceKey<R>> source(DataMapType<R, ?> type, String key) {

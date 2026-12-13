@@ -38,7 +38,6 @@ public interface PortRecipeSerializer<T extends Recipe<?>> extends RecipeSeriali
         streamCodec().encode(RegistryFriendlyByteBuf.of(buffer), recipe);
     }
 
-    /** Recipes load before the server exists on the first world load, so registries are used only when present. */
     private static DynamicOps<JsonElement> jsonOps() {
         return CurrentRegistries.ops(JsonOps.INSTANCE);
     }

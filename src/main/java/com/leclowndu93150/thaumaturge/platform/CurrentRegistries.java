@@ -9,13 +9,19 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.data.loading.DatagenModLoader;
+import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.Nullable;
 
-/** The registries of the running game: the server's if one runs in this process, else the client connection's. */
+/**
+ * The registries of the running game: the server's if one runs in this process, else the client connection's,
+ * else those of the datapack load in progress.
+ */
 public final class CurrentRegistries {
     private static volatile @Nullable HolderLookup.Provider datagen;
+    private static volatile @Nullable RegistryAccess reloading;
 
     private CurrentRegistries() {}
 
@@ -23,6 +29,14 @@ public final class CurrentRegistries {
     public static HolderLookup.Provider useForDatagen(HolderLookup.Provider registries) {
         datagen = registries;
         return registries;
+    }
+
+    /**
+     * A world's first datapack load runs before its server exists, and recipes decode with registries.
+     * AddReloadListenerEvent hands each load's registries over here.
+     */
+    public static void init(IEventBus gameBus) {
+        gameBus.addListener((AddReloadListenerEvent event) -> reloading = event.getRegistryAccess());
     }
 
     /** The running game's registries, or the data generator's when no world runs, for encoding with RegistryOps. */
@@ -41,7 +55,9 @@ public final class CurrentRegistries {
         if (server != null) {
             return Optional.of(server.registryAccess());
         }
-        return FMLEnvironment.dist.isClient() ? ClientAccess.registryAccess() : Optional.empty();
+        Optional<RegistryAccess> client =
+                FMLEnvironment.dist.isClient() ? ClientAccess.registryAccess() : Optional.empty();
+        return client.or(() -> Optional.ofNullable(reloading));
     }
 
     public static RegistryAccess get() {

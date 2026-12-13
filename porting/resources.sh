@@ -121,6 +121,40 @@ for stats_dir in tree.glob("src/*/resources/data/*/apothic_enchanting/enchanting
     if not any(stats_dir.parent.iterdir()):
         stats_dir.parent.rmdir()
 
+# 1.21 item predicates name one item or tag in "items" and put enchantments under "predicates". 1.20.1 item
+# predicates take a list of items or a "tag", and an "enchantments" list whose entries name one "enchantment".
+def item_predicate(predicate):
+    items = predicate.get("items")
+    if isinstance(items, str):
+        if items.startswith("#"):
+            del predicate["items"]
+            predicate["tag"] = items[1:]
+        else:
+            predicate["items"] = [items]
+    enchantments = predicate.pop("predicates", {}).get("minecraft:enchantments")
+    if enchantments is not None:
+        predicate["enchantments"] = [
+            {("enchantment" if k == "enchantments" else k): v for k, v in entry.items()} for entry in enchantments]
+
+
+def match_tools(node):
+    if isinstance(node, dict):
+        if node.get("condition") == "minecraft:match_tool" and "predicate" in node:
+            item_predicate(node["predicate"])
+        for value in node.values():
+            match_tools(value)
+    elif isinstance(node, list):
+        for value in node:
+            match_tools(value)
+
+
+for path in tree.glob("src/main/resources/data/*/loot_tables/**/*.json"):
+    data = json.loads(path.read_text())
+    before = json.dumps(data)
+    match_tools(data)
+    if json.dumps(data) != before:
+        path.write_text(json.dumps(data, indent=2) + "\n")
+
 for mcmeta in tree.glob("src/*/resources/**/pack.mcmeta"):
     meta = json.loads(mcmeta.read_text())
     meta["pack"]["pack_format"] = 15
