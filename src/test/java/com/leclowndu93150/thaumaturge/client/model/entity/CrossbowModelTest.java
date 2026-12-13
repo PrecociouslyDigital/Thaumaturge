@@ -4,9 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import net.minecraft.client.model.geom.ModelPart;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 final class CrossbowModelTest {
     @Test
     void bakedModelUsesTheFullResolutionTextureAndScaledGeometryRoot() {

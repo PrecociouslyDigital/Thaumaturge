@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import org.junit.jupiter.api.Test;
 
 class JarRendererFluidUvTest {
@@ -13,6 +14,7 @@ class JarRendererFluidUvTest {
     }
 
     @Test
+    @ClientTest
     void fluidSideTextureRunsFromTheBottomUp() {
         assertEquals(1.0F - JarRenderer.FLUID_BASE_Y, JarRenderer.fluidSideBottomV());
         assertEquals(JarRenderer.fluidSideBottomV(), JarRenderer.fluidSideTopV(JarRenderer.FLUID_BASE_Y));

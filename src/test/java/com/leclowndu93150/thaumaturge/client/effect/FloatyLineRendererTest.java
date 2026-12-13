@@ -8,6 +8,7 @@ import static org.mockito.Mockito.RETURNS_SELF;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
@@ -15,6 +16,7 @@ import java.util.List;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class FloatyLineRendererTest {
     @Test
     void ribbonsStayFiniteAndAttachToBothEndpointsInEveryDirection() {

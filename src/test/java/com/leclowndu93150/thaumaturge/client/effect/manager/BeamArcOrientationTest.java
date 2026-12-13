@@ -2,9 +2,11 @@ package com.leclowndu93150.thaumaturge.client.effect.manager;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class BeamArcOrientationTest {
     @Test
     void horizontalRibbonUsesPerpendicularToArcHeading() {

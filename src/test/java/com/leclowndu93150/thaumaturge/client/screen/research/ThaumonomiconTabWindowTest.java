@@ -2,8 +2,10 @@ package com.leclowndu93150.thaumaturge.client.screen.research;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 final class ThaumonomiconTabWindowTest {
     @Test
     void scrollingUsesZeroBasedVisibleRangeAndClampsToLastFullPage() {

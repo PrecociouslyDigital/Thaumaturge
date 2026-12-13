@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
 import com.leclowndu93150.thaumaturge.api.research.IResearchStage;
 import com.leclowndu93150.thaumaturge.api.research.ResearchRequirement;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponentPatch;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import java.lang.reflect.Constructor;
@@ -30,6 +31,7 @@ import net.minecraft.world.item.Items;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
+@ClientTest
 class ThaumonomiconBrowserSearchComponentsTest {
     @Test
     void searchMatchesCustomNameOnCraftRequirementStack() throws ReflectiveOperationException {

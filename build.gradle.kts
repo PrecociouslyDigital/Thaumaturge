@@ -136,19 +136,23 @@ prism {
                     mustRunAfter(tasks.named("compileJava"))
                 }
                 tasks.matching {
-                    it.name in listOf("runClient", "runServer", "runGameTestServer", "runJunit", "runData", "compileTestJava", "javadoc")
+                    it.name in listOf("runClient", "runServer", "runGameTestServer", "runJunit", "runJunitClient", "runData", "compileTestJava", "javadoc")
                 }.configureEach {
                     dependsOn(syncDynamicTreesTreePack)
                 }
                 val removeDynamicTreesTreePackForJar = tasks.register<Delete>("removeDynamicTreesTreePackForJar") {
                     dependsOn(syncDynamicTreesTreePack)
                     mustRunAfter(tasks.matching {
-                        it.name in listOf("runClient", "runServer", "runGameTestServer", "runJunit", "runData", "compileTestJava", "javadoc")
+                        it.name in listOf("runClient", "runServer", "runGameTestServer", "runJunit", "runJunitClient", "runData", "compileTestJava", "javadoc")
                     })
                     delete(layout.buildDirectory.dir("classes/java/main/trees"))
                 }
                 // The JUnit suite needs a game, so check runs it through runJunit (see JUnitGameTest).
-                tasks.named("check") { dependsOn("runJunit") }
+                // The plain test task cannot start Forge. runJunitClient needs a display, so check leaves it out.
+                tasks.named("check") {
+                    setDependsOn(dependsOn.filterNot { it is Named && it.name == "test" })
+                    dependsOn("runJunit")
+                }
                 tasks.named<Jar>("jar") {
                     dependsOn(removeDynamicTreesTreePackForJar)
                     exclude("com/leclowndu93150/thaumaturge/debug/**")
@@ -175,22 +179,29 @@ prism {
                 // Most tests need a loaded game, so runJunit runs the JUnit suite as a game test (see JUnitGameTest).
                 val testSourceSet = project.extensions.getByType<SourceSetContainer>()["test"]
                 mods.named(prop("mod_id")) { sourceSet(testSourceSet) }
-                runs.create("junit") {
-                    type.set("gameTestServer")
-                    sourceSet.set(testSourceSet)
-                    gameDirectory.set(file("run-gametest"))
-                    systemProperty("thaumaturge.junit.classes", file("build/classes/java/test").absolutePath)
-                    systemProperty("thaumaturge.junit.report", file("build/junit-in-game/results.tsv").absolutePath)
-                    providers.gradleProperty("junitInclude").orNull?.let { systemProperty("thaumaturge.junit.include", it) }
-                    systemProperty("thaumaturge.testResourceRoot", file("src/main/resources").absolutePath)
+                // runJunitClient runs the client-only tests (see ClientTest) in a dev client.
+                mapOf(
+                    "junit" to Triple("gameTestServer", "run-gametest", "results.tsv"),
+                    "junitClient" to Triple("client", "run-junit-client", "client-results.tsv"),
+                ).forEach { (runName, setup) ->
+                    val (runType, directory, reportName) = setup
+                    runs.create(runName) {
+                        type.set(runType)
+                        sourceSet.set(testSourceSet)
+                        gameDirectory.set(file(directory))
+                        systemProperty("thaumaturge.junit.classes", file("build/classes/java/test").absolutePath)
+                        systemProperty("thaumaturge.junit.report", file("build/junit-in-game/$reportName").absolutePath)
+                        providers.gradleProperty("junitInclude").orNull?.let { systemProperty("thaumaturge.junit.include", it) }
+                        systemProperty("thaumaturge.testResourceRoot", file("src/main/resources").absolutePath)
+                    }
+                    // Libraries outside the game's module layers must be on the run's legacy classpath to be visible.
+                    listOf(
+                        project.dependencies.platform("org.junit:junit-bom:5.11.4"),
+                        "org.junit.jupiter:junit-jupiter",
+                        "org.junit.platform:junit-platform-launcher",
+                        "org.mockito:mockito-core:5.15.2",
+                    ).forEach { project.dependencies.add("${runName}AdditionalRuntimeClasspath", it) }
                 }
-                // Libraries outside the game's module layers must be on the run's legacy classpath to be visible.
-                listOf(
-                    project.dependencies.platform("org.junit:junit-bom:5.11.4"),
-                    "org.junit.jupiter:junit-jupiter",
-                    "org.junit.platform:junit-platform-launcher",
-                    "org.mockito:mockito-core:5.15.2",
-                ).forEach { project.dependencies.add("junitAdditionalRuntimeClasspath", it) }
                 runs.configureEach {
                     systemProperty("forge.enabledGameTestNamespaces", prop("mod_id"))
                     systemProperty("forge.logging.markers", "REGISTRIES")

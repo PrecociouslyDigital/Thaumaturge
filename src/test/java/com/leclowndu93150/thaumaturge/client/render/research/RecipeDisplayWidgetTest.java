@@ -5,6 +5,7 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.content.infusion.InfusionRecipe;
 import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerMultiblockRecipe;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class RecipeDisplayWidgetTest {
     @Test
     void infusionHitKeepsSlotBoundsAndItemComponentsAsMouseMoves() {

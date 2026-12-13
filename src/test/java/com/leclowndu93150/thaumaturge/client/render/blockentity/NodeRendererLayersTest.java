@@ -10,12 +10,14 @@ import com.leclowndu93150.thaumaturge.api.nodes.NodeType;
 import com.leclowndu93150.thaumaturge.client.render.NodeTexture;
 import com.leclowndu93150.thaumaturge.client.render.TTRenderTypes;
 import com.leclowndu93150.thaumaturge.compat.iris.IrisCompat;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class NodeRendererLayersTest {
     private static final ResourceLocation TEXTURE = NodeTexture.TEXTURE;
 

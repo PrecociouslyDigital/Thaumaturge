@@ -2,11 +2,13 @@ package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
 import static org.mockito.Mockito.*;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.LightTexture;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class GolemPressLavaCutoffTest {
     @Test
     void lavaUsesCutoffHeightWindingNormalizedUvsAndFullBrightness() {

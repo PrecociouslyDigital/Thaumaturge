@@ -5,10 +5,12 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.core.Holder;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class ReservoirColorCutoffTest {
     private static Holder<IAspect> aspect(int color) {
         IAspect aspect = mock(IAspect.class);

@@ -7,6 +7,7 @@ import static org.mockito.Mockito.when;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearch;
 import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
 import com.leclowndu93150.thaumaturge.api.research.ResearchParent;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -16,6 +17,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class ThaumonomiconBrowserVisibilityCycleTest {
     @Test
     void parentCycleIsVisibleAndRepeatedChecksFinish() throws ReflectiveOperationException {

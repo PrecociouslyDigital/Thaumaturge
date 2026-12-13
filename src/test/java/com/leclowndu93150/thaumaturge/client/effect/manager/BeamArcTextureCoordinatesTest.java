@@ -2,8 +2,10 @@ package com.leclowndu93150.thaumaturge.client.effect.manager;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class BeamArcTextureCoordinatesTest {
     @Test
     void zeroLengthArcKeepsTextureCoordinatesFinite() {

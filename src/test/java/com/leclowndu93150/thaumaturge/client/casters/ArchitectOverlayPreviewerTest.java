@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.api.items.AreaPreviewer;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
@@ -13,6 +14,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class ArchitectOverlayPreviewerTest {
     @Test
     void preservesBlockCentersAcrossAPlusShapeInWorldAndPlotCoordinates() {

@@ -6,6 +6,7 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.client.space.ClientSpaces;
 import com.leclowndu93150.thaumaturge.compat.iris.IrisCompat;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.lang.reflect.Field;
@@ -24,6 +25,7 @@ import org.joml.Vector3f;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class LateWorldRenderQueueTest {
     @AfterEach
     void clearQueues() {

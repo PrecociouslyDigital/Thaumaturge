@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.client.render.research.RecipeDisplayWidget
 import com.leclowndu93150.thaumaturge.client.screen.research.EntryDetailScreen;
 import com.leclowndu93150.thaumaturge.client.screen.research.EntryDetailScreen.AspectHit;
 import com.leclowndu93150.thaumaturge.compat.jei.ingredient.AspectIngredientType;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import java.util.Optional;
 import mezz.jei.api.gui.builder.IClickableIngredientFactory;
 import mezz.jei.api.gui.handlers.IGlobalGuiHandler;
@@ -24,6 +25,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.MockedStatic;
 
+@ClientTest
 class ThaumonomiconGuiHandlerTest {
     private IScreenHandler<EntryDetailScreen> handler;
     private IGlobalGuiHandler globalHandler;

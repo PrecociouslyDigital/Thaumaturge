@@ -9,6 +9,7 @@ import static org.mockito.Mockito.mock;
 import com.leclowndu93150.thaumaturge.api.golems.parts.GolemMaterial;
 import com.leclowndu93150.thaumaturge.content.golem.EntityThaumaturgeGolem;
 import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.registry.TTGolemAccessories;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
@@ -18,6 +19,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class GolemVisualPortTest {
     @Test
     void nativeCopperRigKeepsVanillaPartLayoutAndDimensions() {

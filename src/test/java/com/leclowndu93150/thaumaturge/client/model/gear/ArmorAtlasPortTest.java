@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.client.model.gear;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import java.awt.image.BufferedImage;
 import java.lang.reflect.Array;
 import java.lang.reflect.Field;
@@ -12,6 +13,7 @@ import javax.imageio.ImageIO;
 import net.minecraft.client.model.geom.ModelPart;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class ArmorAtlasPortTest {
     @Test
     void knightGeometryUsesAuthoredPartsAnd256By128Atlas() {

@@ -4,11 +4,13 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
+@ClientTest
 class EntryIconRendererTest {
     @Test
     void researchIconsUseAlphaBlendingWithTheExistingLockedTint() {

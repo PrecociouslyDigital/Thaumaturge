@@ -12,6 +12,7 @@ import static org.mockito.Mockito.when;
 import com.leclowndu93150.thaumaturge.client.entity.TTModelLayers;
 import com.leclowndu93150.thaumaturge.client.model.entity.ResearchTableModel;
 import com.leclowndu93150.thaumaturge.content.research.table.BlockEntityResearchTable;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.List;
@@ -26,6 +27,7 @@ import net.minecraftforge.items.ItemStackHandler;
 import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class ResearchTablePaperPortTest {
     private static final float SOURCE_BASE_HEIGHT = 1.008F;
     private static final float SOURCE_HEIGHT_STEP = 0.013F;

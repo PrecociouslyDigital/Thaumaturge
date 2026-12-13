@@ -5,10 +5,12 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 final class SeekerParticleLifecyclePortTest {
     @Test
     void enteringTheTargetCellDuringBaseMovementRemovesInThatSameTick() {

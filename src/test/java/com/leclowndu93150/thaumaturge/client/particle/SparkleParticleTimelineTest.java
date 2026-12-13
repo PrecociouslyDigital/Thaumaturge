@@ -3,10 +3,12 @@ package com.leclowndu93150.thaumaturge.client.particle;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 final class SparkleParticleTimelineTest {
     @Test
     void lifetimeClampsNonPositiveBaseAge() {

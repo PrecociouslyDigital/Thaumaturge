@@ -3,11 +3,13 @@ package com.leclowndu93150.thaumaturge.client.entity;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import java.util.List;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class GrappleRopePortTest {
     private static final int SIDES = 6;
     private static final double RADIUS = 0.022;

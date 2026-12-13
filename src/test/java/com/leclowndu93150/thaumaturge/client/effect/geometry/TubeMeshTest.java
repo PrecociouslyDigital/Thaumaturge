@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockingDetails;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.List;
@@ -13,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Answers;
 import org.mockito.invocation.Invocation;
 
+@ClientTest
 class TubeMeshTest {
     private static final float[][] COLOURS = {
         {1.0F, 0.5F, 0.25F, 1.0F},

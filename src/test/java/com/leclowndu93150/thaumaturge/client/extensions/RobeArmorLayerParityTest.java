@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verify;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.equipment.TTMaterials;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.platform.client.IClientItemExtensions;
 import com.leclowndu93150.thaumaturge.platform.client.RegisterClientExtensionsEvent;
 import com.leclowndu93150.thaumaturge.platform.world.PortArmorMaterial;
@@ -54,6 +55,7 @@ class RobeArmorLayerParityTest {
     }
 
     @Test
+    @ClientTest
     void registeredRobeExtensionsUseTheSourceUndyedFallbackColor() {
         RegisterClientExtensionsEvent event = mock(RegisterClientExtensionsEvent.class);
         CultistArmorClientExtensions.onRegisterClientExtensions(event);

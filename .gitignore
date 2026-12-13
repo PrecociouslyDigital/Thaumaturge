@@ -35,3 +35,4 @@ sources/
 server-taint-test.log
 build-datagen
 /art/
+run-junit-client

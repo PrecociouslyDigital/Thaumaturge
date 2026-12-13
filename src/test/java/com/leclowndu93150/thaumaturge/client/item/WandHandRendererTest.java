@@ -2,10 +2,12 @@ package com.leclowndu93150.thaumaturge.client.item;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class WandHandRendererTest {
     @Test
     void settledBeamPointsAlongViewForwardForEitherHand() {

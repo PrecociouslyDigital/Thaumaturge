@@ -10,9 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import org.junit.jupiter.engine.JupiterTestEngine;
 import org.junit.platform.engine.DiscoverySelector;
 import org.junit.platform.engine.TestExecutionResult;
+import org.junit.platform.launcher.PostDiscoveryFilter;
+import org.junit.platform.launcher.TagFilter;
 import org.junit.platform.launcher.TestExecutionListener;
 import org.junit.platform.launcher.TestIdentifier;
 import org.junit.platform.launcher.core.LauncherConfig;
@@ -20,7 +23,8 @@ import org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder;
 import org.junit.platform.launcher.core.LauncherFactory;
 
 /**
- * Discovers the test classes in the compiled test output and runs them with the JUnit platform launcher.
+ * Discovers the test classes in the compiled test output and runs them with the JUnit platform launcher. A client runs
+ * only the {@link ClientTest} tests, and a server runs all the others.
  *
  * <p>System properties: thaumaturge.junit.classes is the test classes directory, thaumaturge.junit.report is the
  * TSV file to write, and thaumaturge.junit.include is an optional regular expression on class names.
@@ -45,12 +49,16 @@ final class JUnitRun {
         Path classes = Path.of(System.getProperty("thaumaturge.junit.classes"));
         Path report = Path.of(System.getProperty("thaumaturge.junit.report"));
         Pattern include = Pattern.compile(System.getProperty("thaumaturge.junit.include", ".*"));
+        boolean client = FMLEnvironment.dist.isClient();
         Recorder recorder = new Recorder();
-        List<DiscoverySelector> selectors = selectors(classes, include, recorder.rows);
+        List<DiscoverySelector> selectors = selectors(classes, include, client, recorder);
+        PostDiscoveryFilter side =
+                client ? TagFilter.includeTags(ClientTest.TAG) : TagFilter.excludeTags(ClientTest.TAG);
         LauncherFactory.create(config())
                 .execute(
                         LauncherDiscoveryRequestBuilder.request()
                                 .selectors(selectors)
+                                .filters(side)
                                 .configurationParameter("junit.jupiter.extensions.autodetection.enabled", "true")
                                 .build(),
                         recorder);
@@ -80,10 +88,10 @@ final class JUnitRun {
     }
 
     /**
-     * Selects each matching top-level test class. A class that cannot load on a dedicated server, because it touches
-     * client-only classes, gets an "unloadable" row and is skipped.
+     * Selects each matching top-level test class. A server skips classes marked {@link ClientTest} before it resolves
+     * their members. A class that cannot load gets an "unloadable" row and counts as a failure.
      */
-    private static List<DiscoverySelector> selectors(Path classes, Pattern include, List<String> rows) {
+    private static List<DiscoverySelector> selectors(Path classes, Pattern include, boolean client, Recorder recorder) {
         try (Stream<Path> files = Files.walk(classes)) {
             List<DiscoverySelector> selectors = new ArrayList<>();
             for (Path file : files.filter(f -> f.toString().endsWith(".class")).toList()) {
@@ -96,16 +104,17 @@ final class JUnitRun {
                 }
                 try {
                     Class<?> testClass = Class.forName(name, false, JUnitRun.class.getClassLoader());
+                    if (!client && testClass.isAnnotationPresent(ClientTest.class)) {
+                        continue;
+                    }
                     resolveMembers(testClass);
                     selectors.add(selectClass(testClass));
                 } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
-                    rows.add(String.join(
-                            "\t",
-                            "ClassSource [className = '" + name + "']",
-                            "",
-                            "unloadable",
-                            e.getClass().getName() + ": "
-                                    + String.valueOf(e.getMessage()).replace('\t', ' ')));
+                    String cause = e.getClass().getName() + ": "
+                            + String.valueOf(e.getMessage()).replace('\t', ' ');
+                    recorder.failures.add(name + " " + cause);
+                    recorder.rows.add(
+                            String.join("\t", "ClassSource [className = '" + name + "']", "", "unloadable", cause));
                 }
             }
             return selectors;

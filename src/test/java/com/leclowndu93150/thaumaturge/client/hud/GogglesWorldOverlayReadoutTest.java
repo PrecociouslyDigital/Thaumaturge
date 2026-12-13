@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.IAspectQuery;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityJarNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityInfusionMatrix;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import net.minecraft.core.BlockPos;
@@ -23,6 +24,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 final class GogglesWorldOverlayReadoutTest {
     @Test
     void containerAndQueryCapabilitiesReceiveTheHitFaceAndKeepTheirAmountSemantics() {

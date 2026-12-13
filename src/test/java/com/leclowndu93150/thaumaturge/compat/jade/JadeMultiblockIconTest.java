@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.BlockEntityT
 import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.BlockEntityThaumatoriumTop;
 import com.leclowndu93150.thaumaturge.content.golem.press.BlockEntityGolemBuilder;
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.BlockEntityInfernalFurnace;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import java.util.List;
@@ -30,6 +31,7 @@ import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.callback.JadeRayTraceCallback;
 
+@ClientTest
 class JadeMultiblockIconTest {
     private static final BlockPos CONTROLLER = new BlockPos(15, 64, 15);
 

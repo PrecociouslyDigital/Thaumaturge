@@ -24,6 +24,7 @@ import com.leclowndu93150.thaumaturge.content.particle.VentParticleOptions;
 import com.leclowndu93150.thaumaturge.content.particle.VisSparkleParticleOptions;
 import com.leclowndu93150.thaumaturge.content.particle.WispParticleOptions;
 import com.leclowndu93150.thaumaturge.content.particle.WispyMoteParticleOptions;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -47,6 +48,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 final class ParticleBehaviorPortTest {
     @Test
     void spellGlowsBlendWithoutOccludingEachOtherWhileNitorKeepsItsCore() {

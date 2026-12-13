@@ -4,8 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 import com.leclowndu93150.thaumaturge.client.render.TTRenderTypes;
 import com.leclowndu93150.thaumaturge.client.render.aspect.ParticleTextures;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 final class AspectOrbRendererTest {
     @Test
     void selectsAspectBlendModeAndFallsBackToAdditiveForUnusualValues() {

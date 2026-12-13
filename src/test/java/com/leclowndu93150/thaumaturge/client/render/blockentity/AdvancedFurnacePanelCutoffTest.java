@@ -3,10 +3,12 @@ package com.leclowndu93150.thaumaturge.client.render.blockentity;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class AdvancedFurnacePanelCutoffTest {
     @Test
     void windowPanelUsesCutoffFaceLiftFillHeightAndNormalizedUvs() {

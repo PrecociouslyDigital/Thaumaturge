@@ -5,9 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.leclowndu93150.thaumaturge.client.effect.instance.BeamInstance;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class ChannelBeamTest {
     @Test
     void movingChannelKeepsItsIdentityAndSeparatesBranchesAndHands() {

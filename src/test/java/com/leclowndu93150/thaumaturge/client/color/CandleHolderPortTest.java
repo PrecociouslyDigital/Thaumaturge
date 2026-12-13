@@ -8,6 +8,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.leclowndu93150.thaumaturge.content.decor.BlockCandleHolder;
 import com.leclowndu93150.thaumaturge.content.decor.HeldCandle;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredBlock;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import java.io.IOException;
@@ -27,6 +28,7 @@ final class CandleHolderPortTest {
     private static final String RESOURCE_ROOT = "assets/thaumaturge/models/block/";
 
     @Test
+    @ClientTest
     void registeredHolderKeepsParticleWhiteAndDyesOnlyHeldCandleTint() {
         BlockColors colors = new BlockColors();
         CandleBlockColors.onRegisterBlockColors(new RegisterColorHandlersEvent.Block(colors));

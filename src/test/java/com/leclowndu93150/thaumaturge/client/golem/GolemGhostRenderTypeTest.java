@@ -3,10 +3,12 @@ package com.leclowndu93150.thaumaturge.client.golem;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 import com.leclowndu93150.thaumaturge.client.render.TTRenderTypes;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class GolemGhostRenderTypeTest {
     private static final ResourceLocation TEXTURE =
             ResourceLocation.withDefaultNamespace("textures/entity/pig/pig.png");

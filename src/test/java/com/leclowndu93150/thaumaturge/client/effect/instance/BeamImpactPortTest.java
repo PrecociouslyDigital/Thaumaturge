@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.network.effect.ClientboundStreamEffectPayload;
 import net.minecraft.world.InteractionHand;
 import org.junit.jupiter.api.Test;
@@ -35,6 +36,7 @@ class BeamImpactPortTest {
     }
 
     @Test
+    @ClientTest
     void impactFlareKeepsShortBeamAliveUntilTheFlareExpires() {
         BeamInstance beam = beam(true);
 
@@ -53,6 +55,7 @@ class BeamImpactPortTest {
     }
 
     @Test
+    @ClientTest
     void ordinaryBeamLifetimeIsUnchanged() {
         BeamInstance beam = beam(false);
 

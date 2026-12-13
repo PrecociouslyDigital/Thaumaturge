@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 
 import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
 import com.leclowndu93150.thaumaturge.client.screen.widget.TTButton;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -22,6 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
+@ClientTest
 class BookReturnNavigationTest {
     private static final ResourceLocation RECIPE = ResourceLocation.withDefaultNamespace("test_recipe");
 

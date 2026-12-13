@@ -4,9 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanTarget;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import net.minecraft.core.BlockPos;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class ThaumometerClientHandlerTest {
     @Test
     void targetLockUsesBlockPositionRatherThanObjectIdentity() {

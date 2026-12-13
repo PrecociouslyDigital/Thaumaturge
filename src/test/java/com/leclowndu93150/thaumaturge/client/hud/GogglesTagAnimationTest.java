@@ -2,11 +2,13 @@ package com.leclowndu93150.thaumaturge.client.hud;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import java.lang.reflect.Method;
 import net.minecraft.core.BlockPos;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 final class GogglesTagAnimationTest {
     @BeforeEach
     void resetAnimation() throws ReflectiveOperationException {

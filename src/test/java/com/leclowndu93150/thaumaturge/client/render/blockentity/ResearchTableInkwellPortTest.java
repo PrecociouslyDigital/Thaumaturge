@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.util.List;
@@ -9,6 +10,7 @@ import net.minecraft.core.Direction;
 import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class ResearchTableInkwellPortTest {
     @Test
     void existingFacingTransformMatchesTheNativePoseForEveryHorizontalDirection() {

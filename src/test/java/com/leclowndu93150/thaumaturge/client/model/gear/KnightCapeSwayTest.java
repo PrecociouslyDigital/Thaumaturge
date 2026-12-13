@@ -6,6 +6,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.leclowndu93150.thaumaturge.content.entity.cloak.CloakTracker;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import java.util.concurrent.atomic.AtomicReference;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
@@ -96,6 +97,7 @@ class KnightCapeSwayTest {
     }
 
     @Test
+    @ClientTest
     void capeRotationCanBeReappliedAfterNativePoseReset() {
         ModelPart root = KnightArmorModel.createChest().bakeRoot();
         ModelPart cape = root.getChild("body").getChild("chestplate").getChild("cape_upper");

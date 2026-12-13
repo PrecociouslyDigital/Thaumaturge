@@ -2,10 +2,12 @@ package com.leclowndu93150.thaumaturge.client.render.research;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.util.FastColor.ABGR32;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class ResearchIconTexturesTest {
     @Test
     void removesOnlyConnectedDarkBackgroundAndPreservesEnclosedDetails() {

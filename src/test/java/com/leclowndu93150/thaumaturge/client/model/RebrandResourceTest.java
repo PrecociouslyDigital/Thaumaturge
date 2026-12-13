@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.client.model.gear.PraetorArmorModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.RobeArmorModel;
 import com.leclowndu93150.thaumaturge.client.model.mesh.TTMeshLoader;
 import com.leclowndu93150.thaumaturge.content.world.crystal.CrystalShards;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
@@ -26,6 +27,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class RebrandResourceTest {
     @Test
     void everyCustomArmorLayerSupportsTheNativeHumanoidConstructor() {

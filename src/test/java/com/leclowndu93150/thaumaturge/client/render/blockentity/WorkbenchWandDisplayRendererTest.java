@@ -17,6 +17,7 @@ import com.leclowndu93150.thaumaturge.client.render.blockentity.LegacyItemLift.M
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.content.workbench.BlockEntityArcaneWorkbench;
 import com.leclowndu93150.thaumaturge.content.workbench.InventoryArcaneWorkbench;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -29,6 +30,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class WorkbenchWandDisplayRendererTest {
     @Test
     void wandAndStaffRestOnTheSurfaceCenteredAcrossTheCraftingGrid() {

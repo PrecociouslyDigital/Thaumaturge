@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectIndexAccess;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectIndex;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeClientConfig;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.datafixers.util.Either;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,6 +34,7 @@ class AspectTooltipEventsTest {
     }
 
     @Test
+    @ClientTest
     void tooltipCallbackAddsChipsOnlyWhenShiftDiffersFromDefaultSetting() {
         ItemStack stack = new ItemStack(Items.STONE);
         IAspectIndex index = mock(IAspectIndex.class);

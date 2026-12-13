@@ -20,6 +20,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.client.render.TTFlatRenderTypes;
 import com.leclowndu93150.thaumaturge.compat.iris.IrisCompat;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -41,6 +42,7 @@ import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
+@ClientTest
 final class AspectTagWorldRendererAmountsTest {
     @Test
     void reservoirSideIconsAndAmountsStayCenteredOutsideTheBlockDuringAnimation() throws Exception {

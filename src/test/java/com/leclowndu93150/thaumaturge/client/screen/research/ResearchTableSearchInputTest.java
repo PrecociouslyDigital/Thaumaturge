@@ -12,6 +12,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.leclowndu93150.thaumaturge.content.research.table.MenuResearchTable;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.lang.reflect.Field;
 import net.minecraft.client.KeyMapping;
@@ -28,6 +29,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.lwjgl.glfw.GLFW;
 
+@ClientTest
 class ResearchTableSearchInputTest {
     private final LocalPlayer player = mock(LocalPlayer.class);
     private final Minecraft game = mock(Minecraft.class);

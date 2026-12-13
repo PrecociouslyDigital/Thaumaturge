@@ -5,11 +5,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.leclowndu93150.thaumaturge.api.research.IResearchStage;
 import com.leclowndu93150.thaumaturge.content.research.ResearchStage;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class ResearchStageHistoryTest {
     private static final ResourceLocation RESEARCH = ResourceLocation.withDefaultNamespace("test_research");
 

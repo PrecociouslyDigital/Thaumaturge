@@ -7,6 +7,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Deque;
@@ -15,6 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 import org.lwjgl.glfw.GLFW;
 
+@ClientTest
 class EntryDetailBackNavigationTest {
     @Test
     void backspaceClosesAspectAndKnowledgeInserts() throws ReflectiveOperationException {

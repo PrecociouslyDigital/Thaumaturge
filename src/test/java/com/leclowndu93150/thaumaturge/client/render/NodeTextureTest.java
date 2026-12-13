@@ -2,10 +2,12 @@ package com.leclowndu93150.thaumaturge.client.render;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.util.FastColor.ABGR32;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class NodeTextureTest {
     @Test
     void glowGradientsAttenuateRgbWithoutLosingAlphaForEveryGlowStrip() {

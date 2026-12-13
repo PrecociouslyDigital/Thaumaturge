@@ -3,8 +3,10 @@ package com.leclowndu93150.thaumaturge.client.entity;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import org.junit.jupiter.api.Test;
 
+@ClientTest
 class FluxRiftRendererTest {
     @Test
     void dedicatedOpaqueCoreTypeIsUsedOnlyAfterTheGoggleAwareGlowPasses() {

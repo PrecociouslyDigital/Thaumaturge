@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.api.client.golems.RegisterGolemPartRenderH
 import com.leclowndu93150.thaumaturge.api.golems.parts.GolemHead;
 import com.leclowndu93150.thaumaturge.api.golems.parts.GolemPartModel;
 import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.registry.TTGolemParts;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.List;
@@ -64,6 +65,7 @@ class GolemPartRenderHookPortTest {
     }
 
     @Test
+    @ClientTest
     void clawUsesSourceSwingCurveAndOnlyMovesTheTwoNamedJaws() {
         RegisterGolemPartRenderHooksEvent event = new RegisterGolemPartRenderHooksEvent();
         TTGolemPartRenderHooks.onRegisterHooks(event);
@@ -97,6 +99,7 @@ class GolemPartRenderHookPortTest {
     }
 
     @Test
+    @ClientTest
     void armHooksChainInPartOrderForBothArms() {
         GolemProperties props = GolemProperties.createDefault();
         ResourceLocation headMesh = ResourceLocation.fromNamespaceAndPath("test", "head_mesh");

@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.client.effect.ClientEffects;
+import com.leclowndu93150.thaumaturge.junit.ClientTest;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,6 +48,7 @@ class ElementalSwordWhirlwindTest {
     }
 
     @Test
+    @ClientTest
     void periodicWearRunsOnServerAndNotClient() {
         ItemStack stack = mock(ItemStack.class);
         LivingEntity user = user(Vec3.ZERO);
@@ -66,6 +68,7 @@ class ElementalSwordWhirlwindTest {
     }
 
     @Test
+    @ClientTest
     void clientWhirlwindDoesNotQueryOrPushRepelTargets() {
         Level level = level(true);
         LivingEntity user = user(Vec3.ZERO);
@@ -126,6 +129,7 @@ class ElementalSwordWhirlwindTest {
     }
 
     @Test
+    @ClientTest
     void clientSmokeUsesFlooredEntityYAndDoublePrecisionCenter() {
         Level level = level(true);
         RandomSource random = level.getRandom();
@@ -158,6 +162,7 @@ class ElementalSwordWhirlwindTest {
     }
 
     @Test
+    @ClientTest
     void groundedSmokePuffUsesSourceDoubleAngleAndCosineSineVector() {
         Level level = level(true);
         RandomSource random = level.getRandom();
