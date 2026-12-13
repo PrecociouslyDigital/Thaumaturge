@@ -7,6 +7,8 @@
 #   The classpath comes from the 1.20.1 build. Run `porting/compile.sh --refresh-classpath`
 #   from the 1.20.1 checkout after changing dependencies.
 #   JAVAC overrides the compiler, for example to measure upstream with JDK 21.
+#   PORTING_TESTS=1 also compiles src/test against the main classes, into test-javac.log and test-errors.tsv,
+#   and prints that count on a second line. Test errors count only once main compiles.
 set -euo pipefail
 
 porting_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -37,3 +39,15 @@ set -e
 
 python3 -I "$porting_dir/errors.py" parse "$out/javac.log" "$tree" > "$out/errors.tsv"
 wc -l < "$out/errors.tsv" | tr -d ' '
+
+if [[ "${PORTING_TESTS:-}" == "1" ]]; then
+    tests="$(mktemp -d)"
+    trap 'rm -rf "$classes" "$tests"' EXIT
+    find "$tree/src/test/java" -name '*.java' > "$tests/sources"
+    set +e
+    (cd "$tests" && "$javac" -d "$tests" -cp "$classes:$(cat "$cache/test.classpath")" -proc:none -encoding UTF-8 \
+        -nowarn -Xmaxerrs 100000 "@$tests/sources") > "$out/test-javac.log" 2>&1
+    set -e
+    python3 -I "$porting_dir/errors.py" parse "$out/test-javac.log" "$tree" > "$out/test-errors.tsv"
+    wc -l < "$out/test-errors.tsv" | tr -d ' '
+fi
