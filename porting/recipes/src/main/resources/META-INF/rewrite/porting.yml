@@ -311,6 +311,10 @@ recipeList:
         - com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups
         - com.leclowndu93150.thaumaturge.platform.component.Components
         - com.leclowndu93150.thaumaturge.platform.world.Entities
+        - com.leclowndu93150.thaumaturge.platform.world.ItemStacks
+        - com.leclowndu93150.thaumaturge.platform.world.PotionMixes
+        - com.leclowndu93150.thaumaturge.platform.crafting.Recipes
+        - com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.leclowndu93150.thaumaturge.porting.PlatformShims
@@ -642,6 +646,10 @@ recipeList:
       methodPattern: net.minecraft.world.entity.Entity registryAccess()
       template: "Entities.registryAccess({select})"
       imports: [com.leclowndu93150.thaumaturge.platform.world.Entities]
+  # 1.20.1 Mth has no long overload, so a long clamp would pick the float one and lose precision.
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.util.Mth clamp(long, long, long)
+      template: "Math.min(Math.max({0}, {1}), {2})"
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: com.mojang.serialization.Codec validate(..)
       template: "Codecs.validate({select}, {0})"
@@ -732,24 +740,24 @@ recipeList:
 type: specs.openrewrite.org/v1beta/recipe
 name: com.leclowndu93150.thaumaturge.porting.WithoutRegistryLookup
 displayName: Drop the HolderLookup.Provider from NBT methods
-description: 1.21 passes a HolderLookup.Provider to block entity and INBTSerializable NBT methods. 1.20.1 does not. Bodies that still use it read the current registries.
+description: 1.21 passes a HolderLookup.Provider to block entity and INBTSerializable NBT methods. 1.20.1 does not. Block entity bodies that still use it read their level's registries, and other bodies read the current registries.
 recipeList:
   - com.leclowndu93150.thaumaturge.porting.DropParameter:
       methodPattern: net.minecraft.world.level.block.entity.BlockEntity saveAdditional(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider)
       parameterIndex: 1
-      replacement: CurrentRegistries.get()
+      replacement: CurrentRegistries.of(this)
       imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
   - com.leclowndu93150.thaumaturge.porting.DropParameter:
       methodPattern: net.minecraft.world.level.block.entity.BlockEntity loadAdditional(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider)
       parameterIndex: 1
       newMethodName: load
       makePublic: true
-      replacement: CurrentRegistries.get()
+      replacement: CurrentRegistries.of(this)
       imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
   - com.leclowndu93150.thaumaturge.porting.DropParameter:
       methodPattern: net.minecraft.world.level.block.entity.BlockEntity getUpdateTag(net.minecraft.core.HolderLookup$Provider)
       parameterIndex: 0
-      replacement: CurrentRegistries.get()
+      replacement: CurrentRegistries.of(this)
       imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
   - com.leclowndu93150.thaumaturge.porting.DropParameter:
       methodPattern: net.minecraft.world.level.block.entity.BlockEntity saveWithoutMetadata(net.minecraft.core.HolderLookup$Provider)
@@ -774,12 +782,12 @@ recipeList:
   - com.leclowndu93150.thaumaturge.porting.DropParameter:
       methodPattern: net.neoforged.neoforge.common.extensions.IBlockEntityExtension handleUpdateTag(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider)
       parameterIndex: 1
-      replacement: CurrentRegistries.get()
+      replacement: CurrentRegistries.of(this)
       imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
   - com.leclowndu93150.thaumaturge.porting.DropParameter:
       methodPattern: net.neoforged.neoforge.common.extensions.IBlockEntityExtension onDataPacket(net.minecraft.network.Connection, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket, net.minecraft.core.HolderLookup$Provider)
       parameterIndex: 2
-      replacement: CurrentRegistries.get()
+      replacement: CurrentRegistries.of(this)
       imports: [com.leclowndu93150.thaumaturge.platform.CurrentRegistries]
   - com.leclowndu93150.thaumaturge.porting.DropParameter:
       methodPattern: net.neoforged.neoforge.common.util.INBTSerializable serializeNBT(net.minecraft.core.HolderLookup$Provider)

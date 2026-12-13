@@ -54,7 +54,7 @@ class EssentiaSourcesCutoffTest {
                 .thenAnswer(call -> !unloaded.contains(new ChunkPos(call.getArgument(0), call.getArgument(1))));
         when(CapabilityLookups.getCapability(
                         ArgumentMatchers.eq(level), eq(AspectCapabilities.CONTAINER), any(BlockPos.class), isNull()))
-                .thenAnswer(call -> sources.get(call.getArgument(1)));
+                .thenAnswer(call -> sources.get(call.getArgument(2)));
         effects = mockStatic(EffectDispatch.class);
     }
 

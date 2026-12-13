@@ -6,7 +6,10 @@ import static org.mockito.Mockito.withSettings;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMaps;
 import com.leclowndu93150.thaumaturge.platform.world.Entities;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.extension.AfterEachCallback;
@@ -22,13 +25,19 @@ import org.mockito.verification.VerificationMode;
 /**
  * In 1.21, {@code chunk.getData(type)} and {@code level.getCapability(cap, pos, side)} are methods on the holder, so
  * a mocked holder answers them the way Mockito answers any mock. The port calls static shims instead. During each
- * test this extension mocks the shims: a call whose first argument is a mock is answered as a mock call, and stubs
- * and verifications on it work as they did on the holder. Any other call runs the shim.
+ * test this extension mocks the shims: a call whose first argument is a mock or null is answered as a mock call, and
+ * stubs and verifications on it work as they did on the holder. Any other call runs the shim.
  */
 public final class HolderShimMocks implements BeforeEachCallback, AfterEachCallback {
     /** The same classes as MockedHolderShimCalls in porting.yml. */
-    private static final List<Class<?>> SHIMS =
-            List.of(Attachments.class, CapabilityLookups.class, Components.class, Entities.class);
+    private static final List<Class<?>> SHIMS = List.of(
+            Attachments.class,
+            CapabilityLookups.class,
+            Components.class,
+            Entities.class,
+            ItemStacks.class,
+            Recipes.class,
+            DataMaps.class);
 
     private static final ThreadLocal<List<MockedStatic<?>>> OPEN = ThreadLocal.withInitial(ArrayList::new);
 
@@ -45,11 +54,11 @@ public final class HolderShimMocks implements BeforeEachCallback, AfterEachCallb
         OPEN.remove();
     }
 
+    /** While a test stubs with matchers, such as eq(level), the holder argument arrives as null. */
     private static Object answer(InvocationOnMock invocation) throws Throwable {
         Object[] arguments = invocation.getArguments();
         if (arguments.length > 0
-                && arguments[0] != null
-                && mockingDetails(arguments[0]).isMock()) {
+                && (arguments[0] == null || mockingDetails(arguments[0]).isMock())) {
             return Answers.RETURNS_DEFAULTS.answer(invocation);
         }
         return invocation.callRealMethod();

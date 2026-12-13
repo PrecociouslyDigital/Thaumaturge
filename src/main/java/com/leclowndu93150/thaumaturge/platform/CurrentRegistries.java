@@ -8,6 +8,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.data.loading.DatagenModLoader;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -58,6 +60,15 @@ public final class CurrentRegistries {
         Optional<RegistryAccess> client =
                 FMLEnvironment.dist.isClient() ? ClientAccess.registryAccess() : Optional.empty();
         return client.or(() -> Optional.ofNullable(reloading));
+    }
+
+    /**
+     * A block entity's registries: its level's, as 1.21 passes them to its NBT methods, else the current ones. On a
+     * single player client the level's registries are the client's, not the integrated server's.
+     */
+    public static RegistryAccess of(BlockEntity blockEntity) {
+        Level level = blockEntity.getLevel();
+        return level != null ? level.registryAccess() : get();
     }
 
     public static RegistryAccess get() {

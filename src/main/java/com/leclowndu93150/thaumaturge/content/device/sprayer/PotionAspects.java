@@ -6,11 +6,11 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
-import com.leclowndu93150.thaumaturge.mixin.world.item.alchemy.PotionBrewingAccessor;
 import com.leclowndu93150.thaumaturge.mixin.world.item.alchemy.PotionBrewingMixAccessor;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.platform.component.PotionContents;
+import com.leclowndu93150.thaumaturge.platform.world.PotionMixes;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -96,7 +96,7 @@ final class PotionAspects {
     }
 
     private static List<ItemStack> reagentsAlongRoute(ServerLevel level, Potion target) {
-        List<?> mixes = PotionBrewingAccessor.thaumaturge$getPotionMixes();
+        List<?> mixes = PotionMixes.of(level);
         Map<Item, ItemStack> reagents = new LinkedHashMap<>();
         collectReagents(mixes, BuiltInRegistries.POTION.getResourceKey(target), 0, new HashSet<>(), reagents);
         return new ArrayList<>(reagents.values());

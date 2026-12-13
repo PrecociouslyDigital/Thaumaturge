@@ -7,11 +7,12 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectIndexAccess;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
-import com.leclowndu93150.thaumaturge.mixin.world.item.alchemy.PotionBrewingAccessor;
 import com.leclowndu93150.thaumaturge.mixin.world.item.alchemy.PotionBrewingMixAccessor;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.platform.component.PotionContents;
+import com.leclowndu93150.thaumaturge.platform.world.PotionMixes;
 import com.mojang.serialization.Lifecycle;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,14 +29,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
-import org.junit.jupiter.api.AfterEach;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.MockedStatic;
 
 class PotionAspectsCutoffTest {
     private ServerLevel level;
-    private MockedStatic<PotionBrewingAccessor> brewing;
     private Holder<IAspect> aqua;
     private Holder<IAspect> magic;
     private Holder<IAspect> alkimia;
@@ -72,22 +71,14 @@ class PotionAspectsCutoffTest {
 
     private PotionBrewingMixAccessor mix(Potion from, Potion to, Item... ingredients) {
         var mix = mock(PotionBrewingMixAccessor.class);
-        doReturn(from).when(mix).thaumaturge$getFrom();
-        doReturn(to).when(mix).thaumaturge$getTo();
+        doReturn(ForgeRegistries.POTIONS.getDelegateOrThrow(from)).when(mix).thaumaturge$getFrom();
+        doReturn(ForgeRegistries.POTIONS.getDelegateOrThrow(to)).when(mix).thaumaturge$getTo();
         when(mix.thaumaturge$getIngredient()).thenReturn(Ingredient.of(ingredients));
         return mix;
     }
 
     private void brewing(List<?> mixes) {
-        brewing = mockStatic(PotionBrewingAccessor.class);
-        brewing.when(PotionBrewingAccessor::thaumaturge$getPotionMixes).thenReturn(mixes);
-    }
-
-    @AfterEach
-    void closeBrewing() {
-        if (brewing != null) {
-            brewing.close();
-        }
+        when(PotionMixes.of(level)).thenAnswer(call -> mixes);
     }
 
     @Test
@@ -98,7 +89,7 @@ class PotionAspectsCutoffTest {
         assertEquals(5, water.amountOf(magic));
         assertEquals(5, water.amountOf(alkimia));
         assertEquals(0, water.amountOf(aqua));
-        brewing.verify(PotionBrewingAccessor::thaumaturge$getPotionMixes);
+        HolderShimMocks.verify(PotionMixes.class, () -> PotionMixes.of(level));
         AspectList fallback = PotionAspects.of(level, new ItemStack(Items.POTION));
         assertEquals(2, fallback.size());
         assertEquals(5, fallback.amountOf(magic));
