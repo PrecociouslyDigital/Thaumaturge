@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
 import com.leclowndu93150.thaumaturge.content.equipment.trim.TrimBonuses;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
+import dev.shadowsoffire.attributeslib.impl.PercentBasedAttribute;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,7 +17,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.ItemAttributeModifierEvent;
@@ -35,7 +35,7 @@ public final class TTAttributes {
     public static final Attribute VIS_DISCOUNT = ATTRIBUTES
             .register(
                     "vis_discount",
-                    () -> new RangedAttribute("attributes.thaumaturge.vis_discount", 0, 0, 1).setSyncable(true))
+                    () -> new PercentBasedAttribute("attributes.thaumaturge.vis_discount", 0, 0, 1).setSyncable(true))
             .value();
 
     private static final float PERCENT = 100.0F;
