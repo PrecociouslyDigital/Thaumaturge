@@ -17,7 +17,8 @@
     "BlockDropsEventMixin",
     "ItemComponentsMixin",
     "ItemRarityAccessor",
-    "HolderReferenceMixin"
+    "HolderReferenceMixin",
+    "EntityJumpFactorInvoker"
   ],
   "client": [
     "ClientLevelEntityTickMixin",

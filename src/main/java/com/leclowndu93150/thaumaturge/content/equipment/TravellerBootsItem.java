@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.items.ChargeProfile;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.ItemComponents;
+import com.leclowndu93150.thaumaturge.platform.mixin.EntityJumpFactorInvoker;
 import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import net.minecraft.resources.ResourceLocation;
@@ -70,13 +71,17 @@ public final class TravellerBootsItem extends ArmorItem {
         if (stepHeight != null) stepHeight.removeModifier(AttributeIds.uuid(AttributeIds.id(STEP_MODIFIER)));
     }
 
-    /** 1.20.1 players have no jump strength attribute, so the boost goes onto the jump itself. */
+    /**
+     * 1.20.1 players have no jump strength attribute, so the boost goes onto the jump itself. 1.21 scales jump
+     * strength by the block jump factor, so the boost is scaled the same way, as on honey blocks.
+     */
     @SubscribeEvent
     public static void onJump(LivingEvent.LivingJumpEvent event) {
         if (event.getEntity() instanceof Player player
                 && player.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof TravellerBootsItem
                 && isActive(player, player.getItemBySlot(EquipmentSlot.FEET))) {
-            player.setDeltaMovement(player.getDeltaMovement().add(0.0, JUMP_BOOST, 0.0));
+            float jumpFactor = ((EntityJumpFactorInvoker) player).thaumaturge$getBlockJumpFactor();
+            player.setDeltaMovement(player.getDeltaMovement().add(0.0, JUMP_BOOST * jumpFactor, 0.0));
         }
     }
 
