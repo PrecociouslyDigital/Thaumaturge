@@ -82,6 +82,14 @@ public final class Attachments {
         syncData(holder, type.get());
     }
 
+    /**
+     * False while an entity is being constructed. NeoForge holders take attachments from the start, but Forge attaches
+     * capabilities after the constructor's first size event.
+     */
+    public static boolean canHold(ICapabilityProvider holder) {
+        return holder.getCapability(AttachmentStorage.CAPABILITY).isPresent();
+    }
+
     static AttachmentStorage storage(ICapabilityProvider holder) {
         return holder.getCapability(AttachmentStorage.CAPABILITY)
                 .orElseThrow(() -> new IllegalStateException(holder + " cannot hold attachments"));

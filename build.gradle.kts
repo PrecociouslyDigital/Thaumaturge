@@ -147,6 +147,8 @@ prism {
                     })
                     delete(layout.buildDirectory.dir("classes/java/main/trees"))
                 }
+                // The JUnit suite needs a game, so check runs it through runJunit (see JUnitGameTest).
+                tasks.named("check") { dependsOn("runJunit") }
                 tasks.named<Jar>("jar") {
                     dependsOn(removeDynamicTreesTreePackForJar)
                     exclude("com/leclowndu93150/thaumaturge/debug/**")

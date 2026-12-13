@@ -19,6 +19,8 @@ public final class ClientAttachments {
                 Entity entity = level.getEntity((int) payload.targetId());
                 if (entity != null) {
                     payload.applyTo(entity);
+                    // A synced attachment can set an entity's size, as LegacySpiderlings does.
+                    entity.refreshDimensions();
                 }
             }
             case CHUNK -> payload.applyTo(level.getChunk(payload.chunk().x, payload.chunk().z));

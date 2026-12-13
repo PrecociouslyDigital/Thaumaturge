@@ -136,7 +136,7 @@ public final class CapabilityLookups {
     }
 
     /** NeoForge caches capability lookups and needs telling when they change. These lookups do not cache. */
-    public static void invalidate(Object holder) {}
+    public static void invalidate(Level level, BlockPos pos) {}
 
     @SuppressWarnings("unchecked")
     private static <T, C> @Nullable T fromProviders(

@@ -180,7 +180,7 @@ final class JUnitRun {
                     .toList();
             return String.join(
                     " | ",
-                    message.substring(0, Math.min(message.length(), 400)),
+                    message.substring(0, Math.min(message.length(), 1500)),
                     root == t ? "" : firstLine(root),
                     String.join(" < ", frames));
         }

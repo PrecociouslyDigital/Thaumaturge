@@ -234,9 +234,13 @@ public final class TTAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> TAINT_LEGACY_IMPORTED = register(
             "taint_legacy_imported",
             () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL).build());
+    // 1.21 shrinks the spiderling with the synced SCALE attribute. The port's client reads this flag instead.
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> LEGACY_TAINT_SPIDERLING = register(
             "legacy_taint_spiderling",
-            () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL).build());
+            () -> AttachmentType.builder(() -> false)
+                    .serialize(Codec.BOOL)
+                    .sync(ByteBufCodecs.BOOL)
+                    .build());
 
     private TTAttachments() {}
 

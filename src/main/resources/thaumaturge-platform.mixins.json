@@ -18,6 +18,7 @@
     "ItemComponentsMixin",
     "ItemRarityAccessor",
     "HolderReferenceMixin",
+    "ItemStackHolderMixin",
     "EntityJumpFactorInvoker"
   ],
   "client": [

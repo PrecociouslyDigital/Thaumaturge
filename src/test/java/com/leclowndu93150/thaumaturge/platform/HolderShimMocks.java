@@ -12,7 +12,11 @@ import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.platform.world.PotionMixes;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 import org.junit.jupiter.api.extension.AfterEachCallback;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -20,6 +24,7 @@ import org.mockito.Answers;
 import org.mockito.InOrder;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
+import org.mockito.invocation.Invocation;
 import org.mockito.invocation.InvocationOnMock;
 import org.mockito.verification.VerificationMode;
 
@@ -41,6 +46,7 @@ public final class HolderShimMocks implements BeforeEachCallback, AfterEachCallb
             Recipes.class,
             DataMaps.class);
 
+    private static final Object NOT_A_HOLDER = new Object();
     private static final ThreadLocal<List<MockedStatic<?>>> OPEN = ThreadLocal.withInitial(ArrayList::new);
 
     @Override
@@ -56,14 +62,16 @@ public final class HolderShimMocks implements BeforeEachCallback, AfterEachCallb
         OPEN.remove();
     }
 
-    /** While a test stubs with matchers, such as eq(level), the holder argument arrives as null. */
+    /**
+     * A spied holder ran its real method in 1.21, so the shim runs for it too. While a test stubs with matchers, such
+     * as eq(level), the holder argument arrives as null.
+     */
     private static Object answer(InvocationOnMock invocation) throws Throwable {
-        Object[] arguments = invocation.getArguments();
-        if (arguments.length > 0
-                && (arguments[0] == null || mockingDetails(arguments[0]).isMock())) {
-            return Answers.RETURNS_DEFAULTS.answer(invocation);
-        }
-        return invocation.callRealMethod();
+        Object holder = invocation.getArguments().length > 0 ? invocation.getArguments()[0] : NOT_A_HOLDER;
+        boolean mockedHolder = holder == null
+                || (mockingDetails(holder).isMock()
+                        && mockingDetails(holder).getMockCreationSettings().getSpiedInstance() == null);
+        return mockedHolder ? Answers.RETURNS_DEFAULTS.answer(invocation) : invocation.callRealMethod();
     }
 
     /** The 1.21 form is {@code verify(holder, mode).method(args)}. */
@@ -82,6 +90,35 @@ public final class HolderShimMocks implements BeforeEachCallback, AfterEachCallb
 
     public static void verify(InOrder order, Class<?> shim, MockedStatic.Verification call) {
         verify(order, shim, call, Mockito.times(1));
+    }
+
+    /**
+     * The 1.21 form is {@code clearInvocations(mocks)}, which also cleared those mocks' holder calls, now on the shims.
+     * Mockito clears a static mock only as a whole. A shim whose calls are all on the given mocks is cleared, a shim
+     * with none on them is left alone, and a shim with calls on both fails loudly.
+     */
+    public static void clearInvocations(Object... mocks) {
+        Mockito.clearInvocations(mocks);
+        Set<Object> cleared = Collections.newSetFromMap(new IdentityHashMap<>());
+        cleared.addAll(Arrays.asList(mocks));
+        for (int i = 0; i < OPEN.get().size(); i++) {
+            Set<Object> holders = Collections.newSetFromMap(new IdentityHashMap<>());
+            for (Invocation call : mockingDetails(SHIMS.get(i)).getInvocations()) {
+                Object holder = call.getArguments().length > 0 ? call.getArguments()[0] : null;
+                if (holder != null && mockingDetails(holder).isMock()) {
+                    holders.add(holder);
+                }
+            }
+            if (holders.stream().noneMatch(cleared::contains)) {
+                continue;
+            }
+            if (!cleared.containsAll(holders)) {
+                throw new IllegalStateException(
+                        "Cannot clear only some of the " + SHIMS.get(i).getSimpleName() + " calls. They are on "
+                                + holders + ", and the test clears " + cleared);
+            }
+            OPEN.get().get(i).clearInvocations();
+        }
     }
 
     public static MockedStatic<?> mocked(Class<?> shim) {
