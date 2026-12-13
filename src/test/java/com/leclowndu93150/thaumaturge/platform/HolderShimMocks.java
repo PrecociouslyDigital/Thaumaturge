@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.platform;
 
 import static org.mockito.Mockito.mockingDetails;
 import static org.mockito.Mockito.withSettings;
+import static org.mockito.internal.progress.ThreadSafeMockingProgress.mockingProgress;
 
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
@@ -58,8 +59,17 @@ public final class HolderShimMocks implements BeforeEachCallback, AfterEachCallb
 
     @Override
     public void afterEach(ExtensionContext context) {
-        OPEN.get().forEach(MockedStatic::close);
-        OPEN.remove();
+        // mockStatic registers the mock before it checks for leftover matchers or stubbings. A test that leaves them
+        // behind makes the next beforeEach throw with a mock still open, which breaks every later test on the thread.
+        // validateMockitoUsage fails the test that left them, but stops at the first problem, so the reset clears
+        // the rest.
+        try {
+            Mockito.validateMockitoUsage();
+        } finally {
+            mockingProgress().reset();
+            OPEN.get().forEach(MockedStatic::close);
+            OPEN.remove();
+        }
     }
 
     /**
