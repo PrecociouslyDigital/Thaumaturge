@@ -1,19 +1,21 @@
 #!/usr/bin/env bash
 # Starts the dev server, waits until it has loaded a world, stops it, and summarises the log.
 #
-# Usage: porting/smoke-server.sh <output dir>
+# Usage: porting/smoke-server.sh <output dir> [gradle arguments]
+#   Extra arguments go to Gradle, for example -PwithTrickyTrials to run with that optional mod.
 #   Writes <output dir>/server.log and <output dir>/summary.txt, and prints the summary.
 #   The world is run/<level-name> from run/server.properties. Delete it to test world generation again.
 #   Mixin runs verbose, so the summary can list which of the mod's mixins applied.
 set -euo pipefail
 
 checkout="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-out="$(mkdir -p "${1:?usage: smoke-server.sh <output dir>}" && cd "$1" && pwd)"
+out="$(mkdir -p "${1:?usage: smoke-server.sh <output dir> [gradle arguments]}" && cd "$1" && pwd)"
+shift
 log="$out/server.log"
 
 before="$(pgrep -f "fml.modFolders=thaumaturge%%$checkout/" || true)"
 (cd "$checkout" && JAVA_TOOL_OPTIONS="-Dmixin.debug.verbose=true -Dmixin.debug.countInjections=true" \
-    ./gradlew --console=plain runServer) > "$log" 2>&1 &
+    ./gradlew --console=plain "$@" runServer) > "$log" 2>&1 &
 gradle_pid=$!
 
 ready='Done \([0-9.]+s\)!'

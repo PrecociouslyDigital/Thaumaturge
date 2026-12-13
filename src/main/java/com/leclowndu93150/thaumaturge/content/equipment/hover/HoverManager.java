@@ -5,12 +5,17 @@ import com.leclowndu93150.thaumaturge.api.items.IHoverGear;
 import com.leclowndu93150.thaumaturge.compat.curio.ThaumaturgeCuriosCompat;
 import com.leclowndu93150.thaumaturge.mixin.server.network.ServerGamePacketListenerImplAccessor;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
+import dev.shadowsoffire.attributeslib.api.ALObjects;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +23,8 @@ import net.minecraftforge.fml.ModList;
 
 public final class HoverManager {
     public static final int FUEL_INTERVAL_TICKS = 360;
+    private static final ResourceLocation FLIGHT_MODIFIER_ID = TTIds.rl("hover_flight");
+    private static final double FLIGHT_MODIFIER_VALUE = 1.0;
     private static final int HUM_INTERVAL_TICKS = 24;
     private static final float TOGGLE_VOLUME = 0.33F;
     private static final float HUM_VOLUME = 0.05F;
@@ -110,11 +117,12 @@ public final class HoverManager {
     record ChargeTick(int elapsedTicks, boolean consumeFuel) {}
 
     private static void keepAloft(ServerPlayer player) {
-        Abilities abilities = player.getAbilities();
-        if (!abilities.mayfly) {
-            abilities.mayfly = true;
-            player.onUpdateAbilities();
+        AttributeInstance flight = player.getAttribute(ALObjects.Attributes.CREATIVE_FLIGHT.get());
+        if (flight != null && !(flight.getModifier(AttributeIds.uuid(FLIGHT_MODIFIER_ID)) != null)) {
+            flight.addTransientModifier(AttributeIds.modifier(
+                    FLIGHT_MODIFIER_ID, FLIGHT_MODIFIER_VALUE, AttributeModifier.Operation.ADDITION));
         }
+        Abilities abilities = player.getAbilities();
         if (!abilities.flying && !player.onGround()) {
             abilities.flying = true;
             player.onUpdateAbilities();
@@ -122,11 +130,11 @@ public final class HoverManager {
     }
 
     private static void land(ServerPlayer player) {
-        Abilities abilities = player.getAbilities();
-        if (!player.isCreative() && !player.isSpectator() && abilities.mayfly) {
-            abilities.mayfly = false;
-            player.onUpdateAbilities();
+        AttributeInstance flight = player.getAttribute(ALObjects.Attributes.CREATIVE_FLIGHT.get());
+        if (flight != null) {
+            flight.removeModifier(AttributeIds.uuid(FLIGHT_MODIFIER_ID));
         }
+        Abilities abilities = player.getAbilities();
         if (abilities.flying && !player.getAbilities().mayfly) {
             abilities.flying = false;
             player.onUpdateAbilities();

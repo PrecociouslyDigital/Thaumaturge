@@ -511,7 +511,7 @@ recipeList:
       newFullyQualifiedTypeName: net.minecraftforge.common.ForgeSpawnEggItem
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.neoforged.neoforge.common.PercentageAttribute
-      newFullyQualifiedTypeName: net.minecraft.world.entity.ai.attributes.RangedAttribute
+      newFullyQualifiedTypeName: dev.shadowsoffire.attributeslib.impl.PercentBasedAttribute
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.world.level.chunk.status.ChunkStatus
       newFullyQualifiedTypeName: net.minecraft.world.level.chunk.ChunkStatus

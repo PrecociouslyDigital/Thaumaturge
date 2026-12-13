@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.spell.action;
 import com.leclowndu93150.thaumaturge.api.spell.affinity.ActionContext;
 import com.leclowndu93150.thaumaturge.api.spell.affinity.SpellAction;
 import com.leclowndu93150.thaumaturge.api.spell.affinity.SpellActionType;
+import com.leclowndu93150.thaumaturge.compat.trickytrials.TrickyTrials;
 import com.leclowndu93150.thaumaturge.registry.TTSpellActions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -49,7 +50,17 @@ public record WindBurstAction(float base, float perPower, float max) implements 
             entity.hurtMarked = true;
         }
         level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.5F, 1.5F);
+        TrickyTrials.windBurst()
+                .ifPresentOrElse(
+                        sound -> level.playSound(
+                                null, at.x, at.y, at.z, sound, SoundSource.PLAYERS, 4.0F, explosionPitch(level)),
+                        () -> level.playSound(
+                                null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.5F, 1.5F));
+    }
+
+    /** The pitch 1.21 plays an explosion's sound at. */
+    private static float explosionPitch(ServerLevel level) {
+        return (1.0F + (level.random.nextFloat() - level.random.nextFloat()) * 0.2F) * 0.7F;
     }
 
     private static boolean pushable(Entity entity) {

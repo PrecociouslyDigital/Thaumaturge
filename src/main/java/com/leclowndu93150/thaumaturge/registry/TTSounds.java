@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.registry;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.compat.trickytrials.TrickyTrials;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
@@ -80,6 +81,11 @@ public final class TTSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> CRABCLAW = register("crabclaw");
     public static final DeferredHolder<SoundEvent, SoundEvent> CRABDEATH = register("crabdeath");
     public static final DeferredHolder<SoundEvent, SoundEvent> CRABTALK = register("crabtalk");
+
+    /** Plays the Tricky Trials wind burst when that mod is installed, otherwise the ender dragon wing flap. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> BREEZE_WIND_CHARGE_BURST = SOUNDS.register(
+            "breeze_wind_charge_burst",
+            () -> SoundEvent.createVariableRangeEvent(TrickyTrials.breezeWindChargeBurstSound()));
 
     private TTSounds() {}
 

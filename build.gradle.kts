@@ -58,6 +58,8 @@ prism {
             dependencies {
                 modImplementation("maven.modrinth:lithostitched:${prop("lithostitched_version")}")
                 modImplementation("maven.modrinth:terrablender:${prop("terrablender_version")}")
+                modImplementation("maven.modrinth:apothic-attributes:${prop("apothic_attributes_version")}")
+                modImplementation("maven.modrinth:placebo:${prop("placebo_version")}")
 
                 modCompileOnly("mezz.jei:jei-$minecraftVersion-common-api:${prop("jei_version")}")
                 modCompileOnly("mezz.jei:jei-$minecraftVersion-forge-api:${prop("jei_version")}")
@@ -76,6 +78,12 @@ prism {
                 modCompileOnly("maven.modrinth:vdjF5PL5:${prop("dynamic_trees_version")}")
                 modCompileOnly("maven.modrinth:oculus:${prop("oculus_version")}")
                 modCompileOnly("maven.modrinth:apotheosis:${prop("apotheosis_version")}")
+                // -PwithTrickyTrials adds the optional Tricky Trials mod to the runs.
+                if (providers.gradleProperty("withTrickyTrials").isPresent) {
+                    modRuntimeOnly("maven.modrinth:1.21-update:${prop("tricky_trials_version")}")
+                    // Tricky Trials declares GeckoLib optional, but its mod class needs it. l8N3pwg6 is GeckoLib 4.8.6 for Forge 1.20.1.
+                    modRuntimeOnly("maven.modrinth:geckolib:l8N3pwg6")
+                }
             }
 
             rawProject {
@@ -213,6 +221,8 @@ prism {
             requires("curios")
             requires("lithostitched")
             requires("terrablender")
+            requires("apothic-attributes")
+            requires("placebo")
             optional("jei")
         }
     }
