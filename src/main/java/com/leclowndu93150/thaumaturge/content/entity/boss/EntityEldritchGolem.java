@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.content.entity.champion.ChampionHelper;
 import com.leclowndu93150.thaumaturge.content.entity.eldritch.LeadingAim;
 import com.leclowndu93150.thaumaturge.content.entity.trait.MobTraitNames;
 import com.leclowndu93150.thaumaturge.content.world.mound.BlockLoot;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -319,14 +320,14 @@ public class EntityEldritchGolem extends EntityThaumaturgeBoss implements Ranged
 
     @Override
     public void addAdditionalSaveData(CompoundTag output) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.addAdditionalSaveData(output);
         output.putBoolean(HEADLESS_KEY, isHeadless());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag input) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.readAdditionalSaveData(input);
         entityData.set(HEADLESS, (input.contains(HEADLESS_KEY) ? input.getBoolean(HEADLESS_KEY) : false));
         if (isHeadless()) {

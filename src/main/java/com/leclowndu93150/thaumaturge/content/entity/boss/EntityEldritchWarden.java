@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.content.entity.champion.ChampionHelper;
 import com.leclowndu93150.thaumaturge.content.entity.eldritch.CastingArms;
 import com.leclowndu93150.thaumaturge.content.entity.eldritch.LeadingAim;
 import com.leclowndu93150.thaumaturge.content.entity.trait.MobTraitNames;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.server.command.admin.ShowcaseEntities;
@@ -313,7 +314,7 @@ public class EntityEldritchWarden extends EntityThaumaturgeBoss implements Range
 
     @Override
     public void addAdditionalSaveData(CompoundTag output) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.addAdditionalSaveData(output);
         output.putByte(BossTitles.SAVE_KEY, (byte) title);
         frenzy.addAdditionalSaveData(output);
@@ -321,7 +322,7 @@ public class EntityEldritchWarden extends EntityThaumaturgeBoss implements Range
 
     @Override
     public void readAdditionalSaveData(CompoundTag input) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.readAdditionalSaveData(input);
         title = TITLES.clamp((input.contains(BossTitles.SAVE_KEY) ? input.getByte(BossTitles.SAVE_KEY) : (byte) 0));
         frenzy.readAdditionalSaveData(input);

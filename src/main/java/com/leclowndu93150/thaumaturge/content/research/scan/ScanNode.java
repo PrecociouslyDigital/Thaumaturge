@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.api.research.scan.ScanTarget;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScannedBlock;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -121,8 +122,7 @@ public final class ScanNode implements IScannable {
     }
 
     private static Holder<IAspect> holder(Player player, ResourceKey<IAspect> key) {
-        return player.level()
-                .registryAccess()
+        return Entities.registryAccess(player)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .getOrThrow(key);
     }

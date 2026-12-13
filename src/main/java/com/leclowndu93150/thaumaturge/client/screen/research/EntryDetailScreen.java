@@ -41,6 +41,7 @@ import com.leclowndu93150.thaumaturge.network.ServerboundObtainNotePayload;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
 import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.ArrayDeque;
@@ -497,7 +498,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
     private int activeKnowledgeRowCount() {
         if (minecraft == null || minecraft.player == null) return 0;
         PlayerResearch knowledge = PlayerResearchAccess.of(minecraft.player);
-        HolderLookup.Provider registries = minecraft.player.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(minecraft.player);
         Optional<? extends HolderLookup.RegistryLookup<IResearchCategory>> lookupOpt =
                 registries.lookup(IResearchCategory.REGISTRY_KEY);
         if (lookupOpt.isEmpty()) return 0;
@@ -1050,10 +1051,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
     }
 
     private void drawPrereqIcon(GuiGraphics graphics, int x, int y, ResourceLocation prereq) {
-        Optional<Holder.Reference<IResearchEntry>> entry = minecraft
-                .player
-                .level()
-                .registryAccess()
+        Optional<Holder.Reference<IResearchEntry>> entry = Entities.registryAccess(minecraft.player)
                 .lookup(IResearchEntry.REGISTRY_KEY)
                 .flatMap(lookup -> lookup.get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, prereq)));
         if (entry.isPresent()) {
@@ -1825,7 +1823,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
 
     private AspectList knownAspects() {
         if (minecraft == null || minecraft.player == null) return AspectList.EMPTY;
-        HolderLookup.Provider registries = minecraft.player.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(minecraft.player);
         Optional<? extends HolderLookup.RegistryLookup<IAspect>> lookupOpt = registries.lookup(IAspect.REGISTRY_KEY);
         if (lookupOpt.isEmpty()) return AspectList.EMPTY;
         HolderLookup.RegistryLookup<IAspect> lookup = lookupOpt.get();
@@ -1871,7 +1869,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
         if (minecraft == null || minecraft.player == null) return false;
         PlayerResearch knowledge = PlayerResearchAccess.of(minecraft.player);
         Optional<? extends HolderLookup.RegistryLookup<IResearchCategory>> lookupOpt =
-                minecraft.player.level().registryAccess().lookup(IResearchCategory.REGISTRY_KEY);
+                Entities.registryAccess(minecraft.player).lookup(IResearchCategory.REGISTRY_KEY);
         if (lookupOpt.isEmpty()) return false;
         for (Holder.Reference<IResearchCategory> ref :
                 lookupOpt.get().listElements().toList()) {
@@ -1887,7 +1885,7 @@ public final class EntryDetailScreen extends AbstractTTScreen {
     private void drawKnowledges(GuiGraphics graphics, int x, int y, int mouseX, int mouseY, boolean inpage) {
         if (minecraft == null || minecraft.player == null) return;
         PlayerResearch knowledge = PlayerResearchAccess.of(minecraft.player);
-        HolderLookup.Provider registries = minecraft.player.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(minecraft.player);
         Optional<? extends HolderLookup.RegistryLookup<IResearchCategory>> lookupOpt =
                 registries.lookup(IResearchCategory.REGISTRY_KEY);
         if (lookupOpt.isEmpty()) return;

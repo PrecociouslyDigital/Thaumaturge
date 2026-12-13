@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.leclowndu93150.thaumaturge.content.research.PlayerKnowledge;
 import com.leclowndu93150.thaumaturge.content.research.ResearchManager;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.platform.world.TooltipContext;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.List;
@@ -55,7 +56,7 @@ public final class ItemResearchNote extends Item {
                     1.0F);
             serverPlayer.sendSystemMessage(Component.translatable(
                             "message.thaumaturge.research_note.learned",
-                            ResearchNotes.entryName(serverPlayer.level().registryAccess(), data.entry()))
+                            ResearchNotes.entryName(Entities.registryAccess(serverPlayer), data.entry()))
                     .withStyle(ChatFormatting.DARK_PURPLE));
             ResearchManager.advanceStage(serverPlayer, data.entry());
         }

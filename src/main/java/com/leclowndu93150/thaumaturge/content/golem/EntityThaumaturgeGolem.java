@@ -24,6 +24,7 @@ import com.leclowndu93150.thaumaturge.content.golem.ai.ReturnHomeGoal;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.content.world.space.SpaceFrame;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTEntityDataSerializers;
@@ -250,8 +251,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
 
     private void syncAccessoryStates() {
         GolemAccessoryStates synced = accessoryStates.synced();
-        int size =
-                synced.slots().isEmpty() ? 0 : synced.encodedSize(this.level().registryAccess());
+        int size = synced.slots().isEmpty() ? 0 : synced.encodedSize(Entities.registryAccess(this));
         if (size > ACCESSORY_SYNC_BUDGET_BYTES) {
             if (!accessorySyncOverBudget) {
                 accessorySyncOverBudget = true;
@@ -1099,7 +1099,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
 
     @Override
     public void addAdditionalSaveData(CompoundTag output) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.addAdditionalSaveData(output);
         TTNbt.store(output, "props", GolemProperties.CODEC, registries, properties());
         TTNbt.store(output, "homepos", BlockPos.CODEC, registries, getRestrictCenter());
@@ -1116,7 +1116,7 @@ public class EntityThaumaturgeGolem extends EntityOwnedConstruct implements IGol
 
     @Override
     public void readAdditionalSaveData(CompoundTag input) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.readAdditionalSaveData(input);
         TTNbt.read(input, "props", GolemProperties.CODEC, registries).ifPresent(this::applyBuild);
         // A Sable home can move while this entity is unloaded. Keep the saved position as a fallback.

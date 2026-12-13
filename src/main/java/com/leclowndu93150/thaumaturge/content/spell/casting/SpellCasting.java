@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
@@ -132,7 +133,7 @@ public final class SpellCasting {
         }
         Map<ResourceKey<IAspect>, Integer> split = WandVisHelper.primalSplit(
                 Math.round(pre.visCost() * WandEconomy.CENTIVIS_PER_VIS),
-                FocusItems.aspects(summary, player.level().registryAccess()));
+                FocusItems.aspects(summary, Entities.registryAccess(player)));
         if (!player.getAbilities().instabuild && !WandVisHelper.payCosts(wand, player, split, true, false)) {
             if (player instanceof ServerPlayer serverPlayer) {
                 TTActionBar.send(
@@ -150,7 +151,7 @@ public final class SpellCasting {
             return true;
         }
         Map<ResourceKey<IAspect>, Integer> split =
-                FocusItems.visSplit(summary, visShare, player.level().registryAccess());
+                FocusItems.visSplit(summary, visShare, Entities.registryAccess(player));
         return WandVisHelper.payCosts(wand, player, split, false, false);
     }
 

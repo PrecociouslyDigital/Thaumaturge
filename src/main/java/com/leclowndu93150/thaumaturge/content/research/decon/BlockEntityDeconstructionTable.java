@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEnt
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import java.util.List;
@@ -121,7 +122,7 @@ public final class BlockEntityDeconstructionTable extends AbstractSyncedBlockEnt
             return;
         }
         HolderLookup.RegistryLookup<IAspect> lookup =
-                player.level().registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY);
+                Entities.registryAccess(player).lookupOrThrow(IAspect.REGISTRY_KEY);
         ResourceLocation collected = resultAspect;
         lookup.get(ResourceKey.create(IAspect.REGISTRY_KEY, collected)).ifPresent(holder -> {
             AspectPools.grant(player, holder, 1);

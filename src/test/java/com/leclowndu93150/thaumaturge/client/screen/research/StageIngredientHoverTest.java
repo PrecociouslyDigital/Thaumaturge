@@ -24,6 +24,7 @@ import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponentPatch;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
@@ -72,7 +73,7 @@ class StageIngredientHoverTest {
         HolderLookup.RegistryLookup<IResearchEntry> entries = mock(HolderLookup.RegistryLookup.class);
         Holder.Reference<IResearchEntry> entry = mock(Holder.Reference.class);
         IResearchEntry research = mock(IResearchEntry.class);
-        when(minecraft.player.level().registryAccess()).thenReturn(registries);
+        when(Entities.registryAccess(minecraft.player)).thenReturn(registries);
         when(registries.lookup(IResearchEntry.REGISTRY_KEY)).thenReturn(Optional.of(entries));
         when(entries.get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, prerequisite)))
                 .thenReturn(Optional.of(entry));
@@ -97,7 +98,7 @@ class StageIngredientHoverTest {
         Holder<IAspect> aspect = Holder.direct(mock(IAspect.class));
         RegistryAccess registries = mock(RegistryAccess.class);
         HolderLookup.RegistryLookup<IAspect> registry = mock(HolderLookup.RegistryLookup.class);
-        when(minecraft.player.level().registryAccess()).thenReturn(registries);
+        when(Entities.registryAccess(minecraft.player)).thenReturn(registries);
         when(registries.lookupOrThrow(IAspect.REGISTRY_KEY)).thenReturn(registry);
         ResourceLocation prerequisite =
                 ResourceLocation.fromNamespaceAndPath("thaumaturge", "scanned/aspect/thaumaturge/aer");

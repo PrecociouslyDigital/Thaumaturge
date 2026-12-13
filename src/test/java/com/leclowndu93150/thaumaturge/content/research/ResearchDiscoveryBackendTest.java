@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.leclowndu93150.thaumaturge.api.capability.ResearchStatus;
 import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
 import com.leclowndu93150.thaumaturge.content.research.scan.ScanBindings;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import java.util.Optional;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
@@ -34,7 +35,7 @@ public final class ResearchDiscoveryBackendTest {
         ServerPlayer player = mock(ServerPlayer.class);
         RegistryAccess registries = mock(RegistryAccess.class);
         TestResearchLookup entries = mock(TestResearchLookup.class);
-        when(player.level().registryAccess()).thenReturn(registries);
+        when(Entities.registryAccess(player)).thenReturn(registries);
         when(registries.lookupOrThrow(IResearchEntry.REGISTRY_KEY)).thenReturn(entries);
         when(entries.get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, NON_ENTRY_SCAN)))
                 .thenReturn(Optional.empty());
@@ -57,7 +58,7 @@ public final class ResearchDiscoveryBackendTest {
     void craftReferenceDiscoveryLearnsTheItemKeyAndIgnoresIneligibleItems() {
         ServerPlayer player = mock(ServerPlayer.class);
         RegistryAccess registries = mock(RegistryAccess.class);
-        when(player.level().registryAccess()).thenReturn(registries);
+        when(Entities.registryAccess(player)).thenReturn(registries);
         PlayerKnowledge backend = new PlayerKnowledge();
         ResourceLocation craftedKey = ResearchManager.craftedKey(BuiltInRegistries.ITEM.getKey(Items.DIAMOND));
 

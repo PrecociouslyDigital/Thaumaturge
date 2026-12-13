@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.content.spell.world.SpellTargeting;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import java.util.ArrayList;
@@ -121,7 +122,7 @@ public final class SpellProjectile extends ThrowableProjectile implements IEntit
         output.putBoolean(HOMING_KEY, homing);
         output.putFloat(SPLASH_KEY, splash);
         output.putDouble(GRAVITY_KEY, gravity);
-        charge.save(output, this.level().registryAccess());
+        charge.save(output, Entities.registryAccess(this));
     }
 
     @Override
@@ -132,7 +133,7 @@ public final class SpellProjectile extends ThrowableProjectile implements IEntit
         homing = input.contains(HOMING_KEY) && input.getBoolean(HOMING_KEY);
         splash = input.contains(SPLASH_KEY) ? input.getFloat(SPLASH_KEY) : 0.0F;
         gravity = input.contains(GRAVITY_KEY) ? input.getDouble(GRAVITY_KEY) : 0.0;
-        charge.load(input, this.level().registryAccess());
+        charge.load(input, Entities.registryAccess(this));
     }
 
     @Override

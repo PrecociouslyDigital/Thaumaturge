@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.wands.WandEconomy;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
 import com.leclowndu93150.thaumaturge.platform.util.ColorMath;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.math.Axis;
 import java.text.DecimalFormat;
@@ -142,9 +143,9 @@ public final class CasterHudOverlay implements LayeredDraw.Layer {
         boolean hasFocus = FocusItems.isFocus(focusStack);
         Map<ResourceKey<IAspect>, Integer> costSplit = null;
         Optional<SpellSummary> summary =
-                hasFocus ? FocusItems.summary(focusStack, player.level().registryAccess(), null) : Optional.empty();
+                hasFocus ? FocusItems.summary(focusStack, Entities.registryAccess(player), null) : Optional.empty();
         if (summary.isPresent() && summary.get().vis() > 0.0F) {
-            costSplit = FocusItems.visSplit(summary.get(), 1.0F, player.level().registryAccess());
+            costSplit = FocusItems.visSplit(summary.get(), 1.0F, Entities.registryAccess(player));
         }
         float costModifier = wand.visCostFactor(casterStack, player, false);
         boolean sneak = player.isShiftKeyDown();
@@ -273,7 +274,7 @@ public final class CasterHudOverlay implements LayeredDraw.Layer {
         graphics.pose().popPose();
 
         if (hasFocus) {
-            BlockState picked = picksBlocks(focusStack, player.level().registryAccess())
+            BlockState picked = picksBlocks(focusStack, Entities.registryAccess(player))
                     ? wand.rememberedBlock(player.getMainHandItem())
                     : null;
             ItemStack pickedStack = picked == null

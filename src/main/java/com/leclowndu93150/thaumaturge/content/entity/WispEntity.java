@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.content.entity.ai.GhastLikeLookGoal;
 import com.leclowndu93150.thaumaturge.content.entity.ai.GhastLikeMoveControl;
 import com.leclowndu93150.thaumaturge.content.entity.ai.WispZapGoal;
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -100,8 +101,7 @@ public final class WispEntity extends Monster implements IEntityAspectSource {
         if (parsed == null) {
             return null;
         }
-        return this.level()
-                .registryAccess()
+        return Entities.registryAccess(this)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .get(ResourceKey.create(IAspect.REGISTRY_KEY, parsed))
                 .map(holder -> (Holder<IAspect>) holder)
@@ -115,7 +115,7 @@ public final class WispEntity extends Monster implements IEntityAspectSource {
     @Override
     public AspectList entityAspects() {
         Holder<IAspect> self = aspect();
-        var registry = this.level().registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY);
+        var registry = Entities.registryAccess(this).lookupOrThrow(IAspect.REGISTRY_KEY);
         AspectList aspects = AspectList.EMPTY
                 .add(registry.getOrThrow(TTAspects.AURAM), SELF_ASPECT_AMOUNT)
                 .add(registry.getOrThrow(TTAspects.VOLATUS), SELF_ASPECT_AMOUNT);
@@ -193,7 +193,7 @@ public final class WispEntity extends Monster implements IEntityAspectSource {
     }
 
     private void pickRandomAspect() {
-        var registry = this.level().registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY);
+        var registry = Entities.registryAccess(this).lookupOrThrow(IAspect.REGISTRY_KEY);
         boolean compound = this.random.nextInt(COMPOUND_TYPE_ONE_IN) == 0;
         List<Holder.Reference<IAspect>> pool = registry.listElements()
                 .filter(holder -> holder.value().isPrimal() != compound)

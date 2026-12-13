@@ -26,6 +26,7 @@ import com.leclowndu93150.thaumaturge.content.research.note.ResearchNoteData;
 import com.leclowndu93150.thaumaturge.network.ClientboundKnowledgeGainPayload;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.List;
 import java.util.Optional;
@@ -274,8 +275,7 @@ public final class ResearchManager {
         if (parts.length != 2) return false;
         ResourceLocation aspect = ResourceLocation.tryBuild(parts[0], parts[1]);
         if (aspect == null) return false;
-        return player.level()
-                .registryAccess()
+        return Entities.registryAccess(player)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .get(ResourceKey.create(IAspect.REGISTRY_KEY, aspect))
                 .map(holder -> AspectPoolAccess.isDiscovered(player, holder))
@@ -338,8 +338,7 @@ public final class ResearchManager {
     }
 
     private static @Nullable IResearchEntry entryOf(ServerPlayer player, ResourceLocation id) {
-        return player.level()
-                .registryAccess()
+        return Entities.registryAccess(player)
                 .lookup(IResearchEntry.REGISTRY_KEY)
                 .flatMap(lookup -> lookup.get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, id)))
                 .map(Holder.Reference::value)
@@ -424,8 +423,7 @@ public final class ResearchManager {
     }
 
     private static void notifyAddenda(ServerPlayer player, PlayerKnowledge knowledge, ResourceLocation completed) {
-        player.level()
-                .registryAccess()
+        Entities.registryAccess(player)
                 .lookup(IResearchEntry.REGISTRY_KEY)
                 .ifPresent(lookup -> lookup.listElements().forEach(holder -> {
                     ResourceLocation examinedId = holder.key().location();

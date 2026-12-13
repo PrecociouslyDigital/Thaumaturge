@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
 import com.leclowndu93150.thaumaturge.api.research.IResearchStage;
 import com.leclowndu93150.thaumaturge.api.research.ResearchParent;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -105,7 +106,7 @@ public final class ResearchProgression {
     }
 
     private static HolderLookup.RegistryLookup<IResearchEntry> entries(ServerPlayer player) {
-        return player.level().registryAccess().lookupOrThrow(IResearchEntry.REGISTRY_KEY);
+        return Entities.registryAccess(player).lookupOrThrow(IResearchEntry.REGISTRY_KEY);
     }
 
     private static void collect(

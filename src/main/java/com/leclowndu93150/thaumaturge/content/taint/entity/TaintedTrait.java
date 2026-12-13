@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.entity.trait.MobTraits;
 import com.leclowndu93150.thaumaturge.content.taint.spread.TaintOrigins;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.Map;
 import net.minecraft.core.Holder;
@@ -125,7 +126,7 @@ public final class TaintedTrait implements MobTrait {
     @Override
     public AspectList aspects(LivingEntity mob) {
         Holder<IAspect> vitium =
-                mob.level().registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(TTAspects.VITIUM);
+                Entities.registryAccess(mob).lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(TTAspects.VITIUM);
         return AspectList.EMPTY.add(vitium, VITIUM);
     }
 

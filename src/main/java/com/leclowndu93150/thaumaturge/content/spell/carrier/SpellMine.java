@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellTargeting;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import com.mojang.serialization.Codec;
@@ -91,17 +92,17 @@ public final class SpellMine extends ThrowableProjectile implements IEntityAddit
 
     @Override
     public void addAdditionalSaveData(CompoundTag output) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.addAdditionalSaveData(output);
-        charge.save(output, this.level().registryAccess());
+        charge.save(output, Entities.registryAccess(this));
         TTNbt.store(output, TRAP_KEY, Trap.CODEC, registries, new Trap(armed(), allies));
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag input) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.readAdditionalSaveData(input);
-        charge.load(input, this.level().registryAccess());
+        charge.load(input, Entities.registryAccess(this));
         Trap trap = TTNbt.read(input, TRAP_KEY, Trap.CODEC, registries).orElse(Trap.UNSET);
         entityData.set(ARMED, trap.armed());
         allies = trap.allies();

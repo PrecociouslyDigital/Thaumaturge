@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.api.research.scan.ScanKeys;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
 import com.leclowndu93150.thaumaturge.network.ClientboundKnowledgeGainPayload;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
@@ -35,8 +36,7 @@ public final class ResearchGrants {
     }
 
     private static Holder<IAspect> randomPrimal(ServerPlayer player) {
-        List<Holder.Reference<IAspect>> primals = player.level()
-                .registryAccess()
+        List<Holder.Reference<IAspect>> primals = Entities.registryAccess(player)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .listElements()
                 .filter(aspect -> aspect.value().isPrimal())
@@ -45,8 +45,7 @@ public final class ResearchGrants {
     }
 
     private static Holder<IAspect> randomDiscoveredCompound(ServerPlayer player) {
-        List<Holder.Reference<IAspect>> compounds = player.level()
-                .registryAccess()
+        List<Holder.Reference<IAspect>> compounds = Entities.registryAccess(player)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .listElements()
                 .filter(aspect -> !aspect.value().isPrimal())
@@ -60,8 +59,7 @@ public final class ResearchGrants {
 
     public static int grantAll(ServerPlayer player) {
         PlayerKnowledge knowledge = (PlayerKnowledge) PlayerResearchAccess.of(player);
-        List<Holder.Reference<IResearchEntry>> entries = player.level()
-                .registryAccess()
+        List<Holder.Reference<IResearchEntry>> entries = Entities.registryAccess(player)
                 .lookupOrThrow(IResearchEntry.REGISTRY_KEY)
                 .listElements()
                 .toList();
@@ -100,8 +98,7 @@ public final class ResearchGrants {
                         player, new ClientboundKnowledgeGainPayload(KnowledgeType.OBSERVATION, category, 1));
             }
         }
-        for (Holder.Reference<IAspect> aspect : player.level()
-                .registryAccess()
+        for (Holder.Reference<IAspect> aspect : Entities.registryAccess(player)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .listElements()
                 .toList()) {
@@ -121,8 +118,7 @@ public final class ResearchGrants {
     public static void forgetAspects(ServerPlayer player) {
         AspectPools.resetForCommand(player);
         PlayerResearch knowledge = PlayerResearchAccess.of(player);
-        for (Holder.Reference<IAspect> aspect : player.level()
-                .registryAccess()
+        for (Holder.Reference<IAspect> aspect : Entities.registryAccess(player)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .listElements()
                 .toList()) {

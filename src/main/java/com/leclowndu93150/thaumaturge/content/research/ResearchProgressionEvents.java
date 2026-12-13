@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.crystal.BlockCrystal;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -93,7 +94,7 @@ public final class ResearchProgressionEvents {
     }
 
     private static boolean isCraftReference(ServerPlayer player, ItemStack crafted) {
-        return CraftReferenceHolder.isReference(player.level().registryAccess(), crafted.getItem());
+        return CraftReferenceHolder.isReference(Entities.registryAccess(player), crafted.getItem());
     }
 
     @SubscribeEvent

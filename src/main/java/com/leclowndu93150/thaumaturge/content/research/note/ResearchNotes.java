@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.api.research.KnowledgeReward;
 import com.leclowndu93150.thaumaturge.content.research.PlayerKnowledge;
 import com.leclowndu93150.thaumaturge.content.research.table.MenuResearchTable;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -118,8 +119,7 @@ public final class ResearchNotes {
 
     public static boolean obtainNote(ServerPlayer player, ResourceLocation entryId, int ordinal) {
         ResourceKey<IResearchEntry> key = ResourceKey.create(IResearchEntry.REGISTRY_KEY, entryId);
-        IResearchEntry entry = player.level()
-                .registryAccess()
+        IResearchEntry entry = Entities.registryAccess(player)
                 .lookupOrThrow(IResearchEntry.REGISTRY_KEY)
                 .get(key)
                 .map(holder -> holder.value())
@@ -139,7 +139,7 @@ public final class ResearchNotes {
         }
         consumeInk(player, false);
         consumeItem(player, Items.PAPER);
-        AspectList anchors = anchors(player.level().registryAccess(), entry);
+        AspectList anchors = anchors(Entities.registryAccess(player), entry);
         ResearchNoteData data =
                 NoteGenerator.generate(entryId, ordinal, anchors, entry.complexity(), player.getRandom());
         ItemStack note = new ItemStack(TTItems.RESEARCH_NOTE.get());

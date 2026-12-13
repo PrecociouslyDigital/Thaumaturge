@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
 import com.leclowndu93150.thaumaturge.client.render.research.EntryIconRenderer;
 import com.leclowndu93150.thaumaturge.network.ServerboundClearResearchFlagsPayload;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -41,9 +42,7 @@ public final class ResearchToastEvents {
             if (!knowledge.hasFlag(research, ResearchFlag.POPUP)) {
                 continue;
             }
-            mc.player
-                    .level()
-                    .registryAccess()
+            Entities.registryAccess(mc.player)
                     .lookup(IResearchEntry.REGISTRY_KEY)
                     .flatMap(lookup -> lookup.get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, research)))
                     .ifPresent(holder -> mc.getToasts()

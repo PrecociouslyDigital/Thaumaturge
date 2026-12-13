@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.content.aspect.EntityAspects;
 import com.leclowndu93150.thaumaturge.content.research.PlayerKnowledge;
 import com.leclowndu93150.thaumaturge.content.research.ResearchGrants;
 import com.leclowndu93150.thaumaturge.content.research.ResearchManager;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -25,9 +26,7 @@ public final class ScanBindings implements ScanningManager.Bindings {
         if (!(player instanceof ServerPlayer serverPlayer)) {
             return false;
         }
-        boolean hasEntry = serverPlayer
-                .level()
-                .registryAccess()
+        boolean hasEntry = Entities.registryAccess(serverPlayer)
                 .lookupOrThrow(IResearchEntry.REGISTRY_KEY)
                 .get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, research))
                 .isPresent();

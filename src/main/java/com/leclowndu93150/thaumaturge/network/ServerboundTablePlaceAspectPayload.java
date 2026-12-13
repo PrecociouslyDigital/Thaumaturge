@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.leclowndu93150.thaumaturge.platform.network.CustomPacketPayload;
 import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -43,8 +44,7 @@ public record ServerboundTablePlaceAspectPayload(BlockPos pos, int q, int r, Opt
             }
             ServerPlayer player = (ServerPlayer) context.player();
             Holder<IAspect> holder = payload.aspect()
-                    .flatMap(id -> player.level()
-                            .registryAccess()
+                    .flatMap(id -> Entities.registryAccess(player)
                             .lookupOrThrow(IAspect.REGISTRY_KEY)
                             .get(ResourceKey.create(IAspect.REGISTRY_KEY, id)))
                     .map(reference -> (Holder<IAspect>) reference)

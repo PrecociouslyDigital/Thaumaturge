@@ -21,6 +21,7 @@ import com.leclowndu93150.thaumaturge.api.research.scan.ScannedStack;
 import com.leclowndu93150.thaumaturge.content.research.link.ResearchLinkData;
 import com.leclowndu93150.thaumaturge.content.research.scan.ScanBindings;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -127,7 +128,7 @@ final class ResearchProgressionDataParityTest {
         Inventory inventory = mock(Inventory.class);
         Level level = mock(Level.class);
         when(player.getUUID()).thenReturn(new UUID(1L, 2L));
-        when(player.level().registryAccess()).thenReturn(registries);
+        when(Entities.registryAccess(player)).thenReturn(registries);
         when(Attachments.getData(player, TTAttachments.KNOWLEDGE)).thenReturn(knowledge);
         when(player.getInventory()).thenReturn(inventory);
         when(inventory.getContainerSize()).thenReturn(1);
