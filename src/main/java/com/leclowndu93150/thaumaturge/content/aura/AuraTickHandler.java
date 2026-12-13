@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.content.aura.pressure.FluxPressureEvents;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFluxAuraFloor;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFluxOutbreaks;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.util.Shuffle;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -219,18 +220,9 @@ public final class AuraTickHandler {
         return pickLowest(new ArrayList<>(neighbours), AuraData::getFlux, random);
     }
 
-    private static void shuffle(List<AuraData> list, RandomSource random) {
-        for (int i = list.size() - 1; i > 0; i--) {
-            int j = random.nextInt(i + 1);
-            AuraData swapped = list.get(i);
-            list.set(i, list.get(j));
-            list.set(j, swapped);
-        }
-    }
-
     private static @Nullable AuraData pickLowest(
             List<AuraData> candidates, ToDoubleFunction<AuraData> pool, RandomSource random) {
-        shuffle(candidates, random);
+        Shuffle.shuffle(candidates, random);
         return candidates.stream().min(Comparator.comparingDouble(pool)).orElse(null);
     }
 

@@ -7,14 +7,13 @@ import com.leclowndu93150.thaumaturge.content.taint.TaintHelper;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintBlooms;
 import com.leclowndu93150.thaumaturge.content.taint.ecology.TaintEcology;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
+import com.leclowndu93150.thaumaturge.platform.util.Shuffle;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -184,13 +183,11 @@ public abstract class FluxGooFluid extends ForgeFlowingFluid {
             return;
         }
 
-        ObjectArrayList<BlockPos> order = new ObjectArrayList<>(parties);
-        Util.shuffle(order, level.getRandom());
-
-        int share = total / order.size();
-        int leftover = total % order.size();
-        for (int index = 0; index < order.size(); index++) {
-            BlockPos party = order.get(index);
+        Shuffle.shuffle(parties, level.getRandom());
+        int share = total / parties.size();
+        int leftover = total % parties.size();
+        for (int index = 0; index < parties.size(); index++) {
+            BlockPos party = parties.get(index);
             int wanted = share + (index < leftover ? 1 : 0);
             BlockState currentState = level.getBlockState(party);
             int current = currentState.is(TTBlocks.FLUX_GOO.get())
