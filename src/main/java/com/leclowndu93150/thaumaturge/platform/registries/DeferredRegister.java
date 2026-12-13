@@ -5,9 +5,8 @@ import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -31,11 +30,24 @@ public class DeferredRegister<T> {
     private final String namespace;
     private final net.minecraftforge.registries.DeferredRegister<T> forge;
     private final List<DeferredHolder<T, ? extends T>> entries = new ArrayList<>();
+    private final boolean builtOnFirstUse;
+
+    /**
+     * Registries whose entries 1.21 code holds as Holder&lt;E&gt; and the port reads as plain E, some of them in static
+     * fields. Their entries are built on first use, so a holder answers {@code get()} before Forge fills the registry.
+     */
+    private static final Set<ResourceKey<?>> BUILT_ON_FIRST_USE =
+            Set.of(Registries.MOB_EFFECT, Registries.ATTRIBUTE, Registries.POTION);
 
     protected DeferredRegister(ResourceKey<? extends Registry<T>> registryKey, String namespace) {
+        this(registryKey, namespace, BUILT_ON_FIRST_USE.contains(registryKey));
+    }
+
+    private DeferredRegister(ResourceKey<? extends Registry<T>> registryKey, String namespace, boolean builtOnFirstUse) {
         this.registryKey = registryKey;
         this.namespace = namespace;
         this.forge = net.minecraftforge.registries.DeferredRegister.create(registryKey, namespace);
+        this.builtOnFirstUse = builtOnFirstUse;
     }
 
     public static <T> DeferredRegister<T> create(ResourceKey<? extends Registry<T>> registryKey, String namespace) {
@@ -65,8 +77,14 @@ public class DeferredRegister<T> {
 
     public <I extends T> DeferredHolder<T, I> register(String name, Function<ResourceLocation, ? extends I> factory) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(namespace, name);
-        RegistryObject<I> object = forge.register(name, () -> factory.apply(id));
-        DeferredHolder<T, I> holder = createHolder(ResourceKey.create(registryKey, id), object);
+        ResourceKey<T> key = ResourceKey.create(registryKey, id);
+        DeferredHolder<T, I> holder;
+        if (builtOnFirstUse) {
+            Supplier<I> entry = Suppliers.memoize(() -> factory.apply(id));
+            holder = new PrebuiltHolder<>(key, forge.register(name, entry), entry);
+        } else {
+            holder = createHolder(key, forge.register(name, () -> factory.apply(id)));
+        }
         entries.add(holder);
         return holder;
     }
@@ -215,43 +233,11 @@ public class DeferredRegister<T> {
         }
     }
 
+    /** Component types are built on first use: item properties read them while items register. */
     public static class DataComponents extends DeferredRegister<DataComponentType<?>> {
-        private final Map<ResourceLocation, Supplier<? extends DataComponentType<?>>> types = new HashMap<>();
-
         protected DataComponents(ResourceKey<Registry<DataComponentType<?>>> registryKey, String namespace) {
-            super(registryKey, namespace);
+            super(registryKey, namespace, true);
             makeRegistry(builder -> builder.sync(false));
-        }
-
-        /**
-         * Builds each type once, on first use, so its holder answers {@code get()} before the registry fills in.
-         * Item properties read component types while items register, and Forge fills mod registries after items.
-         */
-        @Override
-        public <I extends DataComponentType<?>> DeferredHolder<DataComponentType<?>, I> register(
-                String name, Function<ResourceLocation, ? extends I> factory) {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(getNamespace(), name);
-            Supplier<I> type = Suppliers.memoize(() -> factory.apply(id));
-            types.put(id, type);
-            return super.register(name, ignored -> type.get());
-        }
-
-        @Override
-        @SuppressWarnings("unchecked")
-        protected <I extends DataComponentType<?>> DeferredHolder<DataComponentType<?>, I> createHolder(
-                ResourceKey<DataComponentType<?>> key, RegistryObject<I> object) {
-            Supplier<I> type = (Supplier<I>) types.get(key.location());
-            return new DeferredHolder<>(key, object) {
-                @Override
-                public I get() {
-                    return type.get();
-                }
-
-                @Override
-                public I value() {
-                    return type.get();
-                }
-            };
         }
 
         public <D> DeferredHolder<DataComponentType<?>, DataComponentType<D>> registerComponentType(
@@ -259,6 +245,25 @@ public class DeferredRegister<T> {
             return register(
                     name,
                     id -> builder.apply(DataComponentType.builder()).build().bind(id));
+        }
+    }
+
+    private static final class PrebuiltHolder<R, T extends R> extends DeferredHolder<R, T> {
+        private final Supplier<T> entry;
+
+        private PrebuiltHolder(ResourceKey<R> key, RegistryObject<T> object, Supplier<T> entry) {
+            super(key, object);
+            this.entry = entry;
+        }
+
+        @Override
+        public T get() {
+            return entry.get();
+        }
+
+        @Override
+        public T value() {
+            return entry.get();
         }
     }
 }
