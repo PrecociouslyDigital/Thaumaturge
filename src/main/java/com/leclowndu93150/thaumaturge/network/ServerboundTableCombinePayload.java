@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.leclowndu93150.thaumaturge.platform.network.CustomPacketPayload;
 import com.leclowndu93150.thaumaturge.platform.network.IPayloadContext;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
@@ -53,8 +54,7 @@ public record ServerboundTableCombinePayload(
     }
 
     private static @Nullable Holder<IAspect> resolve(ServerPlayer player, ResourceLocation id) {
-        return player.level()
-                .registryAccess()
+        return Entities.registryAccess(player)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .get(ResourceKey.create(IAspect.REGISTRY_KEY, id))
                 .map(reference -> (Holder<IAspect>) reference)

@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.crucible.CrucibleEvent;
 import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.crystal.BlockCrystal;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -91,7 +92,7 @@ public final class ResearchProgressionEvents {
     }
 
     private static boolean isCraftReference(ServerPlayer player, ItemStack crafted) {
-        return CraftReferenceHolder.isReference(player.level().registryAccess(), crafted.getItem());
+        return CraftReferenceHolder.isReference(Entities.registryAccess(player), crafted.getItem());
     }
 
     @SubscribeEvent

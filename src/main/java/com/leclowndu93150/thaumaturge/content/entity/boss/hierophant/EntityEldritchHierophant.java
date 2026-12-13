@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.entity.boss.EntityThaumaturgeBoss;
 import com.leclowndu93150.thaumaturge.content.entity.loot.FloatingDrops;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
 import com.mojang.serialization.Codec;
@@ -518,7 +519,7 @@ public final class EntityEldritchHierophant extends EntityThaumaturgeBoss {
 
     @Override
     public void addAdditionalSaveData(CompoundTag output) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.addAdditionalSaveData(output);
         TTNbt.store(output, "ArenaOrigin", Vec3.CODEC, registries, arenaOrigin());
         TTNbt.store(output, "Awakened", Codec.BOOL, registries, awakened());
@@ -528,7 +529,7 @@ public final class EntityEldritchHierophant extends EntityThaumaturgeBoss {
 
     @Override
     public void readAdditionalSaveData(CompoundTag input) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.readAdditionalSaveData(input);
         arenaOrigin = TTNbt.read(input, "ArenaOrigin", Vec3.CODEC, registries).orElse(position());
         entityData.set(

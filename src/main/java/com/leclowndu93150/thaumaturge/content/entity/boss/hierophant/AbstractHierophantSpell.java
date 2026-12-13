@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.entity.boss.hierophant;
 import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellContinuation;
 import com.leclowndu93150.thaumaturge.api.spell.cast.SpellTarget;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -168,11 +169,11 @@ public abstract class AbstractHierophantSpell extends Entity {
 
     @Override
     protected final void readAdditionalSaveData(CompoundTag input) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
     }
 
     @Override
     protected final void addAdditionalSaveData(CompoundTag output) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
     }
 }

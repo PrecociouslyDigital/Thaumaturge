@@ -17,6 +17,7 @@ import com.leclowndu93150.thaumaturge.content.research.note.ResearchNotes;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
@@ -277,7 +278,7 @@ public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity im
 
     private @Nullable Holder<IAspect> combinationResult(
             ServerPlayer player, Holder<IAspect> first, Holder<IAspect> second) {
-        return AspectCombinations.result(player.level().registryAccess(), first, second);
+        return AspectCombinations.result(Entities.registryAccess(player), first, second);
     }
 
     public void duplicateNote(ServerPlayer player) {
@@ -310,8 +311,7 @@ public final class BlockEntityResearchTable extends AbstractSyncedBlockEntity im
     }
 
     public @Nullable AspectList duplicationCost(Player player, ResearchNoteData data) {
-        IResearchEntry entry = player.level()
-                .registryAccess()
+        IResearchEntry entry = Entities.registryAccess(player)
                 .lookupOrThrow(IResearchEntry.REGISTRY_KEY)
                 .get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, data.entry()))
                 .map(Holder.Reference::value)

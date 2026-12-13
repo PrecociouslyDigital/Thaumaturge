@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.entity;
 import com.leclowndu93150.thaumaturge.content.world.space.LevelSpaces;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -128,7 +129,7 @@ public final class EntityFallingTaint extends Entity implements IEntityAdditiona
 
     @Override
     public void addAdditionalSaveData(CompoundTag output) {
-        TTNbt.store(output, "Block", BlockState.CODEC, this.level().registryAccess(), fallTile);
+        TTNbt.store(output, "Block", BlockState.CODEC, Entities.registryAccess(this), fallTile);
         output.putLong("Origin", originPos.asLong());
         output.putInt("Time", fallTime);
     }
@@ -140,7 +141,7 @@ public final class EntityFallingTaint extends Entity implements IEntityAdditiona
         if (!resolved.isAir()) {
             fallTile = resolved;
         }
-        TTNbt.read(input, "Block", BlockState.CODEC, this.level().registryAccess())
+        TTNbt.read(input, "Block", BlockState.CODEC, Entities.registryAccess(this))
                 .filter(state -> !state.isAir())
                 .ifPresent(state -> fallTile = state);
         originPos = BlockPos.of(input.getLong("Origin"));

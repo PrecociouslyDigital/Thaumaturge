@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
@@ -43,7 +44,7 @@ public final class CelestialNotesItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer serverPlayer) {
             for (ResourceKey<IAspect> key : aspectsFor(bodyOf(stack))) {
-                Holder<IAspect> holder = Aspects.resolve(serverPlayer.level().registryAccess(), key);
+                Holder<IAspect> holder = Aspects.resolve(Entities.registryAccess(serverPlayer), key);
                 if (holder != null) {
                     AspectPools.grant(serverPlayer, holder, STUDY_POINTS);
                 }

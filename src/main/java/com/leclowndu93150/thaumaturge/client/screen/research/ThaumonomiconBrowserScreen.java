@@ -22,6 +22,7 @@ import com.leclowndu93150.thaumaturge.client.screen.tooltip.TTTooltipRenderer;
 import com.leclowndu93150.thaumaturge.network.ServerboundClearResearchFlagsPayload;
 import com.leclowndu93150.thaumaturge.network.ServerboundUnlockResearchPayload;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
@@ -215,10 +216,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
             return browser;
         }
         ResourceLocation entryId = persistedEntryId;
-        return minecraft
-                .player
-                .level()
-                .registryAccess()
+        return Entities.registryAccess(minecraft.player)
                 .lookup(IResearchEntry.REGISTRY_KEY)
                 .flatMap(lookup -> lookup.get(ResourceKey.create(IResearchEntry.REGISTRY_KEY, entryId)))
                 .<Screen>map(holder -> new EntryDetailScreen(holder, entryId, browser))
@@ -304,10 +302,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
         categoriesOther.clear();
         nodesByCategory.clear();
         allEntries.clear();
-        minecraft
-                .player
-                .level()
-                .registryAccess()
+        Entities.registryAccess(minecraft.player)
                 .lookup(IResearchCategory.REGISTRY_KEY)
                 .ifPresent(lookup -> lookup.listElements()
                         .forEach(ref -> ref.unwrapKey().ifPresent(key -> {
@@ -318,10 +313,7 @@ public final class ThaumonomiconBrowserScreen extends AbstractTTScreen {
                             }
                         })));
         categoriesTT.sort(Comparator.comparingInt(ref -> ref.value().index()));
-        minecraft
-                .player
-                .level()
-                .registryAccess()
+        Entities.registryAccess(minecraft.player)
                 .lookup(IResearchEntry.REGISTRY_KEY)
                 .ifPresent(lookup -> lookup.listElements()
                         .forEach(holder -> holder.unwrapKey().ifPresent(key -> {

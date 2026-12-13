@@ -46,6 +46,7 @@ import com.leclowndu93150.thaumaturge.content.warp.WarpEvents;
 import com.leclowndu93150.thaumaturge.data.worldgen.feature.TTConfiguredFeatures;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
@@ -508,8 +509,7 @@ public final class TTCommands {
     private static int grantAspect(CommandContext<CommandSourceStack> ctx, int amount) throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         ResourceKey<IAspect> key = registryKey(ctx, "aspect", IAspect.REGISTRY_KEY, ERROR_INVALID_ASPECT);
-        Holder<IAspect> aspect = player.level()
-                .registryAccess()
+        Holder<IAspect> aspect = Entities.registryAccess(player)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .getOrThrow(key);
         AspectPools.grantForCommand(player, aspect, amount);
@@ -520,8 +520,7 @@ public final class TTCommands {
     private static int giveJar(CommandContext<CommandSourceStack> ctx, int amount) throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         ResourceKey<IAspect> key = registryKey(ctx, "aspect", IAspect.REGISTRY_KEY, ERROR_INVALID_ASPECT);
-        Holder<IAspect> aspect = player.level()
-                .registryAccess()
+        Holder<IAspect> aspect = Entities.registryAccess(player)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .getOrThrow(key);
         ItemStack jar = new ItemStack(TTItems.JAR_NORMAL.get());
@@ -539,7 +538,7 @@ public final class TTCommands {
     private static int giveReservoir(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         HolderLookup.RegistryLookup<IAspect> aspects =
-                player.level().registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY);
+                Entities.registryAccess(player).lookupOrThrow(IAspect.REGISTRY_KEY);
         AspectList contents = parseAspectPairs(
                 ctx.getSource(),
                 aspects,
@@ -658,8 +657,7 @@ public final class TTCommands {
     private static int grantGate(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         ResourceKey<IResearchEntry> key = registryKey(ctx, "entry", IResearchEntry.REGISTRY_KEY, ERROR_INVALID_GATE);
-        Holder<IResearchEntry> holder = player.level()
-                .registryAccess()
+        Holder<IResearchEntry> holder = Entities.registryAccess(player)
                 .lookupOrThrow(IResearchEntry.REGISTRY_KEY)
                 .getOrThrow(key);
         String id = key.location().toString();
@@ -1014,14 +1012,13 @@ public final class TTCommands {
         ResourceLocation id = ResourceLocation.tryBuild(TTIds.MODID, tag);
         ResourceKey<IAspect> key = id == null ? null : ResourceKey.create(IAspect.REGISTRY_KEY, id);
         if (key == null
-                || player.level()
-                        .registryAccess()
+                || Entities.registryAccess(player)
                         .lookupOrThrow(IAspect.REGISTRY_KEY)
                         .get(key)
                         .isEmpty()) {
             throw ERROR_INVALID_ASPECT.create(tag);
         }
-        player.getInventory().add(EssentiaCrystalFactory.of(player.level().registryAccess(), key));
+        player.getInventory().add(EssentiaCrystalFactory.of(Entities.registryAccess(player), key));
         success(ctx.getSource(), "crystal", tag);
         return Command.SINGLE_SUCCESS;
     }

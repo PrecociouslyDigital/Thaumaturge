@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.compat.jei.category.AspectCompositionCateg
 import com.leclowndu93150.thaumaturge.compat.jei.category.AspectFromStacksCategory;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
@@ -114,8 +115,7 @@ public final class AspectJeiSync {
         }
         IIngredientManager ingredients = current.getIngredientManager();
         Set<ResourceLocation> changedIds = new HashSet<>();
-        player.level()
-                .registryAccess()
+        Entities.registryAccess(player)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .listElements()
                 .forEach(ref -> {

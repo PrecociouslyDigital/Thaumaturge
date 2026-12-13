@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.research.scan.ScanTarget;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScannedSky;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanningManager;
 import com.leclowndu93150.thaumaturge.content.research.pool.AspectPools;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -24,8 +25,7 @@ public final class ScanAspectDiscovery implements IScannable {
         if (target instanceof ScannedSky) {
             return false;
         }
-        Holder<IAspect> holder = player.level()
-                .registryAccess()
+        Holder<IAspect> holder = Entities.registryAccess(player)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .get(aspect)
                 .orElse(null);

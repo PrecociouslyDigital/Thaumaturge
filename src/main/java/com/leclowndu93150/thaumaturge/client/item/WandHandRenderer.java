@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.client.model.WandItemSpecialRenderer;
 import com.leclowndu93150.thaumaturge.content.spell.delivery.RayDelivery;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItems;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -87,7 +88,7 @@ public final class WandHandRenderer {
             boolean aimingBeam = spell != null
                     && spell.style() == CastStyle.CHANNELED
                     && spell.nodes().stream()
-                            .anyMatch(node -> Spells.part(player.level().registryAccess(), node.part())
+                            .anyMatch(node -> Spells.part(Entities.registryAccess(player), node.part())
                                     .filter(part -> part.behavior() instanceof RayDelivery ray
                                             && ray.visual() == RayDelivery.Visual.BEAM)
                                     .isPresent());

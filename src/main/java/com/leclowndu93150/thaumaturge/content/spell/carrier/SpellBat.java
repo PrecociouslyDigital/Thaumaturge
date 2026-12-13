@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.content.entity.IBatAnimated;
 import com.leclowndu93150.thaumaturge.content.spell.world.SpellTargeting;
 import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import java.util.List;
 import java.util.UUID;
@@ -123,7 +124,7 @@ public final class SpellBat extends Monster implements TraceableEntity, IEntityA
 
     @Override
     public void addAdditionalSaveData(CompoundTag output) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.addAdditionalSaveData(output);
         charge.save(output, registries);
         if (owner != null) output.putUUID("owner", owner);
@@ -132,7 +133,7 @@ public final class SpellBat extends Monster implements TraceableEntity, IEntityA
 
     @Override
     public void readAdditionalSaveData(CompoundTag input) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.readAdditionalSaveData(input);
         charge.load(input, registries);
         owner = input.hasUUID("owner") ? input.getUUID("owner") : null;

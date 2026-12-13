@@ -9,6 +9,7 @@ import com.leclowndu93150.thaumaturge.network.ClientboundAspectGainPayload;
 import com.leclowndu93150.thaumaturge.network.ClientboundUpdateJEIAspectListPayload;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.Collection;
@@ -209,8 +210,7 @@ public final class AspectPools {
 
     public static int grantAllForCommand(ServerPlayer player, int amount) {
         AspectPoolData data = data(player);
-        List<Holder.Reference<IAspect>> aspects = player.level()
-                .registryAccess()
+        List<Holder.Reference<IAspect>> aspects = Entities.registryAccess(player)
                 .lookupOrThrow(IAspect.REGISTRY_KEY)
                 .listElements()
                 .toList();

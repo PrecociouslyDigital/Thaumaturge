@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.api.research.ResearchParent;
 import com.leclowndu93150.thaumaturge.api.research.pool.AspectPoolAccess;
 import com.leclowndu93150.thaumaturge.content.research.link.ResearchLinkData;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import com.mojang.serialization.Lifecycle;
 import java.util.List;
@@ -121,7 +122,7 @@ final class ResearchManagerIntegrationTest {
         MappedRegistry<IAspect> aspects = new MappedRegistry<>(IAspect.REGISTRY_KEY, Lifecycle.stable());
         Holder.Reference<IAspect> aspect = Registry.registerForHolder(aspects, id, mock(IAspect.class));
         ServerPlayer player = mock(ServerPlayer.class);
-        when(player.level().registryAccess()).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(aspects)));
+        when(Entities.registryAccess(player)).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(aspects)));
         PlayerKnowledge knowledge = new PlayerKnowledge();
         try (var pools = mockStatic(AspectPoolAccess.class)) {
             assertFalse(ResearchManager.requirementSatisfied(player, knowledge, requirement));
@@ -191,7 +192,7 @@ final class ResearchManagerIntegrationTest {
         Registry.register(entries, CHILD, child);
         ServerPlayer player = mock(ServerPlayer.class);
         when(player.getUUID()).thenReturn(new UUID(1L, 2L));
-        when(player.level().registryAccess()).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(entries)));
+        when(Entities.registryAccess(player)).thenReturn(new RegistryAccess.ImmutableRegistryAccess(List.of(entries)));
         when(Attachments.getData(player, TTAttachments.KNOWLEDGE)).thenReturn(knowledge);
         return player;
     }

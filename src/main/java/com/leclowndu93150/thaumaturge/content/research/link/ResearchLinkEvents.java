@@ -6,6 +6,7 @@ import com.leclowndu93150.thaumaturge.api.research.IResearchEntry;
 import com.leclowndu93150.thaumaturge.api.research.ResearchEvent;
 import com.leclowndu93150.thaumaturge.content.research.PlayerKnowledge;
 import com.leclowndu93150.thaumaturge.content.research.ResearchManager;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -147,7 +148,7 @@ public final class ResearchLinkEvents {
     private static void applyUnion(ServerPlayer player, ResearchLinkData.Link link) {
         PlayerKnowledge knowledge = (PlayerKnowledge) PlayerResearchAccess.of(player);
         HolderLookup.RegistryLookup<IResearchEntry> entries =
-                player.level().registryAccess().lookupOrThrow(IResearchEntry.REGISTRY_KEY);
+                Entities.registryAccess(player).lookupOrThrow(IResearchEntry.REGISTRY_KEY);
         boolean changed = false;
         boolean progressed;
         do {

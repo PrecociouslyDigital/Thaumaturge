@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
 import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -282,8 +283,7 @@ public final class PlayerKnowledge implements PlayerResearch {
     }
 
     public void applyAutoUnlock(ServerPlayer player) {
-        player.level()
-                .registryAccess()
+        Entities.registryAccess(player)
                 .lookup(IResearchEntry.REGISTRY_KEY)
                 .ifPresent(lookup -> lookup.listElements().forEach(holder -> {
                     if (!holder.value().hasMeta(ResearchEntryMeta.AUTOUNLOCK)) {

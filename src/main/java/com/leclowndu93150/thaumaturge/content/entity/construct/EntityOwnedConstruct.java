@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.entity.construct;
 
 import com.leclowndu93150.thaumaturge.content.misc.TTActionBar;
+import com.leclowndu93150.thaumaturge.platform.world.Entities;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import java.util.Optional;
 import java.util.UUID;
@@ -190,7 +191,7 @@ public abstract class EntityOwnedConstruct extends PathfinderMob implements Owna
 
     @Override
     public void addAdditionalSaveData(CompoundTag output) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.addAdditionalSaveData(output);
         output.putBoolean(COMMISSIONED_KEY, commissioned);
         if (getOwnerUUID() != null) output.putUUID(MASTER_KEY, getOwnerUUID());
@@ -198,7 +199,7 @@ public abstract class EntityOwnedConstruct extends PathfinderMob implements Owna
 
     @Override
     public void readAdditionalSaveData(CompoundTag input) {
-        HolderLookup.Provider registries = this.level().registryAccess();
+        HolderLookup.Provider registries = Entities.registryAccess(this);
         super.readAdditionalSaveData(input);
         commissioned = (input.contains(COMMISSIONED_KEY) ? input.getBoolean(COMMISSIONED_KEY) : false);
         entityData.set(MASTER, input.hasUUID(MASTER_KEY) ? Optional.of(input.getUUID(MASTER_KEY)) : Optional.empty());
