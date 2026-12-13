@@ -20,7 +20,8 @@
     "HolderReferenceMixin"
   ],
   "client": [
-    "ClientLevelEntityTickMixin"
+    "ClientLevelEntityTickMixin",
+    "HumanoidArmorLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

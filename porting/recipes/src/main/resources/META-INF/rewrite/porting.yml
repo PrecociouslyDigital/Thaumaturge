@@ -312,6 +312,15 @@ displayName: Use the platform shims
 description: Points NeoForge and 1.21 types that 1.20.1 lacks at their shims in com.leclowndu93150.thaumaturge.platform.
 recipeList:
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.item.component.DyedItemColor
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.component.DyedItemColor
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.client.extensions.common.IClientItemExtensions
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.client.IClientItemExtensions
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.item.ArmorMaterial$Layer
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.world.PortArmorMaterial$Layer
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.minecraft.network.codec.StreamCodec
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.codec.StreamCodec
   - org.openrewrite.java.ChangeType:

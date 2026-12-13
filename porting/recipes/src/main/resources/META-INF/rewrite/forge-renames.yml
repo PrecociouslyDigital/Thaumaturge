@@ -79,9 +79,6 @@ recipeList:
       oldFullyQualifiedTypeName: net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions
       newFullyQualifiedTypeName: net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: net.neoforged.neoforge.client.extensions.common.IClientItemExtensions
-      newFullyQualifiedTypeName: net.minecraftforge.client.extensions.common.IClientItemExtensions
-  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.neoforged.neoforge.client.model.CompositeModel
       newFullyQualifiedTypeName: net.minecraftforge.client.model.CompositeModel
   - org.openrewrite.java.ChangeType:
