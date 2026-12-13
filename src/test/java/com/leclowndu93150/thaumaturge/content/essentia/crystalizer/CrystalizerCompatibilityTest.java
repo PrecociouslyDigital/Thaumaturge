@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.api.items.InvHelper;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -92,7 +93,7 @@ class CrystalizerCompatibilityTest {
     @Test
     void insertionSimulationDoesNotPublishOrStartProcessing() {
         var machine = machine();
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         assertEquals(1, machine.roomFor(fire, Direction.EAST));
         assertEquals(0, machine.roomFor(fire, Direction.WEST));
         assertEquals(1, machine.insert(fire, 7, Direction.EAST, true));
@@ -242,7 +243,7 @@ class CrystalizerCompatibilityTest {
             tick(machine);
             assertEquals(1, drops.constructed().size());
             assertNull(machine.aspectKey());
-            clearInvocations(puff);
+            HolderShimMocks.clearInvocations(puff);
             when(level.hasNeighborSignal(BlockPos.ZERO)).thenReturn(true);
             for (int i = 0; i < 8; i++) tick(machine);
             verify(puff, never()).send();

@@ -87,7 +87,7 @@ public class BlockEntityAlembic extends AbstractSyncedBlockEntity
         }
         spout = newFacing;
         if (level != null) {
-            CapabilityLookups.invalidate(level);
+            CapabilityLookups.invalidate(level, worldPosition);
         }
         setChangedAndSync();
     }

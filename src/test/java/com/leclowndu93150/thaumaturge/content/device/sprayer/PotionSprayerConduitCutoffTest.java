@@ -218,7 +218,7 @@ class PotionSprayerConduitCutoffTest {
             verify(vent, times(7)).scale(4.0F);
             tick(machine, 15, false);
             verify(vent, times(49)).send();
-            clearInvocations(vent);
+            HolderShimMocks.clearInvocations(vent);
             tick(machine, 1, false);
             verifyNoInteractions(vent);
             verify(level, times(1))

@@ -97,7 +97,7 @@ public final class AdvancedAlchemicalFurnaceStructure {
     public static void refreshNozzles(Level level, BlockPos controller) {
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             BlockPos nozzle = controller.relative(direction);
-            CapabilityLookups.invalidate(level);
+            CapabilityLookups.invalidate(level, nozzle);
             BlockEssentiaTransport.refreshConnectionsAround(level, nozzle);
         }
     }

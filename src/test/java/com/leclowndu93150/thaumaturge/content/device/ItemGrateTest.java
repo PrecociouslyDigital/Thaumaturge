@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.content.device;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -115,15 +116,15 @@ class ItemGrateTest {
         BlockState closed = block.defaultBlockState();
         block.useWithoutItem(closed, level, BlockPos.ZERO, null, null);
         verify(level).playSound(null, BlockPos.ZERO, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0F, 1.0F);
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         BlockState open = closed.setValue(BlockItemGrate.OPEN, true);
         block.useWithoutItem(open, level, BlockPos.ZERO, null, null);
         verify(level).playSound(null, BlockPos.ZERO, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 1.0F, 1.0F);
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         when(level.hasNeighborSignal(BlockPos.ZERO)).thenReturn(true);
         block.neighborChanged(closed, level, BlockPos.ZERO, block, BlockPos.ZERO, false);
         verify(level).playSound(null, BlockPos.ZERO, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0F, 1.0F);
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         block.neighborChanged(open, level, BlockPos.ZERO, block, BlockPos.ZERO, false);
         verify(level, never())
                 .playSound(
@@ -133,7 +134,7 @@ class ItemGrateTest {
                         any(),
                         anyFloat(),
                         anyFloat());
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         when(level.hasNeighborSignal(BlockPos.ZERO)).thenReturn(false);
         block.neighborChanged(
                 open.setValue(BlockItemGrate.POWERED, true), level, BlockPos.ZERO, block, BlockPos.ZERO, false);

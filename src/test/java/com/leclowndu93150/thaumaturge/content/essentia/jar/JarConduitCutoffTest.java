@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaTransport;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.BlockCapability;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.capabilities.ICapabilityProvider;
@@ -84,7 +85,7 @@ class JarConduitCutoffTest {
         jar.setAspectFilter(TTAspects.ORDO);
         jar.setStorageContents(TTAspects.ORDO, BlockEntityJar.CAPACITY - 2);
         long revision = jar.storage(Direction.UP).contentRevision();
-        clearInvocations(jar, level);
+        HolderShimMocks.clearInvocations(jar, level);
 
         assertEquals(0, jar.insert(fire, 10, Direction.UP, true));
         assertEquals(0, jar.roomFor(fire, Direction.UP));
@@ -104,7 +105,7 @@ class JarConduitCutoffTest {
     void emptyLabelledJarRejectsAnotherAspectWithoutChangingItsIntent() {
         BlockEntityJar jar = jar();
         jar.setAspectFilter(TTAspects.ORDO);
-        clearInvocations(jar, level);
+        HolderShimMocks.clearInvocations(jar, level);
         assertEquals(0, jar.insert(fire, 1, Direction.UP, true));
         assertEquals(0, jar.roomFor(fire, Direction.UP));
         assertEquals(BlockEntityJar.CAPACITY, jar.insert(order, Integer.MAX_VALUE, Direction.UP, true));
@@ -118,7 +119,7 @@ class JarConduitCutoffTest {
     void occupiedUnlabelledJarRejectsAnotherAspectInSimulation() {
         BlockEntityJar jar = jar();
         jar.setStorageContents(TTAspects.ORDO, 5);
-        clearInvocations(jar, level);
+        HolderShimMocks.clearInvocations(jar, level);
         assertEquals(0, jar.insert(fire, 1, Direction.UP, true));
         assertEquals(0, jar.roomFor(fire, Direction.UP));
         assertEquals(TTAspects.ORDO, jar.aspectKey());
@@ -131,7 +132,7 @@ class JarConduitCutoffTest {
         BlockEntityJar jar = jar();
         jar.setStorageContents(TTAspects.ORDO, 5);
         long revision = jar.storage(Direction.UP).contentRevision();
-        clearInvocations(jar, level);
+        HolderShimMocks.clearInvocations(jar, level);
         assertEquals(0, jar.extract(order, 6, Direction.UP, true));
         assertEquals(0, jar.extract(order, 6, Direction.UP, false));
         assertEquals(0, jar.extract(fire, 1, Direction.UP, true));
@@ -147,7 +148,7 @@ class JarConduitCutoffTest {
     void jarAllowsWholeDeviceQueriesButTransfersOnlyThroughItsTop() {
         BlockEntityJar jar = jar();
         jar.setStorageContents(TTAspects.ORDO, 5);
-        clearInvocations(jar, level);
+        HolderShimMocks.clearInvocations(jar, level);
         assertSame(order, jar.heldAspect(null));
         assertEquals(5, jar.heldAmount(null));
         assertEquals(EssentiaPull.of(order, 32), jar.pull(null));
@@ -169,7 +170,7 @@ class JarConduitCutoffTest {
     void jarRejectsUnregisteredAspectsAndNonPositiveSimulationRequests() {
         BlockEntityJar jar = jar();
         Holder<IAspect> unregistered = Holder.direct(mock(IAspect.class));
-        clearInvocations(jar, level);
+        HolderShimMocks.clearInvocations(jar, level);
         assertEquals(0, jar.insert(unregistered, 1, Direction.UP, true));
         assertEquals(0, jar.roomFor(unregistered, Direction.UP));
         assertEquals(0, jar.extract(unregistered, 1, Direction.UP, true));
@@ -184,7 +185,7 @@ class JarConduitCutoffTest {
         jar.setAspectFilter(TTAspects.ORDO);
         jar.setStorageContents(TTAspects.ORDO, BlockEntityJar.CAPACITY);
         long revision = jar.storage(Direction.UP).contentRevision();
-        clearInvocations(jar, level);
+        HolderShimMocks.clearInvocations(jar, level);
         assertEquals(12, jar.insert(order, 12, Direction.UP, true));
         assertEquals(Integer.MAX_VALUE, jar.roomFor(order, Direction.UP));
         assertEquals(0, jar.insert(fire, 12, Direction.UP, true));
@@ -204,7 +205,7 @@ class JarConduitCutoffTest {
         BlockEntityAlembic alembic = alembic();
         alembic.setStorageContents(TTAspects.ORDO, 5);
         long revision = alembic.storage(Direction.UP).contentRevision();
-        clearInvocations(alembic, level);
+        HolderShimMocks.clearInvocations(alembic, level);
         assertEquals(0, alembic.insert(order, 1, Direction.UP, true));
         assertEquals(0, alembic.roomFor(order, Direction.UP));
         assertEquals(0, alembic.extract(order, 6, Direction.UP, true));
@@ -225,7 +226,7 @@ class JarConduitCutoffTest {
         BlockEntityAlembic alembic = alembic();
         alembic.setStorageContents(TTAspects.ORDO, 5);
         alembic.aimSpout(Direction.NORTH);
-        clearInvocations(alembic, level);
+        HolderShimMocks.clearInvocations(alembic, level);
         assertEquals(0, alembic.extract(order, 1, Direction.NORTH, true));
         assertEquals(0, alembic.extract(order, 1, Direction.DOWN, true));
         assertEquals(1, alembic.extract(order, 1, Direction.UP, true));

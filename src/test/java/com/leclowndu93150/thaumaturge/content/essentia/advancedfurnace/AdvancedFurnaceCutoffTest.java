@@ -101,7 +101,7 @@ class AdvancedFurnaceCutoffTest {
     void integerFloorCooldownAndExactBubbleSoundUsePostPaymentHeat() {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace(500, 500, 500);
         offer(furnace, 2);
-        clearInvocations(furnace, level);
+        HolderShimMocks.clearInvocations(furnace, level);
         tick(furnace);
         assertEquals(496, furnace.heat());
         assertEquals(498, furnace.perditio());
@@ -137,13 +137,13 @@ class AdvancedFurnaceCutoffTest {
         saved.putInt("Cooldown", 1);
         saved.putInt("CycleDuration", 17);
         furnace.load(saved);
-        clearInvocations(furnace, level);
+        HolderShimMocks.clearInvocations(furnace, level);
         tick(furnace);
         assertEquals(0, furnace.cooldown());
         assertEquals(17, furnace.cycleDuration());
         verify(furnace, times(1)).setChanged();
         verify(level, never()).sendBlockUpdated(any(), any(), any(), anyInt());
-        clearInvocations(furnace, level);
+        HolderShimMocks.clearInvocations(furnace, level);
         tick(furnace);
         verify(furnace, never()).setChanged();
         assertEquals(17, furnace.cycleDuration());
@@ -157,7 +157,7 @@ class AdvancedFurnaceCutoffTest {
         saved.putInt("CycleDuration", 17);
         furnace.load(saved);
         offer(furnace, 3);
-        clearInvocations(furnace, level);
+        HolderShimMocks.clearInvocations(furnace, level);
         tick(furnace);
         assertTrue(furnace.input().isEmpty());
         assertEquals(3, furnace.aspects().totalAmount());
@@ -173,7 +173,7 @@ class AdvancedFurnaceCutoffTest {
         CompoundTag saved = furnace.getUpdateTag();
         TTNbt.store(saved, "Input", ItemStack.CODEC, registries, new ItemStack(Items.DIRT));
         furnace.load(saved);
-        clearInvocations(furnace, level);
+        HolderShimMocks.clearInvocations(furnace, level);
         try (var index = mockStatic(AspectIndexAccess.class)) {
             index.when(() -> AspectIndexAccess.of(any(ItemStack.class))).thenReturn(AspectList.EMPTY);
             tick(furnace);
@@ -199,7 +199,7 @@ class AdvancedFurnaceCutoffTest {
     void rechargeTracksIndividualReserveChangesEvenWhenTotalSumDoesNotMove() {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace(400, 400, 500);
         when(level.getGameTime()).thenReturn(5L);
-        clearInvocations(furnace, level);
+        HolderShimMocks.clearInvocations(furnace, level);
         try (var relay = mockStatic(VisRelayNetwork.class)) {
             relay.when(() -> VisRelayNetwork.drainEverySourceNear(level, BlockPos.ZERO, TTAspects.PERDITIO, 50))
                     .thenReturn(1);
@@ -223,7 +223,7 @@ class AdvancedFurnaceCutoffTest {
     void unchangedRechargeDoesNotDirtyAndReservesAreRechargedBeforeInputPayment() {
         BlockEntityAdvancedAlchemicalFurnace furnace = furnace(500, 500, 500);
         when(level.getGameTime()).thenReturn(5L);
-        clearInvocations(furnace, level);
+        HolderShimMocks.clearInvocations(furnace, level);
         try (var relay = mockStatic(VisRelayNetwork.class)) {
             relay.when(() -> VisRelayNetwork.drainEverySourceNear(level, BlockPos.ZERO, TTAspects.IGNIS, 1))
                     .thenReturn(1);
@@ -320,12 +320,12 @@ class AdvancedFurnaceCutoffTest {
         TTNbt.store(saved, "Aspects", AspectList.CODEC, registries, AspectList.EMPTY.add(order, 9));
         furnace.load(saved);
         when(level.getBlockEntity(BlockPos.ZERO)).thenReturn(furnace);
-        clearInvocations(furnace, level);
+        HolderShimMocks.clearInvocations(furnace, level);
         try (var tubes = mockStatic(BlockEssentiaTransport.class)) {
             AdvancedAlchemicalFurnaceStructure.refreshNozzles(level, BlockPos.ZERO);
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockPos mouth = BlockPos.ZERO.relative(side);
-                HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level));
+                HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level, mouth));
                 tubes.verify(() -> BlockEssentiaTransport.refreshConnectionsAround(level, mouth));
             }
         }

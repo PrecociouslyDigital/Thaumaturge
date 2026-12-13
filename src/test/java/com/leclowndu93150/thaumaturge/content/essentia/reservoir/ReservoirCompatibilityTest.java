@@ -12,6 +12,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFlux;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.capabilities.RegisterCapabilitiesEvent;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
@@ -132,7 +133,7 @@ class ReservoirCompatibilityTest {
         tick(reservoir, 1);
         assertEquals(1, reservoir.getStoredAmount());
         when(level.hasChunk(0, 0)).thenReturn(false);
-        clearInvocations(source);
+        HolderShimMocks.clearInvocations(source);
         tick(reservoir, 5);
         verifyNoInteractions(source);
         when(level.hasChunk(0, 0)).thenReturn(true);
@@ -221,12 +222,12 @@ class ReservoirCompatibilityTest {
     @Test
     void conduitSimulationNeverMutatesContentsOrPublishesUpdates() {
         var reservoir = reservoir();
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         assertEquals(256, reservoir.insert(order, 300, Direction.EAST, true));
         assertEquals(0, reservoir.getStoredAmount());
         verify(level, never()).sendBlockUpdated(any(), any(), any(), anyInt());
         reservoir.insert(order, 7, Direction.EAST, false);
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         assertEquals(7, reservoir.extract(order, 7, Direction.EAST, true));
         assertEquals(0, reservoir.extract(order, 8, Direction.EAST, true));
         assertEquals(7, reservoir.getStoredAmount());

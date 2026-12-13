@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.BlockEntityT
 import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.BlockEntityThaumatoriumTop;
 import com.leclowndu93150.thaumaturge.content.golem.press.BlockEntityGolemBuilder;
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.BlockEntityInfernalFurnace;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -125,7 +126,7 @@ class JadeMultiblockIconTest {
         }
 
         private void check(BlockPos pos, Block part, BlockEntity entity, BlockState state) {
-            clearInvocations(builder);
+            HolderShimMocks.clearInvocations(builder);
             BlockAccessor original = accessor(pos, part, entity, state);
 
             assertSame(remapped, callback.onRayTrace(original.getHitResult(), original, original));

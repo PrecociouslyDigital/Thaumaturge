@@ -192,7 +192,7 @@ class ThaumatoriumCompatibilityTest {
                 .thenReturn(brain.setValue(BlockStateProperties.FACING, Direction.SOUTH));
         BrainBoxScanner scanner = new BrainBoxScanner();
         assertEquals(2, scanner.count(level, BlockPos.ZERO, Direction.NORTH));
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         when(level.hasChunk(anyInt(), anyInt())).thenReturn(false);
         assertEquals(0, scanner.count(level, BlockPos.ZERO, Direction.NORTH));
         verify(level, never()).getBlockState(any());
@@ -207,7 +207,7 @@ class ThaumatoriumCompatibilityTest {
         assertEquals(1, puller.drawOne(level, BlockPos.ZERO, Direction.NORTH, order));
         verify(refusing).extract(order, 1, Direction.NORTH, false);
         verify(source).extract(order, 1, Direction.EAST, false);
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         when(level.hasChunk(anyInt(), anyInt())).thenReturn(false);
         assertEquals(0, puller.drawOne(level, BlockPos.ZERO, Direction.NORTH, order));
         HolderShimMocks.verify(

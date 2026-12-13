@@ -110,7 +110,7 @@ class PortAndResonatorCompatibilityTest {
             verify(sources).drainEffectTarget(Vec3.atCenterOf(BlockPos.ZERO));
             offerInput();
             when(sources.insert(level, aspect, 10)).thenReturn(true);
-            clearInvocations(tube);
+            HolderShimMocks.clearInvocations(tube);
             tick(port, 4);
             verifyNoInteractions(tube);
             tick(port, 1);
@@ -135,7 +135,7 @@ class PortAndResonatorCompatibilityTest {
             verify(tube, never()).extract(aspect, 1, Direction.EAST, false);
             verify(tube, never()).insert(any(), anyInt(), any(), anyBoolean());
             aura.verifyNoInteractions();
-            clearInvocations(tube, sources, level);
+            HolderShimMocks.clearInvocations(tube, sources, level);
             tick(port, 199);
             verifyNoInteractions(tube, sources);
             HolderShimMocks.verify(
@@ -186,7 +186,7 @@ class PortAndResonatorCompatibilityTest {
             order.verify(tube).insert(aspect, 1, Direction.EAST, false);
             order.verify(sources).insert(level, aspect, 10);
             aura.verifyNoInteractions();
-            clearInvocations(sources);
+            HolderShimMocks.clearInvocations(sources);
             when(tube.insert(aspect, 1, Direction.EAST, false)).thenReturn(1);
             tick(port, 5);
             verify(sources, never()).insert(any(), any(), anyInt());
@@ -205,10 +205,10 @@ class PortAndResonatorCompatibilityTest {
             verify(sources).insert(level, aspect, 10);
             aura.verifyNoInteractions();
             when(sources.drain(level, aspect, 10)).thenReturn(false);
-            clearInvocations(tube, sources);
+            HolderShimMocks.clearInvocations(tube, sources);
             tick(port, 5);
             verify(tube, never()).insert(aspect, 1, Direction.EAST, false);
-            clearInvocations(tube, sources);
+            HolderShimMocks.clearInvocations(tube, sources);
             tick(port, 199);
             verifyNoInteractions(tube, sources);
             tick(port, 1);
@@ -291,7 +291,7 @@ class PortAndResonatorCompatibilityTest {
         try (var intercepted = interceptSources()) {
             var port = port(true);
             var sources = intercepted.constructed().get(0);
-            clearInvocations(tube, sources);
+            HolderShimMocks.clearInvocations(tube, sources);
             when(level.hasChunk(-1, 0)).thenReturn(false);
             tick(port, 5);
             verifyNoInteractions(tube, sources);

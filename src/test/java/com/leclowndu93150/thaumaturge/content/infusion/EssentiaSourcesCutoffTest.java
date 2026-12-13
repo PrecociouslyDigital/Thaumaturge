@@ -215,7 +215,7 @@ class EssentiaSourcesCutoffTest {
         assertTrue(search.drain(level, aspect, 10));
         verify(east).drain(aspect, 1);
         unloaded.add(new ChunkPos(BlockPos.ZERO.east()));
-        clearInvocations(level, west, east);
+        HolderShimMocks.clearInvocations(level, west, east);
         assertTrue(search.drain(level, aspect, 10));
         verify(west).drain(aspect, 1);
         verifyNoInteractions(east);
@@ -231,7 +231,7 @@ class EssentiaSourcesCutoffTest {
         time = 10;
         assertFalse(search.drain(level, aspect, 10));
         var found = source(BlockPos.ZERO.east(), 0, false, 0);
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         time = 209;
         assertFalse(search.drain(level, aspect, 10));
         HolderShimMocks.verify(

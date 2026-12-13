@@ -2,13 +2,13 @@ package com.leclowndu93150.thaumaturge.content.golem.ai;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import java.util.concurrent.atomic.AtomicBoolean;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -33,7 +33,7 @@ class VolleyGoalPortTest {
 
         assertFalse(fixture.goal.canUse());
         assertFalse(fixture.goal.canContinueToUse());
-        clearInvocations(fixture.shooter, fixture.navigation, fixture.sensing, fixture.lookControl);
+        HolderShimMocks.clearInvocations(fixture.shooter, fixture.navigation, fixture.sensing, fixture.lookControl);
 
         fixture.goal.tick();
 
