@@ -76,7 +76,8 @@ public final class SalisMundusRecipe extends CustomRecipe {
                     return false;
                 }
                 if (crystals.size() >= REQUIRED_CRYSTALS
-                        || !crystals.add(aspect.aspect().unwrapKey().orElseThrow().location())) {
+                        || !crystals.add(
+                                aspect.aspect().unwrapKey().orElseThrow().location())) {
                     return false;
                 }
             }

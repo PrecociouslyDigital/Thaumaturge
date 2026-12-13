@@ -1,17 +1,15 @@
 package com.leclowndu93150.thaumaturge.data.datamap;
 
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.InfernalBonus;
+import com.leclowndu93150.thaumaturge.platform.data.TagCreatingLookup;
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapProvider;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import com.leclowndu93150.thaumaturge.platform.data.TagCreatingLookup;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;

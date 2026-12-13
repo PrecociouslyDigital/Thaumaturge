@@ -3,8 +3,8 @@ package com.leclowndu93150.thaumaturge.platform.registries.datamaps;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.mojang.logging.LogUtils;
 import com.mojang.datafixers.util.Either;
+import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import java.io.Reader;
@@ -130,7 +130,8 @@ public final class DataMaps {
                                         key,
                                         previous == null || replace
                                                 ? value
-                                                : type.merger().merge(registry, sources.get(key), previous, source, value));
+                                                : type.merger()
+                                                        .merge(registry, sources.get(key), previous, source, value));
                                 sources.put(key, source);
                             }));
                 }
@@ -157,7 +158,8 @@ public final class DataMaps {
             keys(registry, source(type, removal.getAsString())).forEach(values::remove);
             return;
         }
-        Either<TagKey<R>, ResourceKey<R>> source = source(type, object.get("key").getAsString());
+        Either<TagKey<R>, ResourceKey<R>> source =
+                source(type, object.get("key").getAsString());
         Codec<? extends DataMapValueRemover<R, T>> removerCodec = type.remover();
         if (removerCodec == null || !object.has("remover")) {
             keys(registry, source).forEach(values::remove);
@@ -204,7 +206,8 @@ public final class DataMaps {
         return source.map(
                 tag -> {
                     List<ResourceKey<R>> keys = new ArrayList<>();
-                    registry.getTagOrEmpty(tag).forEach(holder -> holder.unwrapKey().ifPresent(keys::add));
+                    registry.getTagOrEmpty(tag)
+                            .forEach(holder -> holder.unwrapKey().ifPresent(keys::add));
                     return keys;
                 },
                 List::of);

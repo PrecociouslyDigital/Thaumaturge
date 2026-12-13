@@ -50,6 +50,5 @@ public final class LegacyRegistryAliases {
         return LegacyIds.LEGACY_NAMESPACE.equals(missing.getNamespace()) ? TTIds.rl(missing.getPath()) : null;
     }
 
-    private record RenamedEntry(
-            ResourceKey<?> registry, ResourceLocation legacy, ResourceLocation current) {}
+    private record RenamedEntry(ResourceKey<?> registry, ResourceLocation legacy, ResourceLocation current) {}
 }

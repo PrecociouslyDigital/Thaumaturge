@@ -184,8 +184,7 @@ public final class NodeRenderer implements BlockEntityRenderer<BlockEntityNode> 
         state.time = player.level().getGameTime();
         state.frameSeed = node.getBlockPos().getX();
         state.draining = false;
-        Player drainer =
-                node.getDrainPlayer() == null ? null : player.level().getPlayerByUUID(node.getDrainPlayer());
+        Player drainer = node.getDrainPlayer() == null ? null : player.level().getPlayerByUUID(node.getDrainPlayer());
         if (drainer != null && drainer.isUsingItem()) {
             float useTicks = drainer.getTicksUsingItem() + partialTicks;
             Vec3 hand = drainHand(drainer, player, partialTicks);

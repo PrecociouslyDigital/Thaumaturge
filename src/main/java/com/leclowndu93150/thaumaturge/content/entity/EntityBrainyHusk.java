@@ -23,8 +23,7 @@ public class EntityBrainyHusk extends Husk {
 
     @Override
     protected void doUnderWaterConversion() {
-        if (!ForgeEventFactory.canLivingConvert(
-                this, TTEntities.BRAINY_ZOMBIE.get(), timer -> {})) {
+        if (!ForgeEventFactory.canLivingConvert(this, TTEntities.BRAINY_ZOMBIE.get(), timer -> {})) {
             return;
         }
         this.convertToZombieType(TTEntities.BRAINY_ZOMBIE.get());

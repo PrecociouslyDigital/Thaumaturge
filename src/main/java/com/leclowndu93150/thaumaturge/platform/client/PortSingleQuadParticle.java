@@ -71,7 +71,8 @@ public abstract class PortSingleQuadParticle extends SingleQuadParticle {
             float u,
             float v,
             int light) {
-        Vector3f corner = new Vector3f(cornerX, cornerY, 0.0F).rotate(rotation).mul(size).add(x, y, z);
+        Vector3f corner =
+                new Vector3f(cornerX, cornerY, 0.0F).rotate(rotation).mul(size).add(x, y, z);
         buffer.vertex(corner.x(), corner.y(), corner.z())
                 .uv(u, v)
                 .color(rCol, gCol, bCol, alpha)

@@ -8,15 +8,14 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
+import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.ItemStack;
-
-import java.util.List;
-import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -81,7 +80,9 @@ public final class Recipes {
     }
 
     public static List<RecipeHolder<?>> getRecipes(RecipeManager manager) {
-        return manager.getRecipes().stream().<RecipeHolder<?>>map(RecipeHolder::of).toList();
+        return manager.getRecipes().stream()
+                .<RecipeHolder<?>>map(RecipeHolder::of)
+                .toList();
     }
 
     /** Recipe.getResultItem with 1.21's registry argument. Vanilla 1.20.1 recipes need a RegistryAccess. */
@@ -89,7 +90,8 @@ public final class Recipes {
         return recipe.getResultItem(registryAccess(registries));
     }
 
-    public static <C extends Container> ItemStack assemble(Recipe<C> recipe, C input, HolderLookup.Provider registries) {
+    public static <C extends Container> ItemStack assemble(
+            Recipe<C> recipe, C input, HolderLookup.Provider registries) {
         return recipe.assemble(input, registryAccess(registries));
     }
 

@@ -131,8 +131,8 @@ public final class BlockEntityVoidSiphon extends AbstractSyncedBlockEntity {
             Vec3 from = LevelSpaces.toWorld(level, new Vec3(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5));
             Vec3 to = rift.position();
             from = from.add(to.subtract(from).normalize());
-            HitResult hit = level.clip(new ClipContext(
-                    from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, null));
+            HitResult hit =
+                    level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, null));
             if (hit.getType() == HitResult.Type.MISS) {
                 found.add(rift);
             }

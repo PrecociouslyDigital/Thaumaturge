@@ -83,7 +83,9 @@ public final class BannerRenderer implements BlockEntityRenderer<BlockEntityBann
         }
         DyeColor dye = blockState.getBlock() instanceof AbstractBannerBlock bannerBlock ? bannerBlock.dye() : null;
         float[] dyeChannels = dye == null ? null : dye.getTextureDiffuseColors();
-        int color = dyeChannels == null ? -1 : ColorMath.colorFromFloat(1.0F, dyeChannels[0], dyeChannels[1], dyeChannels[2]);
+        int color = dyeChannels == null
+                ? -1
+                : ColorMath.colorFromFloat(1.0F, dyeChannels[0], dyeChannels[1], dyeChannels[2]);
         ResourceLocation aspectTexture = null;
         ResourceKey<IAspect> aspect = banner.aspect();
         if (aspect != null && banner.getLevel() != null) {

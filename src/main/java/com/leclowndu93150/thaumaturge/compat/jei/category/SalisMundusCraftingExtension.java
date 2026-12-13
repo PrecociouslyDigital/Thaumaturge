@@ -1,8 +1,6 @@
 package com.leclowndu93150.thaumaturge.compat.jei.category;
 
-import com.leclowndu93150.thaumaturge.content.recipe.SalisMundusRecipe;
 import com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory;
-import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,10 +21,7 @@ public final class SalisMundusCraftingExtension implements ICraftingCategoryExte
     private SalisMundusCraftingExtension() {}
 
     @Override
-    public void setRecipe(
-            IRecipeLayoutBuilder builder,
-            ICraftingGridHelper craftingGridHelper,
-            IFocusGroup focuses) {
+    public void setRecipe(IRecipeLayoutBuilder builder, ICraftingGridHelper craftingGridHelper, IFocusGroup focuses) {
         List<ItemStack> crystals = crystalStacks();
         List<List<ItemStack>> inputs = new ArrayList<>();
         inputs.add(List.of(new ItemStack(Items.FLINT)));

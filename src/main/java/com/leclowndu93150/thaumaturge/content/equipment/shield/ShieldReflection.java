@@ -51,8 +51,9 @@ final class ShieldReflection {
         shield.hurtAndBreak(
                 REFLECT_SHIELD_DAMAGE,
                 blocker,
-                broken -> broken.broadcastBreakEvent(blocker.getUsedItemHand() == InteractionHand.MAIN_HAND
-                        ? EquipmentSlot.MAINHAND
-                        : EquipmentSlot.OFFHAND));
+                broken -> broken.broadcastBreakEvent(
+                        blocker.getUsedItemHand() == InteractionHand.MAIN_HAND
+                                ? EquipmentSlot.MAINHAND
+                                : EquipmentSlot.OFFHAND));
     }
 }

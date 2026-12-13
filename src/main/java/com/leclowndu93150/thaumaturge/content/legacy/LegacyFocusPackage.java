@@ -16,9 +16,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ExtraCodecs;
 
 public final class LegacyFocusPackage {
     private static final ResourceLocation ROOT = TTIds.rl("root");
@@ -43,7 +43,10 @@ public final class LegacyFocusPackage {
                         Codec.unboundedMap(Codec.STRING, Codec.INT)
                                 .optionalFieldOf("settings", Map.of())
                                 .forGetter(FocusUnit::settings),
-                        PACKAGE_CODEC.listOf().optionalFieldOf("packages", List.of()).forGetter(FocusUnit::packages))
+                        PACKAGE_CODEC
+                                .listOf()
+                                .optionalFieldOf("packages", List.of())
+                                .forGetter(FocusUnit::packages))
                 .apply(i, FocusUnit::new));
         return RecordCodecBuilder.create(
                 i -> i.group(unit.listOf().fieldOf("nodes").forGetter(FocusPackage::nodes))

@@ -15,8 +15,8 @@ public record TexturePixels(int width, int height, int[] argb) {
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int rgba = image.getPixelRGBA(x, y);
-                argb[y * width + x] = ARGB32.color(
-                        ABGR32.red(rgba), ABGR32.green(rgba), ABGR32.blue(rgba), ABGR32.alpha(rgba));
+                argb[y * width + x] =
+                        ARGB32.color(ABGR32.red(rgba), ABGR32.green(rgba), ABGR32.blue(rgba), ABGR32.alpha(rgba));
             }
         }
         return new TexturePixels(width, height, argb);

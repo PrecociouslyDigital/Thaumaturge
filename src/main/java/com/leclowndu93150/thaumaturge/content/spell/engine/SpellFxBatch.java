@@ -141,7 +141,9 @@ final class SpellFxBatch implements SpellFx {
         }
         ClientboundSpellFxPayload payload = new ClientboundSpellFxPayload(anchor, List.copyOf(events));
         ServerPlayer excluded = null;
-        if (wandEvents != 0 && wandOrigin != null && level.getEntity(wandOrigin.casterId()) instanceof ServerPlayer caster) {
+        if (wandEvents != 0
+                && wandOrigin != null
+                && level.getEntity(wandOrigin.casterId()) instanceof ServerPlayer caster) {
             PacketDistributor.sendToPlayer(
                     caster,
                     new ClientboundWandSpellFxPayload(

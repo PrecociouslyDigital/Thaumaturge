@@ -218,8 +218,8 @@ final class NodeHunger {
                         && aim.getY() >= level.getHeight(Heightmap.Types.WORLD_SURFACE, aim.getX(), aim.getZ()))) {
             return null;
         }
-        BlockHitResult hit = level.clip(new ClipContext(
-                from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY, null));
+        BlockHitResult hit =
+                level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY, null));
         if (hit.getType() != HitResult.Type.BLOCK) {
             return null;
         }

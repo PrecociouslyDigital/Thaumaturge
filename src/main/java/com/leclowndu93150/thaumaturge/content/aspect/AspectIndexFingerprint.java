@@ -25,7 +25,6 @@ import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.crafting.Recipe;
 
 public record AspectIndexFingerprint(String digest, Map<String, String> sections) {
     private static final int FORMAT_VERSION = 6;

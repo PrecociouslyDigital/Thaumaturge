@@ -22,8 +22,8 @@ public final class TTPlacementModifiers {
             NODE_SPAWN_CHANCE =
                     PLACEMENT_MODIFIERS.register("node_spawn_chance", () -> () -> ConfigNodeSpawnFilter.CODEC.codec());
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<MagicalCaveFloorPlacement>>
-            MAGICAL_CAVE_FLOOR =
-                    PLACEMENT_MODIFIERS.register("magical_cave_floor", () -> () -> MagicalCaveFloorPlacement.CODEC.codec());
+            MAGICAL_CAVE_FLOOR = PLACEMENT_MODIFIERS.register(
+                    "magical_cave_floor", () -> () -> MagicalCaveFloorPlacement.CODEC.codec());
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<SurfaceBiomeSearch>>
             SURFACE_BIOME_SEARCH =
                     PLACEMENT_MODIFIERS.register("surface_biome_search", () -> () -> SurfaceBiomeSearch.CODEC.codec());

@@ -7,8 +7,8 @@ import org.joml.Quaternionf;
 @FunctionalInterface
 public interface FacingCameraMode {
     FacingCameraMode LOOKAT_XYZ = (target, camera, partialTick) -> target.set(camera.rotation());
-    FacingCameraMode LOOKAT_Y = (target, camera, partialTick) ->
-            target.set(0.0F, camera.rotation().y, 0.0F, camera.rotation().w);
+    FacingCameraMode LOOKAT_Y =
+            (target, camera, partialTick) -> target.set(0.0F, camera.rotation().y, 0.0F, camera.rotation().w);
 
     void setRotation(Quaternionf target, Camera camera, float partialTick);
 }

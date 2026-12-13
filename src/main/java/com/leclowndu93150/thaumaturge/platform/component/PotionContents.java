@@ -23,14 +23,17 @@ public record PotionContents(
     private static final Codec<MobEffectInstance> EFFECT_CODEC =
             CompoundTag.CODEC.xmap(MobEffectInstance::load, effect -> effect.save(new CompoundTag()));
     private static final Codec<PotionContents> FULL_CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                    BuiltInRegistries.POTION.byNameCodec().optionalFieldOf("potion").forGetter(PotionContents::potion),
+                    BuiltInRegistries.POTION
+                            .byNameCodec()
+                            .optionalFieldOf("potion")
+                            .forGetter(PotionContents::potion),
                     Codec.INT.optionalFieldOf("custom_color").forGetter(PotionContents::customColor),
-                    EFFECT_CODEC.listOf()
+                    EFFECT_CODEC
+                            .listOf()
                             .optionalFieldOf("custom_effects", List.of())
                             .forGetter(PotionContents::customEffects))
             .apply(instance, PotionContents::new));
-    public static final Codec<PotionContents> CODEC = Codec.either(
-                    BuiltInRegistries.POTION.byNameCodec(), FULL_CODEC)
+    public static final Codec<PotionContents> CODEC = Codec.either(BuiltInRegistries.POTION.byNameCodec(), FULL_CODEC)
             .xmap(either -> either.map(PotionContents::new, contents -> contents), Either::right);
 
     public PotionContents(Potion potion) {
@@ -91,7 +94,8 @@ public record PotionContents(
     static void write(ItemStack stack, PotionContents contents) {
         clear(stack);
         contents.potion.ifPresent(value -> PotionUtils.setPotion(stack, value));
-        contents.customColor.ifPresent(color -> stack.getOrCreateTag().putInt(PotionUtils.TAG_CUSTOM_POTION_COLOR, color));
+        contents.customColor.ifPresent(
+                color -> stack.getOrCreateTag().putInt(PotionUtils.TAG_CUSTOM_POTION_COLOR, color));
         if (!contents.customEffects.isEmpty()) {
             PotionUtils.setCustomEffects(stack, contents.customEffects);
         }

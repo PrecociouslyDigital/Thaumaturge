@@ -2,8 +2,8 @@ package com.leclowndu93150.thaumaturge.compat.curio.client;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.entity.TTModelLayers;
-import com.leclowndu93150.thaumaturge.platform.world.PortArmorMaterial;
 import com.leclowndu93150.thaumaturge.client.model.gear.ThaumostaticHarnessModel;
+import com.leclowndu93150.thaumaturge.platform.world.PortArmorMaterial;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.List;

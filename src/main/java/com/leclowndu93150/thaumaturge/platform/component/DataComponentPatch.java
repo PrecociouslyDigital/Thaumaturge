@@ -22,7 +22,8 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class DataComponentPatch {
     public static final DataComponentPatch EMPTY = new DataComponentPatch(Map.of());
-    private static final Codec<Object> REMOVED = MapCodec.unit((Object) Unit.INSTANCE).codec();
+    private static final Codec<Object> REMOVED =
+            MapCodec.unit((Object) Unit.INSTANCE).codec();
     public static final Codec<DataComponentPatch> CODEC = Codecs.dispatchedMap(PatchKey.CODEC, PatchKey::valueCodec)
             .xmap(DataComponentPatch::fromKeys, DataComponentPatch::toKeys);
     public static final StreamCodec<RegistryFriendlyByteBuf, DataComponentPatch> STREAM_CODEC =
@@ -84,8 +85,8 @@ public final class DataComponentPatch {
 
     private static Map<PatchKey, Object> toKeys(DataComponentPatch patch) {
         Map<PatchKey, Object> keys = new LinkedHashMap<>();
-        patch.changes.forEach((type, value) -> keys.put(
-                new PatchKey(type, value.isEmpty()), value.isPresent() ? value.get() : Unit.INSTANCE));
+        patch.changes.forEach((type, value) ->
+                keys.put(new PatchKey(type, value.isEmpty()), value.isPresent() ? value.get() : Unit.INSTANCE));
         return keys;
     }
 
@@ -96,9 +97,10 @@ public final class DataComponentPatch {
         private static DataResult<PatchKey> parse(String key) {
             boolean removed = key.startsWith(REMOVED_PREFIX);
             String id = removed ? key.substring(REMOVED_PREFIX.length()) : key;
-            return ResourceLocation.read(id).flatMap(location -> DataComponentType.byId(location)
-                    .map(type -> DataResult.success(new PatchKey(type, removed)))
-                    .orElseGet(() -> DataResult.error(() -> "Unknown data component type " + location)));
+            return ResourceLocation.read(id)
+                    .flatMap(location -> DataComponentType.byId(location)
+                            .map(type -> DataResult.success(new PatchKey(type, removed)))
+                            .orElseGet(() -> DataResult.error(() -> "Unknown data component type " + location)));
         }
 
         @SuppressWarnings("unchecked")

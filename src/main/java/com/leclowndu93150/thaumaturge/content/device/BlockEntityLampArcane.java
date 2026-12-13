@@ -75,11 +75,7 @@ public final class BlockEntityLampArcane extends BlockEntity {
 
     private static boolean hasClearLine(Level level, BlockPos from, BlockPos to) {
         ClipContext context = new ClipContext(
-                Vec3.atCenterOf(from),
-                Vec3.atCenterOf(to),
-                ClipContext.Block.COLLIDER,
-                ClipContext.Fluid.NONE,
-                null);
+                Vec3.atCenterOf(from), Vec3.atCenterOf(to), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, null);
         BlockHitResult hit = BlockGetter.traverseBlocks(
                 context.getFrom(),
                 context.getTo(),

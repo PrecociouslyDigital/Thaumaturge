@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.data.worldgen.biome;
 
-import net.minecraftforge.registries.ForgeRegistries;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.data.worldgen.feature.TTPlacedFeatures;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
@@ -18,6 +17,7 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraftforge.common.world.BiomeModifier;
 import net.minecraftforge.common.world.ForgeBiomeModifiers;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public final class TTBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_ORES = key("add_ores");

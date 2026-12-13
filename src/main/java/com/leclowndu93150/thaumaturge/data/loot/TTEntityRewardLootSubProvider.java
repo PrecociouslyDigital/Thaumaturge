@@ -1,24 +1,23 @@
 package com.leclowndu93150.thaumaturge.data.loot;
 
+import com.leclowndu93150.thaumaturge.platform.loot.LevelBasedValue;
+import com.leclowndu93150.thaumaturge.platform.loot.LootItemRandomChanceWithEnchantedBonusCondition;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTLootTables;
 import java.util.List;
 import java.util.function.BiConsumer;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
-import com.leclowndu93150.thaumaturge.platform.loot.LevelBasedValue;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import com.leclowndu93150.thaumaturge.platform.loot.LootItemRandomChanceWithEnchantedBonusCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 public final class TTEntityRewardLootSubProvider implements LootTableSubProvider {

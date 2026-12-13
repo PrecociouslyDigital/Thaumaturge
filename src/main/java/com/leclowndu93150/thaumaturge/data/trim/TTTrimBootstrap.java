@@ -1,16 +1,16 @@
 package com.leclowndu93150.thaumaturge.data.trim;
 
-import com.leclowndu93150.thaumaturge.platform.data.TrimModelData;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.items.trim.TTTrimMaterials;
 import com.leclowndu93150.thaumaturge.api.items.trim.TTTrimPatterns;
 import com.leclowndu93150.thaumaturge.data.worldgen.aspect.AspectBootstrap;
 import com.leclowndu93150.thaumaturge.data.worldgen.aspect.AspectDefinition;
+import com.leclowndu93150.thaumaturge.platform.data.TrimModelData;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.Util;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -34,10 +34,8 @@ public final class TTTrimBootstrap {
     public static final List<TrimModelData> MATERIAL_MODELS = List.of(
             new TrimModelData(assetName(TTTrimMaterials.BRASS), BRASS_MODEL_INDEX, Map.of()),
             new TrimModelData(assetName(TTTrimMaterials.THAUMIUM), THAUMIUM_MODEL_INDEX, Map.of()),
-            new TrimModelData(
-                    assetName(TTTrimMaterials.VOID_METAL), VOID_METAL_MODEL_INDEX, Map.of()),
-            new TrimModelData(
-                    TTTrimMaterials.ESSENTIA_CRYSTAL_ASSET, CRYSTAL_MODEL_INDEX, Map.of()));
+            new TrimModelData(assetName(TTTrimMaterials.VOID_METAL), VOID_METAL_MODEL_INDEX, Map.of()),
+            new TrimModelData(TTTrimMaterials.ESSENTIA_CRYSTAL_ASSET, CRYSTAL_MODEL_INDEX, Map.of()));
 
     private TTTrimBootstrap() {}
 

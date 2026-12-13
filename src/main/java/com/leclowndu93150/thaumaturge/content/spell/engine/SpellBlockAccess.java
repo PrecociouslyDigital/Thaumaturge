@@ -18,12 +18,7 @@ public final class SpellBlockAccess {
         LivingEntity caster = ctx.caster();
         if (caster instanceof ServerPlayer player) {
             return player.mayInteract(level, pos)
-                    && ForgeHooks.onBlockBreakEvent(
-                                    level,
-                                    player.gameMode.getGameModeForPlayer(),
-                                    player,
-                                    pos)
-                            != -1;
+                    && ForgeHooks.onBlockBreakEvent(level, player.gameMode.getGameModeForPlayer(), player, pos) != -1;
         }
         return mayGrief(ctx, caster);
     }

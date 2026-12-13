@@ -1149,7 +1149,8 @@ public final class RecipeDisplayWidget {
 
     private static List<AspectInstance> sortedAspects(AspectList aspects) {
         return aspects.entries().stream()
-                .sorted(Comparator.comparing(e -> e.aspect().unwrapKey().orElseThrow().location().toString()))
+                .sorted(Comparator.comparing(
+                        e -> e.aspect().unwrapKey().orElseThrow().location().toString()))
                 .toList();
     }
 

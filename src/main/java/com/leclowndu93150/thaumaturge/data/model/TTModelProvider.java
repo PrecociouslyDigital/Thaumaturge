@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.data.model;
 
-import com.leclowndu93150.thaumaturge.platform.data.TrimModelData;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -32,6 +31,7 @@ import com.leclowndu93150.thaumaturge.data.model.crystal.CrystalBlockstateGenera
 import com.leclowndu93150.thaumaturge.data.model.crystal.CrystalItemModelGenerator;
 import com.leclowndu93150.thaumaturge.data.model.crystal.EssentiaCrystalModelGenerator;
 import com.leclowndu93150.thaumaturge.data.trim.TTTrimBootstrap;
+import com.leclowndu93150.thaumaturge.platform.data.TrimModelData;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;

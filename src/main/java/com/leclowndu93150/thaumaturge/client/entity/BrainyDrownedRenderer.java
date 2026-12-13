@@ -31,11 +31,7 @@ public final class BrainyDrownedRenderer
 
     @Override
     protected void setupRotations(
-            EntityBrainyDrowned entity,
-            PoseStack poseStack,
-            float bob,
-            float yBodyRot,
-            float partialTick) {
+            EntityBrainyDrowned entity, PoseStack poseStack, float bob, float yBodyRot, float partialTick) {
         super.setupRotations(entity, poseStack, bob, yBodyRot, partialTick);
         float swimAmount = entity.getSwimAmount(partialTick);
         if (swimAmount > 0.0F) {

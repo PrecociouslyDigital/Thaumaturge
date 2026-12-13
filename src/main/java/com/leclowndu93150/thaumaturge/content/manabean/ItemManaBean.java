@@ -54,8 +54,7 @@ public final class ItemManaBean extends Item {
             rolled.ifPresent(effect -> {
                 if (effect.value().isInstantenous()) {
                     effect.value()
-                            .applyInstantenousEffect(
-                                    player, player, player, EFFECT_AMPLIFIER, INSTANT_HEALTH_FACTOR);
+                            .applyInstantenousEffect(player, player, player, EFFECT_AMPLIFIER, INSTANT_HEALTH_FACTOR);
                 } else {
                     player.addEffect(new MobEffectInstance(
                             effect.value(), EFFECT_BASE_DURATION + random.nextInt(EFFECT_EXTRA_DURATION), 0));

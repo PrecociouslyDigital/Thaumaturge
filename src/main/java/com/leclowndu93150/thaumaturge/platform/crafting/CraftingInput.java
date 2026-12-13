@@ -1,8 +1,8 @@
 package com.leclowndu93150.thaumaturge.platform.crafting;
 
 import java.util.List;
-import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 
 /**

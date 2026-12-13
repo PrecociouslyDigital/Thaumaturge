@@ -67,7 +67,8 @@ public record SpellNode(
                                 .optionalFieldOf("aspect")
                                 .forGetter(SpellNode::aspect),
                         Codecs.validate(
-                                        Codec.unboundedMap(ExtraCodecs.sizeLimitedString(0, MAX_SETTING_KEY), Codec.INT),
+                                        Codec.unboundedMap(
+                                                ExtraCodecs.sizeLimitedString(0, MAX_SETTING_KEY), Codec.INT),
                                         settings -> settings.size() <= MAX_SETTINGS
                                                 ? DataResult.success(settings)
                                                 : DataResult.error(() -> "Too many spell settings"))

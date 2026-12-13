@@ -33,8 +33,8 @@ public record LootItemRandomChanceWithEnchantedBonusCondition(
         implements LootItemCondition {
     private static final DeferredRegister<LootItemConditionType> TYPES =
             DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, TTIds.MODID);
-    public static final RegistryObject<LootItemConditionType> TYPE = TYPES.register(
-            "random_chance_with_enchanted_bonus", () -> new LootItemConditionType(new Serializer()));
+    public static final RegistryObject<LootItemConditionType> TYPE =
+            TYPES.register("random_chance_with_enchanted_bonus", () -> new LootItemConditionType(new Serializer()));
 
     public static void register(IEventBus modBus) {
         TYPES.register(modBus);
@@ -77,7 +77,10 @@ public record LootItemRandomChanceWithEnchantedBonusCondition(
                             .encodeStart(JsonOps.INSTANCE, condition.enchantedChance)
                             .getOrThrow(false, error -> {}));
             json.addProperty(
-                    "enchantment", BuiltInRegistries.ENCHANTMENT.getKey(condition.enchantment.value()).toString());
+                    "enchantment",
+                    BuiltInRegistries.ENCHANTMENT
+                            .getKey(condition.enchantment.value())
+                            .toString());
         }
 
         @Override

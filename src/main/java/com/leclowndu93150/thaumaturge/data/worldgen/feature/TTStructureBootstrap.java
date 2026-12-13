@@ -44,7 +44,8 @@ public final class TTStructureBootstrap {
     public static void bootstrapStructures(BootstapContext<Structure> context) {
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         context.register(
-                MOUND, new MoundStructure(new Structure.StructureSettings(
+                MOUND,
+                new MoundStructure(new Structure.StructureSettings(
                         biomes.getOrThrow(TTBiomeTags.HAS_MOUND),
                         Map.of(),
                         GenerationStep.Decoration.SURFACE_STRUCTURES,

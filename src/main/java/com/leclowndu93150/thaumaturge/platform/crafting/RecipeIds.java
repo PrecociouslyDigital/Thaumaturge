@@ -14,6 +14,7 @@ public final class RecipeIds {
     /** 1.21's Registries.RECIPE. 1.20.1 keeps recipes in the RecipeManager, not a registry, so this key names ids only. */
     public static final ResourceKey<Registry<Recipe<?>>> REGISTRY =
             ResourceKey.createRegistryKey(ResourceLocation.withDefaultNamespace("recipe"));
+
     static final ResourceLocation UNKNOWN = new ResourceLocation(TTIds.MODID, "unknown_recipe");
     private static final Map<Recipe<?>, ResourceLocation> IDS = Collections.synchronizedMap(new WeakHashMap<>());
 

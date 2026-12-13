@@ -18,10 +18,14 @@ import net.minecraftforge.eventbus.api.IEventBus;
  */
 public final class NeoForgeDataMaps {
     public static final DataMapType<Item, FurnaceFuel> FURNACE_FUELS = DataMapType.builder(
-                    ResourceLocation.fromNamespaceAndPath("neoforge", "furnace_fuels"), Registries.ITEM, FurnaceFuel.CODEC)
+                    ResourceLocation.fromNamespaceAndPath("neoforge", "furnace_fuels"),
+                    Registries.ITEM,
+                    FurnaceFuel.CODEC)
             .build();
     public static final DataMapType<Block, Strippable> STRIPPABLES = DataMapType.builder(
-                    ResourceLocation.fromNamespaceAndPath("neoforge", "strippables"), Registries.BLOCK, Strippable.CODEC)
+                    ResourceLocation.fromNamespaceAndPath("neoforge", "strippables"),
+                    Registries.BLOCK,
+                    Strippable.CODEC)
             .build();
 
     private NeoForgeDataMaps() {}

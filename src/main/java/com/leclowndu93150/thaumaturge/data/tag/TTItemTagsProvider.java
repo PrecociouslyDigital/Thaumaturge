@@ -1,8 +1,7 @@
 package com.leclowndu93150.thaumaturge.data.tag;
 
-import com.leclowndu93150.thaumaturge.platform.tags.ConventionTags;
 import com.leclowndu93150.thaumaturge.TTIds;
-import com.leclowndu93150.thaumaturge.content.equipment.CultistArmorDyeing;
+import com.leclowndu93150.thaumaturge.platform.tags.ConventionTags;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -309,7 +308,6 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         Tags.Items.RAW_MATERIALS_IRON,
                         Tags.Items.RAW_MATERIALS_COPPER);
 
-
         tag(CuriosTags.BACK).add(TTItems.THAUMOSTATIC_HARNESS.get());
         tag(CuriosTags.HEAD).add(TTItems.GOGGLES_REVEALING.get(), TTItems.CURIOSITY_BAND.get());
         tag(CuriosTags.NECKLACE)
@@ -359,7 +357,6 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
         tag(TTItemTags.SHIELDS_WARDING).add(TTItems.THAUMIUM_SHIELD.get(), TTItems.VOID_SHIELD.get());
         tag(TTItemTags.SHIELDS_REFLECTING).add(TTItems.MIRROR_SHIELD.get());
         tag(TTItemTags.SHIELDS_SAPPING).add(TTItems.VOID_SHIELD.get());
-
 
         tag(TTItemTags.ARMORS_HELMETS)
                 .add(

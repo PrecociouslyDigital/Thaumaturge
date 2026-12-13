@@ -17,7 +17,9 @@ public final class ItemEnchantments {
             Codec.unboundedMap(BuiltInRegistries.ENCHANTMENT.byNameCodec(), ExtraCodecs.intRange(1, 255));
     private static final Codec<ItemEnchantments> FULL_CODEC = RecordCodecBuilder.create(instance -> instance.group(
                     LEVELS_CODEC.fieldOf("levels").forGetter(enchantments -> enchantments.levels),
-                    Codec.BOOL.optionalFieldOf("show_in_tooltip", true).forGetter(enchantments -> enchantments.showInTooltip))
+                    Codec.BOOL
+                            .optionalFieldOf("show_in_tooltip", true)
+                            .forGetter(enchantments -> enchantments.showInTooltip))
             .apply(instance, ItemEnchantments::new));
     public static final Codec<ItemEnchantments> CODEC = Codec.either(FULL_CODEC, LEVELS_CODEC)
             .xmap(either -> either.map(full -> full, levels -> new ItemEnchantments(levels, true)), Either::left);

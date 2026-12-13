@@ -28,7 +28,8 @@ public final class LegacyTaintedAnimals {
             new Replacement("taint_pig", TTEntities.LEGACY_TAINT_PIG::value, () -> EntityType.PIG, false),
             new Replacement("taint_chicken", TTEntities.LEGACY_TAINT_CHICKEN::value, () -> EntityType.CHICKEN, false),
             new Replacement("taint_sheep", TTEntities.LEGACY_TAINT_SHEEP::value, () -> EntityType.SHEEP, false),
-            new Replacement("taint_villager", TTEntities.LEGACY_TAINT_VILLAGER::value, () -> EntityType.VILLAGER, false));
+            new Replacement(
+                    "taint_villager", TTEntities.LEGACY_TAINT_VILLAGER::value, () -> EntityType.VILLAGER, false));
 
     private LegacyTaintedAnimals() {}
 

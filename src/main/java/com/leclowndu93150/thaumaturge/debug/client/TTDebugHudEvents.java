@@ -13,7 +13,6 @@ public final class TTDebugHudEvents {
 
     @SubscribeEvent
     public static void registerLayers(RegisterGuiOverlaysEvent event) {
-        event.registerAbove(
-                VanillaGuiOverlay.EXPERIENCE_BAR.id(), "raycast_debug", new RaycastDebugOverlay());
+        event.registerAbove(VanillaGuiOverlay.EXPERIENCE_BAR.id(), "raycast_debug", new RaycastDebugOverlay());
     }
 }

@@ -26,10 +26,8 @@ public final class DynamicTreesResourcePack {
 
         event.addRepositorySource(packConsumer -> {
             ResourceLocation packId = TTIds.rl("resourcepacks/dynamictrees");
-            Path packPath = ModList.get()
-                    .getModFileById(TTIds.MODID)
-                    .getFile()
-                    .findResource("resourcepacks/dynamictrees");
+            Path packPath =
+                    ModList.get().getModFileById(TTIds.MODID).getFile().findResource("resourcepacks/dynamictrees");
             Pack pack = Pack.readMetaAndCreate(
                     packId.toString(),
                     Component.literal("Thaumaturge Dynamic Trees"),

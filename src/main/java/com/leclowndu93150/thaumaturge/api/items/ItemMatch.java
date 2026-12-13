@@ -60,8 +60,7 @@ public record ItemMatch(
         if (!anyDamage) {
             return ItemStack.isSameItemSameTags(reference, candidate);
         }
-        return contained(reference.getTag(), candidate.getTag())
-                && contained(candidate.getTag(), reference.getTag());
+        return contained(reference.getTag(), candidate.getTag()) && contained(candidate.getTag(), reference.getTag());
     }
 
     private boolean contained(@Nullable CompoundTag subset, @Nullable CompoundTag superset) {

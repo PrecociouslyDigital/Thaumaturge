@@ -91,7 +91,8 @@ public final class DataComponents {
                 public void set(ItemStack stack, ItemEnchantments value) {
                     remove(stack);
                     for (Map.Entry<Enchantment, Integer> entry : value.entrySet()) {
-                        EnchantedBookItem.addEnchantment(stack, new EnchantmentInstance(entry.getKey(), entry.getValue()));
+                        EnchantedBookItem.addEnchantment(
+                                stack, new EnchantmentInstance(entry.getKey(), entry.getValue()));
                     }
                 }
 
@@ -101,9 +102,9 @@ public final class DataComponents {
                 }
             });
 
-    private static final Map<ResourceLocation, DataComponentType<?>> BY_ID =
-            Stream.<DataComponentType<?>>of(DAMAGE, CUSTOM_NAME, POTION_CONTENTS, STORED_ENCHANTMENTS)
-                    .collect(Collectors.toUnmodifiableMap(DataComponentType::id, Function.identity()));
+    private static final Map<ResourceLocation, DataComponentType<?>> BY_ID = Stream.<DataComponentType<?>>of(
+                    DAMAGE, CUSTOM_NAME, POTION_CONTENTS, STORED_ENCHANTMENTS)
+            .collect(Collectors.toUnmodifiableMap(DataComponentType::id, Function.identity()));
 
     private DataComponents() {}
 

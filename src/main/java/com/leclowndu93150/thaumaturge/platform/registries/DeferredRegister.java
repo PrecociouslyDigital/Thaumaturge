@@ -43,7 +43,8 @@ public class DeferredRegister<T> {
         this(registryKey, namespace, BUILT_ON_FIRST_USE.contains(registryKey));
     }
 
-    private DeferredRegister(ResourceKey<? extends Registry<T>> registryKey, String namespace, boolean builtOnFirstUse) {
+    private DeferredRegister(
+            ResourceKey<? extends Registry<T>> registryKey, String namespace, boolean builtOnFirstUse) {
         this.registryKey = registryKey;
         this.namespace = namespace;
         this.forge = net.minecraftforge.registries.DeferredRegister.create(registryKey, namespace);

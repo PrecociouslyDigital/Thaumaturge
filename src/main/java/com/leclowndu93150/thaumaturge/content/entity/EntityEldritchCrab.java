@@ -1,6 +1,5 @@
 package com.leclowndu93150.thaumaturge.content.entity;
 
-import net.minecraft.world.entity.MobType;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.core.BlockPos;
@@ -26,6 +25,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -181,8 +181,10 @@ public class EntityEldritchCrab extends Monster implements ISidedHurt {
     }
 
     public Vec3 getVehicleAttachmentPoint(Entity vehicle) {
-        Vec3 defaultRidingPosition =
-                new Vec3(vehicle.getX(), vehicle.getY() + vehicle.getPassengersRidingOffset() + this.getMyRidingOffset(), vehicle.getZ());
+        Vec3 defaultRidingPosition = new Vec3(
+                vehicle.getX(),
+                vehicle.getY() + vehicle.getPassengersRidingOffset() + this.getMyRidingOffset(),
+                vehicle.getZ());
         if (!(vehicle instanceof LivingEntity host)) {
             return defaultRidingPosition;
         }

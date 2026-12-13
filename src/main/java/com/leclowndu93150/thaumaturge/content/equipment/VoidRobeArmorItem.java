@@ -3,8 +3,8 @@ package com.leclowndu93150.thaumaturge.content.equipment;
 import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 

@@ -79,8 +79,7 @@ public record ScanEntry(
         Entity creature = target.creature();
         if (creature != null) {
             return entities.isPresent()
-                    && entities.get()
-                            .contains(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(creature.getType()));
+                    && entities.get().contains(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(creature.getType()));
         }
         ItemStack stack = target.carriedStack();
         if (stack.isEmpty()) {

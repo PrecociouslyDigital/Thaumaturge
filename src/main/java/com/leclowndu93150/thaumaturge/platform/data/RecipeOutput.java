@@ -28,7 +28,8 @@ import org.jetbrains.annotations.Nullable;
  * serializer's codec.
  */
 public interface RecipeOutput extends Consumer<FinishedRecipe> {
-    void accept(ResourceLocation id, Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition... conditions);
+    void accept(
+            ResourceLocation id, Recipe<?> recipe, @Nullable AdvancementHolder advancement, ICondition... conditions);
 
     default Advancement.Builder advancement() {
         return Advancement.Builder.recipeAdvancement().parent(RecipeBuilder.ROOT_RECIPE_ADVANCEMENT);
@@ -113,10 +114,7 @@ public interface RecipeOutput extends Consumer<FinishedRecipe> {
 
     /** A mod recipe written with its serializer's codec. */
     record CodecRecipe(
-            ResourceLocation id,
-            Recipe<?> recipe,
-            @Nullable AdvancementHolder advancement,
-            DynamicOps<JsonElement> ops)
+            ResourceLocation id, Recipe<?> recipe, @Nullable AdvancementHolder advancement, DynamicOps<JsonElement> ops)
             implements FinishedRecipe {
         @Override
         public void serializeRecipeData(JsonObject json) {
@@ -128,7 +126,8 @@ public interface RecipeOutput extends Consumer<FinishedRecipe> {
         @SuppressWarnings("unchecked")
         private JsonObject encode() {
             if (!(recipe.getSerializer() instanceof PortRecipeSerializer<?> serializer)) {
-                throw new IllegalArgumentException("Recipe " + id + " has no codec serializer: " + recipe.getSerializer());
+                throw new IllegalArgumentException(
+                        "Recipe " + id + " has no codec serializer: " + recipe.getSerializer());
             }
             return ((PortRecipeSerializer<Recipe<?>>) serializer)
                     .codec()
@@ -165,7 +164,8 @@ public interface RecipeOutput extends Consumer<FinishedRecipe> {
         public void serializeRecipeData(JsonObject json) {
             recipe.serializeRecipeData(json);
             JsonObject stack = new JsonObject();
-            stack.addProperty("item", BuiltInRegistries.ITEM.getKey(result.getItem()).toString());
+            stack.addProperty(
+                    "item", BuiltInRegistries.ITEM.getKey(result.getItem()).toString());
             if (result.getCount() > 1) {
                 stack.addProperty("count", result.getCount());
             }

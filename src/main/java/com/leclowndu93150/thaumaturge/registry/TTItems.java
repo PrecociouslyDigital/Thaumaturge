@@ -81,17 +81,14 @@ import com.leclowndu93150.thaumaturge.content.wands.ItemWandRod;
 import com.leclowndu93150.thaumaturge.content.warding.ItemArcaneKey;
 import com.leclowndu93150.thaumaturge.content.warp.ItemSanitySoap;
 import com.leclowndu93150.thaumaturge.content.world.mound.LootBagItem;
-import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.platform.component.ItemComponents;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredHolder;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredItem;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredRegister;
 import com.leclowndu93150.thaumaturge.platform.world.ArmorDurability;
-import com.leclowndu93150.thaumaturge.platform.world.AttributeIds;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.BiFunction;
-import java.util.function.Supplier;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
@@ -283,41 +280,16 @@ public final class TTItems {
 
     public static final DeferredItem<Item> VIS_RESONATOR = ITEMS.registerSimpleItem("vis_resonator");
 
-    public static final DeferredItem<Item> THAUMIUM_SWORD = ITEMS.registerItem(
-            "thaumium_sword",
-            props -> new SwordItem(
-                    TTMaterials.TOOL_THAUMIUM,
-                    3,
-                    -2.4F,
-                    props));
+    public static final DeferredItem<Item> THAUMIUM_SWORD =
+            ITEMS.registerItem("thaumium_sword", props -> new SwordItem(TTMaterials.TOOL_THAUMIUM, 3, -2.4F, props));
     public static final DeferredItem<Item> THAUMIUM_PICKAXE = ITEMS.registerItem(
-            "thaumium_pickaxe",
-            props -> new PickaxeItem(
-                    TTMaterials.TOOL_THAUMIUM,
-                    1,
-                    -2.8F,
-                    props));
-    public static final DeferredItem<Item> THAUMIUM_AXE = ITEMS.registerItem(
-            "thaumium_axe",
-            props -> new AxeItem(
-                    TTMaterials.TOOL_THAUMIUM,
-                    4.5F,
-                    -3.0F,
-                    props));
+            "thaumium_pickaxe", props -> new PickaxeItem(TTMaterials.TOOL_THAUMIUM, 1, -2.8F, props));
+    public static final DeferredItem<Item> THAUMIUM_AXE =
+            ITEMS.registerItem("thaumium_axe", props -> new AxeItem(TTMaterials.TOOL_THAUMIUM, 4.5F, -3.0F, props));
     public static final DeferredItem<Item> THAUMIUM_SHOVEL = ITEMS.registerItem(
-            "thaumium_shovel",
-            props -> new ShovelItem(
-                    TTMaterials.TOOL_THAUMIUM,
-                    1.5F,
-                    -3.0F,
-                    props));
-    public static final DeferredItem<HoeItem> THAUMIUM_HOE = ITEMS.registerItem(
-            "thaumium_hoe",
-            props -> new HoeItem(
-                    TTMaterials.TOOL_THAUMIUM,
-                    -3,
-                    0.0F,
-                    props));
+            "thaumium_shovel", props -> new ShovelItem(TTMaterials.TOOL_THAUMIUM, 1.5F, -3.0F, props));
+    public static final DeferredItem<HoeItem> THAUMIUM_HOE =
+            ITEMS.registerItem("thaumium_hoe", props -> new HoeItem(TTMaterials.TOOL_THAUMIUM, -3, 0.0F, props));
     public static final DeferredItem<Item> THAUMIUM_HELM = ITEMS.registerItem(
             "thaumium_helm",
             props -> new ArmorItem(
@@ -352,21 +324,13 @@ public final class TTItems {
             props -> new ThaumicShieldItem(props, Tags.Items.INGOTS_GOLD, 0),
             new Item.Properties().durability(336).rarity(Rarity.UNCOMMON));
 
-    public static final DeferredItem<VoidSwordItem> VOID_SWORD = ITEMS.registerItem(
-            "void_sword",
-            VoidSwordItem::new);
-    public static final DeferredItem<VoidPickaxeItem> VOID_PICKAXE = ITEMS.registerItem(
-            "void_pickaxe",
-            VoidPickaxeItem::new);
-    public static final DeferredItem<VoidAxeItem> VOID_AXE = ITEMS.registerItem(
-            "void_axe",
-            VoidAxeItem::new);
-    public static final DeferredItem<VoidShovelItem> VOID_SHOVEL = ITEMS.registerItem(
-            "void_shovel",
-            VoidShovelItem::new);
-    public static final DeferredItem<VoidHoeItem> VOID_HOE = ITEMS.registerItem(
-            "void_hoe",
-            VoidHoeItem::new);
+    public static final DeferredItem<VoidSwordItem> VOID_SWORD = ITEMS.registerItem("void_sword", VoidSwordItem::new);
+    public static final DeferredItem<VoidPickaxeItem> VOID_PICKAXE =
+            ITEMS.registerItem("void_pickaxe", VoidPickaxeItem::new);
+    public static final DeferredItem<VoidAxeItem> VOID_AXE = ITEMS.registerItem("void_axe", VoidAxeItem::new);
+    public static final DeferredItem<VoidShovelItem> VOID_SHOVEL =
+            ITEMS.registerItem("void_shovel", VoidShovelItem::new);
+    public static final DeferredItem<VoidHoeItem> VOID_HOE = ITEMS.registerItem("void_hoe", VoidHoeItem::new);
     public static final DeferredItem<VoidGearItem> VOID_HELM = ITEMS.registerItem(
             "void_helm",
             props -> new VoidGearItem(
@@ -394,35 +358,21 @@ public final class TTItems {
     public static final DeferredItem<VoidShieldItem> VOID_SHIELD =
             ITEMS.registerItem("void_shield", VoidShieldItem::new, new Item.Properties().durability(512));
 
-    public static final DeferredItem<ElementalSwordItem> ELEMENTAL_SWORD = ITEMS.registerItem(
-            "elemental_sword",
-            props -> new ElementalSwordItem(
-                    props.rarity(Rarity.RARE)));
-    public static final DeferredItem<ElementalPickaxeItem> ELEMENTAL_PICKAXE = ITEMS.registerItem(
-            "elemental_pickaxe",
-            props -> new ElementalPickaxeItem(
-                    props.rarity(Rarity.RARE)));
-    public static final DeferredItem<ElementalAxeItem> ELEMENTAL_AXE = ITEMS.registerItem(
-            "elemental_axe",
-            props -> new ElementalAxeItem(
-                    props.rarity(Rarity.RARE)));
-    public static final DeferredItem<ElementalShovelItem> ELEMENTAL_SHOVEL = ITEMS.registerItem(
-            "elemental_shovel",
-            props -> new ElementalShovelItem(
-                    props.rarity(Rarity.RARE)));
-    public static final DeferredItem<ElementalHoeItem> ELEMENTAL_HOE = ITEMS.registerItem(
-            "elemental_hoe",
-            props -> new ElementalHoeItem(
-                    props.rarity(Rarity.RARE)));
-    public static final DeferredItem<PrimalCrusherItem> PRIMAL_CRUSHER = ITEMS.registerItem(
-            "primal_crusher",
-            props -> new PrimalCrusherItem(
-                    props.rarity(Rarity.RARE)));
+    public static final DeferredItem<ElementalSwordItem> ELEMENTAL_SWORD =
+            ITEMS.registerItem("elemental_sword", props -> new ElementalSwordItem(props.rarity(Rarity.RARE)));
+    public static final DeferredItem<ElementalPickaxeItem> ELEMENTAL_PICKAXE =
+            ITEMS.registerItem("elemental_pickaxe", props -> new ElementalPickaxeItem(props.rarity(Rarity.RARE)));
+    public static final DeferredItem<ElementalAxeItem> ELEMENTAL_AXE =
+            ITEMS.registerItem("elemental_axe", props -> new ElementalAxeItem(props.rarity(Rarity.RARE)));
+    public static final DeferredItem<ElementalShovelItem> ELEMENTAL_SHOVEL =
+            ITEMS.registerItem("elemental_shovel", props -> new ElementalShovelItem(props.rarity(Rarity.RARE)));
+    public static final DeferredItem<ElementalHoeItem> ELEMENTAL_HOE =
+            ITEMS.registerItem("elemental_hoe", props -> new ElementalHoeItem(props.rarity(Rarity.RARE)));
+    public static final DeferredItem<PrimalCrusherItem> PRIMAL_CRUSHER =
+            ITEMS.registerItem("primal_crusher", props -> new PrimalCrusherItem(props.rarity(Rarity.RARE)));
 
-    public static final DeferredItem<CrimsonBladeItem> CRIMSON_BLADE = ITEMS.registerItem(
-            "crimson_blade",
-            props -> new CrimsonBladeItem(
-                    props.rarity(Rarity.EPIC)));
+    public static final DeferredItem<CrimsonBladeItem> CRIMSON_BLADE =
+            ITEMS.registerItem("crimson_blade", props -> new CrimsonBladeItem(props.rarity(Rarity.EPIC)));
     public static final DeferredItem<Item> CRIMSON_PLATE_HELM = ITEMS.registerItem(
             "crimson_plate_helm",
             props -> new CultistPlateItem(
@@ -1081,10 +1031,7 @@ public final class TTItems {
     public static final DeferredItem<GogglesItem> GOGGLES_REVEALING = ITEMS.registerItem(
             "goggles_revealing",
             GogglesItem::new,
-            new Item.Properties()
-                    .stacksTo(1)
-                    .durability(GOGGLES_DURABILITY)
-                    .rarity(Rarity.RARE));
+            new Item.Properties().stacksTo(1).durability(GOGGLES_DURABILITY).rarity(Rarity.RARE));
 
     public static final DeferredItem<FortressArmorItem> FORTRESS_HELM = ITEMS.registerItem(
             "fortress_helm",

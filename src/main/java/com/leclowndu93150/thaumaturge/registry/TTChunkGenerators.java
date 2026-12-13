@@ -13,8 +13,8 @@ public final class TTChunkGenerators {
     public static final DeferredRegister<Codec<? extends ChunkGenerator>> CHUNK_GENERATORS =
             DeferredRegister.create(Registries.CHUNK_GENERATOR, TTIds.MODID);
 
-    public static final DeferredHolder<Codec<? extends ChunkGenerator>, Codec<OuterLandsChunkGenerator>>
-            OUTER_LANDS = CHUNK_GENERATORS.register("outer_lands", () -> OuterLandsChunkGenerator.CODEC.codec());
+    public static final DeferredHolder<Codec<? extends ChunkGenerator>, Codec<OuterLandsChunkGenerator>> OUTER_LANDS =
+            CHUNK_GENERATORS.register("outer_lands", () -> OuterLandsChunkGenerator.CODEC.codec());
 
     private TTChunkGenerators() {}
 

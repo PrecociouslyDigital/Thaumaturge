@@ -351,8 +351,7 @@ public final class BlockEntityPotionSprayer extends AbstractSyncedBlockEntity im
     public void load(CompoundTag input) {
         HolderLookup.Provider registries = CurrentRegistries.get();
         super.load(input);
-        potion = TTNbt.read(input, POTION_KEY, ItemStack.CODEC, registries)
-                .orElse(ItemStack.EMPTY);
+        potion = TTNbt.read(input, POTION_KEY, ItemStack.CODEC, registries).orElse(ItemStack.EMPTY);
         needed = TTNbt.read(input, RECIPE_KEY, AspectList.CODEC, registries).orElse(AspectList.EMPTY);
         stored = TTNbt.read(input, PROGRESS_KEY, AspectList.CODEC, registries).orElse(AspectList.EMPTY);
         charges = Mth.clamp(input.getInt(CHARGES_KEY), 0, MAX_CHARGES);

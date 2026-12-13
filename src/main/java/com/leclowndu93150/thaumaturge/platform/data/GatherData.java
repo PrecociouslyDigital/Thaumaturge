@@ -67,8 +67,7 @@ public final class GatherData {
 
     /** Builds the patched lookup once, so the written entries and later providers share the same holders. */
     public void createDatapackRegistryObjects(RegistrySetBuilder registries) {
-        lookupProvider =
-                lookupProvider.thenApply(lookup -> CurrentRegistries.useForDatagen(patch(lookup, registries)));
+        lookupProvider = lookupProvider.thenApply(lookup -> CurrentRegistries.useForDatagen(patch(lookup, registries)));
         generator.addProvider(true, new DatapackBuiltinEntriesProvider(output(), lookupProvider, Set.of(TTIds.MODID)));
     }
 
@@ -80,7 +79,8 @@ public final class GatherData {
         return generator.addProvider(true, factory.create(output(), lookupProvider));
     }
 
-    public void createBlockAndItemTags(FromOutputLookup<? extends TagsProvider<Block>> blockTags, ItemTagsFactory itemTags) {
+    public void createBlockAndItemTags(
+            FromOutputLookup<? extends TagsProvider<Block>> blockTags, ItemTagsFactory itemTags) {
         TagsProvider<Block> blocks = createProvider(blockTags);
         generator.addProvider(true, itemTags.create(output(), lookupProvider, blocks.contentsGetter()));
     }

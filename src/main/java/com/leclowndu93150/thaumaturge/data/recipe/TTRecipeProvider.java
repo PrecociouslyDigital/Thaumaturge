@@ -1,13 +1,6 @@
 package com.leclowndu93150.thaumaturge.data.recipe;
 
-import com.leclowndu93150.thaumaturge.platform.tags.ConventionTags;
 import com.leclowndu93150.thaumaturge.TTIds;
-import com.leclowndu93150.thaumaturge.platform.data.TagCreatingLookup;
-import net.minecraft.data.recipes.FinishedRecipe;
-import java.util.function.Consumer;
-import com.leclowndu93150.thaumaturge.platform.data.SpecialRecipeBuilder;
-import com.leclowndu93150.thaumaturge.platform.crafting.DataComponentIngredient;
-import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
@@ -41,7 +34,10 @@ import com.leclowndu93150.thaumaturge.platform.component.PotionContents;
 import com.leclowndu93150.thaumaturge.platform.crafting.DataComponentIngredient;
 import com.leclowndu93150.thaumaturge.platform.data.RecipeOutput;
 import com.leclowndu93150.thaumaturge.platform.data.SpecialRecipeBuilder;
+import com.leclowndu93150.thaumaturge.platform.data.TagCreatingLookup;
 import com.leclowndu93150.thaumaturge.platform.registries.DeferredItem;
+import com.leclowndu93150.thaumaturge.platform.tags.ConventionTags;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTBlockFamilies;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -52,6 +48,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
@@ -60,6 +57,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
@@ -72,8 +70,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Unit;
-import net.minecraft.world.flag.FeatureFlagSet;
-import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -81,10 +77,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.armortrim.TrimPattern;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -213,8 +207,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .unlockedBy("has", has(TTItems.ESSENTIA_CRYSTAL))
                 .save(output);
 
-        TTBlockFamilies.getAllFamilies()
-                .forEach(family -> generateRecipes(output, family));
+        TTBlockFamilies.getAllFamilies().forEach(family -> generateRecipes(output, family));
 
         TTBlockFamilies.getAllFamilies()
                 .forEach(family -> family.getVariants().forEach((variant, block) -> {
@@ -479,17 +472,19 @@ public final class TTRecipeProvider extends RecipeProvider {
 
     private void clusterSmelting(ItemLike item, ItemLike cluster, String group) {
 
-        SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(cluster), RecipeCategory.MISC, item, 1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(cluster), RecipeCategory.MISC, item, 1F, 200)
                 .group(group)
                 .unlockedBy("has", this.has(cluster))
-                .save(this.output.withResult(new ItemStack(item, 2)), TTIds.MODID + ":" + getItemName(item) + "_from_cluster");
+                .save(
+                        this.output.withResult(new ItemStack(item, 2)),
+                        TTIds.MODID + ":" + getItemName(item) + "_from_cluster");
 
-        SimpleCookingRecipeBuilder.blasting(
-                        Ingredient.of(cluster), RecipeCategory.MISC, item, 1F, 100)
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(cluster), RecipeCategory.MISC, item, 1F, 100)
                 .group(group)
                 .unlockedBy("has", this.has(cluster))
-                .save(this.output.withResult(new ItemStack(item, 2)), TTIds.MODID + ":" + getItemName(item) + "_blasting_from_cluster");
+                .save(
+                        this.output.withResult(new ItemStack(item, 2)),
+                        TTIds.MODID + ":" + getItemName(item) + "_blasting_from_cluster");
     }
 
     private void plateRecipe(ItemLike plate, TagKey<Item> ingotTag) {
@@ -1853,7 +1848,10 @@ public final class TTRecipeProvider extends RecipeProvider {
                     .save(
                             output,
                             TTIds.MODID + ":crucible/vis_crystal/"
-                                    + aspect.unwrapKey().orElseThrow().location().getPath());
+                                    + aspect.unwrapKey()
+                                            .orElseThrow()
+                                            .location()
+                                            .getPath());
         });
 
         new CrucibleRecipeBuilder(
@@ -3005,8 +3003,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has", has(TTItems.WAND_CAP_IRON.get()))
                 .save(
-                        output.withResult(
-                                wandResult(TTWandParts.CAP_IRON.get(), TTWandParts.ROD_WOOD.get(), false)),
+                        output.withResult(wandResult(TTWandParts.CAP_IRON.get(), TTWandParts.ROD_WOOD.get(), false)),
                         TTIds.rl("wand/assembly/iron_wood"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, TTItems.WAND_CAP_IRON)

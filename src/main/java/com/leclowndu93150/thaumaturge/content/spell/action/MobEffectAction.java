@@ -22,10 +22,7 @@ public record MobEffectAction(
         float chance)
         implements SpellAction {
     public static final MapCodec<MobEffectAction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                    BuiltInRegistries.MOB_EFFECT
-                            .byNameCodec()
-                            .fieldOf("effect")
-                            .forGetter(MobEffectAction::effect),
+                    BuiltInRegistries.MOB_EFFECT.byNameCodec().fieldOf("effect").forGetter(MobEffectAction::effect),
                     Codec.FLOAT.optionalFieldOf("ticks", 0.0F).forGetter(MobEffectAction::ticks),
                     Codec.FLOAT.optionalFieldOf("per_duration", 20.0F).forGetter(MobEffectAction::perDuration),
                     Codec.FLOAT.optionalFieldOf("amplifier", 0.0F).forGetter(MobEffectAction::amplifier),

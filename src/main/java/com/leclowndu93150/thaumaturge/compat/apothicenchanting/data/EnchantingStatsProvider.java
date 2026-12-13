@@ -52,7 +52,8 @@ public final class EnchantingStatsProvider implements DataProvider {
                                     .getAsJsonObject())
                             .entrySet()
                             .stream())
-                    .map(file -> DataProvider.saveStable(output, file.getValue(), this.path.json(TTIds.rl(file.getKey()))))
+                    .map(file ->
+                            DataProvider.saveStable(output, file.getValue(), this.path.json(TTIds.rl(file.getKey()))))
                     .toArray(CompletableFuture[]::new);
             return CompletableFuture.allOf(writes);
         });

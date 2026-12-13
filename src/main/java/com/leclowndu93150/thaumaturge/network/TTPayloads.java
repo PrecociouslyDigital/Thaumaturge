@@ -198,9 +198,9 @@ public final class TTPayloads {
                 ClientboundSpellFxPayload.STREAM_CODEC,
                 (payload, context) -> SpellFxClientHandler.handle(payload, context));
         registrar.playToClient(
-                        ClientboundWandSpellFxPayload.TYPE,
-                        ClientboundWandSpellFxPayload.STREAM_CODEC,
-                        (payload, context) -> SpellFxClientHandler.handle(payload, context));
+                ClientboundWandSpellFxPayload.TYPE,
+                ClientboundWandSpellFxPayload.STREAM_CODEC,
+                (payload, context) -> SpellFxClientHandler.handle(payload, context));
         registrar.playToServer(
                 ServerboundFocusChangePayload.TYPE,
                 ServerboundFocusChangePayload.STREAM_CODEC,

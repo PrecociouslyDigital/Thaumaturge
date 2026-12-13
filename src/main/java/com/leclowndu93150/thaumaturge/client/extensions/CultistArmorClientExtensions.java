@@ -217,9 +217,8 @@ public final class CultistArmorClientExtensions {
     private static void setupArmorAnimations(LivingEntity entity, EquipmentSlot slot, Model model) {
         if (model instanceof com.leclowndu93150.thaumaturge.client.model.gear.AbstractTTArmorModel armor) {
             float partialTick = Minecraft.getInstance().getFrameTime();
-            float netHeadYaw = Mth.wrapDegrees(
-                    Mth.rotLerp(partialTick, entity.yHeadRotO, entity.yHeadRot)
-                            - Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot));
+            float netHeadYaw = Mth.wrapDegrees(Mth.rotLerp(partialTick, entity.yHeadRotO, entity.yHeadRot)
+                    - Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot));
             armor.setupAnim(
                     entity,
                     entity.walkAnimation.position(partialTick),

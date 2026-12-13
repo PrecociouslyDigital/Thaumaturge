@@ -43,7 +43,8 @@ public final class Codecs {
                     Map<K, V> result = new LinkedHashMap<>();
                     StringBuilder errors = new StringBuilder();
                     entries.accept((rawKey, rawValue) -> keyCodec.parse(ops, rawKey)
-                            .flatMap(key -> valueCodec.apply(key).parse(ops, rawValue).map(value -> Pair.of(key, value)))
+                            .flatMap(key ->
+                                    valueCodec.apply(key).parse(ops, rawValue).map(value -> Pair.of(key, value)))
                             .get()
                             .ifLeft(pair -> result.put(pair.getFirst(), pair.getSecond()))
                             .ifRight(error -> errors.append(error.message()).append("; ")));
@@ -56,8 +57,8 @@ public final class Codecs {
             @Override
             public <T> DataResult<T> encode(Map<K, V> input, DynamicOps<T> ops, T prefix) {
                 RecordBuilder<T> builder = ops.mapBuilder();
-                input.forEach((key, value) -> builder.add(
-                        keyCodec.encodeStart(ops, key), encodeValue(valueCodec.apply(key), value, ops)));
+                input.forEach((key, value) ->
+                        builder.add(keyCodec.encodeStart(ops, key), encodeValue(valueCodec.apply(key), value, ops)));
                 return builder.build(prefix);
             }
 

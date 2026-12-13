@@ -40,7 +40,6 @@ import com.leclowndu93150.thaumaturge.data.labyrinth.SparseTemplateProvider;
 import com.leclowndu93150.thaumaturge.data.labyrinth.TTLabyrinthRoomTagsProvider;
 import com.leclowndu93150.thaumaturge.data.lang.TTEnglishProvider;
 import com.leclowndu93150.thaumaturge.data.loot.TTBlockLootSubProvider;
-import com.leclowndu93150.thaumaturge.platform.data.GatherData;
 import com.leclowndu93150.thaumaturge.data.loot.TTEntityLootSubProvider;
 import com.leclowndu93150.thaumaturge.data.loot.TTEntityRewardLootSubProvider;
 import com.leclowndu93150.thaumaturge.data.loot.TTEquipmentLootSubProvider;
@@ -72,6 +71,7 @@ import com.leclowndu93150.thaumaturge.data.worldgen.feature.TTStructureBootstrap
 import com.leclowndu93150.thaumaturge.data.worldgen.pech.PechTradeBootstrap;
 import com.leclowndu93150.thaumaturge.data.worldgen.research.CategoryBootstrap;
 import com.leclowndu93150.thaumaturge.data.worldgen.scan.ScanEntryBootstrap;
+import com.leclowndu93150.thaumaturge.platform.data.GatherData;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.RegistrySetBuilder;
@@ -79,9 +79,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraftforge.data.event.GatherDataEvent;
-import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class TTDataGenerators {

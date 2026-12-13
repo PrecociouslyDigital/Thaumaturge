@@ -1,8 +1,8 @@
 package com.leclowndu93150.thaumaturge.compat.curio;
 
+import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.items.GogglesAccess;
 import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
-import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.items.RechargeAccess;
 import com.leclowndu93150.thaumaturge.compat.curio.client.CuriosityBandCurioRenderer;
 import com.leclowndu93150.thaumaturge.compat.curio.client.GoggleCurioRenderer;
@@ -89,8 +89,7 @@ public final class ThaumaturgeCuriosCompat {
         ItemStack stack = event.getObject();
         Function<ItemStack, ICurio> factory = CURIO_FACTORIES.get(stack.getItem());
         if (factory != null) {
-            event.addCapability(
-                    TTIds.rl("curio"), CuriosApi.createCurioProvider(factory.apply(stack)));
+            event.addCapability(TTIds.rl("curio"), CuriosApi.createCurioProvider(factory.apply(stack)));
         }
     }
 
@@ -129,7 +128,8 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static List<ItemStack> equippedCurios(LivingEntity entity) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity).resolve();
+        Optional<ICuriosItemHandler> invOpt =
+                CuriosApi.getCuriosInventory(entity).resolve();
         if (invOpt.isEmpty()) {
             return List.of();
         }
@@ -145,7 +145,8 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static boolean anyCurioMatches(LivingEntity entity, Predicate<ItemStack> predicate) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity).resolve();
+        Optional<ICuriosItemHandler> invOpt =
+                CuriosApi.getCuriosInventory(entity).resolve();
         return invOpt.isPresent() && invOpt.get().findFirstCurio(predicate).isPresent();
     }
 
@@ -162,7 +163,8 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static ItemStack extractCurio(LivingEntity entity, Item item) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity).resolve();
+        Optional<ICuriosItemHandler> invOpt =
+                CuriosApi.getCuriosInventory(entity).resolve();
         if (invOpt.isEmpty()) {
             return ItemStack.EMPTY;
         }
@@ -181,7 +183,8 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static boolean rechargeFirstCurio(Player player) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(player).resolve();
+        Optional<ICuriosItemHandler> invOpt =
+                CuriosApi.getCuriosInventory(player).resolve();
         if (invOpt.isEmpty()) {
             return false;
         }
@@ -197,7 +200,8 @@ public final class ThaumaturgeCuriosCompat {
     }
 
     public static List<CurioPouchRef> equippedPouches(LivingEntity entity, Predicate<ItemStack> predicate) {
-        Optional<ICuriosItemHandler> invOpt = CuriosApi.getCuriosInventory(entity).resolve();
+        Optional<ICuriosItemHandler> invOpt =
+                CuriosApi.getCuriosInventory(entity).resolve();
         if (invOpt.isEmpty()) {
             return List.of();
         }

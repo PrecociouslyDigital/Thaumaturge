@@ -125,9 +125,7 @@ public final class EntityBottleTaint extends ThrowableItemProjectile implements 
     private void applyAreaEffect(ServerLevel server, Vec3 impact) {
         AABB box = new AABB(impact, impact).inflate(SPLASH_RADIUS);
         for (LivingEntity target : server.getEntitiesOfClass(
-                LivingEntity.class,
-                box,
-                e -> !MobTraits.isTainted(e) && e.getMobType() != MobType.UNDEAD)) {
+                LivingEntity.class, box, e -> !MobTraits.isTainted(e) && e.getMobType() != MobType.UNDEAD)) {
             target.addEffect(new MobEffectInstance(TTMobEffects.FLUX_TAINT, FLUX_TAINT_TICKS, 0, false, true));
         }
     }

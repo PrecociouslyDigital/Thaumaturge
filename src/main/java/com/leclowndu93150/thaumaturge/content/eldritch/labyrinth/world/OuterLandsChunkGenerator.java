@@ -1,10 +1,10 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.world;
 
-import com.leclowndu93150.thaumaturge.registry.TTChunkGenerators;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.LabyrinthIndex;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.LabyrinthRuntime;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeGeometry;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazePlan;
+import com.leclowndu93150.thaumaturge.registry.TTChunkGenerators;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

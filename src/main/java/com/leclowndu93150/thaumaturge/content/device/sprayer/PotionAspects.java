@@ -98,12 +98,7 @@ final class PotionAspects {
     private static List<ItemStack> reagentsAlongRoute(ServerLevel level, Potion target) {
         List<?> mixes = PotionBrewingAccessor.thaumaturge$getPotionMixes();
         Map<Item, ItemStack> reagents = new LinkedHashMap<>();
-        collectReagents(
-                mixes,
-                BuiltInRegistries.POTION.getResourceKey(target),
-                0,
-                new HashSet<>(),
-                reagents);
+        collectReagents(mixes, BuiltInRegistries.POTION.getResourceKey(target), 0, new HashSet<>(), reagents);
         return new ArrayList<>(reagents.values());
     }
 

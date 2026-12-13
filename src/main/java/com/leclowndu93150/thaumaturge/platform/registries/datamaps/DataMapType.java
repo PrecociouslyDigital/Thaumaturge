@@ -62,7 +62,8 @@ public class DataMapType<R, T> {
     }
 
     /** Reads the "remover" of a removal entry. Plain data maps have none, so their removals drop the whole value. */
-    @Nullable Codec<? extends DataMapValueRemover<R, T>> remover() {
+    @Nullable
+    Codec<? extends DataMapValueRemover<R, T>> remover() {
         return remover;
     }
 
@@ -70,7 +71,10 @@ public class DataMapType<R, T> {
         final ResourceKey<Registry<R>> registryKey;
         final ResourceLocation id;
         final Codec<T> codec;
-        @Nullable Codec<T> networkCodec;
+
+        @Nullable
+        Codec<T> networkCodec;
+
         boolean mandatorySync;
 
         Builder(ResourceKey<Registry<R>> registryKey, ResourceLocation id, Codec<T> codec) {

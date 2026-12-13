@@ -11,16 +11,12 @@ final class FtbLibrarySidebar {
     private FtbLibrarySidebar() {}
 
     static void hideOnFullScreenMenus() {
-        MinecraftForge.EVENT_BUS.addListener(
-                EventPriority.LOWEST,
-                false,
-                ScreenEvent.Init.Post.class,
-                event -> {
-                    if (event.getScreen() instanceof FocalManipulatorScreen) {
-                        List.copyOf(event.getListenersList()).stream()
-                                .filter(SidebarGroupGuiButton.class::isInstance)
-                                .forEach(event::removeListener);
-                    }
-                });
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, ScreenEvent.Init.Post.class, event -> {
+            if (event.getScreen() instanceof FocalManipulatorScreen) {
+                List.copyOf(event.getListenersList()).stream()
+                        .filter(SidebarGroupGuiButton.class::isInstance)
+                        .forEach(event::removeListener);
+            }
+        });
     }
 }

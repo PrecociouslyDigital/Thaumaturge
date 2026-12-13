@@ -23,8 +23,7 @@ public record ComponentEssentia<T>(
     }
 
     public static ComponentEssentia<AspectList> phial(ItemStack stack) {
-        return new ComponentEssentia<>(
-                stack, TTDataComponents.ASPECTS::get, Function.identity(), Function.identity());
+        return new ComponentEssentia<>(stack, TTDataComponents.ASPECTS::get, Function.identity(), Function.identity());
     }
 
     public static ComponentEssentia<AspectInstance> crystal(ItemStack stack) {

@@ -23,11 +23,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
@@ -130,7 +125,8 @@ public class EntityInhabitedZombie extends Zombie {
 
     protected @Nullable EntityEldritchCrab createConversionCrab(ServerLevel level) {
         BlockPos spawnPos = this.blockPosition();
-        return TTEntities.ELDRITCH_CRAB.get()
+        return TTEntities.ELDRITCH_CRAB
+                .get()
                 .create(level, null, null, spawnPos, MobSpawnType.CONVERSION, false, false);
     }
 

@@ -30,7 +30,8 @@ public final class TTLootTypes {
     public static final DeferredRegister<LootNumberProviderType> NUMBER_PROVIDERS =
             DeferredRegister.create(Registries.LOOT_NUMBER_PROVIDER_TYPE, TTIds.MODID);
     public static final DeferredHolder<LootNumberProviderType, LootNumberProviderType> BY_DIFFICULTY =
-            NUMBER_PROVIDERS.register("by_difficulty", () -> new LootNumberProviderType(serializer(DifficultyValue.MAP_CODEC)));
+            NUMBER_PROVIDERS.register(
+                    "by_difficulty", () -> new LootNumberProviderType(serializer(DifficultyValue.MAP_CODEC)));
 
     private TTLootTypes() {}
 

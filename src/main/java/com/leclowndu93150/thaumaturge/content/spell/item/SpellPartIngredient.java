@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.spell.item;
 
+import com.google.gson.JsonObject;
 import com.leclowndu93150.thaumaturge.api.spell.FocusTier;
 import com.leclowndu93150.thaumaturge.api.spell.Spell;
 import com.leclowndu93150.thaumaturge.api.spell.SpellNode;
@@ -12,7 +13,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -30,9 +30,7 @@ public final class SpellPartIngredient extends Ingredient {
                             Codec.either(
                                             Codec.list(ResourceKey.codec(SpellPart.REGISTRY_KEY)),
                                             ResourceKey.codec(SpellPart.REGISTRY_KEY))
-                                    .xmap(
-                                            either -> either.map(list -> list, List::of),
-                                            list -> Either.left(list)),
+                                    .xmap(either -> either.map(list -> list, List::of), list -> Either.left(list)),
                             list -> list.isEmpty()
                                     ? DataResult.error(() -> "Spell part ingredient needs at least one part")
                                     : DataResult.success(list))

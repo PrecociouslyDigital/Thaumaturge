@@ -20,7 +20,8 @@ public final class TTStructureProcessors {
     public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<ExposedSurfaceProcessor>>
             EXPOSED_SURFACE = PROCESSORS.register("exposed_surface", () -> () -> ExposedSurfaceProcessor.CODEC.codec());
     public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<ClusteredReplaceProcessor>>
-            CLUSTERED_REPLACE = PROCESSORS.register("clustered_replace", () -> () -> ClusteredReplaceProcessor.CODEC.codec());
+            CLUSTERED_REPLACE =
+                    PROCESSORS.register("clustered_replace", () -> () -> ClusteredReplaceProcessor.CODEC.codec());
     public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<StairMirrorProcessor>>
             STAIR_MIRROR = PROCESSORS.register("stair_mirror", () -> () -> StairMirrorProcessor.CODEC.codec());
 

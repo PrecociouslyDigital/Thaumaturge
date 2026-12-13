@@ -18,7 +18,6 @@ import java.util.Set;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.DyeColor;
@@ -127,8 +126,7 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
                                 .setRolls(ConstantValue.exactly(1.0F))
                                 .when(HAS_NO_SILK_TOUCH)
                                 .when(BonusLevelTableCondition.bonusLevelFlatChance(
-                                        Enchantments.BLOCK_FORTUNE,
-                                        TAINT_ROCK_CRYSTAL_CHANCES))
+                                        Enchantments.BLOCK_FORTUNE, TAINT_ROCK_CRYSTAL_CHANCES))
                                 .add(crystal)));
     }
 
@@ -390,8 +388,7 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
                         .withPool(LootPool.lootPool()
                                 .setRolls(ConstantValue.exactly(1))
                                 .when(BonusLevelTableCondition.bonusLevelFlatChance(
-                                        Enchantments.BLOCK_FORTUNE,
-                                        VENT_CURIO_CHANCES))
+                                        Enchantments.BLOCK_FORTUNE, VENT_CURIO_CHANCES))
                                 .add(LootItem.lootTableItem(TTItems.CURIO_PRESERVED.get()))));
         add(TTBlocks.ORE_CINNABAR.get(), b -> createOreDrop(b, TTItems.RAW_CINNABAR.get()));
         add(TTBlocks.DEEPSLATE_ORE_CINNABAR.get(), b -> createOreDrop(b, TTItems.RAW_CINNABAR.get()));

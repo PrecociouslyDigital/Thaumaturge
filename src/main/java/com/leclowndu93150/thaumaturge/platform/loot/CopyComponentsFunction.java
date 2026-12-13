@@ -120,7 +120,8 @@ public final class CopyComponentsFunction extends LootItemConditionalFunction {
                 for (JsonElement id : json.getAsJsonArray("include")) {
                     ResourceLocation location = new ResourceLocation(id.getAsString());
                     include.add(DataComponentType.byId(location)
-                            .orElseThrow(() -> new IllegalArgumentException("Unknown data component type " + location)));
+                            .orElseThrow(
+                                    () -> new IllegalArgumentException("Unknown data component type " + location)));
                 }
             }
             return new CopyComponentsFunction(conditions, include);

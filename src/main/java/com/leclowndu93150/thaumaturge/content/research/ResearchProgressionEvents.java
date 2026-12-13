@@ -8,7 +8,6 @@ import com.leclowndu93150.thaumaturge.config.ThaumaturgeCommonConfig;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
 import com.leclowndu93150.thaumaturge.content.world.crystal.BlockCrystal;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
-import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
@@ -155,12 +154,9 @@ public final class ResearchProgressionEvents {
         bookTag.putString(WrittenBookItem.TAG_AUTHOR, player.getName().getString());
         bookTag.putInt(WrittenBookItem.TAG_GENERATION, WrittenBookItem.MAX_GENERATION);
         ListTag pages = new ListTag();
-        pages.add(StringTag.valueOf(
-                Component.Serializer.toJson(Component.translatable("book.thaumaturge.start.1"))));
-        pages.add(StringTag.valueOf(
-                Component.Serializer.toJson(Component.translatable("book.thaumaturge.start.2"))));
-        pages.add(StringTag.valueOf(
-                Component.Serializer.toJson(Component.translatable("book.thaumaturge.start.3"))));
+        pages.add(StringTag.valueOf(Component.Serializer.toJson(Component.translatable("book.thaumaturge.start.1"))));
+        pages.add(StringTag.valueOf(Component.Serializer.toJson(Component.translatable("book.thaumaturge.start.2"))));
+        pages.add(StringTag.valueOf(Component.Serializer.toJson(Component.translatable("book.thaumaturge.start.3"))));
         bookTag.put(WrittenBookItem.TAG_PAGES, pages);
         if (!player.getInventory().add(book)) {
             player.drop(book, false);

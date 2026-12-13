@@ -13,13 +13,12 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.ForgeTier;
+import net.minecraftforge.common.Tags;
 
 public final class TTMaterials {
     public static final Tier TOOL_THAUMIUM = new ForgeTier(
-            3, 500, 7.0F, 2.5F, 22, BlockTags.NEEDS_DIAMOND_TOOL,
-            () -> Ingredient.of(TTItemTags.INGOTS_THAUMIUM));
+            3, 500, 7.0F, 2.5F, 22, BlockTags.NEEDS_DIAMOND_TOOL, () -> Ingredient.of(TTItemTags.INGOTS_THAUMIUM));
     public static final Tier TOOL_VOID = new ForgeTier(
             4,
             150,
@@ -29,13 +28,7 @@ public final class TTMaterials {
             Tags.Blocks.NEEDS_NETHERITE_TOOL,
             () -> Ingredient.of(TTItemTags.INGOTS_VOID_METAL));
     public static final Tier TOOL_ELEMENTAL = new ForgeTier(
-            3,
-            1500,
-            9.0F,
-            3.0F,
-            18,
-            BlockTags.NEEDS_DIAMOND_TOOL,
-            () -> Ingredient.of(TTItemTags.INGOTS_THAUMIUM));
+            3, 1500, 9.0F, 3.0F, 18, BlockTags.NEEDS_DIAMOND_TOOL, () -> Ingredient.of(TTItemTags.INGOTS_THAUMIUM));
     public static final Tier TOOL_PRIMAL_VOID = new ForgeTier(
             4,
             500,
@@ -231,7 +224,8 @@ public final class TTMaterials {
 
     private static List<PortArmorMaterial.Layer> clothLayers(String name) {
         return List.of(
-                new PortArmorMaterial.Layer(TTIds.rl(name)), new PortArmorMaterial.Layer(TTIds.rl(name), CLOTH_SUFFIX, true));
+                new PortArmorMaterial.Layer(TTIds.rl(name)),
+                new PortArmorMaterial.Layer(TTIds.rl(name), CLOTH_SUFFIX, true));
     }
 
     private static Map<ArmorItem.Type, Integer> defense(int boots, int leggings, int chestplate, int helmet) {

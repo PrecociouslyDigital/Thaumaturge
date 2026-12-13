@@ -29,7 +29,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * extensions. 1.20.1 renders at most a dyed base and an undyed overlay.
  */
 @Mixin(HumanoidArmorLayer.class)
-public abstract class HumanoidArmorLayerMixin<T extends LivingEntity, M extends HumanoidModel<T>, A extends HumanoidModel<T>>
+public abstract class HumanoidArmorLayerMixin<
+                T extends LivingEntity, M extends HumanoidModel<T>, A extends HumanoidModel<T>>
         extends RenderLayer<T, M> {
     private HumanoidArmorLayerMixin(RenderLayerParent<T, M> parent) {
         super(parent);
@@ -98,11 +99,10 @@ public abstract class HumanoidArmorLayerMixin<T extends LivingEntity, M extends 
         setPartVisibility(model, slot);
         Model armorModel = getArmorModelHook(entity, stack, slot, model);
         boolean innerModel = usesInnerModel(slot);
-        IClientItemExtensions extensions =
-                net.minecraftforge.client.extensions.common.IClientItemExtensions.of(stack)
-                                instanceof IClientItemExtensions ported
-                        ? ported
-                        : new IClientItemExtensions() {};
+        IClientItemExtensions extensions = net.minecraftforge.client.extensions.common.IClientItemExtensions.of(stack)
+                        instanceof IClientItemExtensions ported
+                ? ported
+                : new IClientItemExtensions() {};
         int fallbackColor = extensions.getDefaultDyeColor(stack);
         List<PortArmorMaterial.Layer> layers = material.layers();
         for (int index = 0; index < layers.size(); index++) {

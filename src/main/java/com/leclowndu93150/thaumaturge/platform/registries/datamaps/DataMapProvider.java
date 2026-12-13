@@ -53,7 +53,8 @@ public abstract class DataMapProvider implements DataProvider {
             gather(provider);
             RegistryOps<JsonElement> ops = RegistryOps.create(JsonOps.INSTANCE, provider);
             List<CompletableFuture<?>> writes = new ArrayList<>();
-            builders.forEach((type, builder) -> writes.add(DataProvider.saveStable(cache, builder.toJson(ops), path(type))));
+            builders.forEach(
+                    (type, builder) -> writes.add(DataProvider.saveStable(cache, builder.toJson(ops), path(type))));
             return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
         });
     }

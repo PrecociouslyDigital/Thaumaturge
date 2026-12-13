@@ -635,10 +635,7 @@ public final class InvHelper {
     }
 
     private static ItemMatch playerMatch(ItemStack wanted, boolean byTag) {
-        return ItemMatch.EXACT
-                .byTag(byTag)
-                .ignoringComponents(!wanted.hasTag())
-                .withComponentSubset(true);
+        return ItemMatch.EXACT.byTag(byTag).ignoringComponents(!wanted.hasTag()).withComponentSubset(true);
     }
 
     /** One reusable inventory participant for all player drains in an outer transaction. */
