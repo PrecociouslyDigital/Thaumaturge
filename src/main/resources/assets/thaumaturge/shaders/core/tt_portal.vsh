@@ -5,6 +5,7 @@
 in vec3 Position;
 
 uniform mat4 ModelViewMat;
+uniform mat3 IViewRotMat;
 uniform mat4 ProjMat;
 uniform int FogShape;
 
@@ -19,5 +20,5 @@ void main() {
     float scaleY = length(vec3(ProjMat[0][1], ProjMat[1][1], ProjMat[2][1]));
     vec3 steadyEye = vec3(clip.x / scaleX, clip.y / scaleY, -clip.w);
     viewRay = transpose(mat3(ModelViewMat)) * steadyEye;
-    vertexDistance = fog_distance(Position, FogShape);
+    vertexDistance = fog_distance(ModelViewMat, IViewRotMat * Position, FogShape);
 }
