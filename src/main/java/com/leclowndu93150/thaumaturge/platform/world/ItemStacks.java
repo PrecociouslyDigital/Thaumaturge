@@ -1,10 +1,12 @@
 package com.leclowndu93150.thaumaturge.platform.world;
 
+import com.leclowndu93150.thaumaturge.platform.component.DataComponentPatch;
 import java.util.List;
 import java.util.Objects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import org.jspecify.annotations.Nullable;
 
 /** ItemStack and entity helpers that 1.21 added. */
@@ -41,5 +43,12 @@ public final class ItemStacks {
             hash = hash * 31 + 31 * stack.getItem().hashCode() + Objects.hashCode(stack.getTag());
         }
         return hash;
+    }
+
+    /** The 1.21 ItemStack(item, count, patch) constructor: a stack with the patch's components applied. */
+    public static ItemStack of(ItemLike item, int count, DataComponentPatch patch) {
+        ItemStack stack = new ItemStack(item, count);
+        patch.applyTo(stack);
+        return stack;
     }
 }

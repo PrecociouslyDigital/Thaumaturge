@@ -40,6 +40,7 @@ import com.leclowndu93150.thaumaturge.data.labyrinth.SparseTemplateProvider;
 import com.leclowndu93150.thaumaturge.data.labyrinth.TTLabyrinthRoomTagsProvider;
 import com.leclowndu93150.thaumaturge.data.lang.TTEnglishProvider;
 import com.leclowndu93150.thaumaturge.data.loot.TTBlockLootSubProvider;
+import com.leclowndu93150.thaumaturge.platform.data.GatherData;
 import com.leclowndu93150.thaumaturge.data.loot.TTEntityLootSubProvider;
 import com.leclowndu93150.thaumaturge.data.loot.TTEntityRewardLootSubProvider;
 import com.leclowndu93150.thaumaturge.data.loot.TTEquipmentLootSubProvider;
@@ -78,6 +79,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraftforge.data.event.GatherDataEvent;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -87,6 +89,7 @@ public final class TTDataGenerators {
 
     @SubscribeEvent
     public static void onGatherData(GatherDataEvent event) {
+        GatherData data = GatherData.of(event);
         RegistrySetBuilder registries = new RegistrySetBuilder()
                 .add(IAspect.REGISTRY_KEY, AspectBootstrap::bootstrap)
                 .add(IResearchCategory.REGISTRY_KEY, CategoryBootstrap::bootstrap)
@@ -112,68 +115,71 @@ public final class TTDataGenerators {
                 .add(InstabilityOutcome.REGISTRY_KEY, InstabilityOutcomeBootstrap::bootstrap)
                 .add(Registries.TRIM_MATERIAL, TTTrimBootstrap::materials)
                 .add(Registries.TRIM_PATTERN, TTTrimBootstrap::patterns);
-        event.createDatapackRegistryObjects(registries);
+        data.createDatapackRegistryObjects(registries);
 
-        event.createProvider(TTEnglishProvider::new);
-        event.createProvider(
-                (output, lookupProvider) -> new TTSoundDefinitionsProvider(output, event.getExistingFileHelper()));
-        event.createProvider(LabyrinthRoomProvider::new);
-        event.createProvider(SparseTemplateProvider::new);
-        event.createProvider(TTLabyrinthRoomTagsProvider::new);
-        event.createProvider(TTModelProvider::new);
-        event.createProvider(TTRecipeProvider::new);
-        event.createProvider(AuraModifierProvider::new);
-        event.createProvider(EntityAspectsProvider::new);
-        event.createProvider(ChampionWhitelistProvider::new);
-        event.createProvider(InfernalBonusProvider::new);
-        event.createProvider(GolemAccessoryItemProvider::new);
-        event.createProvider(TaintedProfileProvider::new);
-        event.createProvider(StrippingProvider::new);
-        event.createProvider(FuelValuesProvider::new);
-        event.createProvider(EnchantingStatsProvider::new);
-        event.createProvider(FocusTierProvider::new);
-        event.createProvider(TrimMaterialBonusProvider::new);
-        event.createProvider(CrystalTrimMaterialProvider::new);
-        event.createProvider(SmelterStatsProvider::new);
-        event.createProvider(InfusionModifierProvider::new);
-        event.createProvider(
-                (output, lookupProvider) -> new TTCurioProvider(output, event.getExistingFileHelper(), lookupProvider));
+        data.createProvider(TTEnglishProvider::new);
+        data.createProvider(
+                (output, lookupProvider) -> new TTSoundDefinitionsProvider(output, data.getExistingFileHelper()));
+        data.createProvider(LabyrinthRoomProvider::new);
+        data.createProvider(SparseTemplateProvider::new);
+        data.createProvider(TTLabyrinthRoomTagsProvider::new);
+        data.createProvider(TTModelProvider::new);
+        data.createProvider(TTRecipeProvider::new);
+        data.createProvider(AuraModifierProvider::new);
+        data.createProvider(EntityAspectsProvider::new);
+        data.createProvider(ChampionWhitelistProvider::new);
+        data.createProvider(InfernalBonusProvider::new);
+        data.createProvider(GolemAccessoryItemProvider::new);
+        data.createProvider(TaintedProfileProvider::new);
+        data.createProvider(StrippingProvider::new);
+        data.createProvider(FuelValuesProvider::new);
+        data.createProvider(EnchantingStatsProvider::new);
+        data.createProvider(FocusTierProvider::new);
+        data.createProvider(TrimMaterialBonusProvider::new);
+        data.createProvider(CrystalTrimMaterialProvider::new);
+        data.createProvider(SmelterStatsProvider::new);
+        data.createProvider(InfusionModifierProvider::new);
+        data.createProvider(
+                (output, lookupProvider) -> new TTCurioProvider(output, data.getExistingFileHelper(), lookupProvider));
 
-        event.createBlockAndItemTags(
+        data.createBlockAndItemTags(
                 (output, lookupProvider) ->
-                        new TTBlockTagsProvider(output, lookupProvider, event.getExistingFileHelper()),
+                        new TTBlockTagsProvider(output, lookupProvider, data.getExistingFileHelper()),
                 (output, lookupProvider, blockTags) ->
-                        new TTItemTagsProvider(output, lookupProvider, blockTags, event.getExistingFileHelper()));
-        event.createProvider((output, lookupProvider) ->
-                new TTDamageTypeTagsProvider(output, lookupProvider, event.getExistingFileHelper()));
-        event.createProvider((output, lookupProvider) ->
-                new TTStructureTagsProvider(output, lookupProvider, event.getExistingFileHelper()));
-        event.createProvider((output, lookupProvider) ->
-                new TTBiomeTagsProvider(output, lookupProvider, event.getExistingFileHelper()));
-        event.createProvider((output, lookupProvider) ->
-                new TTEntityTypeTagsProvider(output, lookupProvider, event.getExistingFileHelper()));
-        event.createProvider((output, lookupProvider) ->
-                new TTFluidTagsProvider(output, lookupProvider, event.getExistingFileHelper()));
-        event.createProvider((output, lookupProvider) ->
-                new TTMobEffectTagsProvider(output, lookupProvider, event.getExistingFileHelper()));
+                        new TTItemTagsProvider(output, lookupProvider, blockTags, data.getExistingFileHelper()));
+        data.createProvider((output, lookupProvider) ->
+                new TTDamageTypeTagsProvider(output, lookupProvider, data.getExistingFileHelper()));
+        data.createProvider((output, lookupProvider) ->
+                new TTStructureTagsProvider(output, lookupProvider, data.getExistingFileHelper()));
+        data.createProvider((output, lookupProvider) ->
+                new TTBiomeTagsProvider(output, lookupProvider, data.getExistingFileHelper()));
+        data.createProvider((output, lookupProvider) ->
+                new TTEntityTypeTagsProvider(output, lookupProvider, data.getExistingFileHelper()));
+        data.createProvider((output, lookupProvider) ->
+                new TTFluidTagsProvider(output, lookupProvider, data.getExistingFileHelper()));
+        data.createProvider((output, lookupProvider) ->
+                new TTMobEffectTagsProvider(output, lookupProvider, data.getExistingFileHelper()));
 
-        event.createProvider((output, lookupProvider) -> new LootTableProvider(
+        data.createProvider((output, lookupProvider) -> new LootTableProvider(
                 output,
                 Set.of(),
                 List.of(
-                        new LootTableProvider.SubProviderEntry(TTBlockLootSubProvider::new, LootContextParamSets.BLOCK),
                         new LootTableProvider.SubProviderEntry(
-                                TTEntityLootSubProvider::new, LootContextParamSets.ENTITY),
+                                () -> new TTBlockLootSubProvider(lookupProvider.join()), LootContextParamSets.BLOCK),
                         new LootTableProvider.SubProviderEntry(
-                                TTEntityRewardLootSubProvider::new, LootContextParamSets.ENTITY),
+                                () -> new TTEntityLootSubProvider(lookupProvider.join()), LootContextParamSets.ENTITY),
                         new LootTableProvider.SubProviderEntry(
-                                TTEquipmentLootSubProvider::new, LootContextParamSets.EQUIPMENT),
+                                () -> new TTEntityRewardLootSubProvider(lookupProvider.join()),
+                                LootContextParamSets.ENTITY),
                         new LootTableProvider.SubProviderEntry(
-                                TTTaintedLootSubProvider::new, LootContextParamSets.ENTITY),
+                                () -> new TTEquipmentLootSubProvider(lookupProvider.join()),
+                                LootContextParamSets.SELECTOR),
                         new LootTableProvider.SubProviderEntry(
-                                TTGameplayLootSubProvider::new, LootContextParamSets.CHEST)),
-                lookupProvider));
+                                () -> new TTTaintedLootSubProvider(lookupProvider.join()), LootContextParamSets.ENTITY),
+                        new LootTableProvider.SubProviderEntry(
+                                () -> new TTGameplayLootSubProvider(lookupProvider.join()),
+                                LootContextParamSets.CHEST))));
 
-        event.createProvider(TTGlobalLootModifierProvider::new);
+        data.createProvider(TTGlobalLootModifierProvider::new);
     }
 }

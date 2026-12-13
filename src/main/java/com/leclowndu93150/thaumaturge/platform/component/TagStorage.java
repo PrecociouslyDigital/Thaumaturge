@@ -9,7 +9,6 @@ import java.util.concurrent.ExecutionException;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -64,8 +63,6 @@ final class TagStorage<T> implements ComponentStorage<T> {
     }
 
     private static DynamicOps<Tag> ops() {
-        return CurrentRegistries.find()
-                .<DynamicOps<Tag>>map(registries -> RegistryOps.create(NbtOps.INSTANCE, registries))
-                .orElse(NbtOps.INSTANCE);
+        return CurrentRegistries.ops(NbtOps.INSTANCE);
     }
 }

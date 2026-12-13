@@ -10,9 +10,11 @@ import java.util.function.Consumer;
 import java.util.stream.Stream;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.common.crafting.CraftingHelper;
@@ -51,6 +53,34 @@ public interface RecipeOutput extends Consumer<FinishedRecipe> {
                         recipe,
                         advancement,
                         Stream.concat(Stream.of(added), Stream.of(conditions)).toArray(ICondition[]::new));
+            }
+
+            @Override
+            public Advancement.Builder advancement() {
+                return parent.advancement();
+            }
+        };
+    }
+
+    /**
+     * Writes recipes with this exact result stack. 1.20.1's builders take only an item, while Forge reads a result
+     * object with a count and NBT.
+     */
+    default RecipeOutput withResult(ItemStack result) {
+        RecipeOutput parent = this;
+        return new RecipeOutput() {
+            @Override
+            public void accept(FinishedRecipe recipe) {
+                parent.accept(new ResultRecipe(recipe, result));
+            }
+
+            @Override
+            public void accept(
+                    ResourceLocation id,
+                    Recipe<?> recipe,
+                    @Nullable AdvancementHolder advancement,
+                    ICondition... conditions) {
+                parent.accept(id, recipe, advancement, conditions);
             }
 
             @Override
@@ -125,6 +155,43 @@ public interface RecipeOutput extends Consumer<FinishedRecipe> {
         @Override
         public @Nullable ResourceLocation getAdvancementId() {
             return advancement == null ? null : advancement.id();
+        }
+    }
+
+    /** A vanilla recipe whose "result" is replaced by an item object with count and NBT. */
+    record ResultRecipe(FinishedRecipe recipe, ItemStack result) implements FinishedRecipe {
+        @Override
+        public void serializeRecipeData(JsonObject json) {
+            recipe.serializeRecipeData(json);
+            JsonObject stack = new JsonObject();
+            stack.addProperty("item", BuiltInRegistries.ITEM.getKey(result.getItem()).toString());
+            if (result.getCount() > 1) {
+                stack.addProperty("count", result.getCount());
+            }
+            if (result.getTag() != null) {
+                stack.addProperty("nbt", result.getTag().toString());
+            }
+            json.add("result", stack);
+        }
+
+        @Override
+        public ResourceLocation getId() {
+            return recipe.getId();
+        }
+
+        @Override
+        public RecipeSerializer<?> getType() {
+            return recipe.getType();
+        }
+
+        @Override
+        public @Nullable JsonObject serializeAdvancement() {
+            return recipe.serializeAdvancement();
+        }
+
+        @Override
+        public @Nullable ResourceLocation getAdvancementId() {
+            return recipe.getAdvancementId();
         }
     }
 

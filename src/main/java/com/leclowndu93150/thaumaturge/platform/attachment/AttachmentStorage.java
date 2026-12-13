@@ -10,7 +10,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityManager;
@@ -112,8 +111,6 @@ final class AttachmentStorage implements ICapabilitySerializable<CompoundTag> {
     }
 
     private static DynamicOps<Tag> ops() {
-        return CurrentRegistries.find()
-                .<DynamicOps<Tag>>map(registries -> RegistryOps.create(NbtOps.INSTANCE, registries))
-                .orElse(NbtOps.INSTANCE);
+        return CurrentRegistries.ops(NbtOps.INSTANCE);
     }
 }

@@ -1,6 +1,12 @@
 package com.leclowndu93150.thaumaturge.data.recipe;
 
+import com.leclowndu93150.thaumaturge.platform.tags.ConventionTags;
 import com.leclowndu93150.thaumaturge.TTIds;
+import net.minecraft.data.recipes.FinishedRecipe;
+import java.util.function.Consumer;
+import com.leclowndu93150.thaumaturge.platform.data.SpecialRecipeBuilder;
+import com.leclowndu93150.thaumaturge.platform.crafting.DataComponentIngredient;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
@@ -58,7 +64,6 @@ import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTrimRecipeBuilder;
-import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
@@ -77,14 +82,12 @@ import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapedRecipe;
-import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.crafting.conditions.NotCondition;
 import net.minecraftforge.common.crafting.conditions.TagEmptyCondition;
-import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 
 public final class TTRecipeProvider extends RecipeProvider {
     private static final int ARCANE_GRINDSTONE_VIS = 50;
@@ -93,8 +96,11 @@ public final class TTRecipeProvider extends RecipeProvider {
     private HolderLookup.Provider registries;
     private HolderLookup<Item> items;
 
+    private final CompletableFuture<HolderLookup.Provider> lookupProvider;
+
     public TTRecipeProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(packOutput, lookupProvider);
+        super(packOutput);
+        this.lookupProvider = lookupProvider;
     }
 
     private static ResearchGate gate(String path) {
@@ -106,12 +112,12 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     @Override
-    protected void buildRecipes(RecipeOutput recipeOutput) {
-        throw new IllegalStateException("buildRecipes(RecipeOutput, HolderLookup.Provider) is the entrypoint");
+    protected void buildRecipes(Consumer<FinishedRecipe> writer) {
+        HolderLookup.Provider provider = lookupProvider.join();
+        buildRecipes(RecipeOutput.of(writer, provider), provider);
     }
 
-    @Override
-    protected void buildRecipes(RecipeOutput recipeOutput, HolderLookup.Provider provider) {
+    private void buildRecipes(RecipeOutput recipeOutput, HolderLookup.Provider provider) {
         this.output = recipeOutput;
         this.registries = provider;
         this.items = provider.lookupOrThrow(Registries.ITEM);
@@ -205,7 +211,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .save(output);
 
         TTBlockFamilies.getAllFamilies()
-                .forEach(family -> generateRecipes(output, family, FeatureFlagSet.of(FeatureFlags.VANILLA)));
+                .forEach(family -> generateRecipes(output, family));
 
         TTBlockFamilies.getAllFamilies()
                 .forEach(family -> family.getVariants().forEach((variant, block) -> {
@@ -471,16 +477,16 @@ public final class TTRecipeProvider extends RecipeProvider {
     private void clusterSmelting(ItemLike item, ItemLike cluster, String group) {
 
         SimpleCookingRecipeBuilder.smelting(
-                        Ingredient.of(cluster), RecipeCategory.MISC, new ItemStack(item.asItem(), 2), 1F, 200)
+                        Ingredient.of(cluster), RecipeCategory.MISC, item, 1F, 200)
                 .group(group)
                 .unlockedBy("has", this.has(cluster))
-                .save(this.output, TTIds.MODID + ":" + getItemName(item) + "_from_cluster");
+                .save(this.output.withResult(new ItemStack(item, 2)), TTIds.MODID + ":" + getItemName(item) + "_from_cluster");
 
         SimpleCookingRecipeBuilder.blasting(
-                        Ingredient.of(cluster), RecipeCategory.MISC, new ItemStack(item.asItem(), 2), 1F, 100)
+                        Ingredient.of(cluster), RecipeCategory.MISC, item, 1F, 100)
                 .group(group)
                 .unlockedBy("has", this.has(cluster))
-                .save(this.output, TTIds.MODID + ":" + getItemName(item) + "_blasting_from_cluster");
+                .save(this.output.withResult(new ItemStack(item, 2)), TTIds.MODID + ":" + getItemName(item) + "_blasting_from_cluster");
     }
 
     private void plateRecipe(ItemLike plate, TagKey<Item> ingotTag) {
@@ -1093,7 +1099,7 @@ public final class TTRecipeProvider extends RecipeProvider {
         DataComponentPatch patch = DataComponentPatch.builder()
                 .set(TTDataComponents.INFUSION_ENCHANTMENTS.get(), new InfusionEnchantments(enchantments))
                 .build();
-        return new ItemStack(BuiltInRegistries.ITEM.wrapAsHolder(item), 1, patch);
+        return ItemStacks.of(item, 1, patch);
     }
 
     private void buildRunicAugmentRecipe() {
@@ -1337,7 +1343,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .define('W', TTItemTags.PLANKS_GREATWOOD)
                 .define('G', TTItems.MECHANISM_SIMPLE)
                 .define('V', TTItems.VIS_RESONATOR)
-                .define('C', Tags.Items.PLAYER_WORKSTATIONS_CRAFTING_TABLES)
+                .define('C', ConventionTags.Items.PLAYER_WORKSTATIONS_CRAFTING_TABLES)
                 .gate(gate("arcane_pattern_crafter"))
                 .unlockedBy("has", has(TTItems.MECHANISM_SIMPLE))
                 .save(output);
@@ -1779,19 +1785,19 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .aspect(TTAspects.IGNIS, 15)
                 .aspect(TTAspects.TERRA, 5)
                 .gate(gate("hedge_alchemy", 2))
-                .unlockedBy("has", has(Tags.Items.BUCKETS_EMPTY))
+                .unlockedBy("has", has(ConventionTags.Items.BUCKETS_EMPTY))
                 .save(output, TTIds.MODID + ":crucible/lava_bucket");
 
         new CrucibleRecipeBuilder(
                         aspects,
                         RecipeCategory.MISC,
                         new ItemStack(TTItems.BUCKET_LIQUID_DEATH.get()),
-                        Ingredient.of(Tags.Items.BUCKETS_EMPTY))
+                        Ingredient.of(ConventionTags.Items.BUCKETS_EMPTY))
                 .aspect(TTAspects.MORTUUS, 100)
                 .aspect(TTAspects.PERDITIO, 50)
                 .aspect(TTAspects.ALKIMIA, 20)
                 .gate(gate("liquid_death", 0))
-                .unlockedBy("has", has(Tags.Items.BUCKETS_EMPTY))
+                .unlockedBy("has", has(ConventionTags.Items.BUCKETS_EMPTY))
                 .save(output, TTIds.MODID + ":crucible/liquid_death");
 
         new CrucibleRecipeBuilder(
@@ -1831,7 +1837,7 @@ public final class TTRecipeProvider extends RecipeProvider {
             new CrucibleRecipeBuilder(
                             aspects,
                             RecipeCategory.MISC,
-                            new ItemStack(
+                            ItemStacks.of(
                                     TTItems.ESSENTIA_CRYSTAL,
                                     1,
                                     DataComponentPatch.builder()
@@ -1844,7 +1850,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                     .save(
                             output,
                             TTIds.MODID + ":crucible/vis_crystal/"
-                                    + aspect.getKey().location().getPath());
+                                    + aspect.unwrapKey().orElseThrow().location().getPath());
         });
 
         new CrucibleRecipeBuilder(
@@ -1891,7 +1897,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .aspect(TTAspects.ORDO, 5)
                 .gate(gate("metal_purification"))
                 .unlockedBy("has", has(oreTag))
-                .save(output.withConditions(new NotCondition(new TagEmptyCondition(oreTag))));
+                .save(output.withConditions(new NotCondition(new TagEmptyCondition(oreTag.location()))));
     }
 
     private void transmutationRecipe(
@@ -1908,7 +1914,7 @@ public final class TTRecipeProvider extends RecipeProvider {
             }
         }
         builder.save(
-                output.withConditions(new NotCondition(new TagEmptyCondition(catalyst))),
+                output.withConditions(new NotCondition(new TagEmptyCondition(catalyst.location()))),
                 TTIds.MODID + ":crucible/" + name + "_transmutation");
     }
 
@@ -1965,7 +1971,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .define('G', TTItemTags.PLANKS_GREATWOOD)
                 .define('F', TTItems.FILTER)
                 .define('P', TTItemTags.PLATES_BRASS)
-                .define('B', Tags.Items.BUCKETS_EMPTY)
+                .define('B', ConventionTags.Items.BUCKETS_EMPTY)
                 .gate(gate("essentia_smelter"))
                 .unlockedBy("has", has(TTItemTags.PLATES_BRASS))
                 .save(output);
@@ -1976,7 +1982,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("CFC")
                 .pattern("CCC")
                 .define('C', ItemTags.STONE_TOOL_MATERIALS)
-                .define('F', Tags.Items.PLAYER_WORKSTATIONS_FURNACES)
+                .define('F', ConventionTags.Items.PLAYER_WORKSTATIONS_FURNACES)
                 .define('P', TTItemTags.PLATES_BRASS)
                 .define('R', TTItems.CRUCIBLE)
                 .gate(gate("essentia_smelter", 1))
@@ -2406,8 +2412,8 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .component(Ingredient.of(Tags.Items.SEEDS_PUMPKIN))
                 .component(Ingredient.of(Tags.Items.SEEDS_MELON))
                 .component(Ingredient.of(Tags.Items.SEEDS_BEETROOT))
-                .component(Ingredient.of(Tags.Items.CROPS_SUGAR_CANE))
-                .component(Ingredient.of(Tags.Items.CROPS_CACTUS))
+                .component(Ingredient.of(ConventionTags.Items.CROPS_SUGAR_CANE))
+                .component(Ingredient.of(ConventionTags.Items.CROPS_CACTUS))
                 .aspect(TTAspects.HERBA, 10)
                 .aspect(TTAspects.SENSUS, 10)
                 .aspect(TTAspects.HUMANUS, 10)
@@ -2629,7 +2635,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                         Ingredient.of(TTItems.JAR_NORMAL.get()))
                 .component(Ingredient.of(TTItems.BRAIN.get()))
                 .component(Ingredient.of(Items.SPIDER_EYE))
-                .component(Ingredient.of(Tags.Items.BUCKETS_WATER))
+                .component(Ingredient.of(ConventionTags.Items.BUCKETS_WATER))
                 .component(Ingredient.of(Items.SPIDER_EYE))
                 .aspect(TTAspects.COGNITIO, 25)
                 .aspect(TTAspects.SENSUS, 25)
@@ -2982,21 +2988,23 @@ public final class TTRecipeProvider extends RecipeProvider {
         DataComponentPatch patch = DataComponentPatch.builder()
                 .set(TTDataComponents.WAND_PARTS.get(), new WandParts(cap, rod, sceptre))
                 .build();
-        return new ItemStack(TTItems.WAND, 1, patch);
+        return ItemStacks.of(TTItems.WAND, 1, patch);
     }
 
     private void buildWandRecipes() {
         HolderLookup<IAspect> aspects = registries.lookupOrThrow(IAspect.REGISTRY_KEY);
 
-        ShapedRecipePattern starterPattern = ShapedRecipePattern.of(
-                Map.of('I', Ingredient.of(TTItems.WAND_CAP_IRON.get()), 'S', Ingredient.of(Tags.Items.RODS_WOODEN)),
-                List.of("  I", " S ", "I  "));
-        ShapedRecipe starter = new ShapedRecipe(
-                "",
-                CraftingBookCategory.EQUIPMENT,
-                starterPattern,
-                wandResult(TTWandParts.CAP_IRON.get(), TTWandParts.ROD_WOOD.get(), false));
-        output.accept(TTIds.rl("wand/assembly/iron_wood"), starter, null);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, TTItems.WAND)
+                .pattern("  I")
+                .pattern(" S ")
+                .pattern("I  ")
+                .define('I', TTItems.WAND_CAP_IRON.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has", has(TTItems.WAND_CAP_IRON.get()))
+                .save(
+                        output.withResult(
+                                wandResult(TTWandParts.CAP_IRON.get(), TTWandParts.ROD_WOOD.get(), false)),
+                        TTIds.rl("wand/assembly/iron_wood"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, TTItems.WAND_CAP_IRON)
                 .pattern("NNN")
@@ -3020,7 +3028,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .gate(gate("cap_copper"))
                 .unlockedBy("has", has(NUGGETS_COPPER))
                 .save(
-                        output.withConditions(new NotCondition(new TagEmptyCondition(NUGGETS_COPPER))),
+                        output.withConditions(new NotCondition(new TagEmptyCondition(NUGGETS_COPPER.location()))),
                         TTIds.MODID + ":wand/part/wand_cap_copper");
 
         arcaneShaped(new ItemStack(TTItems.WAND_CAP_SILVER_INERT.get()), WAND_CAP_SILVER_VIS)
@@ -3030,7 +3038,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .gate(gate("cap_silver"))
                 .unlockedBy("has", has(NUGGETS_SILVER))
                 .save(
-                        output.withConditions(new NotCondition(new TagEmptyCondition(NUGGETS_SILVER))),
+                        output.withConditions(new NotCondition(new TagEmptyCondition(NUGGETS_SILVER.location()))),
                         TTIds.MODID + ":wand/part/wand_cap_silver_inert");
 
         arcaneShaped(new ItemStack(TTItems.WAND_CAP_THAUMIUM_INERT.get()), WAND_CAP_THAUMIUM_VIS)
@@ -3123,7 +3131,7 @@ public final class TTRecipeProvider extends RecipeProvider {
         elementalRodInfusion(
                 aspects,
                 TTItems.WAND_ROD_REED,
-                Ingredient.of(Tags.Items.CROPS_SUGAR_CANE),
+                Ingredient.of(ConventionTags.Items.CROPS_SUGAR_CANE),
                 TTAspects.AER,
                 TTAspects.MOTUS,
                 "rod_reed");
@@ -3417,7 +3425,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                         Ingredient.of(TTItems.AMULET_FANCY.get()))
                 .component(Ingredient.of(TTItemTags.NUGGETS_QUICKSILVER))
                 .component(crystal(TTAspects.VICTUS))
-                .component(Ingredient.of(Tags.Items.BUCKETS_MILK))
+                .component(Ingredient.of(ConventionTags.Items.BUCKETS_MILK))
                 .component(crystal(TTAspects.HERBA))
                 .aspect(TTAspects.VICTUS, 60)
                 .aspect(TTAspects.ORDO, 30)
@@ -3617,7 +3625,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 TTAspects.VICTUS,
                 Ingredient.of(Tags.Items.DYES_RED),
                 Ingredient.of(Items.GHAST_TEAR),
-                Ingredient.of(Tags.Items.BUCKETS_MILK));
+                Ingredient.of(ConventionTags.Items.BUCKETS_MILK));
 
         new InfusionRecipeBuilder(
                         aspects,
@@ -3729,7 +3737,7 @@ public final class TTRecipeProvider extends RecipeProvider {
         dustTrigger(
                 "crafting_tables_to_arcane_workbench",
                 new DustTriggerTagRecipe(
-                        Tags.Blocks.PLAYER_WORKSTATIONS_CRAFTING_TABLES,
+                        ConventionTags.Blocks.PLAYER_WORKSTATIONS_CRAFTING_TABLES,
                         new ItemStack(TTBlocks.ARCANE_WORKBENCH.get().asItem()),
                         Optional.of(gate("first_steps", 0))));
         dustTrigger(

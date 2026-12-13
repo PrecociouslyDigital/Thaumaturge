@@ -1,15 +1,37 @@
 package com.leclowndu93150.thaumaturge.platform;
 
 import com.leclowndu93150.thaumaturge.platform.client.ClientAccess;
+import com.mojang.serialization.DynamicOps;
 import java.util.Optional;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.server.ServerLifecycleHooks;
+import org.jetbrains.annotations.Nullable;
 
 /** The registries of the running game: the server's if one runs in this process, else the client connection's. */
 public final class CurrentRegistries {
+    private static volatile @Nullable HolderLookup.Provider datagen;
+
     private CurrentRegistries() {}
+
+    /** Data generation runs without a world. GatherData hands its registry lookup over here. */
+    public static HolderLookup.Provider useForDatagen(HolderLookup.Provider registries) {
+        datagen = registries;
+        return registries;
+    }
+
+    /** The running game's registries, or the data generator's when no world runs, for encoding with RegistryOps. */
+    public static Optional<HolderLookup.Provider> lookup() {
+        return find().<HolderLookup.Provider>map(access -> access).or(() -> Optional.ofNullable(datagen));
+    }
+
+    /** The base ops wrapped with the current registries, when there are any. */
+    public static <T> DynamicOps<T> ops(DynamicOps<T> base) {
+        return lookup().<DynamicOps<T>>map(registries -> RegistryOps.create(base, registries)).orElse(base);
+    }
 
     public static Optional<RegistryAccess> find() {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();

@@ -9,7 +9,6 @@ import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -41,8 +40,6 @@ public interface PortRecipeSerializer<T extends Recipe<?>> extends RecipeSeriali
 
     /** Recipes load before the server exists on the first world load, so registries are used only when present. */
     private static DynamicOps<JsonElement> jsonOps() {
-        return CurrentRegistries.find()
-                .<DynamicOps<JsonElement>>map(registries -> RegistryOps.create(JsonOps.INSTANCE, registries))
-                .orElse(JsonOps.INSTANCE);
+        return CurrentRegistries.ops(JsonOps.INSTANCE);
     }
 }

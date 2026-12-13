@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.data.tag;
 
+import com.leclowndu93150.thaumaturge.platform.tags.ConventionTags;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.equipment.CultistArmorDyeing;
 import com.leclowndu93150.thaumaturge.registry.TTBlockTags;
@@ -66,8 +67,8 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
         copy(TTBlockTags.PLANKS_GREATWOOD, TTItemTags.PLANKS_GREATWOOD);
         copy(TTBlockTags.PLANKS_SILVERWOOD, TTItemTags.PLANKS_SILVERWOOD);
         copy(TTBlockTags.PLANKS, TTItemTags.PLANKS);
-        copy(Tags.Blocks.STRIPPED_LOGS, Tags.Items.STRIPPED_LOGS);
-        copy(Tags.Blocks.STRIPPED_WOODS, Tags.Items.STRIPPED_WOODS);
+        copy(ConventionTags.Blocks.STRIPPED_LOGS, ConventionTags.Items.STRIPPED_LOGS);
+        copy(ConventionTags.Blocks.STRIPPED_WOODS, ConventionTags.Items.STRIPPED_WOODS);
         for (DyeColor dye : DyeColor.values()) {
             tag(TTItemTags.CANDLES).add(TTItems.CANDLES.get(dye).get());
             tag(TTItemTags.NITORS).add(TTItems.NITORS.get(dye).get());

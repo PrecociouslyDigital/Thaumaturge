@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.data.tag;
 
+import com.leclowndu93150.thaumaturge.platform.tags.ConventionTags;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.decor.BlockCandleHolder;
 import com.leclowndu93150.thaumaturge.data.labyrinth.LabyrinthBlocks;
@@ -604,11 +605,11 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
                 .add(Blocks.CORNFLOWER)
                 .add(Blocks.LILY_OF_THE_VALLEY);
 
-        tag(Tags.Blocks.STRIPPED_LOGS)
+        tag(ConventionTags.Blocks.STRIPPED_LOGS)
                 .add(TTBlocks.STRIPPED_LOG_GREATWOOD.get())
                 .add(TTBlocks.STRIPPED_LOG_SILVERWOOD.get());
 
-        tag(Tags.Blocks.STRIPPED_WOODS)
+        tag(ConventionTags.Blocks.STRIPPED_WOODS)
                 .add(TTBlocks.STRIPPED_WOOD_GREATWOOD.get())
                 .add(TTBlocks.STRIPPED_WOOD_SILVERWOOD.get());
     }
