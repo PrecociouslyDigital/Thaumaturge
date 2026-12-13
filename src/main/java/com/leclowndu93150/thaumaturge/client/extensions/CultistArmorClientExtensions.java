@@ -9,7 +9,9 @@ import com.leclowndu93150.thaumaturge.client.model.gear.KnightArmorModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.PraetorArmorModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.RangerArmorModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.RobeArmorModel;
+import com.leclowndu93150.thaumaturge.platform.client.IClientItemExtensions;
 import com.leclowndu93150.thaumaturge.platform.client.RegisterClientExtensionsEvent;
+import com.leclowndu93150.thaumaturge.platform.component.DyedItemColor;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.function.Function;
 import net.minecraft.client.Minecraft;
@@ -20,11 +22,8 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -171,7 +170,7 @@ public final class CultistArmorClientExtensions {
 
         @Override
         public int getArmorLayerTintColor(
-                ItemStack stack, LivingEntity entity, ArmorMaterial.Layer layer, int layerIdx, int fallbackColor) {
+                ItemStack stack, LivingEntity entity, PortArmorMaterial.Layer layer, int layerIdx, int fallbackColor) {
             if (robeDyeable || !layer.dyeable()) {
                 return IClientItemExtensions.super.getArmorLayerTintColor(
                         stack, entity, layer, layerIdx, fallbackColor);

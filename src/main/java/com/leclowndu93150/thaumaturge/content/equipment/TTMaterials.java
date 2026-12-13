@@ -124,8 +124,8 @@ public final class TTMaterials {
             0.0F,
             () -> Ingredient.of(TTItemTags.INGOTS_VOID_METAL),
             List.of(
-                    new ArmorMaterial.Layer(TTIds.rl("void_robe"), "_over", true),
-                    new ArmorMaterial.Layer(TTIds.rl("void_robe"), "", false)));
+                    new PortArmorMaterial.Layer(TTIds.rl("void_robe"), "_over", true),
+                    new PortArmorMaterial.Layer(TTIds.rl("void_robe"), "", false)));
     public static final ArmorMaterial ARMOR_FORTRESS = register(
             "fortress",
             defense(3, 6, 7, 3),
@@ -209,11 +209,11 @@ public final class TTMaterials {
             float knockbackResistance,
             Supplier<Ingredient> repairIngredient,
             boolean dyeable) {
-        List<ArmorMaterial.Layer> layers = dyeable
+        List<PortArmorMaterial.Layer> layers = dyeable
                 ? List.of(
-                        new ArmorMaterial.Layer(TTIds.rl(name), "", true),
-                        new ArmorMaterial.Layer(TTIds.rl(name), "_over", false))
-                : List.of(new ArmorMaterial.Layer(TTIds.rl(name)));
+                        new PortArmorMaterial.Layer(TTIds.rl(name), "", true),
+                        new PortArmorMaterial.Layer(TTIds.rl(name), "_over", false))
+                : List.of(new PortArmorMaterial.Layer(TTIds.rl(name)));
         return register(
                 name, defense, enchantmentValue, equipSound, toughness, knockbackResistance, repairIngredient, layers);
     }
@@ -226,7 +226,7 @@ public final class TTMaterials {
             float toughness,
             float knockbackResistance,
             Supplier<Ingredient> repairIngredient,
-            List<ArmorMaterial.Layer> layers) {
+            List<PortArmorMaterial.Layer> layers) {
         return ARMOR_MATERIALS
                 .register(
                         name,
@@ -241,9 +241,10 @@ public final class TTMaterials {
                 .value();
     }
 
-    private static List<ArmorMaterial.Layer> clothLayers(String name) {
+    private static List<PortArmorMaterial.Layer> clothLayers(String name) {
         return List.of(
-                new ArmorMaterial.Layer(TTIds.rl(name)), new ArmorMaterial.Layer(TTIds.rl(name), CLOTH_SUFFIX, true));
+                new PortArmorMaterial.Layer(TTIds.rl(name)),
+                new PortArmorMaterial.Layer(TTIds.rl(name), CLOTH_SUFFIX, true));
     }
 
     private static Map<ArmorItem.Type, Integer> defense(int boots, int leggings, int chestplate, int helmet) {
