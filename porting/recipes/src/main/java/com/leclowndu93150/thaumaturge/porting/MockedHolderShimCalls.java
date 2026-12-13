@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.porting;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -26,8 +27,8 @@ import org.openrewrite.marker.Marker;
  * 1.21 tests stub and verify holder methods on mocks, as in {@code verify(chunk).setData(TYPE, value)} or
  * {@code when(level.getCapability(eq(CAP), any(), any()))}. Once the holder call becomes a static shim call, the test
  * mocks the shim instead (see HolderShimMocks in the 1.20.1 tests). This recipe moves {@code verify(holder)} out of the
- * shim call into a HolderShimMocks.verify call, and wraps the holder in {@code eq()} when the other arguments are
- * matchers.
+ * shim call into a HolderShimMocks.verify call, wraps the holder in {@code eq()} when the other arguments are matchers,
+ * shifts answer arguments past the holder, and sends clearInvocations through HolderShimMocks.
  */
 public class MockedHolderShimCalls extends Recipe {
     private static final String SHIM_MOCKS = "com.leclowndu93150.thaumaturge.platform.HolderShimMocks";
@@ -64,6 +65,15 @@ public class MockedHolderShimCalls extends Recipe {
                 }
                 if (answersShimCall(m)) {
                     return m.withArguments(ListUtils.map(m.getArguments(), MockedHolderShimCalls::shiftArguments));
+                }
+                if (clearsInvocations(m)) {
+                    maybeAddImport(SHIM_MOCKS, null, false);
+                    maybeRemoveImport("org.mockito.Mockito.clearInvocations");
+                    String holes = String.join(", ", Collections.nCopies(m.getArguments().size(), "#{any()}"));
+                    return JavaTemplate.builder("HolderShimMocks.clearInvocations(" + holes + ")")
+                            .imports(SHIM_MOCKS)
+                            .build()
+                            .apply(updateCursor(m), m.getCoordinates().replace(), m.getArguments().toArray());
                 }
                 String shim = shimName(m.getSelect());
                 if (shim == null) {
@@ -121,6 +131,13 @@ public class MockedHolderShimCalls extends Recipe {
                         .apply(updateCursor(m), m.getCoordinates().replace(), parameters.toArray());
             }
         };
+    }
+
+    /** Mockito.clearInvocations(mocks), which must also clear the shim calls made on those mocks. */
+    private static boolean clearsInvocations(J.MethodInvocation m) {
+        return m.getSimpleName().equals("clearInvocations")
+                && m.getMethodType() != null
+                && TypeUtils.isOfClassType(m.getMethodType().getDeclaringType(), "org.mockito.Mockito");
     }
 
     /** {@code when(Shim.m(holder, ...)).thenAnswer(call -> ...)}. */

@@ -29,6 +29,7 @@ class MockedHolderShimCallsTest implements RewriteTest {
                 public static <T> Stubbing<T> when(T call) { return null; }
                 public static VerificationMode never() { return null; }
                 public static InOrder inOrder(Object... mocks) { return null; }
+                public static void clearInvocations(Object... mocks) {}
             }
             """;
     private static final String IN_ORDER =
@@ -183,6 +184,29 @@ class MockedHolderShimCallsTest implements RewriteTest {
                 class ShimTest {
                     void check(Object level, Map<Integer, Object> peers) {
                         when(Shim.lookup(level, "conduit", 1)).thenAnswer(call -> peers.get(call.getArgument(3)));
+                    }
+                }
+                """));
+    }
+
+    @Test
+    void clearsShimCallsWithTheirHolders() {
+        rewriteRun(java(
+                """
+                import static org.mockito.Mockito.clearInvocations;
+
+                class ShimTest {
+                    void check(Object level, Object source) {
+                        clearInvocations(level, source);
+                    }
+                }
+                """,
+                """
+                import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
+
+                class ShimTest {
+                    void check(Object level, Object source) {
+                        HolderShimMocks.clearInvocations(level, source);
                     }
                 }
                 """));

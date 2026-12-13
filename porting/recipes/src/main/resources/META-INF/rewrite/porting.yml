@@ -204,7 +204,7 @@ recipeList:
       staticClass: com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: net.neoforged.neoforge.common.extensions.ILevelExtension invalidateCapabilities(..)
-      template: "CapabilityLookups.invalidate({select})"
+      template: "CapabilityLookups.invalidate({select}, {0})"
       imports: [com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups]
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: net.minecraft.world.entity.Entity changeDimension(net.minecraft.world.level.portal.DimensionTransition)
