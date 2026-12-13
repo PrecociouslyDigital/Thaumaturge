@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.api.golems.parts.*;
 import com.leclowndu93150.thaumaturge.api.items.InvHelper;
 import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
 import com.leclowndu93150.thaumaturge.content.particle.VentParticleOptions;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.*;
@@ -45,6 +46,7 @@ import net.minecraft.world.phys.AABB;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.mockito.ArgumentMatchers;
 
 class GolemBuilderCutoffTest {
     private ServerLevel level;
@@ -87,7 +89,10 @@ class GolemBuilderCutoffTest {
         when(random.nextInt(anyInt())).thenReturn(1);
         when(player.level()).thenReturn(level);
         when(CapabilityLookups.getCapability(
-                        level, eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class)))
+                        ArgumentMatchers.eq(level),
+                        eq(EssentiaCapabilities.CONDUIT),
+                        any(BlockPos.class),
+                        any(Direction.class)))
                 .thenAnswer(call -> peers.get(call.getArgument(1)));
     }
 
@@ -291,8 +296,11 @@ class GolemBuilderCutoffTest {
         tick(builder, 1);
         assertEquals(before, builder.cost());
         verifyNoInteractions(down);
-        CapabilityLookups.getCapability(
-                verify(level, never()), EssentiaCapabilities.CONDUIT, BlockPos.ZERO.below(), Direction.UP);
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.below(), Direction.UP),
+                never());
         verify(north, never()).extract(any(), anyInt(), any(), anyBoolean());
     }
 

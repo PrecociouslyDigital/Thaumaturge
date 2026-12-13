@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.mojang.serialization.Lifecycle;
 import java.util.List;
@@ -20,6 +21,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.level.ServerLevel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
 
 class EssentiaIntakeCutoffTest {
     private ServerLevel level;
@@ -52,8 +54,10 @@ class EssentiaIntakeCutoffTest {
     @Test
     void firstDrawUsesModernConduitAndThenWaitsExactlyFiveCalls() {
         assertTrue(intake.pullOne());
-        CapabilityLookups.getCapability(
-                verify(level), EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST);
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST));
         for (int i = 0; i < 4; i++) assertFalse(intake.pullOne());
         verify(supplier, times(1)).extract(aspect, 1, Direction.WEST, false);
         assertTrue(intake.pullOne());
@@ -113,6 +117,10 @@ class EssentiaIntakeCutoffTest {
         assertFalse(unknown.pullOne());
         when(host.getLevel()).thenReturn(null);
         assertFalse(intake.pullOne());
-        CapabilityLookups.getCapability(verify(level, never()), any(), any(BlockPos.class), any(Direction.class));
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        ArgumentMatchers.eq(level), any(), any(BlockPos.class), any(Direction.class)),
+                never());
     }
 }

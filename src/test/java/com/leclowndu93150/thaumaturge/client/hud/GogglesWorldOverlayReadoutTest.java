@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.IAspectQuery;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityJarNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityInfusionMatrix;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,7 +39,9 @@ final class GogglesWorldOverlayReadoutTest {
 
         assertSame(stored, containerReadout.aspects());
         assertTrue(containerReadout.showAmounts());
-        CapabilityLookups.getCapability(verify(level), AspectCapabilities.CONTAINER, pos, side);
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(level, AspectCapabilities.CONTAINER, pos, side));
 
         IAspectQuery query = mock(IAspectQuery.class);
         AspectList intent = mock(AspectList.class);
@@ -52,7 +55,9 @@ final class GogglesWorldOverlayReadoutTest {
 
         assertSame(intent, queryReadout.aspects());
         assertFalse(queryReadout.showAmounts());
-        CapabilityLookups.getCapability(verify(level), EssentiaCapabilities.ASPECT_QUERY, pos, side);
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(level, EssentiaCapabilities.ASPECT_QUERY, pos, side));
         verify(query).queryAspects();
     }
 

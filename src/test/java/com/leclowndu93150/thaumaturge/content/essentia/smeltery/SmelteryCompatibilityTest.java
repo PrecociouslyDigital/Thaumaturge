@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.content.essentia.BellowsHelper;
 import com.leclowndu93150.thaumaturge.content.essentia.bellows.BlockEntityBellows;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.mojang.serialization.Lifecycle;
@@ -75,12 +76,12 @@ class SmelteryCompatibilityTest {
     void facingInvalidatesCapabilitiesOnlyOnAnActualChange() {
         BlockEntityAlembic alembic = alembic(BlockPos.ZERO);
         alembic.aimSpout(Direction.DOWN);
-        CapabilityLookups.invalidate(verify(level, never()));
+        HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level), never());
         alembic.fill(order, 7);
         alembic.aimSpout(Direction.NORTH);
-        CapabilityLookups.invalidate(verify(level));
+        HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level));
         alembic.aimSpout(Direction.NORTH);
-        CapabilityLookups.invalidate(verify(level, times(1)));
+        HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level), times(1));
         assertEquals(7, alembic.amount());
         assertEquals(TTAspects.ORDO, alembic.aspectKey());
         assertFalse(alembic.releasesOn(Direction.NORTH));

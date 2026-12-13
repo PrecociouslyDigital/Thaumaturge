@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeBuffer;
 import com.leclowndu93150.thaumaturge.content.infusion.EssentiaSources;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -137,8 +138,11 @@ class PortAndResonatorCompatibilityTest {
             clearInvocations(tube, sources, level);
             tick(port, 199);
             verifyNoInteractions(tube, sources);
-            CapabilityLookups.getCapability(
-                    verify(level, never()), EssentiaCapabilities.CONDUIT, BlockPos.ZERO.west(), Direction.EAST);
+            HolderShimMocks.verify(
+                    CapabilityLookups.class,
+                    () -> CapabilityLookups.getCapability(
+                            level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.west(), Direction.EAST),
+                    never());
             tick(port, 1);
             verify(sources).insert(level, aspect, 10);
         }
@@ -291,8 +295,11 @@ class PortAndResonatorCompatibilityTest {
             when(level.hasChunk(-1, 0)).thenReturn(false);
             tick(port, 5);
             verifyNoInteractions(tube, sources);
-            CapabilityLookups.getCapability(
-                    verify(level, never()), EssentiaCapabilities.CONDUIT, BlockPos.ZERO.west(), Direction.EAST);
+            HolderShimMocks.verify(
+                    CapabilityLookups.class,
+                    () -> CapabilityLookups.getCapability(
+                            level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.west(), Direction.EAST),
+                    never());
         }
     }
 
@@ -317,7 +324,10 @@ class PortAndResonatorCompatibilityTest {
         var player = mock(Player.class);
         var resonator = TTItems.RESONATOR.get();
         assertEquals(InteractionResult.SUCCESS, resonator.onItemUseFirst(ItemStack.EMPTY, context(level, player)));
-        CapabilityLookups.getCapability(verify(level), EssentiaCapabilities.CONDUIT, BlockPos.ZERO, Direction.UP);
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO, Direction.UP));
         var messages = ArgumentCaptor.forClass(Component.class);
         verify(player, times(2)).sendSystemMessage(messages.capture());
         var contents = (TranslatableContents) messages.getAllValues().get(0).getContents();
@@ -359,7 +369,10 @@ class PortAndResonatorCompatibilityTest {
         when(CapabilityLookups.getCapability(client, EssentiaCapabilities.CONDUIT, BlockPos.ZERO, Direction.UP))
                 .thenReturn(tube);
         assertEquals(InteractionResult.SUCCESS, resonator.onItemUseFirst(ItemStack.EMPTY, context(client, player)));
-        CapabilityLookups.getCapability(verify(client), EssentiaCapabilities.CONDUIT, BlockPos.ZERO, Direction.UP);
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        client, EssentiaCapabilities.CONDUIT, BlockPos.ZERO, Direction.UP));
         verify(player).swing(InteractionHand.MAIN_HAND);
         verify(player, never()).sendSystemMessage(any());
         verifyNoInteractions(tube);
