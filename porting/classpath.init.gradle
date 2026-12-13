@@ -1,5 +1,5 @@
 // Adds a portingClasspath task that writes what compile.sh needs to run javac directly:
-// the compile classpaths of the main and test source sets, and the javac of the build's toolchain.
+// the compile classpaths of the main and test source sets, the test runtime classpath, and the javac of the build's toolchain.
 gradle.projectsEvaluated {
     allprojects { p ->
         def sourceSets = p.extensions.findByType(SourceSetContainer)
@@ -8,16 +8,18 @@ gradle.projectsEvaluated {
         if (sourceSets == null || toolchains == null) return
         def mainClasspath = p.configurations.getByName('compileClasspath')
         def testClasspath = p.configurations.getByName('testCompileClasspath')
+        def testRuntimeClasspath = p.configurations.getByName('testRuntimeClasspath')
         def compiler = toolchains.compilerFor(java.toolchain)
         def outDir = p.layout.buildDirectory.dir('porting')
         p.tasks.register('portingClasspath') {
-            inputs.files(mainClasspath, testClasspath)
+            inputs.files(mainClasspath, testClasspath, testRuntimeClasspath)
             outputs.dir(outDir)
             doLast {
                 def dir = outDir.get().asFile
                 dir.mkdirs()
                 new File(dir, 'main.classpath').text = mainClasspath.asPath
                 new File(dir, 'test.classpath').text = testClasspath.asPath
+                new File(dir, 'test-runtime.classpath').text = testRuntimeClasspath.asPath
                 new File(dir, 'javac').text = compiler.get().executablePath.asFile.absolutePath
             }
         }

@@ -18,7 +18,7 @@ if [[ "${1:-}" == "--refresh-classpath" ]]; then
     checkout="$(cd "$porting_dir/.." && pwd)"
     (cd "$checkout" && ./gradlew --console=plain -q --init-script porting/classpath.init.gradle portingClasspath)
     mkdir -p "$cache"
-    cp "$checkout"/build/porting/{main.classpath,test.classpath,javac} "$cache"/
+    cp "$checkout"/build/porting/{main.classpath,test.classpath,test-runtime.classpath,javac} "$cache"/
     exit 0
 fi
 

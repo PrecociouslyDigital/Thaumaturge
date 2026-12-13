@@ -144,6 +144,9 @@ prism {
             }
 
             rawLegacyForge {
+                project.extensions.getByName("legacyForge").withGroovyBuilder {
+                    "addModdingDependenciesTo"(project.extensions.getByType<SourceSetContainer>()["test"])
+                }
                 runs.named("client") { gameDirectory.set(file("run")) }
                 runs.named("server") {
                     gameDirectory.set(file("run"))
