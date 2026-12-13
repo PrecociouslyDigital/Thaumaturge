@@ -1,13 +1,13 @@
 package com.leclowndu93150.thaumaturge.data.datamap;
 
 import com.leclowndu93150.thaumaturge.content.entity.champion.ChampionDataMaps;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapProvider;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.neoforge.common.data.DataMapProvider;
 
 public final class ChampionWhitelistProvider extends DataMapProvider {
     public ChampionWhitelistProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {

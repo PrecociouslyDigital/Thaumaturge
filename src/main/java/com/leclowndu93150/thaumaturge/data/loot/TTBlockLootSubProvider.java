@@ -125,7 +125,7 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
                         TTBlocks.TAINT_ROCK.get(),
                         LootPool.lootPool()
                                 .setRolls(ConstantValue.exactly(1.0F))
-                                .when(this.doesNotHaveSilkTouch())
+                                .when(HAS_NO_SILK_TOUCH)
                                 .when(BonusLevelTableCondition.bonusLevelFlatChance(
                                         lookupProvider
                                                 .lookupOrThrow(Registries.ENCHANTMENT)
@@ -194,11 +194,11 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
         return LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1))
-                        .when(this.hasSilkTouch())
+                        .when(HAS_SILK_TOUCH)
                         .add(LootItem.lootTableItem(block)))
                 .withPool(TreasureLootPools.treasurePool(
                                 lookupProvider, rarity, UniformGenerator.between(1.0F + rarity, 3.0F + rarity))
-                        .when(this.doesNotHaveSilkTouch()));
+                        .when(HAS_NO_SILK_TOUCH));
     }
 
     private final HolderLookup.Provider lookupProvider;
@@ -524,7 +524,7 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
         return createOreDrop(block, TTItems.AMBER.get())
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1))
-                        .when(this.doesNotHaveSilkTouch())
+                        .when(HAS_NO_SILK_TOUCH)
                         .when(LootItemRandomChanceCondition.randomChance(AMBER_CURIO_CHANCE))
                         .add(LootItem.lootTableItem(TTItems.CURIO_PRESERVED.get())));
     }

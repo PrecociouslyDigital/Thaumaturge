@@ -164,9 +164,9 @@ public final class TTRecipeProvider extends RecipeProvider {
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TTItems.LABEL, 4)
                 .requires(Tags.Items.DYES_BLACK)
-                .requires(Tags.Items.SLIME_BALLS)
+                .requires(Tags.Items.SLIMEBALLS)
                 .requires(Items.PAPER, 4)
-                .unlockedBy("has", has(Tags.Items.SLIME_BALLS))
+                .unlockedBy("has", has(Tags.Items.SLIMEBALLS))
                 .save(output);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TTItems.LABEL)
@@ -199,7 +199,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("SSS")
                 .pattern("SVS")
                 .pattern("SSS")
-                .define('S', Tags.Items.STONES)
+                .define('S', Tags.Items.STONE)
                 .define('V', TTItems.ESSENTIA_CRYSTAL)
                 .unlockedBy("has", has(TTItems.ESSENTIA_CRYSTAL))
                 .save(output);
@@ -243,8 +243,8 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("P P")
                 .pattern(" P ")
                 .define('C', Items.CLAY_BALL)
-                .define('P', Tags.Items.GLASS_BLOCKS)
-                .unlockedBy("has", has(Tags.Items.GLASS_BLOCKS))
+                .define('P', Tags.Items.GLASS)
+                .unlockedBy("has", has(Tags.Items.GLASS))
                 .save(output);
 
         oreSmelting(TTItems.QUICKSILVER, TTItemTags.ORES_CINNABAR, 1F, "quicksilver");
@@ -501,7 +501,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("GGG")
                 .pattern("WBW")
                 .pattern("GGG")
-                .define('G', Tags.Items.GLASS_BLOCKS)
+                .define('G', Tags.Items.GLASS)
                 .define('W', TTItems.PLANK_GREATWOOD)
                 .define('B', TTItems.BRAIN)
                 .gate(wardedArcanaGate)
@@ -667,7 +667,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern("SSS")
                 .pattern("W W")
                 .define('S', Items.STONE_SLAB)
-                .define('W', Tags.Items.STONES)
+                .define('W', Tags.Items.STONE)
                 .unlockedBy("has", has(Items.STONE_SLAB))
                 .save(output);
 
@@ -685,16 +685,12 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .save(output, TTIds.MODID + ":rotten_flesh_from_flesh_block");
 
         SingleItemRecipeBuilder.stonecutting(
-                        Ingredient.of(Tags.Items.OBSIDIANS_NORMAL),
-                        RecipeCategory.BUILDING_BLOCKS,
-                        TTItems.OBSIDIAN_TILE)
-                .unlockedBy("has", has(Tags.Items.OBSIDIANS_NORMAL))
+                        Ingredient.of(Tags.Items.OBSIDIAN), RecipeCategory.BUILDING_BLOCKS, TTItems.OBSIDIAN_TILE)
+                .unlockedBy("has", has(Tags.Items.OBSIDIAN))
                 .save(output, TTIds.MODID + ":obsidian_tile_from_obsidian_stonecutting");
         SingleItemRecipeBuilder.stonecutting(
-                        Ingredient.of(Tags.Items.OBSIDIANS_NORMAL),
-                        RecipeCategory.BUILDING_BLOCKS,
-                        TTItems.OBSIDIAN_TOTEM)
-                .unlockedBy("has", has(Tags.Items.OBSIDIANS_NORMAL))
+                        Ingredient.of(Tags.Items.OBSIDIAN), RecipeCategory.BUILDING_BLOCKS, TTItems.OBSIDIAN_TOTEM)
+                .unlockedBy("has", has(Tags.Items.OBSIDIAN))
                 .save(output, TTIds.MODID + ":obsidian_totem_from_obsidian_stonecutting");
         SingleItemRecipeBuilder.stonecutting(
                         Ingredient.of(TTItems.OBSIDIAN_TILE), RecipeCategory.BUILDING_BLOCKS, TTItems.OBSIDIAN_TOTEM)
@@ -790,7 +786,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .define('I', TTItemTags.PLATES_IRON)
                 .define('S', Tags.Items.RODS_WOODEN)
                 .define('M', TTItems.MIND_CLOCKWORK)
-                .define('B', Tags.Items.TOOLS_BOW)
+                .define('B', Tags.Items.TOOLS_BOWS)
                 .define('W', TTItemTags.PLANKS_GREATWOOD)
                 .gate(gate("basic_turret"))
                 .unlockedBy("has", has(TTItems.MIND_CLOCKWORK))
@@ -1049,7 +1045,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .define('R', TTItems.VIS_RESONATOR)
                 .define('D', Tags.Items.GEMS_DIAMOND)
                 .define('I', Tags.Items.INGOTS_GOLD)
-                .define('S', Tags.Items.STONES)
+                .define('S', Tags.Items.STONE)
                 .gate(gate("recharge_pedestal"))
                 .unlockedBy("has", has(TTItems.VIS_RESONATOR))
                 .save(output);
@@ -1679,24 +1675,24 @@ public final class TTRecipeProvider extends RecipeProvider {
                         aspects,
                         RecipeCategory.MISC,
                         new ItemStack(Items.GUNPOWDER, 2),
-                        Ingredient.of(Tags.Items.GUNPOWDERS))
+                        Ingredient.of(Tags.Items.GUNPOWDER))
                 .aspect(TTAspects.IGNIS, 10)
                 .aspect(TTAspects.PERDITIO, 10)
                 .aspect(TTAspects.ALKIMIA, 5)
                 .gate(gate("hedge_alchemy", 1))
-                .unlockedBy("has", has(Tags.Items.GUNPOWDERS))
+                .unlockedBy("has", has(Tags.Items.GUNPOWDER))
                 .save(output, TTIds.MODID + ":crucible/gunpowder");
 
         new CrucibleRecipeBuilder(
                         aspects,
                         RecipeCategory.MISC,
                         new ItemStack(Items.SLIME_BALL, 2),
-                        Ingredient.of(Tags.Items.SLIME_BALLS))
+                        Ingredient.of(Tags.Items.SLIMEBALLS))
                 .aspect(TTAspects.AQUA, 5)
                 .aspect(TTAspects.VICTUS, 5)
                 .aspect(TTAspects.ALKIMIA, 1)
                 .gate(gate("hedge_alchemy", 1))
-                .unlockedBy("has", has(Tags.Items.SLIME_BALLS))
+                .unlockedBy("has", has(Tags.Items.SLIMEBALLS))
                 .save(output, TTIds.MODID + ":crucible/slime_ball");
 
         new CrucibleRecipeBuilder(
@@ -2036,7 +2032,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .pattern(" B ")
                 .define('Q', TTItemTags.NUGGETS_QUICKSILVER)
                 .define('P', TTItemTags.PLATES_IRON)
-                .define('G', Tags.Items.GLASS_BLOCKS)
+                .define('G', Tags.Items.GLASS)
                 .define('B', TTItemTags.NUGGETS_BRASS)
                 .gate(gate("tubes"))
                 .unlockedBy("has", has(Tags.Items.GEMS_QUARTZ))
@@ -2045,7 +2041,7 @@ public final class TTRecipeProvider extends RecipeProvider {
         arcaneShapeless(new ItemStack(TTItems.TUBE_RESTRICT.get()), 10)
                 .aspect(TTAspects.TERRA)
                 .requires(TTItems.TUBE)
-                .requires(Tags.Items.STONES)
+                .requires(Tags.Items.STONE)
                 .gate(gate("tubes"))
                 .unlockedBy("has", has(TTItems.TUBE))
                 .save(output);
@@ -2224,7 +2220,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .aspect(TTAspects.AER, 1)
                 .aspect(TTAspects.AQUA, 1)
                 .pattern("GIG")
-                .define('G', Tags.Items.GLASS_BLOCKS)
+                .define('G', Tags.Items.GLASS)
                 .define('I', Tags.Items.INGOTS_IRON)
                 .gate(gate("golem_accessories"))
                 .unlockedBy("has", has(Tags.Items.INGOTS_IRON))
@@ -3111,7 +3107,7 @@ public final class TTRecipeProvider extends RecipeProvider {
         elementalRodInfusion(
                 aspects,
                 TTItems.WAND_ROD_OBSIDIAN,
-                Ingredient.of(Tags.Items.OBSIDIANS_NORMAL),
+                Ingredient.of(Tags.Items.OBSIDIAN),
                 TTAspects.TERRA,
                 TTAspects.TENEBRAE,
                 "rod_obsidian");
@@ -3586,7 +3582,7 @@ public final class TTRecipeProvider extends RecipeProvider {
                 .catalystPatch(DataComponentPatch.builder()
                         .set(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE)
                         .build())
-                .component(Ingredient.of(Tags.Items.SLIME_BALLS))
+                .component(Ingredient.of(Tags.Items.SLIMEBALLS))
                 .component(Ingredient.of(TTItems.GOGGLES_REVEALING.get()))
                 .aspect(TTAspects.SENSUS, 40)
                 .aspect(TTAspects.AURAM, 20)

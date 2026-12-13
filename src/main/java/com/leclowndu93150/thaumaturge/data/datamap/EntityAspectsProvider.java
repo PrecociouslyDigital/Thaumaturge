@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectDataMaps;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapProvider;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderGetter;
@@ -12,7 +13,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.neoforge.common.data.DataMapProvider;
 
 public final class EntityAspectsProvider extends DataMapProvider {
     private HolderGetter<IAspect> aspects;
