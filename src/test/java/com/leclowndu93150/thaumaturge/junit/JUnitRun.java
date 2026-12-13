@@ -123,7 +123,10 @@ final class JUnitRun {
         }
     }
 
-    /** Writes one TSV row per test: class, display name, status and the first line of any failure. */
+    /**
+     * Writes one TSV row per test: class, display name, status, and for a failure its first line and where it came
+     * from.
+     */
     private static final class Recorder implements TestExecutionListener {
         final List<String> rows = new ArrayList<>();
         final List<String> failures = new ArrayList<>();
@@ -143,22 +146,51 @@ final class JUnitRun {
             if (!test.isTest() && result.getStatus() == TestExecutionResult.Status.SUCCESSFUL) {
                 return;
             }
-            String cause = result.getThrowable()
-                    .map(t -> t.getClass().getName() + ": "
-                            + String.valueOf(t.getMessage()).lines().findFirst().orElse(""))
-                    .orElse("");
+            String cause = result.getThrowable().map(Recorder::firstLine).orElse("");
             if (result.getStatus() == TestExecutionResult.Status.SUCCESSFUL) {
                 passed++;
                 rows.add(row(test, "passed", ""));
             } else {
                 failures.add(test.getUniqueId() + " " + cause);
-                rows.add(row(test, "failed", cause));
+                rows.add(row(
+                        test,
+                        "failed",
+                        cause,
+                        result.getThrowable().map(Recorder::where).orElse("")));
             }
         }
 
-        private static String row(TestIdentifier test, String status, String detail) {
+        private static String firstLine(Throwable t) {
+            return t.getClass().getName() + ": "
+                    + String.valueOf(t.getMessage()).lines().findFirst().orElse("");
+        }
+
+        /** The root cause, and the first stack frames in the mod's own code, so failures can be grouped by cause. */
+        private static String where(Throwable t) {
+            Throwable root = t;
+            while (root.getCause() != null && root.getCause() != root) {
+                root = root.getCause();
+            }
+            String message = String.valueOf(t.getMessage()).replaceAll("\\s+", " ");
+            List<String> frames = Stream.of(root.getStackTrace())
+                    .map(StackTraceElement::toString)
+                    .filter(frame -> frame.startsWith("com.leclowndu93150."))
+                    .limit(3)
+                    .toList();
+            return String.join(
+                    " | ",
+                    message.substring(0, Math.min(message.length(), 400)),
+                    root == t ? "" : firstLine(root),
+                    String.join(" < ", frames));
+        }
+
+        private static String row(TestIdentifier test, String status, String... detail) {
             String source = test.getSource().map(Object::toString).orElse("");
-            return String.join("\t", source, test.getDisplayName(), status, detail.replace('\t', ' '));
+            List<String> columns = new ArrayList<>(List.of(source, test.getDisplayName(), status));
+            for (String part : detail) {
+                columns.add(part.replace('\t', ' ').replace('\n', ' '));
+            }
+            return String.join("\t", columns);
         }
     }
 }
