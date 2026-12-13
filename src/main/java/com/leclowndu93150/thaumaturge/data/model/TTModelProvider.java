@@ -1170,12 +1170,7 @@ public final class TTModelProvider implements DataProvider {
                 ModelLocationUtils.getModelLocation(block.asItem()),
                 () -> new Gson()
                         .toJsonTree(Map.of(
-                                "parent",
-                                "minecraft:block/block",
-                                "loader",
-                                "neoforge:composite",
-                                "children",
-                                children)));
+                                "parent", "minecraft:block/block", "loader", "forge:composite", "children", children)));
     }
 
     private void registerEssentiaReservoir() {
@@ -1194,7 +1189,7 @@ public final class TTModelProvider implements DataProvider {
                                 "parent",
                                 "minecraft:block/block",
                                 "loader",
-                                "neoforge:composite",
+                                "forge:composite",
                                 "children",
                                 Map.of(
                                         "frame",
@@ -1297,7 +1292,7 @@ public final class TTModelProvider implements DataProvider {
         modelOutput.accept(
                 ModelLocationUtils.getModelLocation(TTItems.NITORS.get(dye).get()), () -> {
                     JsonObject model = new JsonObject();
-                    model.addProperty("loader", "neoforge:separate_transforms");
+                    model.addProperty("loader", "forge:separate_transforms");
                     model.addProperty("gui_light", "front");
                     JsonObject flat = new JsonObject();
                     flat.addProperty("parent", TTIds.rl("item/nitor").toString());
@@ -1612,7 +1607,7 @@ public final class TTModelProvider implements DataProvider {
                                 "parent",
                                 "minecraft:block/block",
                                 "loader",
-                                "neoforge:composite",
+                                "forge:composite",
                                 "children",
                                 Map.of(
                                         "housing",

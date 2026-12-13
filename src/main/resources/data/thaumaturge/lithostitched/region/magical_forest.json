@@ -1,5 +1,5 @@
 {
-  "neoforge:conditions": [
+  "forge:conditions": [
     {
       "type": "thaumaturge:biome_generation",
       "biome": "magical_forest_region"
