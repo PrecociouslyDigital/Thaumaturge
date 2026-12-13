@@ -72,8 +72,7 @@ public final class TravellerBootsItem extends ArmorItem {
     }
 
     /**
-     * 1.20.1 players have no jump strength attribute, so the boost goes onto the jump itself. 1.21 scales jump
-     * strength by the block jump factor, so the boost is scaled the same way, as on honey blocks.
+     * Adds the boost to the jump velocity, scaled by the block jump factor so that it shrinks on honey blocks.
      */
     @SubscribeEvent
     public static void onJump(LivingEvent.LivingJumpEvent event) {

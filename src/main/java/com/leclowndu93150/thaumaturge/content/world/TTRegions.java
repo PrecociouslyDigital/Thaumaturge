@@ -20,11 +20,10 @@ import terrablender.api.RegionType;
 import terrablender.api.Regions;
 
 /**
- * Places the magical forest and the tainted lands through TerraBlender regions. 1.21 does this with Lithostitched
- * region and biome_injector data, which Lithostitched 1.4 does not read.
+ * Places the magical forest and the tainted lands through TerraBlender regions.
  *
- * <p>Lithostitched gives the vanilla region a weight of 100, and TerraBlender gives it 10. The weights here keep
- * 1.21's ratios: 60 becomes 6 and 10 becomes 1.
+ * <p>The weights are the 1.21 Lithostitched weights divided by 10, because TerraBlender gives the vanilla region a
+ * weight of 10 where Lithostitched gives it 100.
  */
 @Mod.EventBusSubscriber(modid = TTIds.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class TTRegions {
@@ -61,12 +60,12 @@ public final class TTRegions {
         }
     }
 
-    /** The same config switches that gate 1.21's Lithostitched data. */
+    /** Whether the config allows generating this biome. */
     private static boolean enabled(String biome) {
         return new BiomeGenerationCondition(biome).test(ICondition.IContext.EMPTY);
     }
 
-    /** A copy of the vanilla overworld in which some biomes are replaced. */
+    /** A copy of the vanilla overworld with some biomes replaced. */
     private static final class ReplacingRegion extends Region {
         private final Consumer<ModifiedVanillaOverworldBuilder> replacements;
 

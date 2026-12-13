@@ -62,8 +62,7 @@ C_TO_FORGE = {
 }
 
 
-# Some c: tags have no forge: twin. Vanilla 1.20.1 has a tag for some of them. For the others, the entry that names
-# the tag becomes one entry per item.
+# c: tags with no forge: twin map to a vanilla tag (C_TO_VANILLA) or are replaced by a list of items (C_TO_ITEMS).
 C_TO_VANILLA = {
     "music_discs": "minecraft:music_discs",
 }

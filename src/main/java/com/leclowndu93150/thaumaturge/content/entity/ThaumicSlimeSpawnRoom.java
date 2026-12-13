@@ -9,8 +9,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * Spawners and natural spawning place a thaumic slime only where a size-4 slime fits. 1.21 asks for that room through
- * spawnDimensionsScale, which 1.20.1 entity types lack.
+ * Denies thaumic slime spawns unless a size-4 slime would fit. 1.21 does this with spawnDimensionsScale, which 1.20.1
+ * entity types lack.
  */
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class ThaumicSlimeSpawnRoom {
