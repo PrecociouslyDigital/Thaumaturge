@@ -36,6 +36,11 @@ public abstract class DataMapProvider implements DataProvider {
 
     protected abstract void gather(HolderLookup.Provider provider);
 
+    @Override
+    public String getName() {
+        return "Data Maps: " + getClass().getSimpleName();
+    }
+
     @SuppressWarnings("unchecked")
     public <T, R> Builder<T, R> builder(DataMapType<R, T> type) {
         return (Builder<T, R>) builders.computeIfAbsent(type, key -> new Builder<>(type));

@@ -231,7 +231,7 @@ public final class AffinityBootstrap {
                 "mote",
                 0,
                 "focus_projectile",
-                SoundEvents.BREEZE_WIND_CHARGE_BURST,
+                BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ENDER_DRAGON_FLAP),
                 List.of(new KnockbackAction(0.4F, 0.3F, 0.1F, false)),
                 List.of(),
                 List.of(effect(MobEffects.MOVEMENT_SPEED, 10, 10, 0.0F, 0.5F, 2)));

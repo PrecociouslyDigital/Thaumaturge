@@ -31,6 +31,7 @@ public final class TTBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
+        ConventionTags.Blocks.addVanillaMembers(this::tag);
         tag(Tags.Blocks.GLASS).add(TTBlocks.WARDED_GLASS.get());
         tag(TTBlockTags.CONNECTED_ELDRITCH_STONE)
                 .add(TTBlocks.ELDRITCH_STONE.get())

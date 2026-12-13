@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.data.tag;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.registry.TTEffectTags;
 import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -49,6 +50,6 @@ public final class TTMobEffectTagsProvider extends TagsProvider<MobEffect> {
     }
 
     private static ResourceKey<MobEffect> key(MobEffect effect) {
-        return effect.unwrapKey().orElseThrow();
+        return BuiltInRegistries.MOB_EFFECT.getResourceKey(effect).orElseThrow();
     }
 }

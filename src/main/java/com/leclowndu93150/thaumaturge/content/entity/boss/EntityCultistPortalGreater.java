@@ -268,4 +268,9 @@ public class EntityCultistPortalGreater extends EntityThaumaturgeBoss {
         CultistPortals.collapse(this, DEATH_EXPLOSION_POWER);
         super.die(source);
     }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+        return true;
+    }
 }

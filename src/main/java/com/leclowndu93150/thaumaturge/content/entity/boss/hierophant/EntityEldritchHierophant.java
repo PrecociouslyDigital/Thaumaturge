@@ -543,4 +543,9 @@ public final class EntityEldritchHierophant extends EntityThaumaturgeBoss {
         }
         cooldown = RECOVERY_TICKS;
     }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+        return true;
+    }
 }

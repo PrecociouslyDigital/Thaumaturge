@@ -22,7 +22,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.data.ExistingFileHelper;
-import top.theillusivec4.curios.api.CuriosTags;
 
 public final class TTItemTagsProvider extends ItemTagsProvider {
     public TTItemTagsProvider(
@@ -35,6 +34,7 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
+        ConventionTags.Items.addVanillaMembers(this::tag);
         tag(TTItemTags.FLOATING_DROPS).add(TTItems.PRIMORDIAL_PEARL.get());
         copy(BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);
         copy(BlockTags.LOGS, ItemTags.LOGS);
@@ -309,18 +309,8 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         Tags.Items.RAW_MATERIALS_IRON,
                         Tags.Items.RAW_MATERIALS_COPPER);
 
-        tag(ItemTags.DYEABLE)
-                .add(
-                        TTItems.CLOTH_CHEST.get(),
-                        TTItems.CLOTH_LEGS.get(),
-                        TTItems.CLOTH_BOOTS.get(),
-                        TTItems.VOID_ROBE_HELM.get(),
-                        TTItems.VOID_ROBE_CHEST.get(),
-                        TTItems.VOID_ROBE_LEGS.get())
-                .add(CultistArmorDyeing.dyeableArmor().toArray(Item[]::new));
 
         tag(CuriosTags.BACK).add(TTItems.THAUMOSTATIC_HARNESS.get());
-        tag(ItemTags.CHEST_ARMOR).add(TTItems.THAUMOSTATIC_HARNESS.get());
         tag(CuriosTags.HEAD).add(TTItems.GOGGLES_REVEALING.get(), TTItems.CURIOSITY_BAND.get());
         tag(CuriosTags.NECKLACE)
                 .add(
@@ -365,54 +355,11 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.ELEMENTAL_HOE.get(),
                         TTItems.PRIMAL_CRUSHER.get());
         Item[] shields = {TTItems.THAUMIUM_SHIELD.get(), TTItems.MIRROR_SHIELD.get(), TTItems.VOID_SHIELD.get()};
-        tag(Tags.Items.TOOLS_SHIELD).add(shields);
-        tag(ItemTags.DURABILITY_ENCHANTABLE).add(shields);
+        tag(Tags.Items.TOOLS_SHIELDS).add(shields);
         tag(TTItemTags.SHIELDS_WARDING).add(TTItems.THAUMIUM_SHIELD.get(), TTItems.VOID_SHIELD.get());
         tag(TTItemTags.SHIELDS_REFLECTING).add(TTItems.MIRROR_SHIELD.get());
         tag(TTItemTags.SHIELDS_SAPPING).add(TTItems.VOID_SHIELD.get());
 
-        tag(ItemTags.HEAD_ARMOR)
-                .add(
-                        TTItems.THAUMIUM_HELM.get(),
-                        TTItems.VOID_HELM.get(),
-                        TTItems.VOID_ROBE_HELM.get(),
-                        TTItems.FORTRESS_HELM.get(),
-                        TTItems.CRIMSON_PLATE_HELM.get(),
-                        TTItems.CRIMSON_ROBE_HELM.get(),
-                        TTItems.CRIMSON_PRAETOR_HELM.get(),
-                        TTItems.GOGGLES_REVEALING.get(),
-                        TTItems.CRIMSON_RANGER_HELM.get(),
-                        TTItems.CRIMSON_CAPTAIN_HELM.get());
-        tag(ItemTags.CHEST_ARMOR)
-                .add(
-                        TTItems.THAUMIUM_CHEST.get(),
-                        TTItems.VOID_CHEST.get(),
-                        TTItems.VOID_ROBE_CHEST.get(),
-                        TTItems.FORTRESS_CHEST.get(),
-                        TTItems.CLOTH_CHEST.get(),
-                        TTItems.CRIMSON_PLATE_CHEST.get(),
-                        TTItems.CRIMSON_ROBE_CHEST.get(),
-                        TTItems.CRIMSON_PRAETOR_CHEST.get(),
-                        TTItems.CRIMSON_RANGER_CHEST.get(),
-                        TTItems.CRIMSON_CAPTAIN_CHEST.get());
-        tag(ItemTags.LEG_ARMOR)
-                .add(
-                        TTItems.THAUMIUM_LEGS.get(),
-                        TTItems.VOID_LEGS.get(),
-                        TTItems.VOID_ROBE_LEGS.get(),
-                        TTItems.FORTRESS_LEGS.get(),
-                        TTItems.CLOTH_LEGS.get(),
-                        TTItems.CRIMSON_PLATE_LEGS.get(),
-                        TTItems.CRIMSON_ROBE_LEGS.get(),
-                        TTItems.CRIMSON_PRAETOR_LEGS.get(),
-                        TTItems.CRIMSON_RANGER_LEGS.get());
-        tag(ItemTags.FOOT_ARMOR)
-                .add(
-                        TTItems.THAUMIUM_BOOTS.get(),
-                        TTItems.VOID_BOOTS.get(),
-                        TTItems.TRAVELLER_BOOTS.get(),
-                        TTItems.CLOTH_BOOTS.get(),
-                        TTItems.CRIMSON_BOOTS.get());
 
         tag(TTItemTags.ARMORS_HELMETS)
                 .add(
@@ -457,7 +404,7 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.CLOTH_BOOTS.get(),
                         TTItems.CRIMSON_BOOTS.get());
 
-        tag(Tags.Items.MELEE_WEAPON_TOOLS)
+        tag(ConventionTags.Items.MELEE_WEAPON_TOOLS)
                 .add(
                         TTItems.THAUMIUM_SWORD.get(),
                         TTItems.VOID_SWORD.get(),
@@ -476,11 +423,24 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.CURIO_TWISTED.get(),
                         TTItems.CURIO_RITES.get(),
                         TTItems.PECH_WAND.get());
-        tag(Tags.Items.MINING_TOOL_TOOLS)
+        tag(ConventionTags.Items.MINING_TOOL_TOOLS)
                 .add(
                         TTItems.THAUMIUM_PICKAXE.get(),
                         TTItems.VOID_PICKAXE.get(),
                         TTItems.ELEMENTAL_PICKAXE.get(),
                         TTItems.PRIMAL_CRUSHER.get());
+    }
+
+    private static final class CuriosTags {
+        static final TagKey<Item> BACK = slot("back");
+        static final TagKey<Item> BELT = slot("belt");
+        static final TagKey<Item> CHARM = slot("charm");
+        static final TagKey<Item> HEAD = slot("head");
+        static final TagKey<Item> NECKLACE = slot("necklace");
+        static final TagKey<Item> RING = slot("ring");
+
+        private static TagKey<Item> slot(String id) {
+            return ItemTags.create(new ResourceLocation("curios", id));
+        }
     }
 }

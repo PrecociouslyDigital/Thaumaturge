@@ -325,4 +325,9 @@ public class EntityEldritchWarden extends EntityThaumaturgeBoss implements Range
         title = TITLES.clamp((input.contains(BossTitles.SAVE_KEY) ? input.getByte(BossTitles.SAVE_KEY) : (byte) 0));
         frenzy.readAdditionalSaveData(input);
     }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+        return true;
+    }
 }

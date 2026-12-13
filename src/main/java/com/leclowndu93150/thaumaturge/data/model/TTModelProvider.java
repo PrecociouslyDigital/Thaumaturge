@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.data.model;
 
+import com.leclowndu93150.thaumaturge.platform.data.TrimModelData;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -115,8 +116,8 @@ public final class TTModelProvider implements DataProvider {
     private static final ResourceLocation PROPERTY_CELESTIAL_BODY = TTIds.rl("celestial_body");
     private static final ResourceLocation PROPERTY_WAND_IS_STAFF = TTIds.rl("wand_is_staff");
     private static final ResourceLocation PROPERTY_DAMAGE = ResourceLocation.withDefaultNamespace("damage");
-    private static final List<ItemModelGenerators.TrimModelData> TRIM_MODELS = Stream.concat(
-                    TTTrimBootstrap.MATERIAL_MODELS.stream(), ItemModelGenerators.GENERATED_TRIM_MODELS.stream())
+    private static final List<TrimModelData> TRIM_MODELS = Stream.concat(
+                    TTTrimBootstrap.MATERIAL_MODELS.stream(), TrimModelData.VANILLA.stream())
             .toList();
 
     private final PackOutput.PathProvider blockStatePath;
@@ -1525,7 +1526,7 @@ public final class TTModelProvider implements DataProvider {
     private void trimmableItem(Item item, List<ResourceLocation> textures, ArmorItem.Type type) {
         ResourceLocation modelId = ModelLocationUtils.getModelLocation(item);
         List<ItemOverride> overrides = new ArrayList<>();
-        for (ItemModelGenerators.TrimModelData trim : TRIM_MODELS) {
+        for (TrimModelData trim : TRIM_MODELS) {
             ResourceLocation trimModel = modelId.withSuffix("_" + trim.name() + "_trim");
             List<ResourceLocation> trimTextures = new ArrayList<>(textures);
             trimTextures.add(

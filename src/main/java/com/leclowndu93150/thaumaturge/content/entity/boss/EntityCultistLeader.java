@@ -189,4 +189,9 @@ public class EntityCultistLeader extends EntityThaumaturgeBoss implements Ranged
         super.readAdditionalSaveData(input);
         title = TITLES.clamp((input.contains(BossTitles.SAVE_KEY) ? input.getByte(BossTitles.SAVE_KEY) : (byte) 0));
     }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+        return true;
+    }
 }

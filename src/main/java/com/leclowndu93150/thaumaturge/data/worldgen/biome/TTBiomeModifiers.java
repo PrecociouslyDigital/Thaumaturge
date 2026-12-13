@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.data.worldgen.biome;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.data.worldgen.feature.TTPlacedFeatures;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;

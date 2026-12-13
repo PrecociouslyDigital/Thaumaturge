@@ -30,6 +30,8 @@ public final class ConventionTags {
         public static final TagKey<Item> PLAYER_WORKSTATIONS_FURNACES = tag("player_workstations/furnaces");
         public static final TagKey<Item> STRIPPED_LOGS = tag("stripped_logs");
         public static final TagKey<Item> STRIPPED_WOODS = tag("stripped_woods");
+        public static final TagKey<Item> MELEE_WEAPON_TOOLS = tag("tools/melee_weapon");
+        public static final TagKey<Item> MINING_TOOL_TOOLS = tag("tools/mining_tool");
 
         private static final Map<TagKey<Item>, List<Item>> VANILLA_MEMBERS = Map.of(
                 BUCKETS_EMPTY, List.of(net.minecraft.world.item.Items.BUCKET),

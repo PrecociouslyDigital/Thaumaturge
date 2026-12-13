@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.entity;
 
+import net.minecraft.world.entity.MobType;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.core.BlockPos;
@@ -330,5 +331,10 @@ public class EntityEldritchCrab extends Monster implements ISidedHurt {
     @Override
     public boolean isAlliedTo(Entity entity) {
         return entity instanceof EntityEldritchCrab || super.isAlliedTo(entity);
+    }
+
+    @Override
+    public MobType getMobType() {
+        return MobType.ARTHROPOD;
     }
 }

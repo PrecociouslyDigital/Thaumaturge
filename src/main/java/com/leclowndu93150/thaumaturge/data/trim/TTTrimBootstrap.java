@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.data.trim;
 
+import com.leclowndu93150.thaumaturge.platform.data.TrimModelData;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.items.trim.TTTrimMaterials;
 import com.leclowndu93150.thaumaturge.api.items.trim.TTTrimPatterns;
@@ -8,8 +9,8 @@ import com.leclowndu93150.thaumaturge.data.worldgen.aspect.AspectDefinition;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.Util;
-import net.minecraft.data.models.ItemModelGenerators;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -17,7 +18,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.armortrim.TrimMaterial;
 import net.minecraft.world.item.armortrim.TrimPattern;
-import net.minecraft.world.item.armortrim.TrimPatterns;
 
 public final class TTTrimBootstrap {
     public static final String CRYSTAL_DESCRIPTION_KEY =
@@ -31,12 +31,12 @@ public final class TTTrimBootstrap {
     private static final float VOID_METAL_MODEL_INDEX = 0.033F;
     private static final float CRYSTAL_MODEL_INDEX = 0.034F;
 
-    public static final List<ItemModelGenerators.TrimModelData> MATERIAL_MODELS = List.of(
-            new ItemModelGenerators.TrimModelData(assetName(TTTrimMaterials.BRASS), BRASS_MODEL_INDEX, Map.of()),
-            new ItemModelGenerators.TrimModelData(assetName(TTTrimMaterials.THAUMIUM), THAUMIUM_MODEL_INDEX, Map.of()),
-            new ItemModelGenerators.TrimModelData(
+    public static final List<TrimModelData> MATERIAL_MODELS = List.of(
+            new TrimModelData(assetName(TTTrimMaterials.BRASS), BRASS_MODEL_INDEX, Map.of()),
+            new TrimModelData(assetName(TTTrimMaterials.THAUMIUM), THAUMIUM_MODEL_INDEX, Map.of()),
+            new TrimModelData(
                     assetName(TTTrimMaterials.VOID_METAL), VOID_METAL_MODEL_INDEX, Map.of()),
-            new ItemModelGenerators.TrimModelData(
+            new TrimModelData(
                     TTTrimMaterials.ESSENTIA_CRYSTAL_ASSET, CRYSTAL_MODEL_INDEX, Map.of()));
 
     private TTTrimBootstrap() {}
@@ -65,8 +65,17 @@ public final class TTTrimBootstrap {
     }
 
     public static void patterns(BootstapContext<TrimPattern> context) {
-        TrimPatterns.register(context, TTItems.ARCANE_ARMOR_TRIM_SMITHING_TEMPLATE.get(), TTTrimPatterns.ARCANE);
-        TrimPatterns.register(context, TTItems.OCCULT_ARMOR_TRIM_SMITHING_TEMPLATE.get(), TTTrimPatterns.OCCULT);
+        pattern(context, TTItems.ARCANE_ARMOR_TRIM_SMITHING_TEMPLATE.get(), TTTrimPatterns.ARCANE);
+        pattern(context, TTItems.OCCULT_ARMOR_TRIM_SMITHING_TEMPLATE.get(), TTTrimPatterns.OCCULT);
+    }
+
+    private static void pattern(BootstapContext<TrimPattern> context, Item template, ResourceKey<TrimPattern> key) {
+        context.register(
+                key,
+                new TrimPattern(
+                        key.location(),
+                        BuiltInRegistries.ITEM.wrapAsHolder(template),
+                        Component.translatable(Util.makeDescriptionId("trim_pattern", key.location()))));
     }
 
     private static void material(

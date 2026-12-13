@@ -123,4 +123,9 @@ public class EntityTaintacleGiant extends AbstractTaintacle {
     public boolean removeWhenFarAway(double distance) {
         return false;
     }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+        return true;
+    }
 }

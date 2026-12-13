@@ -167,12 +167,6 @@ public final class EntityAspectsProvider extends DataMapProvider {
                 b,
                 EntityType.SNIFFER,
                 list(TTAspects.BESTIA, 15, TTAspects.HERBA, 10, TTAspects.SENSUS, 10, TTAspects.TERRA, 5));
-        add(b, EntityType.ARMADILLO, list(TTAspects.BESTIA, 8, TTAspects.PRAEMUNIO, 5, TTAspects.TERRA, 3));
-        add(b, EntityType.BOGGED, list(TTAspects.EXANIMIS, 20, TTAspects.HUMANUS, 5, TTAspects.HERBA, 5));
-        add(
-                b,
-                EntityType.BREEZE,
-                list(TTAspects.AER, 15, TTAspects.MOTUS, 10, TTAspects.POTENTIA, 5, TTAspects.PRAECANTATIO, 3));
         add(b, EntityType.ZOMBIE_VILLAGER, list(TTAspects.EXANIMIS, 20, TTAspects.HUMANUS, 15, TTAspects.TERRA, 5));
 
         add(

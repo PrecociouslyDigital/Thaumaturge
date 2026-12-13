@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.entity;
 
+import net.minecraft.world.entity.MobType;
 import com.leclowndu93150.thaumaturge.api.entity.ThaumaturgeEntityTypeTags;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
@@ -221,5 +222,10 @@ public class EntityEldritchGuardian extends Monster implements RangedAttackMob {
     @Override
     protected SoundEvent getDeathSound() {
         return TTSounds.EGDEATH.get();
+    }
+
+    @Override
+    public MobType getMobType() {
+        return MobType.UNDEAD;
     }
 }

@@ -211,9 +211,7 @@ public final class ScanEntryBootstrap {
                         EntityType.FIREBALL,
                         EntityType.SMALL_FIREBALL,
                         EntityType.DRAGON_FIREBALL,
-                        EntityType.WITHER_SKULL,
-                        EntityType.WIND_CHARGE,
-                        EntityType.BREEZE_WIND_CHARGE));
+                        EntityType.WITHER_SKULL));
         register(ctx, "f_spit", "f_spit", null, null, entities(entityReg, EntityType.LLAMA_SPIT));
         register(ctx, "f_voidseed", "f_voidseed", null, items(itemReg, TTItems.VOID_SEED.get()), null);
         register(

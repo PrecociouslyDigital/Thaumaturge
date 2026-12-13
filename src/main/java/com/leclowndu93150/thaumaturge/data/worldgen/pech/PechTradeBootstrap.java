@@ -33,7 +33,6 @@ public final class PechTradeBootstrap {
 
     public static void bootstrap(BootstapContext<PechTradeTable> ctx) {
         HolderGetter<IAspect> aspects = ctx.lookup(IAspect.REGISTRY_KEY);
-        HolderGetter<Enchantment> enchantments = ctx.lookup(Registries.ENCHANTMENT);
 
         List<PechTrade> forager = new ArrayList<>();
         add(forager, 1, TTItems.CLUSTER_IRON.get());
@@ -89,15 +88,15 @@ public final class PechTradeBootstrap {
         }
         add(stalker, 2, Items.GHAST_TEAR);
         add(stalker, 2, Items.COMPASS);
-        stalker.add(book(enchantments, 2, Enchantments.POWER));
+        stalker.add(book(2, Enchantments.POWER_ARROWS));
         add(stalker, 3, Items.EXPERIENCE_BOTTLE);
         add(stalker, 3, Items.EXPERIENCE_BOTTLE);
         add(stalker, 3, Items.GOLDEN_APPLE);
         add(stalker, 4, TTItems.ELDRITCH_EYE.get());
         add(stalker, 4, Items.ENCHANTED_GOLDEN_APPLE);
         add(stalker, 4, Items.SPECTRAL_ARROW);
-        stalker.add(book(enchantments, 5, Enchantments.FLAME));
-        stalker.add(book(enchantments, 5, Enchantments.INFINITY));
+        stalker.add(book(5, Enchantments.FLAMING_ARROWS));
+        stalker.add(book(5, Enchantments.INFINITY_ARROWS));
         add(stalker, 5, TTItems.CURIO_KNOWLEDGE.get());
         register(ctx, "stalker", stalker);
     }
@@ -122,10 +121,9 @@ public final class PechTradeBootstrap {
         return new PechTrade(tier, stack);
     }
 
-    private static PechTrade book(
-            HolderGetter<Enchantment> enchantments, int tier, ResourceKey<Enchantment> enchantment) {
+    private static PechTrade book(int tier, Enchantment enchantment) {
         ItemEnchantments.Mutable stored = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-        stored.set(enchantments.getOrThrow(enchantment), 1);
+        stored.set(enchantment, 1);
         ItemStack stack = new ItemStack(Items.ENCHANTED_BOOK);
         Components.set(stack, DataComponents.STORED_ENCHANTMENTS, stored.toImmutable());
         return new PechTrade(tier, stack);

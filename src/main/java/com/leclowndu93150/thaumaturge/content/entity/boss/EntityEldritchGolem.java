@@ -333,4 +333,9 @@ public class EntityEldritchGolem extends EntityThaumaturgeBoss implements Ranged
             armBeam();
         }
     }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+        return true;
+    }
 }
