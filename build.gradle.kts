@@ -149,6 +149,10 @@ prism {
                     gameDirectory.set(file("run"))
                     programArgument("--nogui")
                 }
+                runs.named("data") {
+                    programArgument("--existing-mod")
+                    programArgument("forge")
+                }
                 runs.create("gameTestServer") {
                     type.set("gameTestServer")
                     gameDirectory.set(file("run-gametest"))

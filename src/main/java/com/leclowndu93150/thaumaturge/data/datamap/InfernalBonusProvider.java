@@ -7,6 +7,8 @@ import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import com.leclowndu93150.thaumaturge.platform.data.TagCreatingLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -24,7 +26,7 @@ public final class InfernalBonusProvider extends DataMapProvider {
 
     @Override
     protected void gather(HolderLookup.Provider provider) {
-        HolderLookup<Item> items = provider.lookupOrThrow(Registries.ITEM);
+        HolderLookup<Item> items = TagCreatingLookup.of(BuiltInRegistries.ITEM);
         Builder<List<InfernalBonus>, Item> b = builder(InfernalBonus.DATA_MAP);
 
         add(

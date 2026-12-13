@@ -79,7 +79,7 @@ public final class TTBlockTags {
     }
 
     private static TagKey<Block> common(String path) {
-        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", path));
+        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", path));
     }
 
     private static TagKey<Block> sable(String path) {

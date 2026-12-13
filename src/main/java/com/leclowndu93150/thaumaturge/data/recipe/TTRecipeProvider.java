@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.data.recipe;
 
 import com.leclowndu93150.thaumaturge.platform.tags.ConventionTags;
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.platform.data.TagCreatingLookup;
 import net.minecraft.data.recipes.FinishedRecipe;
 import java.util.function.Consumer;
 import com.leclowndu93150.thaumaturge.platform.data.SpecialRecipeBuilder;
@@ -122,7 +123,7 @@ public final class TTRecipeProvider extends RecipeProvider {
     private void buildRecipes(RecipeOutput recipeOutput, HolderLookup.Provider provider) {
         this.output = recipeOutput;
         this.registries = provider;
-        this.items = provider.lookupOrThrow(Registries.ITEM);
+        this.items = TagCreatingLookup.of(BuiltInRegistries.ITEM);
         buildDustTriggerRecipes();
         SpecialRecipeBuilder.special(category -> PrimordialPearlRepairRecipe.INSTANCE)
                 .save(recipeOutput, "thaumaturge:primordial_pearl_repair");
@@ -1320,7 +1321,7 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     private static TagKey<Item> dyeTag(DyeColor dye) {
-        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "dyes/" + dye.getName()));
+        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "dyes/" + dye.getName()));
     }
 
     private void buildIngredientRecipes() {
@@ -2972,9 +2973,9 @@ public final class TTRecipeProvider extends RecipeProvider {
     }
 
     private static final TagKey<Item> NUGGETS_COPPER =
-            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "nuggets/copper"));
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "nuggets/copper"));
     private static final TagKey<Item> NUGGETS_SILVER =
-            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "nuggets/silver"));
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "nuggets/silver"));
     private static final int WAND_CAP_GOLD_VIS = 9;
     private static final int WAND_CAP_COPPER_VIS = 6;
     private static final int WAND_CAP_SILVER_VIS = 12;

@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.compat.apothicenchanting.data;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.compat.apothicenchanting.BlockEnchantingStats;
 import com.leclowndu93150.thaumaturge.compat.apothicenchanting.EnchantingStats;
@@ -9,7 +10,9 @@ import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.mojang.serialization.JsonOps;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
@@ -22,7 +25,7 @@ import net.minecraft.resources.RegistryOps;
 import net.minecraft.world.level.block.Block;
 
 public final class EnchantingStatsProvider implements DataProvider {
-    private static final String REGISTRY_PATH = "apothic_enchanting/enchanting_stats";
+    private static final String REGISTRY_PATH = "enchanting_stats";
 
     private final PackOutput.PathProvider path;
     private final CompletableFuture<HolderLookup.Provider> registries;
@@ -41,12 +44,15 @@ public final class EnchantingStatsProvider implements DataProvider {
             this.build();
             RegistryOps<JsonElement> ops = RegistryOps.create(JsonOps.INSTANCE, lookup);
             CompletableFuture<?>[] writes = this.entries.stream()
-                    .map(entry -> DataProvider.saveStable(
-                            output,
+                    .flatMap(entry -> apotheosisFiles(
+                            entry.name(),
                             BlockEnchantingStats.CODEC
                                     .encodeStart(ops, entry.stats())
-                                    .getOrThrow(false, message -> {}),
-                            this.path.json(TTIds.rl(entry.name()))))
+                                    .getOrThrow(false, message -> {})
+                                    .getAsJsonObject())
+                            .entrySet()
+                            .stream())
+                    .map(file -> DataProvider.saveStable(output, file.getValue(), this.path.json(TTIds.rl(file.getKey()))))
                     .toArray(CompletableFuture[]::new);
             return CompletableFuture.allOf(writes);
         });
@@ -152,6 +158,33 @@ public final class EnchantingStatsProvider implements DataProvider {
     @Override
     public String getName() {
         return "Apothic Enchanting Stats";
+    }
+
+    /**
+     * Apotheosis 7 reads one "block" or "tag" per file, where Apothic Enchanting takes a "blocks" list. A list becomes
+     * one file per entry, named after the list with an index.
+     */
+    private static Map<String, JsonObject> apotheosisFiles(String name, JsonObject encoded) {
+        JsonElement blocks = encoded.remove("blocks");
+        List<JsonElement> entries = new ArrayList<>();
+        if (blocks.isJsonArray()) {
+            blocks.getAsJsonArray().forEach(entries::add);
+        } else {
+            entries.add(blocks);
+        }
+        Map<String, JsonObject> files = new LinkedHashMap<>();
+        for (int index = 0; index < entries.size(); index++) {
+            String block = entries.get(index).getAsString();
+            JsonObject file = new JsonObject();
+            if (block.startsWith("#")) {
+                file.addProperty("tag", block.substring(1));
+            } else {
+                file.addProperty("block", block);
+            }
+            encoded.entrySet().forEach(field -> file.add(field.getKey(), field.getValue()));
+            files.put(entries.size() == 1 ? name : name + "_" + index, file);
+        }
+        return files;
     }
 
     private record Entry(String name, BlockEnchantingStats stats) {}

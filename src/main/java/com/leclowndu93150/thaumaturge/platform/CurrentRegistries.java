@@ -1,12 +1,14 @@
 package com.leclowndu93150.thaumaturge.platform;
 
 import com.leclowndu93150.thaumaturge.platform.client.ClientAccess;
+import com.leclowndu93150.thaumaturge.platform.data.BootstrapOps;
 import com.mojang.serialization.DynamicOps;
 import java.util.Optional;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.MinecraftServer;
+import net.minecraftforge.data.loading.DatagenModLoader;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.Nullable;
@@ -28,9 +30,10 @@ public final class CurrentRegistries {
         return find().<HolderLookup.Provider>map(access -> access).or(() -> Optional.ofNullable(datagen));
     }
 
-    /** The base ops wrapped with the current registries, when there are any. */
+    /** The base ops wrapped with the current registries. Data bootstraps, which run before any, get BootstrapOps. */
     public static <T> DynamicOps<T> ops(DynamicOps<T> base) {
-        return lookup().<DynamicOps<T>>map(registries -> RegistryOps.create(base, registries)).orElse(base);
+        return lookup().<DynamicOps<T>>map(registries -> RegistryOps.create(base, registries))
+                .orElseGet(() -> DatagenModLoader.isRunningDataGen() ? BootstrapOps.create(base) : base);
     }
 
     public static Optional<RegistryAccess> find() {

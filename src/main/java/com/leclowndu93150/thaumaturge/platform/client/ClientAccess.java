@@ -6,7 +6,7 @@ import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.entity.player.Player;
 
-/** Client state that shims need. Only call these on the physical client. */
+/** Client state that shims need. Only call these on the physical client, which data generation also runs on. */
 public final class ClientAccess {
     private ClientAccess() {}
 
@@ -15,7 +15,8 @@ public final class ClientAccess {
     }
 
     public static Optional<RegistryAccess> registryAccess() {
-        ClientPacketListener connection = Minecraft.getInstance().getConnection();
-        return connection == null ? Optional.empty() : Optional.of(connection.registryAccess());
+        return Optional.ofNullable(Minecraft.getInstance())
+                .map(Minecraft::getConnection)
+                .map(ClientPacketListener::registryAccess);
     }
 }

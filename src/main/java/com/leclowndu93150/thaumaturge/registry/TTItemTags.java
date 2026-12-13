@@ -102,7 +102,7 @@ public final class TTItemTags {
     }
 
     private static TagKey<Item> common(String path) {
-        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
+        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", path));
     }
 
     private static TagKey<Item> dynamicTrees(String path) {

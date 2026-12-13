@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.world;
 
+import com.leclowndu93150.thaumaturge.registry.TTChunkGenerators;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.LabyrinthIndex;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.LabyrinthRuntime;
 import com.leclowndu93150.thaumaturge.content.eldritch.labyrinth.MazeGeometry;
@@ -60,7 +61,7 @@ public final class OuterLandsChunkGenerator extends ChunkGenerator {
 
     @Override
     protected Codec<? extends ChunkGenerator> codec() {
-        return CODEC.codec();
+        return TTChunkGenerators.OUTER_LANDS.get();
     }
 
     @Override

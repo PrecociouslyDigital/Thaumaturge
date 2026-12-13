@@ -65,11 +65,11 @@ public final class GatherData {
         return lookupProvider;
     }
 
+    /** Builds the patched lookup once, so the written entries and later providers share the same holders. */
     public void createDatapackRegistryObjects(RegistrySetBuilder registries) {
-        CompletableFuture<HolderLookup.Provider> original = lookupProvider;
-        generator.addProvider(
-                true, new DatapackBuiltinEntriesProvider(output(), original, registries, Set.of(TTIds.MODID)));
-        lookupProvider = original.thenApply(lookup -> CurrentRegistries.useForDatagen(patch(lookup, registries)));
+        lookupProvider =
+                lookupProvider.thenApply(lookup -> CurrentRegistries.useForDatagen(patch(lookup, registries)));
+        generator.addProvider(true, new DatapackBuiltinEntriesProvider(output(), lookupProvider, Set.of(TTIds.MODID)));
     }
 
     public <T extends DataProvider> T createProvider(FromOutput<T> factory) {
