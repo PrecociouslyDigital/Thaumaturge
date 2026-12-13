@@ -196,13 +196,13 @@ public interface RecipeOutput extends Consumer<FinishedRecipe> {
         }
     }
 
-    /** A recipe that loads only when its conditions hold, written under Forge's "forge:conditions" key. */
+    /** A recipe that loads only when its conditions hold. Forge 47 reads them from the "conditions" key. */
     record ConditionalRecipe(FinishedRecipe recipe, ICondition[] conditions) implements FinishedRecipe {
         @Override
         public void serializeRecipeData(JsonObject json) {
             recipe.serializeRecipeData(json);
             if (conditions.length > 0) {
-                json.add("forge:conditions", CraftingHelper.serialize(conditions));
+                json.add("conditions", CraftingHelper.serialize(conditions));
             }
         }
 

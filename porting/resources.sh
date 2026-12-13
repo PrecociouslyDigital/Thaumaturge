@@ -134,7 +134,6 @@ for data_root in tree.glob("src/*/resources/data"):
 # Forge 47 names these NeoForge ids under forge:. The ForgeModelLoaders recipe in porting.yml maps the loaders in Java.
 NEOFORGE_TO_FORGE = {
     "neoforge:composite": "forge:composite",
-    "neoforge:conditions": "forge:conditions",
     "neoforge:mod_loaded": "forge:mod_loaded",
     "neoforge:separate_transforms": "forge:separate_transforms",
 }
@@ -148,10 +147,22 @@ def forge_ids(node):
     return NEOFORGE_TO_FORGE.get(node, node) if isinstance(node, str) else node
 
 
+# Forge 47 reads "conditions" on recipes and advancements and "forge:conditions" on datapack registry entries.
+# Loot tables have no load conditions.
+def conditions_key(path):
+    parts = path.parts
+    kind = parts[parts.index("data") + 2] if "data" in parts else None
+    return "conditions" if kind in ("recipes", "advancements") else "forge:conditions"
+
+
 for path in tree.glob("src/*/resources/**/*.json"):
     text = path.read_text()
     if '"neoforge:' in text:
-        path.write_text(json.dumps(forge_ids(json.loads(text)), indent=2) + "\n")
+        data = forge_ids(json.loads(text))
+        if isinstance(data, dict) and "neoforge:conditions" in data:
+            key = conditions_key(path)
+            data = {(key if k == "neoforge:conditions" else k): v for k, v in data.items()}
+        path.write_text(json.dumps(data, indent=2) + "\n")
 
 # Apothic Enchanting reads data/<ns>/apothic_enchanting/enchanting_stats with a "blocks" list. Apotheosis 7, its
 # 1.20.1 counterpart, reads data/<ns>/enchanting_stats with one "block" or "tag" per file.
