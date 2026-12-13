@@ -46,7 +46,7 @@ final class JUnitRun {
         Path report = Path.of(System.getProperty("thaumaturge.junit.report"));
         Pattern include = Pattern.compile(System.getProperty("thaumaturge.junit.include", ".*"));
         Recorder recorder = new Recorder();
-        List<DiscoverySelector> selectors = selectors(classes, include);
+        List<DiscoverySelector> selectors = selectors(classes, include, recorder.rows);
         LauncherFactory.create(config())
                 .execute(
                         LauncherDiscoveryRequestBuilder.request()
@@ -78,23 +78,48 @@ final class JUnitRun {
                 .build();
     }
 
-    private static List<DiscoverySelector> selectors(Path classes, Pattern include) {
+    /**
+     * Selects each matching top-level test class. A class that cannot load on a dedicated server, because it touches
+     * client-only classes, gets an "unloadable" row and is skipped.
+     */
+    private static List<DiscoverySelector> selectors(Path classes, Pattern include, List<String> rows) {
         try (Stream<Path> files = Files.walk(classes)) {
             List<DiscoverySelector> selectors = new ArrayList<>();
             for (Path file : files.filter(f -> f.toString().endsWith(".class")).toList()) {
                 String name =
                         classes.relativize(file).toString().replace('/', '.').replaceAll("\\.class$", "");
-                if (!name.contains("$")
-                        && !name.startsWith(JUnitRun.class.getPackageName() + ".")
-                        && include.matcher(name).find()) {
-                    selectors.add(selectClass(Class.forName(name, false, JUnitRun.class.getClassLoader())));
+                if (name.contains("$")
+                        || name.startsWith(JUnitRun.class.getPackageName() + ".")
+                        || !include.matcher(name).find()) {
+                    continue;
+                }
+                try {
+                    Class<?> testClass = Class.forName(name, false, JUnitRun.class.getClassLoader());
+                    resolveMembers(testClass);
+                    selectors.add(selectClass(testClass));
+                } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
+                    rows.add(String.join(
+                            "\t",
+                            "ClassSource [className = '" + name + "']",
+                            "",
+                            "unloadable",
+                            e.getClass().getName() + ": "
+                                    + String.valueOf(e.getMessage()).replace('\t', ' ')));
                 }
             }
             return selectors;
         } catch (IOException e) {
             throw new UncheckedIOException(e);
-        } catch (ClassNotFoundException e) {
-            throw new IllegalStateException(e);
+        }
+    }
+
+    /** JUnit reflects on every member and nested class, which loads the classes their signatures name. */
+    private static void resolveMembers(Class<?> type) {
+        type.getDeclaredMethods();
+        type.getDeclaredFields();
+        type.getDeclaredConstructors();
+        for (Class<?> nested : type.getDeclaredClasses()) {
+            resolveMembers(nested);
         }
     }
 
