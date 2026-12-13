@@ -295,7 +295,7 @@ public final class BlockEntityAdvancedAlchemicalFurnace extends BlockEntity {
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         TTNbt.store(output, ASPECTS_KEY, AspectList.CODEC, registries, aspects);
         if (!input.isEmpty()) {
@@ -311,7 +311,7 @@ public final class BlockEntityAdvancedAlchemicalFurnace extends BlockEntity {
 
     @Override
     public void load(CompoundTag stored) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(stored);
         assembled = stored.getBoolean(ASSEMBLED_KEY);
         inputAspects = null;
@@ -330,7 +330,7 @@ public final class BlockEntityAdvancedAlchemicalFurnace extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag() {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         return saveWithoutMetadata();
     }
 

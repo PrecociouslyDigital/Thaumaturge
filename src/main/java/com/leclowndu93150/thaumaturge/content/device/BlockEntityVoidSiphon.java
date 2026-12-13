@@ -143,7 +143,7 @@ public final class BlockEntityVoidSiphon extends AbstractSyncedBlockEntity {
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         progress = input.getInt("progress");
         if (input.contains("Output")) {
@@ -153,7 +153,7 @@ public final class BlockEntityVoidSiphon extends AbstractSyncedBlockEntity {
 
     @Override
     protected void saveAdditional(CompoundTag output_) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output_);
         output_.putInt("progress", progress);
         output_.put("Output", output.serializeNBT());

@@ -297,7 +297,8 @@ class ThaumatoriumCompatibilityTest {
                     eq(Direction.NORTH),
                     argThat(stack -> stack.is(Items.GLOWSTONE) && stack.getCount() == 2)));
         }
-        Recipes.assemble(verify(recipe), any(), eq(registries));
+        HolderShimMocks.verify(
+                Recipes.class, () -> Recipes.assemble(ArgumentMatchers.eq(recipe), any(), eq(registries)));
         assertEquals(2, machine.catalystStack().getCount());
         assertTrue(machine.essentia().isEmpty());
         assertNull(machine.pull(Direction.EAST).aspect());

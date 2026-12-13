@@ -160,7 +160,7 @@ public class BlockEntitySpa extends AbstractSyncedBlockEntity implements MenuPro
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         output.putBoolean("Mix", mix);
         output.put("Tank", tank.writeToNBT(new CompoundTag()));
@@ -169,7 +169,7 @@ public class BlockEntitySpa extends AbstractSyncedBlockEntity implements MenuPro
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         mix = (input.contains("Mix") ? input.getBoolean("Mix") : true);
         if (input.contains("Tank")) {

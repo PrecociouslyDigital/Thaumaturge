@@ -317,7 +317,7 @@ public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         TTNbt.store(output, CONTENTS_KEY, AspectList.CODEC, registries, contents);
         TTNbt.store(output, CHOKED_KEY, Codec.INT.listOf(), registries, sides.chokeOrdinals());
@@ -327,7 +327,7 @@ public final class BlockEntityTubeBuffer extends AbstractSyncedBlockEntity
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         List<Integer> chokes =
                 TTNbt.read(input, CHOKED_KEY, Codec.INT.listOf(), registries).orElse(List.of());

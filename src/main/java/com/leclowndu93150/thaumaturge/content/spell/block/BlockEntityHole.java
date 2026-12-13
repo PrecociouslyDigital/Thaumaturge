@@ -195,7 +195,7 @@ public final class BlockEntityHole extends AbstractSyncedBlockEntity {
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         TTNbt.store(output, "oldblock", BlockState.CODEC, registries, oldblock);
         output.putInt("countdown", countdown);
@@ -206,7 +206,7 @@ public final class BlockEntityHole extends AbstractSyncedBlockEntity {
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         oldblock = TTNbt.read(input, "oldblock", BlockState.CODEC, registries).orElse(Blocks.AIR.defaultBlockState());
         countdown = (input.contains("countdown") ? input.getInt("countdown") : 0);

@@ -165,7 +165,7 @@ public final class BlockEntityNodeTransducer extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag() {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         return saveWithoutMetadata();
     }
 

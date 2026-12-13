@@ -48,14 +48,14 @@ public class BlockEntityArcaneWorkbench extends AbstractSyncedBlockEntity implem
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, SimpleContainers.getItems(inventory), registries);
     }
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             SimpleContainers.getItems(inventory).set(slot, ItemStack.EMPTY);

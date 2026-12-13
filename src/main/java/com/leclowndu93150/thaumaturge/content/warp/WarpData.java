@@ -58,14 +58,14 @@ public final class WarpData implements IPlayerWarp {
     @Override
     public int add(WarpType type, int amount) {
         long next = (long) warp[type.ordinal()] + amount;
-        warp[type.ordinal()] = (int) Mth.clamp(next, 0L, MAX_WARP);
+        warp[type.ordinal()] = (int) Math.min(Math.max(next, 0L), MAX_WARP);
         return warp[type.ordinal()];
     }
 
     @Override
     public int reduce(WarpType type, int amount) {
         long next = (long) warp[type.ordinal()] - amount;
-        warp[type.ordinal()] = (int) Mth.clamp(next, 0L, MAX_WARP);
+        warp[type.ordinal()] = (int) Math.min(Math.max(next, 0L), MAX_WARP);
         return warp[type.ordinal()];
     }
 

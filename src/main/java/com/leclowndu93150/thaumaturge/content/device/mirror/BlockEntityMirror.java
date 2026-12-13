@@ -156,7 +156,7 @@ public final class BlockEntityMirror extends BlockEntityMirrorBase {
 
     @Override
     public void load(CompoundTag input) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.load(input);
         outputStacks = new ArrayList<>(
                 TTNbt.read(input, "Items", ItemStack.CODEC.listOf(), registries).orElse(List.of()));
@@ -167,7 +167,7 @@ public final class BlockEntityMirror extends BlockEntityMirrorBase {
 
     @Override
     protected void saveAdditional(CompoundTag output) {
-        HolderLookup.Provider registries = CurrentRegistries.get();
+        HolderLookup.Provider registries = CurrentRegistries.of(this);
         super.saveAdditional(output);
         List<ItemStack> filtered =
                 outputStacks.stream().filter(stack -> !stack.isEmpty()).toList();

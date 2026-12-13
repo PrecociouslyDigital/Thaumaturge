@@ -40,6 +40,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeManager;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.ResourceLock;
+import org.mockito.ArgumentMatchers;
 import org.mockito.MockedStatic;
 
 class WorkbenchCraftingTransactionTest {
@@ -74,7 +75,8 @@ class WorkbenchCraftingTransactionTest {
                     ArcaneCraftingInput.of(3, 3, inputStacks).withPlayer(player);
             when(recipe.matches(input, level)).thenReturn(true);
             when(recipe.doesPassGate(player)).thenReturn(true);
-            when(Recipes.assemble(recipe, eq(input), any())).thenReturn(new ItemStack(Items.DIAMOND));
+            when(Recipes.assemble(ArgumentMatchers.eq(recipe), eq(input), any()))
+                    .thenReturn(new ItemStack(Items.DIAMOND));
             when(recipe.getRemainingItems(input)).thenReturn(NonNullList.withSize(9, ItemStack.EMPTY));
             when(recipe.visCost()).thenReturn(0);
             when(recipe.crystalCost()).thenReturn(AspectList.EMPTY);
