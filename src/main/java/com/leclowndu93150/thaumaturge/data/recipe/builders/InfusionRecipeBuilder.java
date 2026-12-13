@@ -63,7 +63,6 @@ public class InfusionRecipeBuilder extends SimpleRecipeBuilder {
         return this;
     }
 
-    @Override
     public void save(RecipeOutput output, ResourceLocation id) {
         Preconditions.checkState(!components.isEmpty(), "Infusion recipe has no components");
         InfusionRecipe recipe = catalystPatch != null

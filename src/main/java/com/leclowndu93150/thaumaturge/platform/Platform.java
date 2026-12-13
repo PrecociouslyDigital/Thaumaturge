@@ -16,6 +16,9 @@ import com.leclowndu93150.thaumaturge.platform.registries.datamaps.RegisterDataM
 import com.leclowndu93150.thaumaturge.platform.registries.datamaps.builtin.NeoForgeDataMaps;
 import com.leclowndu93150.thaumaturge.platform.loot.AddTableLootModifier;
 import com.leclowndu93150.thaumaturge.platform.loot.CopyComponentsFunction;
+import com.leclowndu93150.thaumaturge.platform.loot.LootItemRandomChanceWithEnchantedBonusCondition;
+import com.leclowndu93150.thaumaturge.platform.loot.NestedLootTable;
+import com.leclowndu93150.thaumaturge.platform.loot.RandomChance;
 import com.leclowndu93150.thaumaturge.platform.world.EyeHeights;
 import com.leclowndu93150.thaumaturge.platform.world.Portals;
 import net.minecraftforge.api.distmarker.Dist;
@@ -46,6 +49,9 @@ public final class Platform {
         NeoForgeDataMaps.init(modBus, MinecraftForge.EVENT_BUS);
         CopyComponentsFunction.register(modBus);
         AddTableLootModifier.register(modBus);
+        NestedLootTable.register(modBus);
+        RandomChance.register(modBus);
+        LootItemRandomChanceWithEnchantedBonusCondition.register(modBus);
         CapabilityLookups.init(MinecraftForge.EVENT_BUS);
         Portals.init(MinecraftForge.EVENT_BUS);
         EyeHeights.init(MinecraftForge.EVENT_BUS);

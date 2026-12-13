@@ -72,7 +72,6 @@ public abstract class ArcaneWorkbenchRecipeBuilder<R extends ArcaneWorkbenchReci
         return (R) this;
     }
 
-    @Override
     public void save(RecipeOutput output, ResourceLocation id) {
         ArcaneCraftingRecipe recipe = makeRecipe("", this.result, this.aspects, Optional.ofNullable(gate), vis);
 

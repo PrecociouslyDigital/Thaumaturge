@@ -60,7 +60,6 @@ public class CrucibleRecipeBuilder extends SimpleRecipeBuilder {
         return this;
     }
 
-    @Override
     public void save(RecipeOutput output, ResourceLocation id) {
         CrucibleRecipe recipe = new CrucibleRecipe(this.catalyst, this.aspects, this.result, Optional.ofNullable(gate));
 

@@ -5,9 +5,11 @@ import com.leclowndu93150.thaumaturge.platform.data.RecipeOutput;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.AdvancementRequirements;
+import net.minecraft.advancements.RequirementsStrategy;
 import net.minecraft.advancements.AdvancementRewards;
-import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.CriterionTriggerInstance;
+import net.minecraft.data.recipes.FinishedRecipe;
+import java.util.function.Consumer;
 import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -20,7 +22,7 @@ public abstract class SimpleRecipeBuilder implements RecipeBuilder {
     protected final ItemStack result;
     protected boolean showNotification = true;
 
-    protected final Map<String, Criterion<?>> criteria = new LinkedHashMap<>();
+    protected final Map<String, CriterionTriggerInstance> criteria = new LinkedHashMap<>();
     protected final RecipeCategory category;
 
     public SimpleRecipeBuilder(ItemStack result, RecipeCategory category) {
@@ -29,7 +31,7 @@ public abstract class SimpleRecipeBuilder implements RecipeBuilder {
     }
 
     @Override
-    public SimpleRecipeBuilder unlockedBy(String name, Criterion<?> criterion) {
+    public SimpleRecipeBuilder unlockedBy(String name, CriterionTriggerInstance criterion) {
         this.criteria.put(name, criterion);
         return this;
     }
@@ -49,14 +51,23 @@ public abstract class SimpleRecipeBuilder implements RecipeBuilder {
         return this.result.getItem();
     }
 
-    @Override
     public void save(RecipeOutput output) {
         save(output, defaultId());
     }
 
-    @Override
     public void save(RecipeOutput output, String id) {
         save(output, ResourceLocation.parse(id));
+    }
+
+    public abstract void save(RecipeOutput output, ResourceLocation id);
+
+    /** 1.20.1's RecipeBuilder entry point. The recipe provider always writes through a RecipeOutput. */
+    @Override
+    public final void save(Consumer<FinishedRecipe> writer, ResourceLocation id) {
+        if (!(writer instanceof RecipeOutput output)) {
+            throw new IllegalArgumentException("Mod recipes are written through a RecipeOutput");
+        }
+        save(output, id);
     }
 
     protected ResourceLocation defaultId() {
@@ -70,8 +81,8 @@ public abstract class SimpleRecipeBuilder implements RecipeBuilder {
         Advancement.Builder builder = output.advancement()
                 .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(id))
                 .rewards(AdvancementRewards.Builder.recipe(id))
-                .requirements(AdvancementRequirements.Strategy.OR);
-        this.criteria.forEach(builder::addCriterion);
+                .requirements(RequirementsStrategy.OR);
+        this.criteria.forEach((name, criterion) -> builder.addCriterion(name, criterion));
         return AdvancementHolder.of(builder, id.withPrefix("recipes/" + this.category.getFolderName() + "/"));
     }
 }

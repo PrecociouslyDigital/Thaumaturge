@@ -34,6 +34,25 @@ recipeList:
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: net.minecraft.data.loot.BlockLootSubProvider hasShearsOrSilkTouch()
       template: "HAS_SHEARS_OR_SILK_TOUCH"
+  - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
+      methodPattern: net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition randomChance(net.minecraft.world.level.storage.loot.providers.number.NumberProvider)
+      template: "RandomChance.randomChance({0})"
+      imports: [com.leclowndu93150.thaumaturge.platform.loot.RandomChance]
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.level.storage.loot.entries.NestedLootTable
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.loot.NestedLootTable
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.world.level.storage.loot.functions.SetComponentsFunction
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.loot.SetComponentsFunction
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.common.loot.AddTableLootModifier
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.loot.AddTableLootModifier
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.neoforged.neoforge.common.crafting.DataComponentIngredient
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.crafting.DataComponentIngredient
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: net.minecraft.data.recipes.SpecialRecipeBuilder
+      newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.data.SpecialRecipeBuilder
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.neoforged.neoforge.common.data.DataMapProvider
       newFullyQualifiedTypeName: com.leclowndu93150.thaumaturge.platform.registries.datamaps.DataMapProvider

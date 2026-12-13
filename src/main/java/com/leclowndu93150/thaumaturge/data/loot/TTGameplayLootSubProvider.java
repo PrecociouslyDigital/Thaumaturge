@@ -9,21 +9,22 @@ import java.util.Optional;
 import java.util.function.BiConsumer;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.network.Filterable;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.WrittenBookItem;
+import net.minecraft.world.level.storage.loot.functions.SetNbtFunction;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
-import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
-import net.minecraft.world.level.storage.loot.functions.ListOperation;
-import net.minecraft.world.level.storage.loot.functions.SetBookCoverFunction;
+import com.leclowndu93150.thaumaturge.platform.loot.NestedLootTable;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.functions.SetWrittenBookPagesFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
@@ -182,13 +183,7 @@ public final class TTGameplayLootSubProvider implements LootTableSubProvider {
                         .withPool(LootPool.lootPool()
                                 .setRolls(ConstantValue.exactly(1.0F))
                                 .add(LootItem.lootTableItem(Items.WRITTEN_BOOK)
-                                        .apply(() -> new SetWrittenBookPagesFunction(
-                                                List.of(), messagePages(), ListOperation.ReplaceAll.INSTANCE))
-                                        .apply(() -> new SetBookCoverFunction(
-                                                List.of(),
-                                                Optional.of(Filterable.passThrough(LORE_TITLE)),
-                                                Optional.of(LORE_AUTHOR),
-                                                Optional.empty())))));
+                                        .apply(SetNbtFunction.setTag(loreBookTag())))));
     }
 
     private LootTable.Builder labyrinthReward(
@@ -222,12 +217,18 @@ public final class TTGameplayLootSubProvider implements LootTableSubProvider {
                 .add(NestedLootTable.lootTableReference(TTLootTables.LORE_BOOK));
     }
 
-    private static List<Filterable<Component>> messagePages() {
-        List<Filterable<Component>> pages = new ArrayList<>(LoreBookTextEn.pageCount());
+    /** 1.20.1 written books keep their title, author and JSON pages in the stack tag. */
+    private static CompoundTag loreBookTag() {
+        ListTag pages = new ListTag();
         for (int page = 1; page <= LoreBookTextEn.pageCount(); page++) {
-            pages.add(Filterable.passThrough(Component.translatable(LoreBookTextEn.pageKey(page))));
+            pages.add(StringTag.valueOf(
+                    Component.Serializer.toJson(Component.translatable(LoreBookTextEn.pageKey(page)))));
         }
-        return pages;
+        CompoundTag tag = new CompoundTag();
+        tag.putString(WrittenBookItem.TAG_TITLE, LORE_TITLE);
+        tag.putString(WrittenBookItem.TAG_AUTHOR, LORE_AUTHOR);
+        tag.put(WrittenBookItem.TAG_PAGES, pages);
+        return tag;
     }
 
     private static LootPoolSingletonContainer.Builder<?> entry(ItemLike item, int weight) {

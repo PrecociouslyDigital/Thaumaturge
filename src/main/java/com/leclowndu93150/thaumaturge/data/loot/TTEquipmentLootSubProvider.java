@@ -16,8 +16,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
-import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
-import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import com.leclowndu93150.thaumaturge.platform.loot.NestedLootTable;
+import com.leclowndu93150.thaumaturge.platform.loot.RandomChance;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 
@@ -62,7 +62,7 @@ public final class TTEquipmentLootSubProvider implements LootTableSubProvider {
                                 TTItems.CRIMSON_BOOTS.get())
                         .withPool(single(AlternativesEntry.alternatives(
                                 LootItem.lootTableItem(TTItems.VOID_SWORD.get())
-                                        .when(LootItemRandomChanceCondition.randomChance(onlyOn(Difficulty.EASY))),
+                                        .when(RandomChance.randomChance(onlyOn(Difficulty.EASY))),
                                 LootItem.lootTableItem(TTItems.CRIMSON_BLADE.get())))));
         output.accept(
                 TTLootTables.EQUIPMENT_CULTIST_RANGER,
@@ -106,7 +106,7 @@ public final class TTEquipmentLootSubProvider implements LootTableSubProvider {
                 .build();
         return single(AlternativesEntry.alternatives(
                 NestedLootTable.inlineLootTable(special)
-                        .when(LootItemRandomChanceCondition.randomChance(
+                        .when(RandomChance.randomChance(
                                 hardOr(KNIGHT_SPECIAL_CHANCE_HARD, KNIGHT_SPECIAL_CHANCE))),
                 NestedLootTable.inlineLootTable(kit(Items.IRON_SWORD, TTItems.CRIMSON_PLATE_HELM.get()))));
     }
@@ -123,7 +123,7 @@ public final class TTEquipmentLootSubProvider implements LootTableSubProvider {
     }
 
     private static LootPool.Builder chance(ItemLike item, NumberProvider chance) {
-        return single(LootItem.lootTableItem(item)).when(LootItemRandomChanceCondition.randomChance(chance));
+        return single(LootItem.lootTableItem(item)).when(RandomChance.randomChance(chance));
     }
 
     private static LootPool.Builder single(LootPoolEntryContainer.Builder<?> entry) {

@@ -12,7 +12,7 @@ import com.leclowndu93150.thaumaturge.platform.data.RecipeOutput;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.CriterionTriggerInstance;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -50,7 +50,7 @@ public final class InfusionEnchantmentRecipeBuilder {
         return this;
     }
 
-    public InfusionEnchantmentRecipeBuilder unlockedBy(String name, Criterion<?> criterion) {
+    public InfusionEnchantmentRecipeBuilder unlockedBy(String name, CriterionTriggerInstance criterion) {
         return this;
     }
 

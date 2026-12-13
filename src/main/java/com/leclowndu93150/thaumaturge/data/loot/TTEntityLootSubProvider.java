@@ -22,14 +22,14 @@ import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
+import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction;
 import net.minecraft.world.level.storage.loot.functions.LootingEnchantFunction;
-import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
+import com.leclowndu93150.thaumaturge.platform.loot.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SetNameFunction;
 import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
@@ -64,8 +64,11 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
     private static final byte CULT_MAP_ZOOM = 2;
     private static final String CULT_MAP_NAME = "filled_map.thaumaturge.cult";
 
+    private final HolderLookup.Provider registries;
+
     public TTEntityLootSubProvider(HolderLookup.Provider registries) {
-        super(FeatureFlags.REGISTRY.allFlags(), FeatureFlagSet.of(), registries);
+        super(FeatureFlags.REGISTRY.allFlags(), FeatureFlagSet.of());
+        this.registries = registries;
     }
 
     @Override
@@ -241,10 +244,9 @@ public final class TTEntityLootSubProvider extends EntityLootSubProvider {
                 .add(LootItem.lootTableItem(Items.MAP)
                         .apply(ExplorationMapFunction.makeExplorationMap()
                                 .setDestination(TTStructureTags.ON_CULT_MAPS)
-                                .setMapDecoration(MapDecorationTypes.RED_X)
+                                .setMapDecoration(MapDecoration.Type.RED_X)
                                 .setZoom(CULT_MAP_ZOOM))
-                        .apply(SetNameFunction.setName(
-                                Component.translatable(CULT_MAP_NAME), SetNameFunction.Target.ITEM_NAME)))
+                        .apply(SetNameFunction.setName(Component.translatable(CULT_MAP_NAME))))
                 .when(LootItemKilledByPlayerCondition.killedByPlayer());
     }
 

@@ -31,7 +31,7 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
-import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
+import com.leclowndu93150.thaumaturge.platform.loot.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
@@ -127,9 +127,7 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
                                 .setRolls(ConstantValue.exactly(1.0F))
                                 .when(HAS_NO_SILK_TOUCH)
                                 .when(BonusLevelTableCondition.bonusLevelFlatChance(
-                                        lookupProvider
-                                                .lookupOrThrow(Registries.ENCHANTMENT)
-                                                .getOrThrow(Enchantments.FORTUNE),
+                                        Enchantments.BLOCK_FORTUNE,
                                         TAINT_ROCK_CRYSTAL_CHANCES))
                                 .add(crystal)));
     }
@@ -202,10 +200,12 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
     }
 
     private final HolderLookup.Provider lookupProvider;
+    private final HolderLookup.Provider registries;
 
     public TTBlockLootSubProvider(HolderLookup.Provider lookupProvider) {
-        super(Set.of(), FeatureFlags.DEFAULT_FLAGS, lookupProvider);
+        super(Set.of(), FeatureFlags.DEFAULT_FLAGS);
         this.lookupProvider = lookupProvider;
+        this.registries = lookupProvider;
     }
 
     @Override
@@ -390,9 +390,7 @@ public final class TTBlockLootSubProvider extends BlockLootSubProvider {
                         .withPool(LootPool.lootPool()
                                 .setRolls(ConstantValue.exactly(1))
                                 .when(BonusLevelTableCondition.bonusLevelFlatChance(
-                                        lookupProvider
-                                                .lookupOrThrow(Registries.ENCHANTMENT)
-                                                .getOrThrow(Enchantments.FORTUNE),
+                                        Enchantments.BLOCK_FORTUNE,
                                         VENT_CURIO_CHANCES))
                                 .add(LootItem.lootTableItem(TTItems.CURIO_PRESERVED.get()))));
         add(TTBlocks.ORE_CINNABAR.get(), b -> createOreDrop(b, TTItems.RAW_CINNABAR.get()));

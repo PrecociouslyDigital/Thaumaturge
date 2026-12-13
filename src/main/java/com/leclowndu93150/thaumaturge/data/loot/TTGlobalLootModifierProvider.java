@@ -11,11 +11,11 @@ import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraftforge.common.data.GlobalLootModifierProvider;
 import net.minecraftforge.common.loot.LootTableIdCondition;
-import net.neoforged.neoforge.common.loot.AddTableLootModifier;
+import com.leclowndu93150.thaumaturge.platform.loot.AddTableLootModifier;
 
 public final class TTGlobalLootModifierProvider extends GlobalLootModifierProvider {
     public TTGlobalLootModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, TTIds.MODID);
+        super(output, TTIds.MODID);
     }
 
     @Override

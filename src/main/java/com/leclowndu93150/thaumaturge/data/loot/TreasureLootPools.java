@@ -52,8 +52,7 @@ public final class TreasureLootPools {
         pool.add(counted(Items.GOLDEN_APPLE, 1, 3 + rarity * 3));
         pool.add(LootItem.lootTableItem(Items.BOOK)
                 .setWeight(10)
-                .apply(EnchantWithLevelsFunction.enchantWithLevels(
-                        registries, UniformGenerator.between(5.0F, 5.0F + rarity * 13.0F))));
+                .apply(EnchantWithLevelsFunction.enchantWithLevels(UniformGenerator.between(5.0F, 5.0F + rarity * 13.0F))));
         switch (rarity) {
             case COMMON -> pool.add(pearl(1, 7));
             case UNCOMMON -> {
