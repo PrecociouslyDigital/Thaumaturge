@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.data.loot;
 
 import com.leclowndu93150.thaumaturge.data.lang.LoreBookTextEn;
+import com.leclowndu93150.thaumaturge.platform.loot.NestedLootTable;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTLootTables;
 import java.util.ArrayList;
@@ -19,7 +20,6 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
-import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 import net.minecraft.world.level.storage.loot.functions.ListOperation;
 import net.minecraft.world.level.storage.loot.functions.SetBookCoverFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
