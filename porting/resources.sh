@@ -131,6 +131,28 @@ for data_root in tree.glob("src/*/resources/data"):
                               for v in data["values"]]
         path.write_text(json.dumps(data, indent=2) + "\n")
 
+# Forge 47 names these NeoForge ids under forge:. The ForgeModelLoaders recipe in porting.yml maps the loaders in Java.
+NEOFORGE_TO_FORGE = {
+    "neoforge:composite": "forge:composite",
+    "neoforge:conditions": "forge:conditions",
+    "neoforge:mod_loaded": "forge:mod_loaded",
+    "neoforge:separate_transforms": "forge:separate_transforms",
+}
+
+
+def forge_ids(node):
+    if isinstance(node, dict):
+        return {NEOFORGE_TO_FORGE.get(k, k): forge_ids(v) for k, v in node.items()}
+    if isinstance(node, list):
+        return [forge_ids(v) for v in node]
+    return NEOFORGE_TO_FORGE.get(node, node) if isinstance(node, str) else node
+
+
+for path in tree.glob("src/*/resources/**/*.json"):
+    text = path.read_text()
+    if '"neoforge:' in text:
+        path.write_text(json.dumps(forge_ids(json.loads(text)), indent=2) + "\n")
+
 # Apothic Enchanting reads data/<ns>/apothic_enchanting/enchanting_stats with a "blocks" list. Apotheosis 7, its
 # 1.20.1 counterpart, reads data/<ns>/enchanting_stats with one "block" or "tag" per file.
 for stats_dir in tree.glob("src/*/resources/data/*/apothic_enchanting/enchanting_stats"):

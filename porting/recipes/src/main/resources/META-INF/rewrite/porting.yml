@@ -299,6 +299,7 @@ recipeList:
   - com.leclowndu93150.thaumaturge.porting.VertexChains
   - com.leclowndu93150.thaumaturge.porting.TooltipLevel
   - com.leclowndu93150.thaumaturge.porting.DamageEvents
+  - com.leclowndu93150.thaumaturge.porting.ForgeModelLoaders
   - com.leclowndu93150.thaumaturge.porting.PlatformShims
   - com.leclowndu93150.thaumaturge.porting.ForgeTypeRenames
   - com.leclowndu93150.thaumaturge.porting.ForgeImports
@@ -910,3 +911,15 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: net.neoforged.neoforge.event.entity.living.LivingDamageEvent$Post
       newFullyQualifiedTypeName: net.minecraftforge.event.entity.living.LivingDamageEvent
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: com.leclowndu93150.thaumaturge.porting.ForgeModelLoaders
+displayName: Name Forge's model loaders in datagen
+description: Model JSON written by datagen names its loader. Forge 47 registers the same loaders under forge:. resources.sh maps the same ids in JSON files.
+recipeList:
+  - org.openrewrite.java.ReplaceStringLiteralValue:
+      oldLiteralValue: neoforge:composite
+      newLiteralValue: forge:composite
+  - org.openrewrite.java.ReplaceStringLiteralValue:
+      oldLiteralValue: neoforge:separate_transforms
+      newLiteralValue: forge:separate_transforms
