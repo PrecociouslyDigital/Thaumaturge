@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -282,7 +283,7 @@ class CentrifugeCompatibilityTest {
         tick(machine, 1);
         assertEquals(194.0F, machine.rotation);
         verify(level).playSound(null, BlockPos.ZERO, TTSounds.PUMP.get(), SoundSource.BLOCKS, 0.2F, 1.0F);
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         machine.rotation = 350.0F;
         BlockEntityCentrifuge.clientTick(level, BlockPos.ZERO, machine.getBlockState(), machine);
         assertEquals(14.0F, machine.rotation);

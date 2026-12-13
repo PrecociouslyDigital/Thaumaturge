@@ -123,13 +123,13 @@ class TubeConduitCutoffTest {
     @Test
     void tubeSimulationMovesOneUnitWithoutChangingContentsOrDirtyState() {
         BlockEntityTube tube = tube();
-        clearInvocations(tube, level);
+        HolderShimMocks.clearInvocations(tube, level);
         assertEquals(1, tube.insert(order, 10, Direction.UP, true));
         assertEquals(1, tube.roomFor(order, Direction.UP));
         assertEquals(0, tube.heldAmount(null));
         verify(tube, never()).setChanged();
         assertEquals(1, tube.insert(order, 10, Direction.UP, false));
-        clearInvocations(tube, level);
+        HolderShimMocks.clearInvocations(tube, level);
         assertEquals(1, tube.extract(order, 10, Direction.DOWN, true));
         assertEquals(0, tube.extract(fire, 1, Direction.DOWN, true));
         assertEquals(1, tube.heldAmount(null));
@@ -159,7 +159,7 @@ class TubeConduitCutoffTest {
         valve.setLevel(level);
         valve.assignPull(order, 32);
         valve.setAllowFlow(false);
-        clearInvocations(valve, level);
+        HolderShimMocks.clearInvocations(valve, level);
         assertSame(EssentiaPull.NONE, valve.pull(null));
         assertFalse(valve.receivesOn(Direction.SOUTH));
         assertFalse(valve.releasesOn(Direction.SOUTH));
@@ -177,7 +177,7 @@ class TubeConduitCutoffTest {
         assertEquals(0, buffer.heldTotal());
         buffer.insert(order, 1, Direction.UP, false);
         buffer.insert(fire, 1, Direction.UP, false);
-        clearInvocations(buffer, level);
+        HolderShimMocks.clearInvocations(buffer, level);
         assertEquals(1, buffer.extract(order, 10, Direction.DOWN, true));
         assertEquals(1, buffer.heldAspects().amountOf(order));
         assertEquals(1, buffer.heldAspects().amountOf(fire));
@@ -237,7 +237,7 @@ class TubeConduitCutoffTest {
         tube.tickServer(level, BlockPos.ZERO, tube.getBlockState());
         tube.tickServer(level, BlockPos.ZERO, tube.getBlockState());
         assertEquals(40, tube.ventingTicks());
-        clearInvocations(first, second);
+        HolderShimMocks.clearInvocations(first, second);
         for (int tick = 0; tick < 40; tick++) {
             tube.tickServer(level, BlockPos.ZERO, tube.getBlockState());
         }

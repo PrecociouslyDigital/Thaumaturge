@@ -111,7 +111,7 @@ class EssentiaConduitCompatibilityTest {
         assertEquals(3, transport.addEssentia(aspect, 3, Direction.UP));
         assertEquals(2, transport.takeEssentia(aspect, 2, Direction.UP, true));
         assertEquals(2, transport.takeEssentia(aspect, 2, Direction.UP));
-        clearInvocations(conduit);
+        HolderShimMocks.clearInvocations(conduit);
         transport.setSuction(aspect, 128);
         verifyNoInteractions(conduit);
     }

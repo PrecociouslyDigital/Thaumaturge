@@ -105,7 +105,7 @@ class LabelledVesselCutoffTest {
         assertEquals(Direction.EAST, alembic.spoutSide());
         assertEquals(TTAspects.ORDO, alembic.aspectKey());
         assertEquals(7, alembic.amount());
-        HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level));
+        HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level, BlockPos.ZERO));
         verify(level, atLeastOnce()).sendBlockUpdated(any(), any(), any(), anyInt());
     }
 
@@ -123,7 +123,7 @@ class LabelledVesselCutoffTest {
         when(level.getBlockEntity(BlockPos.ZERO)).thenReturn(alembic);
         Direction originalSpout = alembic.spoutSide();
         ItemStack label = LabelItem.withAspect(TTAspects.IGNIS);
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
 
         assertFalse(block.attachLabel(level, BlockPos.ZERO, face, player, label));
         assertNull(alembic.aspectFilterKey());
@@ -131,7 +131,8 @@ class LabelledVesselCutoffTest {
         assertEquals(TTAspects.ORDO, alembic.aspectKey());
         assertEquals(7, alembic.amount());
         assertEquals(1, label.getCount());
-        HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level), never());
+        HolderShimMocks.verify(
+                CapabilityLookups.class, () -> CapabilityLookups.invalidate(level, BlockPos.ZERO), never());
         verify(level, never()).sendBlockUpdated(any(), any(), any(), anyInt());
         verify(level, never()).playSound(null, BlockPos.ZERO, TTSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
     }

@@ -231,7 +231,7 @@ class GolemBuilderCutoffTest {
     @Test
     void simulationAcceptsExactlyOneMachinaWithoutMutationAndPreservesMainFaceQuirk() {
         BlockEntityGolemBuilder builder = working();
-        clearInvocations(builder, level);
+        HolderShimMocks.clearInvocations(builder, level);
         assertFalse(builder.connectsOn(Direction.UP));
         assertFalse(builder.receivesOn(Direction.UP));
         assertTrue(builder.connectsOn(null));
@@ -364,7 +364,7 @@ class GolemBuilderCutoffTest {
     void descentHissStartsAboveSixtyAndUsesExactNativeSoundAndVentValues() {
         BlockEntityGolemBuilder builder = working();
         builder.press = 54;
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         BlockEntityGolemBuilder.clientTick(level, BlockPos.ZERO, builder.getBlockState(), builder);
         assertEquals(60, builder.press);
         verify(level, never())
@@ -389,7 +389,7 @@ class GolemBuilderCutoffTest {
     void workingBottomPressVentsOnlyOnOneInSevenRoll() {
         BlockEntityGolemBuilder builder = working();
         builder.press = 90;
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         BlockEntityGolemBuilder.clientTick(level, BlockPos.ZERO, builder.getBlockState(), builder);
         verify(level, never())
                 .addParticle(any(), anyDouble(), anyDouble(), anyDouble(), anyDouble(), anyDouble(), anyDouble());
@@ -415,7 +415,7 @@ class GolemBuilderCutoffTest {
     void settledPressVentsFourteenOnceAndRetractsThreeWithoutIdleHiss() {
         BlockEntityGolemBuilder builder = builder();
         builder.press = 90;
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         BlockEntityGolemBuilder.clientTick(level, BlockPos.ZERO, builder.getBlockState(), builder);
         assertEquals(87, builder.press);
         BlockEntityGolemBuilder.clientTick(level, BlockPos.ZERO, builder.getBlockState(), builder);

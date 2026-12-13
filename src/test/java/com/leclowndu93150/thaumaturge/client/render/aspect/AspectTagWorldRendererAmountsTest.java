@@ -8,7 +8,6 @@ import static org.mockito.ArgumentMatchers.anyFloat;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
@@ -21,6 +20,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.client.render.TTFlatRenderTypes;
 import com.leclowndu93150.thaumaturge.compat.iris.IrisCompat;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
@@ -197,12 +197,12 @@ final class AspectTagWorldRendererAmountsTest {
                     new PoseStack(), minecraft, 0.0, 0.0, 0.0, aspects, Direction.UP, 0.3F, 0.75F);
             verifyAmountDraws(font, buffers, 2);
 
-            clearInvocations(font);
+            HolderShimMocks.clearInvocations(font);
             AspectTagWorldRenderer.renderTagCloud(
                     new PoseStack(), minecraft, 0.0, 0.0, 0.0, aspects, Direction.UP, 0.3F, 0.75F, entry -> true);
             verifyAmountDraws(font, buffers, 2);
 
-            clearInvocations(font);
+            HolderShimMocks.clearInvocations(font);
             AspectTagWorldRenderer.renderTagCloud(
                     new PoseStack(),
                     minecraft,

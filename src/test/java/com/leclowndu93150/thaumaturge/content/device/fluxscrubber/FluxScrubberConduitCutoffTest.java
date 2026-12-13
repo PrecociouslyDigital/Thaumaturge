@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.content.aura.relay.VisRelayNetwork;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFlux;
 import com.leclowndu93150.thaumaturge.content.world.LoadedChunks;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.mojang.serialization.Lifecycle;
@@ -97,7 +98,7 @@ class FluxScrubberConduitCutoffTest {
         assertEquals(0, machine.extract(Holder.direct(magic.value()), 1, Direction.EAST, false));
         assertEquals(0, machine.extract(magic, -1, Direction.EAST, true));
         assertEquals(0, machine.extract(magic, 1, Direction.WEST, true));
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         assertEquals(3, machine.extract(magic, 9, Direction.EAST, true));
         assertEquals(3, machine.storedEssentia());
         verify(level, never()).sendBlockUpdated(any(), any(), any(), anyInt());
@@ -165,7 +166,7 @@ class FluxScrubberConduitCutoffTest {
             network.verify(() -> VisRelayNetwork.drainNodesNear(any(), any(), any(), anyInt()), never());
         }
         var insufficient = machine(0, 0, 4);
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         try (var network = mockStatic(VisRelayNetwork.class);
                 var flux = mockStatic(PhysicalFlux.class)) {
             tick(insufficient, 1);
@@ -288,7 +289,7 @@ class FluxScrubberConduitCutoffTest {
         var block = (BlockFluxScrubber) TTBlocks.FLUX_SCRUBBER.get();
         assertNull(block.getTicker(client, machine.getBlockState(), TTBlockEntities.FLUX_SCRUBBER.get()));
         assertNotNull(block.getTicker(level, machine.getBlockState(), TTBlockEntities.FLUX_SCRUBBER.get()));
-        clearInvocations(client);
+        HolderShimMocks.clearInvocations(client);
         BlockEntityFluxScrubber.serverTick(client, BlockPos.ZERO, machine.getBlockState(), machine);
         verifyNoInteractions(client);
         assertEquals(5, machine.power());

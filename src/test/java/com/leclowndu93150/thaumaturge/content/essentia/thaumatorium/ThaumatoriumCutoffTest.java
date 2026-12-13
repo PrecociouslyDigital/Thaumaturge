@@ -13,6 +13,7 @@ import com.leclowndu93150.thaumaturge.api.items.InvHelper;
 import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.work.AdjacentEssentiaDraw;
 import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipe;
 import com.leclowndu93150.thaumaturge.content.research.ResearchProgressionEvents;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
 import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
@@ -132,7 +133,7 @@ class ThaumatoriumCutoffTest {
     @Test
     void plannedShortfallSimulationDoesNotMutateEssentiaOrDirtyState() {
         BlockEntityThaumatorium machine = prepared();
-        clearInvocations(machine, level);
+        HolderShimMocks.clearInvocations(machine, level);
         assertEquals(2, machine.roomFor(order, Direction.EAST));
         assertEquals(2, machine.insert(order, 50, Direction.EAST, true));
         assertEquals(0, machine.insert(fire, 1, Direction.EAST, true));
@@ -228,7 +229,7 @@ class ThaumatoriumCutoffTest {
                 BlockPos.ZERO.above(), TTBlocks.THAUMATORIUM_TOP.get().defaultBlockState());
         top.setLevel(level);
         when(level.getBlockEntity(BlockPos.ZERO)).thenReturn(machine);
-        clearInvocations(machine, level);
+        HolderShimMocks.clearInvocations(machine, level);
         assertEquals(2, top.roomFor(order, Direction.EAST));
         assertEquals(2, top.insert(order, 50, Direction.EAST, true));
         assertEquals(0, top.insert(order, 1, Direction.DOWN, true));
@@ -284,7 +285,7 @@ class ThaumatoriumCutoffTest {
         loaded.setLevel(level);
         loaded.load(saved);
         assertEquals(saved, loaded.getUpdateTag());
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         try (var output = mockStatic(InvHelper.class);
                 var research = mockStatic(ResearchProgressionEvents.class)) {
             tick(loaded, 1);
@@ -311,7 +312,7 @@ class ThaumatoriumCutoffTest {
         verify(level, never()).destroyBlock(any(), anyBoolean());
         lower.onRemove(lowerState, level, BlockPos.ZERO, Blocks.AIR.defaultBlockState(), false);
         verify(level).destroyBlock(BlockPos.ZERO.above(), true);
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         when(level.getBlockState(BlockPos.ZERO)).thenReturn(lowerState);
         upper.onRemove(upperState, level, BlockPos.ZERO.above(), Blocks.AIR.defaultBlockState(), false);
         verify(level).destroyBlock(BlockPos.ZERO, true);

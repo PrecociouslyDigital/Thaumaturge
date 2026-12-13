@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.event.EventHooks;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
 
 class SmelteryCompatibilityTest {
     private ServerLevel level;
@@ -76,12 +77,16 @@ class SmelteryCompatibilityTest {
     void facingInvalidatesCapabilitiesOnlyOnAnActualChange() {
         BlockEntityAlembic alembic = alembic(BlockPos.ZERO);
         alembic.aimSpout(Direction.DOWN);
-        HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level), never());
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.invalidate(ArgumentMatchers.eq(level), any(BlockPos.class)),
+                never());
         alembic.fill(order, 7);
         alembic.aimSpout(Direction.NORTH);
-        HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level));
+        HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level, BlockPos.ZERO));
         alembic.aimSpout(Direction.NORTH);
-        HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level), times(1));
+        HolderShimMocks.verify(
+                CapabilityLookups.class, () -> CapabilityLookups.invalidate(level, BlockPos.ZERO), times(1));
         assertEquals(7, alembic.amount());
         assertEquals(TTAspects.ORDO, alembic.aspectKey());
         assertFalse(alembic.releasesOn(Direction.NORTH));
@@ -232,7 +237,7 @@ class SmelteryCompatibilityTest {
         when(active.bellowsFacing()).thenReturn(Direction.DOWN);
         when(level.getBlockEntity(BlockPos.ZERO.above(2))).thenReturn(active);
         assertEquals(1, BellowsHelper.countBellows(level, BlockPos.ZERO, new Direction[] {Direction.UP}, 2));
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
         when(level.hasChunk(anyInt(), anyInt())).thenReturn(false);
         assertEquals(0, BellowsHelper.countBellows(level, BlockPos.ZERO, Direction.values()));
         verify(level, never()).getBlockEntity(any());

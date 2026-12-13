@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.golem.parts;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.never;
@@ -12,6 +11,7 @@ import static org.mockito.Mockito.when;
 
 import com.leclowndu93150.thaumaturge.api.golems.IGolemAPI;
 import com.leclowndu93150.thaumaturge.content.entity.EntityGolemDart;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -61,7 +61,7 @@ class GolemArmDartPortTest {
         when(body.getAttributeValue(Attributes.ATTACK_DAMAGE)).thenReturn(10.1D);
         when(bodyRandom.nextGaussian()).thenReturn(0.5D);
         when(bodyRandom.nextFloat()).thenReturn(0.25F);
-        clearInvocations(level);
+        HolderShimMocks.clearInvocations(level);
 
         double expectedDamage = 10.1D / 3.0D + POWER + 0.5D * 0.25D;
         float expectedPitch = 1.0F / (0.25F * 0.4F + 0.8F);
