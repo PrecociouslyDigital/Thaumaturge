@@ -78,7 +78,7 @@ class TubeCompatibilityTest {
                         eq(EssentiaCapabilities.CONDUIT),
                         any(BlockPos.class),
                         any(Direction.class)))
-                .thenAnswer(call -> peers.get(call.getArgument(1)));
+                .thenAnswer(call -> peers.get(call.getArgument(2)));
         var random = Level.class.getDeclaredField("random");
         random.setAccessible(true);
         random.set(level, RandomSource.create(0));

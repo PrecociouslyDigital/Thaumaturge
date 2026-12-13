@@ -36,6 +36,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.items.ItemStackHandler;
 
 public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements MenuProvider {
@@ -104,7 +105,7 @@ public class BlockEntitySmelter extends AbstractSyncedBlockEntity implements Men
     }
 
     private static int burnTimeOf(Level level, ItemStack stack) {
-        return stack.getBurnTime(RecipeType.SMELTING);
+        return ForgeHooks.getBurnTime(stack, RecipeType.SMELTING);
     }
 
     public static void staticTick(Level level, BlockPos pos, BlockState state, BlockEntitySmelter smelter) {

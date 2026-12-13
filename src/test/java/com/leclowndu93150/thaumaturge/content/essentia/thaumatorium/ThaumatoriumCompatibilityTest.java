@@ -91,7 +91,7 @@ class ThaumatoriumCompatibilityTest {
                         eq(EssentiaCapabilities.CONDUIT),
                         any(BlockPos.class),
                         any(Direction.class)))
-                .thenAnswer(call -> peers.get(call.getArgument(1)));
+                .thenAnswer(call -> peers.get(call.getArgument(2)));
     }
 
     private BlockEntityThaumatorium machine() {
