@@ -5,13 +5,13 @@ import com.leclowndu93150.thaumaturge.content.aura.pressure.FluxPressureEvents;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFluxAuraFloor;
 import com.leclowndu93150.thaumaturge.content.taint.flux.PhysicalFluxOutbreaks;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
+import com.leclowndu93150.thaumaturge.platform.util.Shuffle;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.ToDoubleFunction;
 import java.util.stream.Collectors;
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -223,7 +223,7 @@ public final class AuraTickHandler {
 
     private static @Nullable AuraData pickLowest(
             List<AuraData> candidates, ToDoubleFunction<AuraData> pool, RandomSource random) {
-        Util.shuffle(candidates, random);
+        Shuffle.shuffle(candidates, random);
         return candidates.stream().min(Comparator.comparingDouble(pool)).orElse(null);
     }
 
