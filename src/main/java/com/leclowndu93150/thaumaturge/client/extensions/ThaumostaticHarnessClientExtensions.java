@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.client.extensions;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.entity.TTModelLayers;
 import com.leclowndu93150.thaumaturge.client.model.gear.ThaumostaticHarnessModel;
+import com.leclowndu93150.thaumaturge.platform.client.IClientItemExtensions;
 import com.leclowndu93150.thaumaturge.platform.client.RegisterClientExtensionsEvent;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.client.Minecraft;
@@ -11,7 +12,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 

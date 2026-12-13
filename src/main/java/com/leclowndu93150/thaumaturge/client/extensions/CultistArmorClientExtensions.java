@@ -9,7 +9,10 @@ import com.leclowndu93150.thaumaturge.client.model.gear.KnightArmorModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.PraetorArmorModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.RangerArmorModel;
 import com.leclowndu93150.thaumaturge.client.model.gear.RobeArmorModel;
+import com.leclowndu93150.thaumaturge.platform.client.IClientItemExtensions;
 import com.leclowndu93150.thaumaturge.platform.client.RegisterClientExtensionsEvent;
+import com.leclowndu93150.thaumaturge.platform.component.DyedItemColor;
+import com.leclowndu93150.thaumaturge.platform.world.PortArmorMaterial;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.function.Function;
 import net.minecraft.client.Minecraft;
@@ -21,16 +24,16 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class CultistArmorClientExtensions {
     private static final float DEG_TO_RAD = (float) (Math.PI / 180.0);
+
+    private static final int UNDYED_HIDDEN = 0;
 
     private CultistArmorClientExtensions() {}
 
@@ -164,10 +167,21 @@ public final class CultistArmorClientExtensions {
             return model;
         }
 
+        @Override
         public int getDefaultDyeColor(ItemStack stack) {
             return robeDyeable
                     ? RobeArmorClientExtension.DEFAULT_DYE_COLOR
-                    : DyeableLeatherItem.DEFAULT_LEATHER_COLOR;
+                    : IClientItemExtensions.super.getDefaultDyeColor(stack);
+        }
+
+        @Override
+        public int getArmorLayerTintColor(
+                ItemStack stack, LivingEntity entity, PortArmorMaterial.Layer layer, int layerIdx, int fallbackColor) {
+            if (robeDyeable || !layer.dyeable()) {
+                return IClientItemExtensions.super.getArmorLayerTintColor(
+                        stack, entity, layer, layerIdx, fallbackColor);
+            }
+            return DyedItemColor.getOrDefault(stack, UNDYED_HIDDEN);
         }
 
         private HumanoidModel<LivingEntity> bake(ModelLayerLocation layer) {

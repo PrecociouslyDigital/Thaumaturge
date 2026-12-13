@@ -3,14 +3,13 @@ package com.leclowndu93150.thaumaturge.client.color;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.client.equipment.ArmorTrimColors;
 import com.leclowndu93150.thaumaturge.content.equipment.CultistArmorDyeing;
+import com.leclowndu93150.thaumaturge.platform.component.DyedItemColor;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.client.color.item.ItemColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GrassColor;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
@@ -104,14 +103,8 @@ public final class TTColorHandlers {
         return Mth.color(diffuse[0], diffuse[1], diffuse[2]);
     }
 
-    private static int dyedColor(ItemStack stack, int fallback) {
-        return stack.getItem() instanceof DyeableLeatherItem dyeable && dyeable.hasCustomColor(stack)
-                ? dyeable.getColor(stack)
-                : fallback;
-    }
-
     private static ItemColor dyedOverlay() {
-        return (stack, tintIndex) -> tintIndex == 1 ? dyedColor(stack, UNDYED_HIDDEN) : -1;
+        return (stack, tintIndex) -> tintIndex == 1 ? DyedItemColor.getOrDefault(stack, UNDYED_HIDDEN) : -1;
     }
 
     private static ItemColor trimmed(ItemColor base, int trimLayer) {
@@ -120,6 +113,6 @@ public final class TTColorHandlers {
     }
 
     private static ItemColor dyed(int fallbackArgb) {
-        return (stack, tintIndex) -> tintIndex == 0 ? dyedColor(stack, fallbackArgb) : -1;
+        return (stack, tintIndex) -> tintIndex == 0 ? DyedItemColor.getOrDefault(stack, fallbackArgb) : -1;
     }
 }

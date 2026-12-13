@@ -9,20 +9,19 @@ import static org.mockito.Mockito.verify;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.content.equipment.TTMaterials;
+import com.leclowndu93150.thaumaturge.platform.client.IClientItemExtensions;
 import com.leclowndu93150.thaumaturge.platform.client.RegisterClientExtensionsEvent;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
-import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
 class RobeArmorLayerParityTest {
     @Test
     void standardRobeKeepsTheTintedBaseAndPlainOverlay() {
-        List<ArmorMaterial.Layer> layers = TTMaterials.ARMOR_ROBES.layers();
+        List<PortArmorMaterial.Layer> layers = TTMaterials.ARMOR_ROBES.layers();
 
         assertEquals(2, layers.size());
         assertEquals(
@@ -37,7 +36,7 @@ class RobeArmorLayerParityTest {
 
     @Test
     void voidRobeKeepsTheTintedOverlayAndPlainBaseInSourceOrder() {
-        List<ArmorMaterial.Layer> layers = TTMaterials.ARMOR_VOID_ROBE.layers();
+        List<PortArmorMaterial.Layer> layers = TTMaterials.ARMOR_VOID_ROBE.layers();
 
         assertEquals(2, layers.size());
         assertEquals(
