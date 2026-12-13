@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.content.essentia.BellowsHelper;
 import com.leclowndu93150.thaumaturge.content.essentia.storage.LabelledVesselActions;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -394,10 +395,15 @@ class SmelteryCutoffTest {
         assertFalse(state.getValue(BlockAlembic.EAST));
         assertFalse(state.getValue(BlockAlembic.SOUTH));
         assertFalse(state.getValue(BlockAlembic.WEST));
-        CapabilityLookups.getCapability(
-                verify(level), EssentiaCapabilities.CONDUIT, BlockPos.ZERO.north(), Direction.SOUTH);
-        CapabilityLookups.getCapability(
-                verify(level, never()), EssentiaCapabilities.CONDUIT, BlockPos.ZERO.west(), Direction.EAST);
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.north(), Direction.SOUTH));
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.west(), Direction.EAST),
+                never());
         when(north.connectsOn(Direction.SOUTH)).thenReturn(false);
         assertFalse(block.updateShape(
                         state,

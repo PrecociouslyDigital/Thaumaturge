@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaStorage;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
@@ -37,6 +38,7 @@ import net.minecraft.world.level.block.RenderShape;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.mockito.ArgumentMatchers;
 
 class JarCompatibilityTest {
     private Level level;
@@ -163,8 +165,14 @@ class JarCompatibilityTest {
         when(level.hasChunk(0, 0)).thenReturn(false);
         BlockEntityJar jar = jar();
         for (int i = 0; i < 5; i++) BlockEntityJar.serverTick(level, BlockPos.ZERO, jar.getBlockState(), jar);
-        CapabilityLookups.getCapability(
-                verify(level, never()), eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class));
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        ArgumentMatchers.eq(level),
+                        eq(EssentiaCapabilities.CONDUIT),
+                        any(BlockPos.class),
+                        any(Direction.class)),
+                never());
         assertEquals(0, jar.amount());
     }
 

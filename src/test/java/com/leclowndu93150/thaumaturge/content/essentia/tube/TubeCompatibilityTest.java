@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.essentia.flow.EssentiaFlowHandler;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.serialization.TTNbt;
@@ -34,6 +35,7 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
 
 class TubeCompatibilityTest {
     private Level level;
@@ -72,7 +74,10 @@ class TubeCompatibilityTest {
         when(level.hasChunk(anyInt(), anyInt())).thenReturn(true);
         when(level.getBlockState(any(BlockPos.class))).thenReturn(Blocks.AIR.defaultBlockState());
         when(CapabilityLookups.getCapability(
-                        level, eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class)))
+                        ArgumentMatchers.eq(level),
+                        eq(EssentiaCapabilities.CONDUIT),
+                        any(BlockPos.class),
+                        any(Direction.class)))
                 .thenAnswer(call -> peers.get(call.getArgument(1)));
         var random = Level.class.getDeclaredField("random");
         random.setAccessible(true);
@@ -275,8 +280,14 @@ class TubeCompatibilityTest {
     void unloadedNeighbourDoesNotQueryCapabilities() {
         when(level.hasChunk(anyInt(), anyInt())).thenReturn(false);
         assertNull(EssentiaFlowHandler.conduit(level, new BlockPos(32, 10, 32), Direction.UP));
-        CapabilityLookups.getCapability(
-                verify(level, never()), eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class));
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        ArgumentMatchers.eq(level),
+                        eq(EssentiaCapabilities.CONDUIT),
+                        any(BlockPos.class),
+                        any(Direction.class)),
+                never());
     }
 
     @Test

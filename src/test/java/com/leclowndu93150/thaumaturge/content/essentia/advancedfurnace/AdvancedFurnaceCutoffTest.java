@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.content.aura.relay.VisRelayNetwork;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEssentiaTransport;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -324,7 +325,7 @@ class AdvancedFurnaceCutoffTest {
             AdvancedAlchemicalFurnaceStructure.refreshNozzles(level, BlockPos.ZERO);
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockPos mouth = BlockPos.ZERO.relative(side);
-                CapabilityLookups.invalidate(verify(level));
+                HolderShimMocks.verify(CapabilityLookups.class, () -> CapabilityLookups.invalidate(level));
                 tubes.verify(() -> BlockEssentiaTransport.refreshConnectionsAround(level, mouth));
             }
         }

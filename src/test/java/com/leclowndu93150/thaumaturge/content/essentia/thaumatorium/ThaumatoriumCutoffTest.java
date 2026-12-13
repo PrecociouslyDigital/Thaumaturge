@@ -52,6 +52,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
 
 class ThaumatoriumCutoffTest {
     private static final ResourceLocation RECIPE = ResourceLocation.fromNamespaceAndPath("thaumaturge", "cutoff_craft");
@@ -86,7 +87,10 @@ class ThaumatoriumCutoffTest {
         when(random.nextFloat()).thenReturn(0.5F);
         when(level.getRandom()).thenReturn(random);
         when(CapabilityLookups.getCapability(
-                        level, eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class)))
+                        ArgumentMatchers.eq(level),
+                        eq(EssentiaCapabilities.CONDUIT),
+                        any(BlockPos.class),
+                        any(Direction.class)))
                 .thenAnswer(call -> peers.get(call.getArgument(1)));
     }
 

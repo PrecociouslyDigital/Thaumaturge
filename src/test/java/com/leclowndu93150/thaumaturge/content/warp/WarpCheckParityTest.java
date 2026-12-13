@@ -13,6 +13,7 @@ import static org.mockito.Mockito.when;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearch;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
 import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
 import com.leclowndu93150.thaumaturge.registry.TTAttachments;
@@ -34,7 +35,7 @@ class WarpCheckParityTest {
             WarpEvents.checkWarpEvent(fixture.player());
 
             verifyNoInteractions(fixture.random());
-            Attachments.syncData(verify(fixture.player()), TTAttachments.WARP);
+            HolderShimMocks.verify(Attachments.class, () -> Attachments.syncData(fixture.player(), TTAttachments.WARP));
         }
     }
 
@@ -53,7 +54,8 @@ class WarpCheckParityTest {
             order.verify(fixture.random()).nextDouble();
             order.verify(fixture.random()).nextInt(7);
             order.verify(fixture.data()).setCounter(-4);
-            Attachments.syncData(order.verify(fixture.player()), TTAttachments.WARP);
+            HolderShimMocks.verify(
+                    order, Attachments.class, () -> Attachments.syncData(fixture.player(), TTAttachments.WARP));
             warpManager.verify(() -> WarpManager.sendActionBar(fixture.player(), "warp.thaumaturge.text.11"));
         }
     }
@@ -69,7 +71,7 @@ class WarpCheckParityTest {
             verify(fixture.random()).nextDouble();
             verify(fixture.random(), never()).nextInt(anyInt());
             verify(fixture.data(), never()).setCounter(anyInt());
-            Attachments.syncData(verify(fixture.player()), TTAttachments.WARP);
+            HolderShimMocks.verify(Attachments.class, () -> Attachments.syncData(fixture.player(), TTAttachments.WARP));
         }
     }
 
@@ -90,7 +92,8 @@ class WarpCheckParityTest {
             order.verify(fixture.random()).nextDouble();
             order.verify(fixture.random()).nextInt(100);
             order.verify(fixture.data()).setCounter(expectedCounter);
-            Attachments.syncData(order.verify(fixture.player()), TTAttachments.WARP);
+            HolderShimMocks.verify(
+                    order, Attachments.class, () -> Attachments.syncData(fixture.player(), TTAttachments.WARP));
         }
     }
 
@@ -110,7 +113,8 @@ class WarpCheckParityTest {
             order.verify(fixture.random()).nextDouble();
             order.verify(fixture.random()).nextInt(100);
             order.verify(fixture.data()).setCounter(-4);
-            Attachments.syncData(order.verify(fixture.player()), TTAttachments.WARP);
+            HolderShimMocks.verify(
+                    order, Attachments.class, () -> Attachments.syncData(fixture.player(), TTAttachments.WARP));
             guardianSpawner.verify(() -> GuardianSpawner.spawn(fixture.player(), 6));
         }
     }

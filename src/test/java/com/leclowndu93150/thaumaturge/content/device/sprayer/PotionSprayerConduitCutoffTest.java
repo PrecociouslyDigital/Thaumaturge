@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.effect.Effects;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
@@ -192,8 +193,11 @@ class PotionSprayerConduitCutoffTest {
         assertEquals(EssentiaPull.of(aspect, 128), machine.pull(null));
         assertEquals(EssentiaPull.NONE, machine.pull(Direction.EAST));
         verify(source, never()).extract(any(), anyInt(), any(), anyBoolean());
-        CapabilityLookups.getCapability(
-                verify(level, never()), EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST);
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO.east(), Direction.WEST),
+                never());
     }
 
     @Test

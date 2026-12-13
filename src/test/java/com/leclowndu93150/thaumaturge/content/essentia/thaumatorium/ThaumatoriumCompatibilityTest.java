@@ -17,6 +17,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.work.RecipeQ
 import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.work.RequirementTracker;
 import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.work.ThaumatoriumScheduler;
 import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipe;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
 import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
@@ -53,6 +54,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
 
 class ThaumatoriumCompatibilityTest {
     private static final ResourceLocation RECIPE = ResourceLocation.fromNamespaceAndPath("thaumaturge", "test_craft");
@@ -85,7 +87,10 @@ class ThaumatoriumCompatibilityTest {
         when(heat.is(TTBlockTags.CRUCIBLE_HEAT_SOURCES)).thenReturn(true);
         when(level.getBlockState(BlockPos.ZERO.below(2))).thenReturn(heat);
         when(CapabilityLookups.getCapability(
-                        level, eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class)))
+                        ArgumentMatchers.eq(level),
+                        eq(EssentiaCapabilities.CONDUIT),
+                        any(BlockPos.class),
+                        any(Direction.class)))
                 .thenAnswer(call -> peers.get(call.getArgument(1)));
     }
 
@@ -205,8 +210,14 @@ class ThaumatoriumCompatibilityTest {
         clearInvocations(level);
         when(level.hasChunk(anyInt(), anyInt())).thenReturn(false);
         assertEquals(0, puller.drawOne(level, BlockPos.ZERO, Direction.NORTH, order));
-        CapabilityLookups.getCapability(
-                verify(level, never()), eq(EssentiaCapabilities.CONDUIT), any(BlockPos.class), any(Direction.class));
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        ArgumentMatchers.eq(level),
+                        eq(EssentiaCapabilities.CONDUIT),
+                        any(BlockPos.class),
+                        any(Direction.class)),
+                never());
     }
 
     @Test

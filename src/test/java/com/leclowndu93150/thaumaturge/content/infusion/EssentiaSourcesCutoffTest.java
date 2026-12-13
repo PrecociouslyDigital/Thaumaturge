@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.content.effect.EffectDispatch;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -29,6 +30,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.mockito.ArgumentMatchers;
 import org.mockito.MockedStatic;
 
 class EssentiaSourcesCutoffTest {
@@ -50,7 +52,8 @@ class EssentiaSourcesCutoffTest {
         when(level.getGameTime()).thenAnswer(call -> time);
         when(level.hasChunk(anyInt(), anyInt()))
                 .thenAnswer(call -> !unloaded.contains(new ChunkPos(call.getArgument(0), call.getArgument(1))));
-        when(CapabilityLookups.getCapability(level, eq(AspectCapabilities.CONTAINER), any(BlockPos.class), isNull()))
+        when(CapabilityLookups.getCapability(
+                        ArgumentMatchers.eq(level), eq(AspectCapabilities.CONTAINER), any(BlockPos.class), isNull()))
                 .thenAnswer(call -> sources.get(call.getArgument(1)));
         effects = mockStatic(EffectDispatch.class);
     }
@@ -216,8 +219,10 @@ class EssentiaSourcesCutoffTest {
         assertTrue(search.drain(level, aspect, 10));
         verify(west).drain(aspect, 1);
         verifyNoInteractions(east);
-        CapabilityLookups.getCapability(
-                verify(level, never()), AspectCapabilities.CONTAINER, BlockPos.ZERO.east(), null);
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(level, AspectCapabilities.CONTAINER, BlockPos.ZERO.east(), null),
+                never());
     }
 
     @Test
@@ -229,7 +234,11 @@ class EssentiaSourcesCutoffTest {
         clearInvocations(level);
         time = 209;
         assertFalse(search.drain(level, aspect, 10));
-        CapabilityLookups.getCapability(verify(level, never()), eq(AspectCapabilities.CONTAINER), any(), isNull());
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        ArgumentMatchers.eq(level), eq(AspectCapabilities.CONTAINER), any(), isNull()),
+                never());
         time = 210;
         assertTrue(search.drain(level, aspect, 10));
         when(found.drain(aspect, 1)).thenReturn(false);

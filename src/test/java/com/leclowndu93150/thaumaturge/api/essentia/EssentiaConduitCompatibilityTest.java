@@ -5,6 +5,7 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.capabilities.IBlockCapabilityProvider;
 import com.leclowndu93150.thaumaturge.platform.capabilities.ICapabilityProvider;
@@ -123,8 +124,11 @@ class EssentiaConduitCompatibilityTest {
         when(CapabilityLookups.getCapability(level, EssentiaCapabilities.CONDUIT, BlockPos.ZERO, Direction.UP))
                 .thenReturn(conduit);
         assertSame(conduit, EssentiaAccess.conduit(level, BlockPos.ZERO, Direction.UP));
-        CapabilityLookups.getCapability(
-                verify(level, never()), EssentiaCapabilities.TRANSPORT, BlockPos.ZERO, Direction.UP);
+        HolderShimMocks.verify(
+                CapabilityLookups.class,
+                () -> CapabilityLookups.getCapability(
+                        level, EssentiaCapabilities.TRANSPORT, BlockPos.ZERO, Direction.UP),
+                never());
 
         when(CapabilityLookups.getCapability(level, EssentiaCapabilities.TRANSPORT, BlockPos.ZERO, null))
                 .thenReturn(legacy);
