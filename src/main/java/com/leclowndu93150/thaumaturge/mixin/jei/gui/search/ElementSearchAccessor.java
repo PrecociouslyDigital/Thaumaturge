@@ -6,7 +6,7 @@ import mezz.jei.gui.search.ElementSearch;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(ElementSearch.class)
+@Mixin(value = ElementSearch.class, remap = false)
 public interface ElementSearchAccessor {
     @Accessor("allElements")
     Map<Object, IListElement<?>> thaumaturge$allElements();

@@ -31,7 +31,8 @@ public class ParticleEngineMixin {
     @ModifyExpressionValue(
             method =
                     "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/renderer/LightTexture;Lnet/minecraft/client/Camera;FLnet/minecraft/client/renderer/culling/Frustum;)V",
-            at = @At(value = "INVOKE", target = "Ljava/util/Map;keySet()Ljava/util/Set;"))
+            remap = false,
+            at = @At(value = "INVOKE", target = "Ljava/util/Map;keySet()Ljava/util/Set;", remap = false))
     private Set<ParticleRenderType> thaumaturge$orderNitorLayers(Set<ParticleRenderType> layers) {
         return TTParticleLayers.orderNitorLayers(layers);
     }
@@ -39,11 +40,13 @@ public class ParticleEngineMixin {
     @WrapOperation(
             method =
                     "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/renderer/LightTexture;Lnet/minecraft/client/Camera;FLnet/minecraft/client/renderer/culling/Frustum;)V",
+            remap = false,
             at =
                     @At(
                             value = "INVOKE",
                             target =
-                                    "Lnet/minecraft/client/particle/ParticleRenderType;end(Lcom/mojang/blaze3d/vertex/Tesselator;)V"))
+                                    "Lnet/minecraft/client/particle/ParticleRenderType;end(Lcom/mojang/blaze3d/vertex/Tesselator;)V",
+                            remap = true))
     private void thaumaturge$blendNitorWithWorld(
             ParticleRenderType layer, Tesselator tesselator, Operation<Void> draw) {
         if (!Minecraft.useShaderTransparency() || !TTParticleLayers.usesNitorAdditiveBlend(layer)) {
@@ -63,6 +66,7 @@ public class ParticleEngineMixin {
     @Inject(
             method =
                     "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/renderer/LightTexture;Lnet/minecraft/client/Camera;FLnet/minecraft/client/renderer/culling/Frustum;)V",
+            remap = false,
             at = @At("RETURN"))
     private void thaumaturge$restoreDepthTest(
             PoseStack poseStack,

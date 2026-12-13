@@ -7,7 +7,7 @@ import mezz.jei.gui.search.IElementSearch;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(IngredientFilter.class)
+@Mixin(value = IngredientFilter.class, remap = false)
 public interface IngredientFilterAccessor {
     @Accessor("elementSearch")
     IElementSearch thaumaturge$elementSearch();
