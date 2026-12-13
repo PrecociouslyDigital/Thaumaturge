@@ -1,0 +1,156 @@
+package com.leclowndu93150.thaumaturge.porting;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import org.jspecify.annotations.Nullable;
+import org.openrewrite.ExecutionContext;
+import org.openrewrite.Option;
+import org.openrewrite.Recipe;
+import org.openrewrite.TreeVisitor;
+import org.openrewrite.java.JavaTemplate;
+import org.openrewrite.java.JavaVisitor;
+import org.openrewrite.java.tree.Expression;
+import org.openrewrite.java.tree.J;
+import org.openrewrite.java.tree.JavaType;
+import org.openrewrite.java.tree.TypeUtils;
+
+/**
+ * 1.21 tests stub and verify holder methods on mocks, as in {@code verify(chunk).setData(TYPE, value)} or
+ * {@code when(level.getCapability(eq(CAP), any(), any()))}. Once the holder call becomes a static shim call, the test
+ * mocks the shim instead (see HolderShimMocks in the 1.20.1 tests). This recipe moves {@code verify(holder)} out of the
+ * shim call into a HolderShimMocks.verify call, and wraps the holder in {@code eq()} when the other arguments are
+ * matchers.
+ */
+public class MockedHolderShimCalls extends Recipe {
+    private static final String SHIM_MOCKS = "com.leclowndu93150.thaumaturge.platform.HolderShimMocks";
+    private static final String MATCHERS = "org.mockito.ArgumentMatchers";
+    private static final Set<String> MATCHER_CLASSES =
+            Set.of(MATCHERS, "org.mockito.Mockito", "org.mockito.AdditionalMatchers");
+
+    @Option(displayName = "Shim classes", description = "Static classes whose methods take the holder first.")
+    private final List<String> shimClasses;
+
+    @JsonCreator
+    public MockedHolderShimCalls(@JsonProperty("shimClasses") List<String> shimClasses) {
+        this.shimClasses = shimClasses;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "Stub and verify static shim calls the way tests stubbed holder calls";
+    }
+
+    @Override
+    public String getDescription() {
+        return "Turns `Shim.method(verify(holder), ...)` into `HolderShimMocks.verify(Shim.class, () -> Shim.method(holder, ...))`, and wraps the holder in `eq()` next to matchers.";
+    }
+
+    @Override
+    public TreeVisitor<?, ExecutionContext> getVisitor() {
+        return new JavaVisitor<>() {
+            @Override
+            public J visitMethodInvocation(J.MethodInvocation method, ExecutionContext ctx) {
+                J j = super.visitMethodInvocation(method, ctx);
+                if (!(j instanceof J.MethodInvocation m) || m.getArguments().isEmpty()) {
+                    return j;
+                }
+                String shim = shimName(m.getSelect());
+                if (shim == null) {
+                    return m;
+                }
+                List<Expression> arguments = m.getArguments();
+                J.MethodInvocation verify = verifyCall(arguments.get(0));
+                Expression holder = verify == null ? arguments.get(0) : verify.getArguments().get(0);
+                boolean wrap = arguments.stream().skip(1).anyMatch(MockedHolderShimCalls::isMatcher)
+                        && !isMatcher(holder);
+                if (verify == null && !wrap) {
+                    return m;
+                }
+
+                List<Object> parameters = new ArrayList<>();
+                StringBuilder call = new StringBuilder(shim + "." + m.getSimpleName() + "(");
+                call.append(wrap ? "ArgumentMatchers.eq(#{any()})" : "#{any()}");
+                parameters.add(holder);
+                for (Expression argument : arguments.subList(1, arguments.size())) {
+                    call.append(", #{any()}");
+                    parameters.add(argument);
+                }
+                call.append(")");
+
+                String code;
+                if (verify == null) {
+                    code = call.toString();
+                } else {
+                    List<Object> outer = new ArrayList<>();
+                    StringBuilder wrapper = new StringBuilder("HolderShimMocks.verify(");
+                    if (verify.getSelect() != null) {
+                        wrapper.append("#{any()}, ");
+                        outer.add(verify.getSelect());
+                    }
+                    wrapper.append(shim).append(".class, () -> ").append(call);
+                    outer.addAll(parameters);
+                    if (verify.getArguments().size() > 1) {
+                        wrapper.append(", #{any()}");
+                        outer.add(verify.getArguments().get(1));
+                    }
+                    code = wrapper.append(")").toString();
+                    parameters = outer;
+                    maybeAddImport(SHIM_MOCKS, null, false);
+                }
+                if (wrap) {
+                    maybeAddImport(MATCHERS, null, false);
+                }
+                String shimClass = shimClasses.stream()
+                        .filter(name -> name.endsWith("." + shim))
+                        .findFirst()
+                        .orElseThrow();
+                return JavaTemplate.builder(code)
+                        .imports(shimClass, SHIM_MOCKS, MATCHERS)
+                        .build()
+                        .apply(updateCursor(m), m.getCoordinates().replace(), parameters.toArray());
+            }
+        };
+    }
+
+    private @Nullable String shimName(@Nullable Expression select) {
+        if (!(select instanceof J.Identifier identifier)) {
+            return null;
+        }
+        return shimClasses.stream()
+                .map(name -> name.substring(name.lastIndexOf('.') + 1))
+                .filter(identifier.getSimpleName()::equals)
+                .findFirst()
+                .orElse(null);
+    }
+
+    /** Mockito.verify(holder[, mode]) or inOrder.verify(holder[, mode]). */
+    private static J.@Nullable MethodInvocation verifyCall(Expression argument) {
+        if (!(argument instanceof J.MethodInvocation call)
+                || !call.getSimpleName().equals("verify")
+                || call.getArguments().isEmpty()
+                || call.getMethodType() == null) {
+            return null;
+        }
+        JavaType.FullyQualified owner = call.getMethodType().getDeclaringType();
+        boolean mockito = TypeUtils.isOfClassType(owner, "org.mockito.Mockito");
+        boolean inOrder = TypeUtils.isAssignableTo("org.mockito.InOrder", owner);
+        return mockito || inOrder ? call : null;
+    }
+
+    private static boolean isMatcher(Expression argument) {
+        if (!(argument instanceof J.MethodInvocation call)) {
+            return false;
+        }
+        if (call.getSelect() instanceof J.Identifier select && select.getSimpleName().equals("ArgumentMatchers")) {
+            return true;
+        }
+        return call.getMethodType() != null
+                && MATCHER_CLASSES.stream()
+                        .anyMatch(owner -> TypeUtils.isOfClassType(call.getMethodType().getDeclaringType(), owner))
+                && !Set.of("verify", "mock", "spy", "when", "inOrder", "times", "never", "atLeast", "atMost")
+                        .contains(call.getSimpleName());
+    }
+}

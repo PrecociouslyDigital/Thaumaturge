@@ -51,6 +51,7 @@ final class JUnitRun {
                 .execute(
                         LauncherDiscoveryRequestBuilder.request()
                                 .selectors(selectors)
+                                .configurationParameter("junit.jupiter.extensions.autodetection.enabled", "true")
                                 .build(),
                         recorder);
         try {
@@ -173,8 +174,8 @@ final class JUnitRun {
             }
             String message = String.valueOf(t.getMessage()).replaceAll("\\s+", " ");
             List<String> frames = Stream.of(root.getStackTrace())
-                    .map(StackTraceElement::toString)
-                    .filter(frame -> frame.startsWith("com.leclowndu93150."))
+                    .filter(frame -> frame.getClassName().startsWith("com.leclowndu93150."))
+                    .map(frame -> frame.getClassName() + "." + frame.getMethodName() + ":" + frame.getLineNumber())
                     .limit(3)
                     .toList();
             return String.join(

@@ -305,6 +305,11 @@ recipeList:
   - com.leclowndu93150.thaumaturge.porting.DefineSynchedDataWithoutBuilder
   - com.leclowndu93150.thaumaturge.porting.BlockCodecRemoval
   - com.leclowndu93150.thaumaturge.porting.BlockMethodsPublic
+  - com.leclowndu93150.thaumaturge.porting.MockedHolderShimCalls:
+      shimClasses:
+        - com.leclowndu93150.thaumaturge.platform.attachment.Attachments
+        - com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups
+        - com.leclowndu93150.thaumaturge.platform.component.Components
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.leclowndu93150.thaumaturge.porting.PlatformShims
