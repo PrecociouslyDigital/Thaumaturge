@@ -21,7 +21,14 @@ class Vanilla121CallsTest implements RewriteTest {
                             public static class Items { public static final net.minecraft.tags.TagKey<Object> LEATHERS = null; }
                         }
                         """,
-                        "package net.minecraft.world.item; public class Items { public static final Object STICK = null; }"));
+                        "package net.minecraft.world.item; public class Items { public static final Object STICK = null; }",
+                        "package net.minecraft.util; public interface RandomSource { int nextInt(int bound); }",
+                        """
+                        package net.minecraft;
+                        public class Util {
+                            public static <T> void shuffle(java.util.List<T> list, net.minecraft.util.RandomSource random) {}
+                        }
+                        """));
     }
 
     @Test
@@ -41,6 +48,34 @@ class Vanilla121CallsTest implements RewriteTest {
 
                 class Recipes {
                     Object[] inputs = {Tags.Items.LEATHER, Items.STICK};
+                }
+                """));
+    }
+
+    @Test
+    void shufflesAnyListThroughThePlatformHelper() {
+        rewriteRun(java(
+                """
+                import java.util.List;
+                import net.minecraft.Util;
+                import net.minecraft.util.RandomSource;
+
+                class Aura {
+                    void pick(List<Object> candidates, RandomSource random) {
+                        Util.shuffle(candidates, random);
+                    }
+                }
+                """,
+                """
+                import java.util.List;
+
+                import com.leclowndu93150.thaumaturge.platform.util.Shuffle;
+                import net.minecraft.util.RandomSource;
+
+                class Aura {
+                    void pick(List<Object> candidates, RandomSource random) {
+                        Shuffle.shuffle(candidates, random);
+                    }
                 }
                 """));
     }

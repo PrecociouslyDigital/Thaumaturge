@@ -568,6 +568,9 @@ recipeList:
   - org.openrewrite.java.ChangeMethodTargetToStatic:
       methodPattern: java.lang.Math clamp(..)
       fullyQualifiedTargetTypeName: net.minecraft.util.Mth
+  - org.openrewrite.java.ChangeMethodTargetToStatic:
+      methodPattern: net.minecraft.Util shuffle(java.util.List, net.minecraft.util.RandomSource)
+      fullyQualifiedTargetTypeName: com.leclowndu93150.thaumaturge.platform.util.Shuffle
   - org.openrewrite.java.ChangeMethodName:
       methodPattern: net.minecraft.world.item.ItemStack isSameItemSameComponents(..)
       newMethodName: isSameItemSameTags
