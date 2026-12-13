@@ -57,6 +57,7 @@ prism {
 
             dependencies {
                 modImplementation("maven.modrinth:lithostitched:${prop("lithostitched_version")}")
+                modImplementation("maven.modrinth:terrablender:${prop("terrablender_version")}")
 
                 modCompileOnly("mezz.jei:jei-$minecraftVersion-common-api:${prop("jei_version")}")
                 modCompileOnly("mezz.jei:jei-$minecraftVersion-forge-api:${prop("jei_version")}")
@@ -191,6 +192,7 @@ prism {
         dependencies {
             requires("curios")
             requires("lithostitched")
+            requires("terrablender")
             optional("jei")
         }
     }
