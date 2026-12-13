@@ -1,19 +1,11 @@
 package com.leclowndu93150.thaumaturge.platform.world;
 
-import com.leclowndu93150.thaumaturge.TTIds;
-import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
-import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
-import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
-import com.leclowndu93150.thaumaturge.platform.network.CustomPacketPayload;
-import com.leclowndu93150.thaumaturge.platform.network.PacketDistributor;
-import com.leclowndu93150.thaumaturge.platform.network.PayloadRegistrar;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Optional;
 import java.util.WeakHashMap;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -32,7 +24,6 @@ import org.jspecify.annotations.Nullable;
  * the portal's time is reached.
  */
 public final class Portals {
-    private static final ResourceLocation CHANNEL = new ResourceLocation(TTIds.MODID, "portals");
     private static final Map<Entity, Process> PROCESSES = new WeakHashMap<>();
 
     private Portals() {}
@@ -43,15 +34,6 @@ public final class Portals {
                 tick(level);
             }
         });
-    }
-
-    public static void registerPayload() {
-        PayloadRegistrar.forChannel(CHANNEL, "1")
-                .playToClient(
-                        InsidePortal.TYPE,
-                        InsidePortal.STREAM_CODEC,
-                        (payload, context) ->
-                                context.enqueueWork(() -> context.player().handleInsidePortal(payload.pos())));
     }
 
     public static void setAsInsidePortal(Entity entity, Portal portal, BlockPos pos) {
@@ -65,9 +47,6 @@ public final class Portals {
         }
         process.entryPos = pos.immutable();
         process.insideThisTick = true;
-        if (portal.getLocalTransition() == Portal.Transition.CONFUSION && entity instanceof ServerPlayer player) {
-            PacketDistributor.sendToPlayer(player, new InsidePortal(pos.immutable()));
-        }
     }
 
     public static @Nullable Entity changeDimension(Entity entity, DimensionTransition transition) {
@@ -188,18 +167,6 @@ public final class Portals {
                 transition.postDimensionTransition().onTransition(placed);
             }
             return placed;
-        }
-    }
-
-    /** Tells the client that its player stands in a confusion portal this tick, for the overlay and sound. */
-    record InsidePortal(BlockPos pos) implements CustomPacketPayload {
-        static final Type<InsidePortal> TYPE = new Type<>(new ResourceLocation(TTIds.MODID, "inside_portal"));
-        static final StreamCodec<RegistryFriendlyByteBuf, InsidePortal> STREAM_CODEC =
-                StreamCodec.composite(VanillaStreamCodecs.BLOCK_POS, InsidePortal::pos, InsidePortal::new);
-
-        @Override
-        public Type<InsidePortal> type() {
-            return TYPE;
         }
     }
 }

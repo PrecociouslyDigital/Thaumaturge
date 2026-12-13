@@ -35,7 +35,6 @@ public final class Platform {
         modBus.addListener((FMLCommonSetupEvent event) -> {
             AttachmentSync.registerPayload();
             DataMapSync.registerPayload();
-            Portals.registerPayload();
             modBus.post(new RegisterPayloadHandlersEvent());
             modBus.post(new RegisterDataMapTypesEvent());
             modBus.post(new RegisterCapabilitiesEvent());
