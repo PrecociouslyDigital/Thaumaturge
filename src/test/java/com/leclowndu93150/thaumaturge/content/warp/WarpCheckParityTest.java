@@ -50,7 +50,7 @@ class WarpCheckParityTest {
                 MockedStatic<PacketDistributor> packets = mockStatic(PacketDistributor.class)) {
             WarpEvents.checkWarpEvent(fixture.player());
 
-            InOrder order = inOrder(fixture.random(), fixture.data(), fixture.player());
+            InOrder order = inOrder(fixture.random(), fixture.data(), fixture.player(), Attachments.class);
             order.verify(fixture.random()).nextDouble();
             order.verify(fixture.random()).nextInt(7);
             order.verify(fixture.data()).setCounter(-4);
@@ -88,7 +88,7 @@ class WarpCheckParityTest {
                 MockedStatic<PacketDistributor> packets = mockStatic(PacketDistributor.class)) {
             WarpEvents.checkWarpEvent(fixture.player());
 
-            InOrder order = inOrder(fixture.random(), fixture.data(), fixture.player());
+            InOrder order = inOrder(fixture.random(), fixture.data(), fixture.player(), Attachments.class);
             order.verify(fixture.random()).nextDouble();
             order.verify(fixture.random()).nextInt(100);
             order.verify(fixture.data()).setCounter(expectedCounter);
@@ -109,7 +109,7 @@ class WarpCheckParityTest {
                 MockedStatic<PacketDistributor> packets = mockStatic(PacketDistributor.class)) {
             WarpEvents.checkWarpEvent(fixture.player());
 
-            InOrder order = inOrder(fixture.random(), fixture.data(), fixture.player());
+            InOrder order = inOrder(fixture.random(), fixture.data(), fixture.player(), Attachments.class);
             order.verify(fixture.random()).nextDouble();
             order.verify(fixture.random()).nextInt(100);
             order.verify(fixture.data()).setCounter(-4);

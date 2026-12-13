@@ -310,6 +310,7 @@ recipeList:
         - com.leclowndu93150.thaumaturge.platform.attachment.Attachments
         - com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups
         - com.leclowndu93150.thaumaturge.platform.component.Components
+        - com.leclowndu93150.thaumaturge.platform.world.Entities
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: com.leclowndu93150.thaumaturge.porting.PlatformShims
@@ -639,7 +640,8 @@ recipeList:
       imports: [com.leclowndu93150.thaumaturge.platform.world.ItemStacks]
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: net.minecraft.world.entity.Entity registryAccess()
-      template: "{select}.level().registryAccess()"
+      template: "Entities.registryAccess({select})"
+      imports: [com.leclowndu93150.thaumaturge.platform.world.Entities]
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: com.mojang.serialization.Codec validate(..)
       template: "Codecs.validate({select}, {0})"

@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import com.google.gson.JsonObject;
+import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aura.IAuraChunk;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearch;
 import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
@@ -30,6 +31,7 @@ import net.minecraft.core.QuartPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -37,7 +39,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.LogicalSide;
@@ -50,6 +51,13 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.MockedStatic;
 
 class AuraCompatibilityTest {
+    /**
+     * 1.21 data maps belong to their registry, so this test's own biome registry had no aura modifiers. The port's
+     * data maps answer by key, so the biome needs a key that no data file names.
+     */
+    private static final ResourceKey<Biome> BIOME_WITHOUT_DATA =
+            ResourceKey.create(Registries.BIOME, TTIds.rl("test_biome"));
+
     private ServerLevel level;
     private ServerChunkCache chunkSource;
     private RandomSource random;
@@ -68,9 +76,9 @@ class AuraCompatibilityTest {
         when(chunkSource.getChunkNow(anyInt(), anyInt()))
                 .thenAnswer(call -> chunks.get(new ChunkPos(call.getArgument(0), call.getArgument(1))));
         MappedRegistry<Biome> biomes = new MappedRegistry<>(Registries.BIOME, Lifecycle.stable());
-        Registry.register(biomes, Biomes.PLAINS, mock(Biome.class));
-        when(level.getBiome(any(BlockPos.class))).thenReturn(biomes.getHolderOrThrow(Biomes.PLAINS));
-        when(level.getNoiseBiome(anyInt(), anyInt(), anyInt())).thenReturn(biomes.getHolderOrThrow(Biomes.PLAINS));
+        Registry.register(biomes, BIOME_WITHOUT_DATA, mock(Biome.class));
+        when(level.getBiome(any(BlockPos.class))).thenReturn(biomes.getHolderOrThrow(BIOME_WITHOUT_DATA));
+        when(level.getNoiseBiome(anyInt(), anyInt(), anyInt())).thenReturn(biomes.getHolderOrThrow(BIOME_WITHOUT_DATA));
     }
 
     @AfterEach

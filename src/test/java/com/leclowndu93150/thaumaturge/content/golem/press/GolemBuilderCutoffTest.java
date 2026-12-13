@@ -23,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -74,7 +75,9 @@ class GolemBuilderCutoffTest {
                                         TTGolemParts.legs(),
                                         TTGolemParts.addons(),
                                         TTGolemTraits.registry()))
-                        .distinct()
+                        .collect(Collectors.toMap(Registry::key, registry -> registry, (builtIn, mod) -> builtIn))
+                        .values()
+                        .stream()
                         .toList())
                 .freeze();
         level = mock(ServerLevel.class);
