@@ -11,9 +11,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * ItemStack.is(Holder) compares the holder with the item's own holder by identity. A DeferredHolder is a different
- * object, so {@code stack.is(TTItems.X)} was always false. Upstream expects it to match, as it does on NeoForge, so a
- * DeferredHolder is compared through the registry's own holder.
+ * ItemStack.is(Holder) compares holders by identity, so {@code stack.is(TTItems.X)} is false for a DeferredHolder.
+ * NeoForge returns true, so this compares through the registry's own holder.
  */
 @Mixin(ItemStack.class)
 public abstract class ItemStackHolderMixin {

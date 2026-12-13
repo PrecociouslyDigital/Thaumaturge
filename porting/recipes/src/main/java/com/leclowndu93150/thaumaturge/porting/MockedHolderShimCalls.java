@@ -24,11 +24,8 @@ import org.openrewrite.java.tree.TypeUtils;
 import org.openrewrite.marker.Marker;
 
 /**
- * 1.21 tests stub and verify holder methods on mocks, as in {@code verify(chunk).setData(TYPE, value)} or
- * {@code when(level.getCapability(eq(CAP), any(), any()))}. Once the holder call becomes a static shim call, the test
- * mocks the shim instead (see HolderShimMocks in the 1.20.1 tests). This recipe moves {@code verify(holder)} out of the
- * shim call into a HolderShimMocks.verify call, wraps the holder in {@code eq()} when the other arguments are matchers,
- * shifts answer arguments past the holder, and sends clearInvocations through HolderShimMocks.
+ * Rewrites 1.21 tests that stub and verify holder methods on mocks, as in {@code verify(chunk).setData(TYPE, value)},
+ * to stub and verify the static shim through HolderShimMocks instead.
  */
 public class MockedHolderShimCalls extends Recipe {
     private static final String SHIM_MOCKS = "com.leclowndu93150.thaumaturge.platform.HolderShimMocks";
