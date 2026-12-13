@@ -62,20 +62,50 @@ C_TO_FORGE = {
 }
 
 
+# Some c: tags have no forge: twin. Vanilla 1.20.1 has a tag for some of them. For the others, the entry that names
+# the tag becomes one entry per item.
+C_TO_VANILLA = {
+    "music_discs": "minecraft:music_discs",
+}
+COLORS = ["white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple",
+          "blue", "brown", "green", "red", "black"]
+C_TO_ITEMS = {
+    "buds": ["minecraft:small_amethyst_bud", "minecraft:medium_amethyst_bud", "minecraft:large_amethyst_bud"],
+    "clusters": ["minecraft:amethyst_cluster"],
+    "concrete_powders": [f"minecraft:{c}_concrete_powder" for c in COLORS],
+    "concretes": [f"minecraft:{c}_concrete" for c in COLORS],
+    "glazed_terracottas": [f"minecraft:{c}_glazed_terracotta" for c in COLORS],
+    "obsidians/crying": ["minecraft:crying_obsidian"],
+    "shulker_boxes": ["minecraft:shulker_box"] + [f"minecraft:{c}_shulker_box" for c in COLORS],
+}
+
+
 def forge_tag(value):
     if isinstance(value, str):
         for prefix, forge_prefix in (("#c:", "#forge:"), ("c:", "forge:")):
             if value.startswith(prefix):
                 path = value[len(prefix):]
+                if path in C_TO_VANILLA:
+                    return prefix[:-2] + C_TO_VANILLA[path]
                 return forge_prefix + C_TO_FORGE.get(path, path)
     return value
 
 
+def items_for(value):
+    if isinstance(value, str) and value.startswith("#c:"):
+        return C_TO_ITEMS.get(value[len("#c:"):])
+    return None
+
+
 def retag(node):
     if isinstance(node, dict):
-        return {forge_tag(k): retag(v) for k, v in node.items()}
+        out = {}
+        for k, v in node.items():
+            for key in items_for(k) or [forge_tag(k)]:
+                out[key] = retag(v)
+        return out
     if isinstance(node, list):
-        return [retag(v) for v in node]
+        return [item for v in node for item in (items_for(v) or [retag(v)])]
     return forge_tag(node)
 
 
