@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.BellowsHelper;
 import com.leclowndu93150.thaumaturge.content.essentia.storage.LabelledVesselActions;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
+import com.leclowndu93150.thaumaturge.platform.SavedKeys;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
@@ -317,7 +318,7 @@ class SmelteryCutoffTest {
                         "CurrentItemBurnTime",
                         "SpeedBoost",
                         "inventory"),
-                tag.getAllKeys());
+                SavedKeys.of(tag));
         var loaded = smelter();
         loaded.load(tag);
         assertEquals(tag, loaded.getUpdateTag());

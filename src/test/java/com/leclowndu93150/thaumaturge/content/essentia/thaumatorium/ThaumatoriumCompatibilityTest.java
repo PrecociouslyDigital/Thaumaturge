@@ -18,6 +18,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.work.Require
 import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.work.ThaumatoriumScheduler;
 import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipe;
 import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
+import com.leclowndu93150.thaumaturge.platform.SavedKeys;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
 import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
@@ -244,7 +245,7 @@ class ThaumatoriumCompatibilityTest {
         tick(machine);
         assertEquals(2, machine.insert(order, 2, Direction.EAST, false));
         CompoundTag tag = machine.getUpdateTag();
-        assertEquals(Set.of("Catalyst", "Queue", "MaxRecipes", "Essentia"), tag.getAllKeys());
+        assertEquals(Set.of("Catalyst", "Queue", "MaxRecipes", "Essentia"), SavedKeys.of(tag));
         BlockEntityThaumatorium loaded = machine();
         loaded.load(tag);
         assertEquals(tag, loaded.getUpdateTag());

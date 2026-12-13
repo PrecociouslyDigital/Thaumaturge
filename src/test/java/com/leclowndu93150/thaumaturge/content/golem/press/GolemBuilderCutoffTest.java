@@ -15,6 +15,7 @@ import com.leclowndu93150.thaumaturge.api.items.InvHelper;
 import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
 import com.leclowndu93150.thaumaturge.content.particle.VentParticleOptions;
 import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
+import com.leclowndu93150.thaumaturge.platform.SavedKeys;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.*;
@@ -352,7 +353,7 @@ class GolemBuilderCutoffTest {
         original.outputHandler().setStackInSlot(0, placer(GolemProperties.createDefault(), 2));
         original.insert(machina, 1, null, false);
         CompoundTag saved = original.getUpdateTag();
-        assertEquals(Set.of("inventory", "golem", "cost", "mcost"), saved.getAllKeys());
+        assertEquals(Set.of("inventory", "golem", "cost", "mcost"), SavedKeys.of(saved));
         BlockEntityGolemBuilder loaded = builder();
         loaded.load(saved);
         assertEquals(saved, loaded.getUpdateTag());

@@ -5,6 +5,8 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.aspect.LiveAspects;
+import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponentType;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -32,7 +34,7 @@ class EssentiaCrystalAccessTest {
         field("aspectComponent").set(null, null);
         crystal = Items.AMETHYST_SHARD;
         component = TTDataComponents.CRYSTAL_ASPECT.get();
-        aspect = Holder.direct(mock(IAspect.class));
+        aspect = LiveAspects.holder(TTAspects.ORDO);
     }
 
     @AfterEach

@@ -4,12 +4,14 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.aspect.LiveAspects;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaPull;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaStorage;
 import com.leclowndu93150.thaumaturge.content.essentia.smeltery.BlockEntityAlembic;
+import com.leclowndu93150.thaumaturge.platform.CurrentRegistries;
 import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
@@ -210,12 +212,13 @@ class JarCompatibilityTest {
     @Test
     void scoopingAStackedJarDropsOnlyTheFilledJarWhenInventoryIsFull() {
         ServerLevel server = mock(ServerLevel.class);
-        when(server.registryAccess()).thenReturn(registries);
+        when(server.registryAccess()).thenReturn(CurrentRegistries.get());
         BlockEntityAlembic alembic = mock(BlockEntityAlembic.class);
         when(server.getBlockEntity(BlockPos.ZERO)).thenReturn(alembic);
         when(alembic.aspectKey()).thenReturn(TTAspects.ORDO);
         when(alembic.amount()).thenReturn(5);
-        when(alembic.extract(order, 5, Direction.UP, false)).thenReturn(5);
+        when(alembic.extract(LiveAspects.holder(TTAspects.ORDO), 5, Direction.UP, false))
+                .thenReturn(5);
         Player player = mock(Player.class);
         Inventory inventory = mock(Inventory.class);
         when(player.getInventory()).thenReturn(inventory);

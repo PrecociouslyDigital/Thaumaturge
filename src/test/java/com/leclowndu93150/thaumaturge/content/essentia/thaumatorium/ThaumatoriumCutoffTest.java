@@ -14,6 +14,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.thaumatorium.work.Adjacen
 import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipe;
 import com.leclowndu93150.thaumaturge.content.research.ResearchProgressionEvents;
 import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
+import com.leclowndu93150.thaumaturge.platform.SavedKeys;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
 import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
@@ -279,7 +280,7 @@ class ThaumatoriumCutoffTest {
         tick(original, 5);
         original.insert(order, 2, Direction.EAST, false);
         CompoundTag saved = original.getUpdateTag();
-        assertEquals(java.util.Set.of("Catalyst", "Queue", "MaxRecipes", "Essentia"), saved.getAllKeys());
+        assertEquals(java.util.Set.of("Catalyst", "Queue", "MaxRecipes", "Essentia"), SavedKeys.of(saved));
         BlockEntityThaumatorium loaded = new BlockEntityThaumatorium(
                 BlockPos.ZERO, TTBlocks.THAUMATORIUM.get().defaultBlockState());
         loaded.setLevel(level);

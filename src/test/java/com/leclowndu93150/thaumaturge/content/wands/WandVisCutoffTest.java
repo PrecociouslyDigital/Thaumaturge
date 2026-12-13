@@ -2,13 +2,10 @@ package com.leclowndu93150.thaumaturge.content.wands;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.api.wands.IWandVisStorage;
-import com.leclowndu93150.thaumaturge.api.wands.WandCap;
-import com.leclowndu93150.thaumaturge.api.wands.WandRod;
 import com.leclowndu93150.thaumaturge.api.wands.WandVis;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -58,9 +55,9 @@ class WandVisCutoffTest {
     }
 
     private static ItemStack customWand(Storage storage, int capacity, boolean sceptre) {
-        WandCap cap = new WandCap(0.5F, Map.of(), 1, TTIds.rl("test_cap"));
-        WandRod rod = new WandRod(capacity, 1, TTIds.rl("test_rod"), null, false, false, false, null, storage);
-        ItemStack stack = ItemWand.create(TTItems.WAND.get(), cap, rod, sceptre);
+        TestWandParts.useStorage(storage);
+        ItemStack stack =
+                ItemWand.create(TTItems.WAND.get(), TestWandParts.HALF_COST_CAP, TestWandParts.rod(capacity), sceptre);
         Components.set(stack, TTDataComponents.WAND_VIS.get(), WandVis.EMPTY);
         return stack;
     }
@@ -85,7 +82,7 @@ class WandVisCutoffTest {
         TTAspects.PRIMALS.forEach(aspect -> assertEquals(after, storage.charge.amount(aspect)));
         if (simulate) assertSame(before, storage.charge);
         else assertSame(storage.charge, storage.writes.get(0));
-        assertSame(WandVis.EMPTY, Components.get(stack, TTDataComponents.WAND_VIS.get()));
+        assertEquals(WandVis.EMPTY, Components.get(stack, TTDataComponents.WAND_VIS.get()));
     }
 
     @ParameterizedTest
@@ -200,10 +197,9 @@ class WandVisCutoffTest {
     @Test
     void scaledCostsBeyondIntegerMaximumRemainUnaffordableEvenWithFullStorage() {
         Storage storage = new Storage(WandVis.EMPTY.with(TTAspects.AER, Integer.MAX_VALUE));
-        WandCap cap = new WandCap(2.0F, Map.of(), 1, TTIds.rl("test_expensive_cap"));
-        WandRod rod = new WandRod(
-                Integer.MAX_VALUE, 1, TTIds.rl("test_expensive_rod"), null, false, false, false, null, storage);
-        ItemStack stack = ItemWand.create(TTItems.WAND.get(), cap, rod, false);
+        TestWandParts.useStorage(storage);
+        ItemStack stack = ItemWand.create(
+                TTItems.WAND.get(), TestWandParts.DOUBLE_COST_CAP, TestWandParts.rod(Integer.MAX_VALUE), false);
         assertFalse(WandVisHelper.payCosts(stack, null, Map.of(TTAspects.AER, Integer.MAX_VALUE), true, false));
         assertEquals(Integer.MAX_VALUE, storage.charge.amount(TTAspects.AER));
         assertTrue(storage.writes.isEmpty());

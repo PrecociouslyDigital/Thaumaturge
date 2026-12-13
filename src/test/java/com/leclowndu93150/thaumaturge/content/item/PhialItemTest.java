@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.aspect.LiveAspects;
+import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.BlockEntityJar;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
@@ -40,7 +42,7 @@ class PhialItemTest {
         inventory = mock(Inventory.class);
         jar = mock(BlockEntityJar.class);
         context = mock(UseOnContext.class);
-        aspect = Holder.direct(mock(IAspect.class));
+        aspect = LiveAspects.holder(TTAspects.ORDO);
         held = new ItemStack(TTItems.PHIAL.get());
         when(context.getLevel()).thenReturn(level);
         when(context.getClickedPos()).thenReturn(BlockPos.ZERO);

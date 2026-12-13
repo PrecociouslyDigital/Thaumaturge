@@ -11,6 +11,7 @@ import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
 import com.leclowndu93150.thaumaturge.content.essentia.BellowsHelper;
 import com.leclowndu93150.thaumaturge.content.essentia.bellows.BlockEntityBellows;
 import com.leclowndu93150.thaumaturge.platform.HolderShimMocks;
+import com.leclowndu93150.thaumaturge.platform.SavedKeys;
 import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.mojang.serialization.Lifecycle;
@@ -168,7 +169,7 @@ class SmelteryCompatibilityTest {
                         "CurrentItemBurnTime",
                         "SpeedBoost",
                         "inventory"),
-                tag.getAllKeys());
+                SavedKeys.of(tag));
         BlockEntitySmelter loaded = smelter();
         loaded.load(tag);
         assertEquals(tag, loaded.getUpdateTag());

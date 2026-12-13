@@ -8,9 +8,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * Runs the {@link ClientTest} tests in a dev client once the title screen opens, then exits. The runJunitClient Gradle
- * task starts the client with the test classes, and the client's exit status reports the result. Other client runs
- * do not set thaumaturge.junit.classes, so this does nothing there.
+ * Runs the {@link ClientTest} tests in a dev client once the title screen opens, then exits with the result as its
+ * status. Only runJunitClient sets thaumaturge.junit.classes, so other client runs ignore this.
  */
 @Mod.EventBusSubscriber(modid = TTIds.MODID, value = Dist.CLIENT)
 public final class JUnitClient {

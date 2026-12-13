@@ -5,6 +5,7 @@ import static org.mockito.Mockito.*;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectList;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.aspect.LiveAspects;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaList;
 import com.leclowndu93150.thaumaturge.api.recipe.IArcaneCraftingInput;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
@@ -14,7 +15,6 @@ import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import java.util.List;
 import java.util.Optional;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -28,7 +28,7 @@ class JarUpgradeTest {
         ResourceKey<IAspect> key =
                 ResourceKey.create(IAspect.REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath("thaumaturge", "aer"));
         ItemStack jar = new ItemStack(TTItems.JAR_NORMAL.get(), 3);
-        EssentiaList contents = new EssentiaList(AspectList.EMPTY.add(Holder.direct(mock(IAspect.class)), 48));
+        EssentiaList contents = new EssentiaList(AspectList.EMPTY.add(LiveAspects.holder(key), 48));
         Components.set(jar, TTDataComponents.ESSENTIA_CONTENTS, contents);
         Components.set(jar, TTDataComponents.ASPECT_FILTER, key);
         Components.set(jar, DataComponents.CUSTOM_NAME, Component.literal("Air supply"));

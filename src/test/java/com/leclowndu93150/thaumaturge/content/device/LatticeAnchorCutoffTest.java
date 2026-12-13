@@ -6,6 +6,7 @@ import static org.mockito.Mockito.*;
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.aspect.LiveAspects;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.world.ItemInteractionResult;
@@ -282,7 +283,7 @@ class LatticeAnchorCutoffTest {
     @Test
     void aSuccessfulCleaningRollDropsOneVitiumCrystalAtTheCutoffFaceOffset() {
         when(random.nextBoolean()).thenReturn(true);
-        Holder<IAspect> vitium = Holder.direct(mock(IAspect.class));
+        Holder<IAspect> vitium = LiveAspects.holder(TTAspects.VITIUM);
         Player player = mock(Player.class);
         when(player.getAbilities()).thenReturn(new Abilities());
         ItemStack filter = new ItemStack(TTItems.FILTER.get(), 2);
