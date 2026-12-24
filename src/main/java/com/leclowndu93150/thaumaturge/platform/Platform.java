@@ -43,7 +43,7 @@ public final class Platform {
                 DeferredRegister.create(AttachmentType.REGISTRY_KEY, TTIds.MODID);
         attachmentTypes.makeRegistry(builder -> builder.sync(false));
         attachmentTypes.register(modBus);
-        AttachmentEvents.register(modBus, MinecraftForge.EVENT_BUS);
+        AttachmentEvents.register(MinecraftForge.EVENT_BUS);
         CurrentRegistries.init(MinecraftForge.EVENT_BUS);
         DataMaps.init(MinecraftForge.EVENT_BUS);
         NeoForgeDataMaps.init(modBus, MinecraftForge.EVENT_BUS);

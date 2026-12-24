@@ -22,7 +22,6 @@ public final class LegacySpiderlings {
 
     public static boolean isSpiderling(Entity entity) {
         return entity.getType() == EntityType.SPIDER
-                && Attachments.canHold(entity)
                 && Attachments.getData(entity, TTAttachments.LEGACY_TAINT_SPIDERLING);
     }
 

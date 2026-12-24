@@ -7,7 +7,7 @@ import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Reads and writes attachments on entities, chunks, levels and block entities. Each method mirrors the NeoForge
+ * Reads and writes attachments on entities, chunks and levels. Each method mirrors the NeoForge
  * {@code IAttachmentHolder} method of the same name, with the holder as the first argument.
  */
 public final class Attachments {
@@ -82,17 +82,8 @@ public final class Attachments {
         syncData(holder, type.get());
     }
 
-    /**
-     * False while an entity is being constructed. NeoForge holders take attachments from the start, but Forge attaches
-     * capabilities after the constructor's first size event.
-     */
-    public static boolean canHold(ICapabilityProvider holder) {
-        return holder.getCapability(AttachmentStorage.CAPABILITY).isPresent();
-    }
-
     static AttachmentStorage storage(ICapabilityProvider holder) {
-        return holder.getCapability(AttachmentStorage.CAPABILITY)
-                .orElseThrow(() -> new IllegalStateException(holder + " cannot hold attachments"));
+        return ((AttachmentHolder) holder).thaumaturge$attachments();
     }
 
     private static void markUnsaved(ICapabilityProvider holder) {

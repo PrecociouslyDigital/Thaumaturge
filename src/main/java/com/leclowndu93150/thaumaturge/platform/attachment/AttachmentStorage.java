@@ -12,24 +12,23 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 import net.minecraftforge.common.util.LazyOptional;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
-/** Every attachment value of one holder, kept as one Forge capability. */
-final class AttachmentStorage implements ICapabilitySerializable<CompoundTag> {
+/**
+ * Every attachment value of one holder. Forge saves it as a capability, but nothing can look it up as one, because Forge
+ * invalidates capabilities when an entity is removed.
+ */
+public final class AttachmentStorage implements ICapabilitySerializable<CompoundTag> {
     private static final Logger LOGGER = LogUtils.getLogger();
-    static final Capability<AttachmentStorage> CAPABILITY = CapabilityManager.get(new CapabilityToken<>() {});
 
     private final ICapabilityProvider holder;
     private final Map<AttachmentType<?>, Object> values = new IdentityHashMap<>();
-    private final LazyOptional<AttachmentStorage> self = LazyOptional.of(() -> this);
 
-    AttachmentStorage(ICapabilityProvider holder) {
+    public AttachmentStorage(ICapabilityProvider holder) {
         this.holder = holder;
     }
 
@@ -70,7 +69,7 @@ final class AttachmentStorage implements ICapabilitySerializable<CompoundTag> {
 
     @Override
     public <C> LazyOptional<C> getCapability(Capability<C> capability, @Nullable Direction side) {
-        return CAPABILITY.orEmpty(capability, self);
+        return LazyOptional.empty();
     }
 
     @Override

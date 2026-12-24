@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "thaumaturge.refmap.json",
   "mixins": [
+    "AttachmentHolderMixin",
     "ServerLevelEntityTickMixin",
     "BlockRenderPropertiesAccessor",
     "FluidTypeRenderPropertiesAccessor",
