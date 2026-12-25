@@ -42,4 +42,52 @@ class VertexChainsTest implements RewriteTest {
                 }
                 """));
     }
+
+    @Test
+    void putsColorFirstWhenTheVertexHasANormal() {
+        rewriteRun(java(
+                """
+                import com.mojang.blaze3d.vertex.PoseStack;
+                import com.mojang.blaze3d.vertex.VertexConsumer;
+
+                class Quad {
+                    void draw(VertexConsumer buffer, PoseStack.Pose pose) {
+                        buffer.addVertex(pose, 0, 1, 0).setUv(0, 0).setLight(15).setNormal(pose, 0, 1, 0).setOverlay(0).setColor(255, 255, 255, 255);
+                    }
+                }
+                """,
+                """
+                import com.mojang.blaze3d.vertex.PoseStack;
+                import com.mojang.blaze3d.vertex.VertexConsumer;
+
+                class Quad {
+                    void draw(VertexConsumer buffer, PoseStack.Pose pose) {
+                        buffer.vertex(pose.pose(), 0, 1, 0).color(255, 255, 255, 255).uv(0, 0).overlayCoords(0).uv2(15).normal(pose.normal(), 0, 1, 0).endVertex();
+                    }
+                }
+                """));
+    }
+
+    @Test
+    void putsUvFirstWhenTheVertexHasNoNormal() {
+        rewriteRun(java(
+                """
+                import com.mojang.blaze3d.vertex.VertexConsumer;
+
+                class Quad {
+                    void draw(VertexConsumer buffer) {
+                        buffer.addVertex(0, 1, 0).setColor(255, 255, 255, 255).setUv(0, 0).setLight(15);
+                    }
+                }
+                """,
+                """
+                import com.mojang.blaze3d.vertex.VertexConsumer;
+
+                class Quad {
+                    void draw(VertexConsumer buffer) {
+                        buffer.vertex(0, 1, 0).uv(0, 0).color(255, 255, 255, 255).uv2(15).endVertex();
+                    }
+                }
+                """));
+    }
 }

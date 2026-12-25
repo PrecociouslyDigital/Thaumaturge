@@ -812,8 +812,9 @@ recipeList:
 type: specs.openrewrite.org/v1beta/recipe
 name: com.leclowndu93150.thaumaturge.porting.VertexChains
 displayName: Use the 1.20.1 vertex builder
-description: 1.21 renamed the VertexConsumer methods and dropped endVertex(). Chains get the old names and end with endVertex().
+description: 1.21 renamed the VertexConsumer methods and dropped endVertex(). Chains get the old names, the format's element order, and a closing endVertex().
 recipeList:
+  - com.leclowndu93150.thaumaturge.porting.VertexElementOrder
   - com.leclowndu93150.thaumaturge.porting.VertexChainEnd
   - com.leclowndu93150.thaumaturge.porting.ReplaceInvocation:
       methodPattern: com.mojang.blaze3d.vertex.VertexConsumer addVertex(com.mojang.blaze3d.vertex.PoseStack$Pose, float, float, float)

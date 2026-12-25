@@ -88,6 +88,7 @@ final class Stubs {
             VertexConsumer addVertex(PoseStack.Pose pose, float x, float y, float z);
             VertexConsumer setColor(int r, int g, int b, int a);
             VertexConsumer setUv(float u, float v);
+            VertexConsumer setOverlay(int overlay);
             VertexConsumer setLight(int light);
             VertexConsumer setNormal(PoseStack.Pose pose, float x, float y, float z);
         }
