@@ -158,11 +158,11 @@ public final class BannerRenderer implements BlockEntityRenderer<BlockEntityBann
     private static void addVertex(
             VertexConsumer buffer, PoseStack.Pose pose, float x, float y, float u, float v, int color, int light) {
         buffer.vertex(pose.pose(), x, y, ASPECT_Z)
-                .uv(u, v)
                 .color(color)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(light)
                 .normal(pose.normal(), 0.0F, 0.0F, -1.0F)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .endVertex();
     }
 }

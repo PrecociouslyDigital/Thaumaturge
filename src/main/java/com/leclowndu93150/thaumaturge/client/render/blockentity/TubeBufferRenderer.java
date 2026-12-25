@@ -201,8 +201,8 @@ public final class TubeBufferRenderer implements BlockEntityRenderer<BlockEntity
             int light,
             float[] normal) {
         buffer.vertex(pose.pose(), point[0], point[1], point[2])
-                .uv(u, v)
                 .color(color)
+                .uv(u, v)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(light)
                 .normal(pose.normal(), normal[0], normal[1], normal[2])
