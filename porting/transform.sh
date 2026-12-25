@@ -4,7 +4,7 @@
 # Usage: porting/transform.sh [upstream sha]
 #   The sha defaults to porting/upstream.sha. The script must run from a 1.20.1 checkout
 #   whose porting/ directory is committed, because each vendor commit records that version.
-#   JDK21_HOME points at the JDK that upstream's build compiles with.
+#   Upstream compiles with JDK 21 and runs its Gradle daemon on JDK 25. Run this in `devenv shell`, which provides both.
 set -euo pipefail
 
 porting_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -21,9 +21,7 @@ fi
 tool_commit="$(git -C "$checkout" rev-parse HEAD)"
 tool_tree="$(git -C "$checkout" rev-parse HEAD:porting)"
 
-jdk21="${JDK21_HOME:-$(/usr/libexec/java_home -v 21 2>/dev/null || true)}"
-gradle_jdk_args=()
-[[ -n "$jdk21" ]] && gradle_jdk_args=("-Porg.gradle.java.installations.paths=$jdk21")
+gradle_jdk_args=("-Porg.gradle.java.installations.paths=${JDK21_HOME:?run this in devenv shell},${JDK25_HOME:?run this in devenv shell}")
 
 echo "== building recipes"
 (cd "$checkout" && ./gradlew --console=plain -q -p porting/recipes build)

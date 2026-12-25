@@ -36,3 +36,9 @@ server-taint-test.log
 build-datagen
 /art/
 run-junit-client
+
+# devenv and direnv state
+/.devenv*
+/devenv.local.nix
+/devenv.local.yaml
+/.direnv/
