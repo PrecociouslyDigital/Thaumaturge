@@ -41,7 +41,7 @@ for data_root in "$tree"/src/*/resources/data; do
 done
 
 python3 -I - "$tree" <<'PY'
-import json, pathlib, sys
+import json, pathlib, re, sys
 
 tree = pathlib.Path(sys.argv[1])
 
@@ -216,6 +216,25 @@ for path in tree.glob("src/main/resources/data/*/loot_tables/**/*.json"):
     match_tools(data)
     if json.dumps(data) != before:
         path.write_text(json.dumps(data, indent=2) + "\n")
+
+# 1.20.1 only binds a shader's vertex attributes when its JSON lists them. 1.21 dropped the list.
+VANILLA_ATTRIBUTES = {
+    "particle": ["Position", "UV0", "Color", "UV2"],
+    "rendertype_entity_translucent_emissive": ["Position", "Color", "UV0", "UV1", "UV2", "Normal"],
+}
+
+
+def vertex_attributes(shader_dir, vertex):
+    if ":" not in vertex:
+        return VANILLA_ATTRIBUTES[vertex]
+    source = (shader_dir / f"{vertex.split(':')[1]}.vsh").read_text()
+    return re.findall(r"^in \w+ (\w+);", source, re.MULTILINE)
+
+
+for path in tree.glob("src/main/resources/assets/*/shaders/core/*.json"):
+    shader = json.loads(path.read_text())
+    shader["attributes"] = vertex_attributes(path.parent, shader["vertex"])
+    path.write_text(json.dumps(shader, indent=2) + "\n")
 
 for mcmeta in tree.glob("src/*/resources/**/pack.mcmeta"):
     meta = json.loads(mcmeta.read_text())
