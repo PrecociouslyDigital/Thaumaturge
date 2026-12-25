@@ -258,18 +258,18 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
         Minecraft.getInstance().gameRenderer.getMainCamera().rotation().normalize(cameraRot);
         poseStack.mulPose(cameraRot);
         Matrix4f matrix = poseStack.last().pose();
-        node.vertex(matrix, -halfSize, -halfSize, 0.0F).color(color).uv(u1, v1).endVertex();
-        node.vertex(matrix, -halfSize, halfSize, 0.0F).color(color).uv(u1, v0).endVertex();
-        node.vertex(matrix, halfSize, halfSize, 0.0F).color(color).uv(u0, v0).endVertex();
-        node.vertex(matrix, halfSize, -halfSize, 0.0F).color(color).uv(u0, v1).endVertex();
+        node.vertex(matrix, -halfSize, -halfSize, 0.0F).uv(u1, v1).color(color).endVertex();
+        node.vertex(matrix, -halfSize, halfSize, 0.0F).uv(u1, v0).color(color).endVertex();
+        node.vertex(matrix, halfSize, halfSize, 0.0F).uv(u0, v0).color(color).endVertex();
+        node.vertex(matrix, halfSize, -halfSize, 0.0F).uv(u0, v1).color(color).endVertex();
         poseStack.popPose();
     }
 
     private static void beamVertex(
             VertexConsumer consumer, Matrix4f mat, double x, double y, double z, float u, float v, int color) {
         consumer.vertex(mat, (float) x, (float) y, (float) z)
-                .color(color)
                 .uv(u, v)
+                .color(color)
                 .endVertex();
     }
 
@@ -351,8 +351,8 @@ public final class BeamManager extends AbstractFXManager<IFXInstance> {
     private static void vertex(
             VertexConsumer consumer, Matrix4f mat, double x, double y, double z, float u, float v, int color) {
         consumer.vertex(mat, (float) x, (float) y, (float) z)
-                .color(color)
                 .uv(u, v)
+                .color(color)
                 .endVertex();
     }
 

@@ -222,8 +222,8 @@ public final class AdvancedAlchemicalFurnaceRenderer
             float ny,
             float nz) {
         buffer.vertex(pose.pose(), plane.x(px, py), plane.y(px, py), plane.z(px, py))
-                .uv(u, v)
                 .color(WHITE)
+                .uv(u, v)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(light)
                 .normal(pose.normal(), nx, ny, nz)

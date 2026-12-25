@@ -301,12 +301,12 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
             float ny,
             float nz) {
         buffer.vertex(pose.pose(), x, y, z)
+                // Let the .setColor at the end otherwise the vertex consumer is not the good one
+                .color(color)
                 .uv(u, v)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(light)
                 .normal(pose.normal(), nx, ny, nz)
-                // Let the .setColor at the end otherwise the vertex consumer is not the good one
-                .color(color)
                 .endVertex();
     }
 

@@ -147,11 +147,11 @@ public final class EldritchReliquaryRenderer implements BlockEntityRenderer<Bloc
     private static void vertex(
             VertexConsumer buffer, PoseStack.Pose pose, float x, float y, float z, float u, float v) {
         buffer.vertex(pose.pose(), x, y, z)
+                .color(WHITE)
                 .uv(u, v)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(LightTexture.FULL_BRIGHT)
                 .normal(pose.normal(), 0.0F, 0.0F, -1.0F)
-                .color(WHITE)
                 .endVertex();
     }
 }
