@@ -3,7 +3,6 @@ package com.leclowndu93150.thaumaturge.content.aura.node;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
-import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -18,6 +17,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 
 public final class CreativeNodePlacerItem extends Item {
     public CreativeNodePlacerItem(Properties properties) {
@@ -30,13 +30,14 @@ public final class CreativeNodePlacerItem extends Item {
             return InteractionResult.SUCCESS;
         }
         BlockPos pos = context.getClickedPos().relative(context.getClickedFace());
-        if (!level.getBlockState(pos).canBeReplaced()) {
+        BlockState replaced = level.getBlockState(pos);
+        if (!replaced.canBeReplaced()) {
             return InteractionResult.FAIL;
         }
         CustomData nodeData = Components.get(context.getItemInHand(), DataComponents.BLOCK_ENTITY_DATA);
         if (nodeData != null) {
             if (!holdsNode(nodeData)
-                    || !level.setBlock(pos, TTBlocks.NODE.get().defaultBlockState(), 3)
+                    || !level.setBlock(pos, BlockNode.replacing(replaced), 3)
                     || !(level.getBlockEntity(pos) instanceof BlockEntityNode node)) {
                 return InteractionResult.FAIL;
             }

@@ -60,6 +60,7 @@ import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeFilte
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeOneway;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeRestrict;
 import com.leclowndu93150.thaumaturge.content.essentia.tube.BlockEntityTubeValve;
+import com.leclowndu93150.thaumaturge.content.golem.press.BlockEntityAnvilPlaceholder;
 import com.leclowndu93150.thaumaturge.content.golem.press.BlockEntityGolemBuilder;
 import com.leclowndu93150.thaumaturge.content.infernalfurnace.BlockEntityInfernalFurnace;
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityInfusionMatrix;
@@ -80,6 +81,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.DyeColor;
@@ -455,7 +457,7 @@ public final class TTBlockEntities {
                     "nitor",
                     () -> new BlockEntityType<>(
                             BlockEntityNitor::new,
-                            TTBlocks.NITORS.values().stream()
+                            Stream.concat(TTBlocks.NITORS.values().stream(), Stream.of(TTBlocks.MAGE_LIGHT))
                                     .map(b -> (Block) b.get())
                                     .collect(Collectors.toSet()),
                             null));
@@ -511,6 +513,12 @@ public final class TTBlockEntities {
                     "golem_builder",
                     () -> new BlockEntityType<>(
                             BlockEntityGolemBuilder::new, Set.of(TTBlocks.GOLEM_BUILDER.get()), null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntityAnvilPlaceholder>>
+            ANVIL_PLACEHOLDER = BLOCK_ENTITIES.register(
+                    "placeholder_anvil",
+                    () -> new BlockEntityType<>(
+                            BlockEntityAnvilPlaceholder::new, Set.of(TTBlocks.PLACEHOLDER_ANVIL.get()), null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntityArcaneBore>> ARCANE_BORE =
             BLOCK_ENTITIES.register(

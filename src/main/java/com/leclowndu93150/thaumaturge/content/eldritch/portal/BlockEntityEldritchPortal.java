@@ -68,11 +68,6 @@ public final class BlockEntityEldritchPortal extends BlockEntity {
         setChanged();
     }
 
-    public void clearLink() {
-        this.link = Optional.empty();
-        setChanged();
-    }
-
     @Override
     public void load(CompoundTag input) {
         HolderLookup.Provider registries = CurrentRegistries.of(this);

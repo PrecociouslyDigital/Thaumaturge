@@ -6,7 +6,6 @@ import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.RegistryFixedCodec;
 
 /**
  * A quantity of a specific aspect. Used as the element type of {@link AspectList} and as the
@@ -19,9 +18,7 @@ import net.minecraft.resources.RegistryFixedCodec;
 public record AspectInstance(Holder<IAspect> aspect, int amount) {
     /** Codec used in datapack JSON. References aspects by their registry id. */
     public static final Codec<AspectInstance> CODEC = RecordCodecBuilder.create(builder -> builder.group(
-                    RegistryFixedCodec.create(IAspect.REGISTRY_KEY)
-                            .fieldOf("aspect")
-                            .forGetter(AspectInstance::aspect),
+                    Aspects.HOLDER_CODEC.fieldOf("aspect").forGetter(AspectInstance::aspect),
                     Codec.intRange(1, Integer.MAX_VALUE)
                             .optionalFieldOf("amount", 1)
                             .forGetter(AspectInstance::amount))

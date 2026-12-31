@@ -28,6 +28,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -50,6 +51,7 @@ public final class TTEntityEvents {
                 SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, reason, pos, random) -> !level.getBiome(pos).is(TTBiomeTags.IS_TAINTED)
+                        && !level.getBiome(pos).is(Tags.Biomes.NO_DEFAULT_MONSTERS)
                         && Monster.checkMonsterSpawnRules(type, level, reason, pos, random),
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(

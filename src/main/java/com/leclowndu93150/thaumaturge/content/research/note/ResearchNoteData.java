@@ -1,5 +1,6 @@
 package com.leclowndu93150.thaumaturge.content.research.note;
 
+import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.content.legacy.LegacyIds;
 import com.leclowndu93150.thaumaturge.platform.codec.ByteBufCodecs;
@@ -13,7 +14,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.RegistryFixedCodec;
 import net.minecraft.resources.ResourceLocation;
 import org.jspecify.annotations.Nullable;
 
@@ -27,9 +27,7 @@ public record ResearchNoteData(
         public static final Codec<Cell> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                         HexGrid.Hex.CODEC.fieldOf("hex").forGetter(Cell::hex),
                         Codec.INT.fieldOf("type").forGetter(Cell::type),
-                        RegistryFixedCodec.create(IAspect.REGISTRY_KEY)
-                                .optionalFieldOf("aspect")
-                                .forGetter(Cell::aspect))
+                        Aspects.HOLDER_CODEC.optionalFieldOf("aspect").forGetter(Cell::aspect))
                 .apply(instance, Cell::new));
 
         public @Nullable Holder<IAspect> aspectOrNull() {

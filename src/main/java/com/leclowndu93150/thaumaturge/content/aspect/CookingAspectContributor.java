@@ -28,7 +28,7 @@ public final class CookingAspectContributor implements IAspectRecipeContributor 
     public void beginBuild(RecipeManager recipes, HolderLookup.Provider registries) {
         Map<Item, List<Candidate>> map = new HashMap<>();
         int skipped = 0;
-        for (RecipeHolder<?> holder : Recipes.getRecipes(recipes)) {
+        for (RecipeHolder<?> holder : AspectRecipes.usable(recipes)) {
             if (!(holder.value() instanceof AbstractCookingRecipe cooking)) {
                 continue;
             }
@@ -61,7 +61,7 @@ public final class CookingAspectContributor implements IAspectRecipeContributor 
         AspectList best = null;
         int bestSize = Integer.MAX_VALUE;
         for (Candidate candidate : list) {
-            ItemStack input = RecipeAspectDerivation.representativeStack(candidate.input());
+            ItemStack input = RecipeAspectDerivation.cheapest(candidate.input(), partial);
             if (input.isEmpty() || input.is(item)) {
                 continue;
             }

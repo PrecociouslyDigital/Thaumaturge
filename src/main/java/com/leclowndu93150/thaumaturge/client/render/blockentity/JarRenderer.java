@@ -301,7 +301,6 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
             float ny,
             float nz) {
         buffer.vertex(pose.pose(), x, y, z)
-                // Let the .setColor at the end otherwise the vertex consumer is not the good one
                 .color(color)
                 .uv(u, v)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
@@ -433,7 +432,6 @@ public final class JarRenderer implements BlockEntityRenderer<AbstractBlockEntit
             float maxZ,
             int color,
             int light) {
-
         addVertex(buffer, pose, minX, minY, minZ, 0.0F, 29 / 32F, color, light, 0.0F, 0.0F, -1.0F);
         addVertex(buffer, pose, minX, maxY, minZ, 0.0F, 27 / 32F, color, light, 0.0F, 0.0F, -1.0F);
         addVertex(buffer, pose, maxX, maxY, minZ, 4 / 64F, 27 / 32F, color, light, 0.0F, 0.0F, -1.0F);

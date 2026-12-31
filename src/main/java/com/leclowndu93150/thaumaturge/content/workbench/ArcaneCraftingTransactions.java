@@ -91,7 +91,7 @@ public final class ArcaneCraftingTransactions implements ArcaneCraftingTransacti
             }
             IArcaneRecipe recipe = match.holder().value();
             ItemStack output = Recipes.assemble(recipe, input, context.level().registryAccess());
-            if (expected != null && !ItemStack.matches(output, expected)) {
+            if (expected != null && !isSameCraft(output, expected)) {
                 return Result.failure(Failure.INGREDIENTS_CHANGED);
             }
             List<ItemStack> remainders = remainders(recipe, input);
@@ -181,4 +181,8 @@ public final class ArcaneCraftingTransactions implements ArcaneCraftingTransacti
     }
 
     private record Match(@Nullable RecipeHolder<? extends IArcaneRecipe> holder, Failure failure) {}
+
+    static boolean isSameCraft(ItemStack crafted, ItemStack shown) {
+        return ItemStack.isSameItem(crafted, shown) && crafted.getCount() == shown.getCount();
+    }
 }

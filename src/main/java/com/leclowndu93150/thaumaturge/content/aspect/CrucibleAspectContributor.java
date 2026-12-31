@@ -6,7 +6,6 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspectIndex;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectRecipeContributor;
 import com.leclowndu93150.thaumaturge.content.recipe.crucible.CrucibleRecipe;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
-import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -26,12 +25,13 @@ public final class CrucibleAspectContributor implements IAspectRecipeContributor
     @Override
     public void beginBuild(RecipeManager recipes, HolderLookup.Provider registries) {
         Map<Item, List<Candidate>> map = new HashMap<>();
-        for (RecipeHolder<?> holder : Recipes.getRecipes(recipes)) {
+        for (RecipeHolder<?> holder : AspectRecipes.usable(recipes)) {
             if (!(holder.value() instanceof CrucibleRecipe crucible)) {
                 continue;
             }
             ItemStack output = crucible.rawResult().copy();
-            if (output.isEmpty()) {
+            if (output.isEmpty()
+                    || RecipeAspectDerivation.consumesItself(output.getItem(), List.of(crucible.catalyst()))) {
                 continue;
             }
             map.computeIfAbsent(output.getItem(), item -> new ArrayList<>())
@@ -48,7 +48,7 @@ public final class CrucibleAspectContributor implements IAspectRecipeContributor
             return Optional.empty();
         }
         for (Candidate candidate : list) {
-            ItemStack catalyst = RecipeAspectDerivation.representativeStack(candidate.catalyst());
+            ItemStack catalyst = RecipeAspectDerivation.cheapest(candidate.catalyst(), partial);
             if (catalyst.isEmpty()) {
                 continue;
             }

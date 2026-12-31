@@ -33,7 +33,7 @@ class FortressAtlasPortTest {
         assertMaskVisibility(visor, -1);
         assertFalse(visor.getChild("goggles").visible);
 
-        for (int mask = 0; mask <= 2; mask++) {
+        for (int mask = 0; mask <= 5; mask++) {
             Components.set(stack, TTDataComponents.FORTRESS_MASK.get(), mask);
             model.setupAnim(entity, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
             assertMaskVisibility(visor, mask);
@@ -42,7 +42,7 @@ class FortressAtlasPortTest {
 
         Components.set(stack, TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE);
         model.setupAnim(entity, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F);
-        assertMaskVisibility(visor, 2);
+        assertMaskVisibility(visor, 5);
         assertTrue(visor.getChild("goggles").visible);
 
         equippedHead.set(new ItemStack(TTItems.FORTRESS_HELM.get()));
@@ -52,8 +52,8 @@ class FortressAtlasPortTest {
     }
 
     private static void assertMaskVisibility(ModelPart visor, int selectedMask) {
-        assertEquals(selectedMask == 0, visor.getChild("mask_0").visible);
-        assertEquals(selectedMask == 1, visor.getChild("mask_1").visible);
-        assertEquals(selectedMask == 2, visor.getChild("mask_2").visible);
+        for (int mask = 0; mask <= 5; mask++) {
+            assertEquals(selectedMask == mask, visor.getChild("mask_" + mask).visible);
+        }
     }
 }

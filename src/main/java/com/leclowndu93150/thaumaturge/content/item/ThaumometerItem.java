@@ -5,6 +5,7 @@ import com.leclowndu93150.thaumaturge.api.capability.PlayerResearchAccess;
 import com.leclowndu93150.thaumaturge.api.research.TTResearchEntries;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanTarget;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanningManager;
+import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.research.ResearchManager;
 import com.leclowndu93150.thaumaturge.content.research.scan.ScanRaycastHelper;
 import net.minecraft.ChatFormatting;
@@ -22,7 +23,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -42,7 +42,6 @@ public final class ThaumometerItem extends Item {
         super(properties);
     }
 
-    // Runs before the block's own use handler so scanning a container doesn't open its screen instead.
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
@@ -64,6 +63,10 @@ public final class ThaumometerItem extends Item {
     static InteractionResult beginScanAt(Player player, InteractionHand hand, ScanTarget target) {
         if (!ScanningManager.isStillScannable(player, target)) {
             return InteractionResult.PASS;
+        }
+        if (ThaumaturgeServerConfig.instantScanning()) {
+            ScanningManager.scan(player, target);
+            return InteractionResult.sidedSuccess(player.level().isClientSide());
         }
         player.startUsingItem(hand);
         return InteractionResult.CONSUME;
@@ -106,7 +109,7 @@ public final class ThaumometerItem extends Item {
     }
 
     public static ScanTarget resolveTarget(Level level, Player player) {
-        HitResult hitResult = ScanRaycastHelper.performRaycast(player, ClipContext.Fluid.SOURCE_ONLY);
+        HitResult hitResult = ScanRaycastHelper.aim(player);
         if (hitResult.getType() == HitResult.Type.BLOCK) {
             return ScanTarget.block(((BlockHitResult) hitResult).getBlockPos());
         }

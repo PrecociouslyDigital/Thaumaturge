@@ -139,6 +139,9 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                 .add(TTItems.INGOT_THAUMIUM.get(), TTItems.INGOT_VOID.get(), TTItems.ESSENTIA_CRYSTAL.get());
         tag(ItemTags.TRIM_MATERIALS).add(TTItems.INGOT_BRASS.get()).addTag(TTItemTags.TRIM_MATERIALS);
         tag(ItemTags.TRIMMABLE_ARMOR)
+                .remove(TTItemTags.PLAIN_TRIMMABLE_ARMOR)
+                .remove(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
+        tag(TTItemTags.PLAIN_TRIMMABLE_ARMOR)
                 .add(
                         TTItems.THAUMIUM_HELM.get(),
                         TTItems.THAUMIUM_CHEST.get(),
@@ -148,13 +151,13 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_CHEST.get(),
                         TTItems.VOID_LEGS.get(),
                         TTItems.VOID_BOOTS.get(),
-                        TTItems.CLOTH_CHEST.get(),
-                        TTItems.CLOTH_LEGS.get(),
-                        TTItems.CLOTH_BOOTS.get(),
                         TTItems.GOGGLES_REVEALING.get(),
                         TTItems.TRAVELLER_BOOTS.get());
         tag(TTItemTags.MODELLED_TRIMMABLE_ARMOR)
                 .add(
+                        TTItems.CLOTH_CHEST.get(),
+                        TTItems.CLOTH_LEGS.get(),
+                        TTItems.CLOTH_BOOTS.get(),
                         TTItems.CRIMSON_PLATE_HELM.get(),
                         TTItems.CRIMSON_PLATE_CHEST.get(),
                         TTItems.CRIMSON_PLATE_LEGS.get(),
@@ -174,10 +177,17 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_ROBE_CHEST.get(),
                         TTItems.VOID_ROBE_LEGS.get(),
                         TTItems.FORTRESS_HELM.get(),
+                        TTItems.NETHERITE_FORTRESS_HELM.get(),
                         TTItems.FORTRESS_CHEST.get(),
+                        TTItems.NETHERITE_FORTRESS_CHEST.get(),
                         TTItems.FORTRESS_LEGS.get(),
+                        TTItems.NETHERITE_FORTRESS_LEGS.get(),
                         TTItems.THAUMOSTATIC_HARNESS.get());
-        tag(TTItemTags.TRIMMABLE_ARMOR).addTag(ItemTags.TRIMMABLE_ARMOR).addTag(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
+        tag(TTItemTags.TRIMMABLE_ARMOR)
+                .addTag(ItemTags.TRIMMABLE_ARMOR)
+                .addTag(TTItemTags.PLAIN_TRIMMABLE_ARMOR)
+                .addTag(TTItemTags.MODELLED_TRIMMABLE_ARMOR);
+        tag(ItemTags.LECTERN_BOOKS).add(TTItems.THAUMONOMICON.get());
         tag(ItemTags.BOOKSHELF_BOOKS)
                 .add(
                         TTItems.THAUMONOMICON.get(),
@@ -219,6 +229,8 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                 .addOptionalTag(TagKey.create(
                         Registries.ITEM, ResourceLocation.fromNamespaceAndPath(TTIds.DYNAMIC_TREES, "branches")))
                 .addOptionalTag(TTItemTags.DT_BRANCHES_THAT_BURN);
+        tag(TTItemTags.SCANNABLE_GREATWOOD_BRANCHES).add(TagEntry.optionalElement(TTIds.DT_GREATWOOD_BRANCH));
+        tag(TTItemTags.SCANNABLE_SILVERWOOD_BRANCHES).add(TagEntry.optionalElement(TTIds.DT_SILVERWOOD_BRANCH));
         tag(TTItemTags.DT_SEEDS)
                 .add(TagEntry.optionalElement(TTIds.DT_SILVERWOOD_SEED))
                 .add(TagEntry.optionalElement(TTIds.DT_GREATWOOD_SEED));
@@ -353,6 +365,12 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_PICKAXE.get(),
                         TTItems.ELEMENTAL_PICKAXE.get(),
                         TTItems.PRIMAL_CRUSHER.get());
+        tag(ItemTags.CLUSTER_MAX_HARVESTABLES)
+                .add(
+                        TTItems.THAUMIUM_PICKAXE.get(),
+                        TTItems.VOID_PICKAXE.get(),
+                        TTItems.ELEMENTAL_PICKAXE.get(),
+                        TTItems.PRIMAL_CRUSHER.get());
         tag(ItemTags.AXES).add(TTItems.THAUMIUM_AXE.get(), TTItems.VOID_AXE.get(), TTItems.ELEMENTAL_AXE.get());
         tag(ItemTags.SHOVELS)
                 .add(TTItems.THAUMIUM_SHOVEL.get(), TTItems.VOID_SHOVEL.get(), TTItems.ELEMENTAL_SHOVEL.get());
@@ -376,6 +394,7 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_HELM.get(),
                         TTItems.VOID_ROBE_HELM.get(),
                         TTItems.FORTRESS_HELM.get(),
+                        TTItems.NETHERITE_FORTRESS_HELM.get(),
                         TTItems.CRIMSON_PLATE_HELM.get(),
                         TTItems.CRIMSON_ROBE_HELM.get(),
                         TTItems.CRIMSON_PRAETOR_HELM.get(),
@@ -388,6 +407,7 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_CHEST.get(),
                         TTItems.VOID_ROBE_CHEST.get(),
                         TTItems.FORTRESS_CHEST.get(),
+                        TTItems.NETHERITE_FORTRESS_CHEST.get(),
                         TTItems.CLOTH_CHEST.get(),
                         TTItems.CRIMSON_PLATE_CHEST.get(),
                         TTItems.CRIMSON_ROBE_CHEST.get(),
@@ -400,6 +420,7 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_LEGS.get(),
                         TTItems.VOID_ROBE_LEGS.get(),
                         TTItems.FORTRESS_LEGS.get(),
+                        TTItems.NETHERITE_FORTRESS_LEGS.get(),
                         TTItems.CLOTH_LEGS.get(),
                         TTItems.CRIMSON_PLATE_LEGS.get(),
                         TTItems.CRIMSON_ROBE_LEGS.get(),
@@ -419,6 +440,7 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_HELM.get(),
                         TTItems.VOID_ROBE_HELM.get(),
                         TTItems.FORTRESS_HELM.get(),
+                        TTItems.NETHERITE_FORTRESS_HELM.get(),
                         TTItems.CRIMSON_PLATE_HELM.get(),
                         TTItems.CRIMSON_ROBE_HELM.get(),
                         TTItems.CRIMSON_PRAETOR_HELM.get(),
@@ -431,6 +453,7 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_CHEST.get(),
                         TTItems.VOID_ROBE_CHEST.get(),
                         TTItems.FORTRESS_CHEST.get(),
+                        TTItems.NETHERITE_FORTRESS_CHEST.get(),
                         TTItems.CLOTH_CHEST.get(),
                         TTItems.CRIMSON_PLATE_CHEST.get(),
                         TTItems.CRIMSON_ROBE_CHEST.get(),
@@ -443,6 +466,7 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_LEGS.get(),
                         TTItems.VOID_ROBE_LEGS.get(),
                         TTItems.FORTRESS_LEGS.get(),
+                        TTItems.NETHERITE_FORTRESS_LEGS.get(),
                         TTItems.CLOTH_LEGS.get(),
                         TTItems.CRIMSON_PLATE_LEGS.get(),
                         TTItems.CRIMSON_ROBE_LEGS.get(),
@@ -481,5 +505,11 @@ public final class TTItemTagsProvider extends ItemTagsProvider {
                         TTItems.VOID_PICKAXE.get(),
                         TTItems.ELEMENTAL_PICKAXE.get(),
                         TTItems.PRIMAL_CRUSHER.get());
+
+        tag(Tags.Items.CHESTS).add(TTItems.HUNGRY_CHEST.get());
+        tag(Tags.Items.CHESTS_WOODEN).add(TTItems.HUNGRY_CHEST.get());
+
+        tag(TTItemTags.DUSTS_MUNDUS).add(TTItems.SALIS_MUNDUS.get());
+        tag(Tags.Items.DUSTS).addTag(TTItemTags.DUSTS_MUNDUS);
     }
 }

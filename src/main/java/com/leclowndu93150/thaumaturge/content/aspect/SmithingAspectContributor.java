@@ -26,7 +26,7 @@ public final class SmithingAspectContributor implements IAspectRecipeContributor
     @Override
     public void beginBuild(RecipeManager recipes, HolderLookup.Provider registries) {
         Map<Item, List<Candidate>> map = new HashMap<>();
-        for (RecipeHolder<?> holder : Recipes.getRecipes(recipes)) {
+        for (RecipeHolder<?> holder : AspectRecipes.usable(recipes)) {
             if (!(holder.value() instanceof SmithingTransformRecipe recipe)) {
                 continue;
             }
@@ -40,13 +40,13 @@ public final class SmithingAspectContributor implements IAspectRecipeContributor
                 continue;
             }
             SmithingTransformRecipeAccessor access = (SmithingTransformRecipeAccessor) recipe;
+            List<Ingredient> parts = List.of(
+                    access.thaumaturge$getTemplate(), access.thaumaturge$getBase(), access.thaumaturge$getAddition());
+            if (RecipeAspectDerivation.consumesItself(output.getItem(), parts)) {
+                continue;
+            }
             map.computeIfAbsent(output.getItem(), item -> new ArrayList<>())
-                    .add(new Candidate(
-                            List.of(
-                                    access.thaumaturge$getTemplate(),
-                                    access.thaumaturge$getBase(),
-                                    access.thaumaturge$getAddition()),
-                            output.getCount()));
+                    .add(new Candidate(parts, output.getCount()));
         }
         candidates = map;
     }

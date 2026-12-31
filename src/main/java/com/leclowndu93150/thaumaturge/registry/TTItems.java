@@ -10,8 +10,10 @@ import com.leclowndu93150.thaumaturge.content.device.bore.ArcaneBoreItem;
 import com.leclowndu93150.thaumaturge.content.device.mirror.ItemBlockMirror;
 import com.leclowndu93150.thaumaturge.content.device.mirror.ItemHandMirror;
 import com.leclowndu93150.thaumaturge.content.eldritch.lock.RunedTabletItem;
+import com.leclowndu93150.thaumaturge.content.entity.AbstractShatteringBottle;
 import com.leclowndu93150.thaumaturge.content.entity.EntityBottleTaint;
 import com.leclowndu93150.thaumaturge.content.entity.EntityCausalityCollapser;
+import com.leclowndu93150.thaumaturge.content.entity.EntityPurifyingPotion;
 import com.leclowndu93150.thaumaturge.content.entity.construct.ConstructDeployment;
 import com.leclowndu93150.thaumaturge.content.entity.construct.TurretPlacerItem;
 import com.leclowndu93150.thaumaturge.content.equipment.CrimsonBladeItem;
@@ -240,8 +242,13 @@ public final class TTItems {
 
     public static final DeferredItem<ThrowableItem> BOTTLE_TAINT = ITEMS.registerItem(
             "bottle_taint",
-            props -> new ThrowableItem(props, EntityBottleTaint::new, EntityBottleTaint.THROW),
+            props -> new ThrowableItem(props, EntityBottleTaint::new, AbstractShatteringBottle.THROW),
             new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON));
+
+    public static final DeferredItem<ThrowableItem> PURIFYING_SPLASH_POTION = ITEMS.registerItem(
+            "purifying_splash_potion",
+            props -> new ThrowableItem(props, EntityPurifyingPotion::new, AbstractShatteringBottle.THROW),
+            new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<ThrowableItem> TAINTED_EGG = ITEMS.registerItem(
             "tainted_egg",
@@ -700,7 +707,6 @@ public final class TTItems {
                 name, properties -> new ForgeSpawnEggItem(type, SPAWN_EGG_BASE, SPAWN_EGG_HIGHLIGHT, properties));
     }
 
-    //
     public static final DeferredItem<Item> TALLOW = ITEMS.registerSimpleItem("tallow");
 
     public static final Map<DyeColor, DeferredItem<BlockItem>> CANDLES = new EnumMap<>(DyeColor.class);
@@ -806,8 +812,6 @@ public final class TTItems {
             ITEMS.registerSimpleBlockItem(TTBlocks.CRYSTAL_PERDITIO);
     public static final DeferredItem<BlockItem> CRYSTAL_VITIUM = ITEMS.registerSimpleBlockItem(TTBlocks.CRYSTAL_VITIUM);
 
-    //
-
     public static final DeferredItem<BlockItem> STONE_ARCANE = ITEMS.registerSimpleBlockItem(TTBlocks.STONE_ARCANE);
     public static final DeferredItem<BlockItem> WARDED_GLASS = ITEMS.registerSimpleBlockItem(TTBlocks.WARDED_GLASS);
     public static final DeferredItem<BlockItem> ARCANE_DOOR = ITEMS.registerSimpleBlockItem(TTBlocks.ARCANE_DOOR);
@@ -839,8 +843,6 @@ public final class TTItems {
             ITEMS.registerSimpleBlockItem(TTBlocks.STAIRS_ARCANE_BRICK);
     public static final DeferredItem<BlockItem> STAIRS_ANCIENT = ITEMS.registerSimpleBlockItem(TTBlocks.STAIRS_ANCIENT);
 
-    //
-
     public static final DeferredItem<BlockItem> SAPLING_GREATWOOD =
             ITEMS.registerSimpleBlockItem(TTBlocks.SAPLING_GREATWOOD);
     public static final DeferredItem<BlockItem> SAPLING_SILVERWOOD =
@@ -869,16 +871,12 @@ public final class TTItems {
     public static final DeferredItem<BlockItem> PLANK_SILVERWOOD_CHISELED =
             ITEMS.registerSimpleBlockItem(TTBlocks.PLANK_SILVERWOOD_CHISELED);
 
-    //
-
     public static final DeferredItem<BlockItem> PLANT_SHIMMERLEAF =
             ITEMS.registerSimpleBlockItem(TTBlocks.PLANT_SHIMMERLEAF);
     public static final DeferredItem<BlockItem> PLANT_CINDERPEARL =
             ITEMS.registerSimpleBlockItem(TTBlocks.PLANT_CINDERPEARL);
     public static final DeferredItem<BlockItem> PLANT_VISHROOM = ITEMS.registerSimpleBlockItem(TTBlocks.PLANT_VISHROOM);
     public static final DeferredItem<BlockItem> GRASS_AMBIENT = ITEMS.registerSimpleBlockItem(TTBlocks.GRASS_AMBIENT);
-
-    // RESOURCES | INGOTS
 
     public static final DeferredItem<BlockItem> ORE_AMBER = ITEMS.registerSimpleBlockItem(TTBlocks.ORE_AMBER);
     public static final DeferredItem<BlockItem> ORE_CINNABAR = ITEMS.registerSimpleBlockItem(TTBlocks.ORE_CINNABAR);
@@ -934,8 +932,6 @@ public final class TTItems {
     public static final DeferredItem<Item> CLUSTER_CINNABAR = ITEMS.registerSimpleItem("cluster_cinnabar");
     public static final DeferredItem<Item> CLUSTER_QUARTZ = ITEMS.registerSimpleItem("cluster_quartz");
 
-    //
-
     public static final int SCRIBING_TOOLS_DURABILITY = 100;
 
     public static final DeferredItem<ThaumometerItem> THAUMOMETER = ITEMS.registerItem(
@@ -951,8 +947,6 @@ public final class TTItems {
             properties -> new CelestialNotesItem(
                     ItemComponents.component(properties, TTDataComponents.CELESTIAL_BODY.get(), CelestialBody.SUN)),
             new Item.Properties());
-
-    //
 
     public static final DeferredItem<PhialItem> PHIAL = ITEMS.registerItem("phial", PhialItem::new);
 
@@ -1069,8 +1063,6 @@ public final class TTItems {
             PrimordialPearlItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).durability(PrimordialPearlItem.MAX_DAMAGE));
 
-    //
-
     public static final int GOGGLES_DURABILITY = 350;
 
     public static final int GOGGLES_ENCHANTMENT_VALUE = 25;
@@ -1118,6 +1110,33 @@ public final class TTItems {
                     ArmorItem.Type.LEGGINGS,
                     props.durability(ArmorDurability.of(ArmorItem.Type.LEGGINGS, TTMaterials.DURABILITY_FORTRESS))
                             .rarity(Rarity.RARE)));
+    public static final DeferredItem<FortressArmorItem> NETHERITE_FORTRESS_HELM = ITEMS.registerItem(
+            "netherite_fortress_helm",
+            props -> new FortressArmorItem(
+                    TTMaterials.ARMOR_NETHERITE_FORTRESS,
+                    ArmorItem.Type.HELMET,
+                    props.durability(ArmorDurability.of(
+                                    ArmorItem.Type.HELMET, TTMaterials.DURABILITY_NETHERITE_FORTRESS))
+                            .rarity(Rarity.RARE)
+                            .fireResistant()));
+    public static final DeferredItem<FortressArmorItem> NETHERITE_FORTRESS_CHEST = ITEMS.registerItem(
+            "netherite_fortress_chest",
+            props -> new FortressArmorItem(
+                    TTMaterials.ARMOR_NETHERITE_FORTRESS,
+                    ArmorItem.Type.CHESTPLATE,
+                    props.durability(ArmorDurability.of(
+                                    ArmorItem.Type.CHESTPLATE, TTMaterials.DURABILITY_NETHERITE_FORTRESS))
+                            .rarity(Rarity.RARE)
+                            .fireResistant()));
+    public static final DeferredItem<FortressArmorItem> NETHERITE_FORTRESS_LEGS = ITEMS.registerItem(
+            "netherite_fortress_legs",
+            props -> new FortressArmorItem(
+                    TTMaterials.ARMOR_NETHERITE_FORTRESS,
+                    ArmorItem.Type.LEGGINGS,
+                    props.durability(ArmorDurability.of(
+                                    ArmorItem.Type.LEGGINGS, TTMaterials.DURABILITY_NETHERITE_FORTRESS))
+                            .rarity(Rarity.RARE)
+                            .fireResistant()));
 
     public static final DeferredItem<VoidRobeArmorItem> VOID_ROBE_HELM = ITEMS.registerItem(
             "void_robe_helm",

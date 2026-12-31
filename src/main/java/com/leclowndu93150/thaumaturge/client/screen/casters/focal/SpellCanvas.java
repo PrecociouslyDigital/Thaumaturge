@@ -20,6 +20,7 @@ public final class SpellCanvas {
     private static final int DEFAULT_ZOOM = 2;
     private static final int PERCENT = 100;
     private static final int HIT_RADIUS = 12;
+    private static final int WARN_OFFSET = 4;
     private static final int LINK_OFFSET_X = 4;
     private static final int LINK_OFFSET_Y = 20;
     private static final int SPLIT_LEFT_OFFSET = 4;
@@ -114,6 +115,15 @@ public final class SpellCanvas {
                         FocalLayout.NODE_GLYPH,
                         FocalLayout.FLOW_GLYPH,
                         1.0F);
+            }
+            if (!node.ghost() && blocked(node)) {
+                FocalDraw.sprite(
+                        graphics,
+                        FocalSprites.WARN,
+                        cx + WARN_OFFSET,
+                        cy - WARN_OFFSET - FocalSprites.WARN_SIZE,
+                        FocalSprites.WARN_SIZE,
+                        FocalSprites.WARN_SIZE);
             }
             if (selected(node)) {
                 int half = FocalSprites.SELECTION_SIZE / 2;
@@ -257,6 +267,19 @@ public final class SpellCanvas {
         return !selection.ghost() && selection.path().equals(node.path());
     }
 
+    private boolean blocked(SpellTreeLayout.Placed node) {
+        for (SpellProblem problem : host.summary().problems()) {
+            if (problem.fatal() && concerns(problem, node)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean concerns(SpellProblem problem, SpellTreeLayout.Placed node) {
+        return problem.node().isPresent() && problem.node().get().equals(node.node());
+    }
+
     private List<Component> tooltip(SpellTreeLayout.Placed node) {
         List<Component> lines = new ArrayList<>();
         if (node.ghost()) {
@@ -267,7 +290,7 @@ public final class SpellCanvas {
         Optional<SpellPart> part = host.part(node.node().part());
         part.ifPresent(found -> lines.add(SpellText.kind(found.kind()).withStyle(ChatFormatting.GRAY)));
         for (SpellProblem problem : host.summary().problems()) {
-            if (problem.node().isPresent() && problem.node().get().equals(node.node())) {
+            if (concerns(problem, node)) {
                 lines.add(
                         problem.message().copy().withStyle(problem.fatal() ? ChatFormatting.RED : ChatFormatting.GOLD));
             }

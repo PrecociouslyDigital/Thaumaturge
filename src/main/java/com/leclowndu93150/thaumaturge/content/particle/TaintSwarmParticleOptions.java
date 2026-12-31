@@ -10,7 +10,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleType;
 
-/** Client-local particle bound to the entity it visually represents. */
 public record TaintSwarmParticleOptions(int entityId) implements PortParticleOptions {
     public static final MapCodec<TaintSwarmParticleOptions> CODEC = RecordCodecBuilder.mapCodec(
             inst -> inst.group(Codec.INT.fieldOf("entity_id").forGetter(TaintSwarmParticleOptions::entityId))

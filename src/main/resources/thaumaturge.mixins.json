@@ -9,7 +9,10 @@
     "world.entity.ExperienceOrbAccessor",
     "world.entity.MobAccessor",
     "world.entity.ai.BrainMixin",
+    "world.entity.ai.sensing.HoglinSpecificSensorMixin",
     "world.entity.monster.SlimeAccessor",
+    "world.entity.monster.piglin.PiglinAiMixin",
+    "world.entity.monster.piglin.PiglinBruteAiMixin",
     "world.item.alchemy.PotionBrewingAccessor",
     "world.item.alchemy.PotionBrewingMixAccessor",
     "world.item.armortrim.TrimMaterialsMixin",
@@ -17,6 +20,7 @@
     "world.item.crafting.SmithingTrimRecipeAccessor",
     "world.level.block.FireBlockMixin",
     "world.level.block.entity.AbstractFurnaceBlockEntityAccessor",
+    "world.level.block.entity.BlockEntityMixin",
     "world.level.block.piston.PistonBaseBlockMixin"
   ],
   "client": [

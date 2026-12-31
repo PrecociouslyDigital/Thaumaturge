@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.HolderLookup;
@@ -23,7 +24,7 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraftforge.common.Tags;
 
 final class SplitConservation {
-    private static final int SETTLE_PASSES = 8;
+    private static final int SETTLE_PASSES = 16;
 
     private final List<Split> splits;
 
@@ -40,7 +41,7 @@ final class SplitConservation {
     static SplitConservation scan(RecipeManager recipes, HolderLookup.Provider registries) {
         List<Uniform> uniforms = new ArrayList<>();
         Set<Join> joins = new HashSet<>();
-        for (RecipeHolder<?> holder : Recipes.getRecipes(recipes)) {
+        for (RecipeHolder<?> holder : AspectRecipes.usable(recipes)) {
             if (holder.value() instanceof CraftingRecipe crafting) {
                 uniformOf(crafting, registries).ifPresent(uniform -> {
                     uniforms.add(uniform);
@@ -59,14 +60,9 @@ final class SplitConservation {
 
     Map<Item, AspectList> settle(Map<Item, AspectList> resolved, Set<Item> declared) {
         Map<Item, AspectList> settled = new HashMap<>();
-        for (Split split : splits) {
-            if (raisesWhole(split, declared)) {
-                AspectList whole = valueOf(split.whole(), resolved, settled);
-                AspectList raised = raise(whole, valueOf(split.part(), resolved, settled), split);
-                if (!raised.equals(whole)) {
-                    settled.put(split.whole(), raised);
-                }
-            }
+        boolean raising = true;
+        for (int pass = 0; pass < SETTLE_PASSES && raising; pass++) {
+            raising = raiseWholes(resolved, declared, settled);
         }
         boolean changed = true;
         for (int pass = 0; pass < SETTLE_PASSES && changed; pass++) {
@@ -85,6 +81,22 @@ final class SplitConservation {
             }
         }
         return settled;
+    }
+
+    private boolean raiseWholes(Map<Item, AspectList> resolved, Set<Item> declared, Map<Item, AspectList> settled) {
+        boolean changed = false;
+        for (Split split : splits) {
+            if (!raisesWhole(split, declared)) {
+                continue;
+            }
+            AspectList whole = valueOf(split.whole(), resolved, settled);
+            AspectList raised = raise(whole, valueOf(split.part(), resolved, settled), split);
+            if (!raised.equals(whole)) {
+                settled.put(split.whole(), raised);
+                changed = true;
+            }
+        }
+        return changed;
     }
 
     private static boolean raisesWhole(Split split, Set<Item> declared) {
@@ -108,8 +120,10 @@ final class SplitConservation {
     private static AspectList cut(AspectList part, AspectList whole, Split split) {
         AspectList result = AspectList.EMPTY;
         for (AspectInstance entry : part.entries()) {
-            int share = whole.amountOf(entry.aspect()) * split.wholes() / split.parts();
-            int amount = Math.min(entry.amount(), share);
+            int available = whole.amountOf(entry.aspect());
+            boolean capped = available >= AspectIndexBuilder.MAX_AMOUNT_PER_ASPECT;
+            int share = available * split.wholes() / split.parts();
+            int amount = capped ? entry.amount() : Math.min(entry.amount(), share);
             if (amount > 0) {
                 result = result.add(entry.aspect(), amount);
             }
@@ -126,7 +140,7 @@ final class SplitConservation {
         ItemStack output;
         List<Ingredient> ingredients;
         try {
-            output = Recipes.getResultItem(recipe, registries);
+            output = Objects.requireNonNullElse(Recipes.getResultItem(recipe, registries), ItemStack.EMPTY);
             ingredients = recipe.getIngredients().stream()
                     .filter(ingredient -> !ingredient.isEmpty())
                     .toList();

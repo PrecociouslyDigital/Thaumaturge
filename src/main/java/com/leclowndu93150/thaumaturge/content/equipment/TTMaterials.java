@@ -29,7 +29,7 @@ public final class TTMaterials {
     public static final Tier TOOL_VOID = new SimpleTier(
             BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
             150,
-            8.0F,
+            12.0F,
             3.0F,
             10,
             () -> Ingredient.of(TTItemTags.INGOTS_VOID_METAL));
@@ -43,7 +43,7 @@ public final class TTMaterials {
     public static final Tier TOOL_PRIMAL_VOID = new SimpleTier(
             BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
             500,
-            8.0F,
+            12.0F,
             4.0F,
             20,
             () -> Ingredient.of(TTItemTags.INGOTS_VOID_METAL));
@@ -63,6 +63,7 @@ public final class TTMaterials {
     public static final int DURABILITY_VOID = 10;
     public static final int DURABILITY_VOID_ROBE = 18;
     public static final int DURABILITY_FORTRESS = 40;
+    public static final int DURABILITY_NETHERITE_FORTRESS = 45;
     public static final int DURABILITY_CULTIST_PLATE = 18;
     public static final int DURABILITY_CULTIST_RANGER = 18;
     public static final int DURABILITY_CULTIST_CAPTAIN = 18;
@@ -134,6 +135,15 @@ public final class TTMaterials {
             3.0F,
             0.0F,
             () -> Ingredient.of(TTItemTags.INGOTS_THAUMIUM),
+            false);
+    public static final ArmorMaterial ARMOR_NETHERITE_FORTRESS = register(
+            "netherite_fortress",
+            defense(3, 6, 8, 3),
+            25,
+            SoundEvents.ARMOR_EQUIP_NETHERITE,
+            3.0F,
+            0.1F,
+            () -> Ingredient.of(Tags.Items.INGOTS_NETHERITE),
             false);
     public static final ArmorMaterial ARMOR_CULTIST_PLATE = register(
             "cultist_plate",

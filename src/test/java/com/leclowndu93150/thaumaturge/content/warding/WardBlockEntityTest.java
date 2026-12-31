@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.common.util.BlockSnapshot;
 import net.minecraftforge.event.level.BlockEvent;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
@@ -133,6 +134,10 @@ class WardBlockEntityTest {
         when(Attachments.getData(chunk, TTAttachments.WARDS.get())).thenReturn(wards);
         when(event.getLevel()).thenReturn(level);
         when(event.getPos()).thenReturn(pos);
+        BlockSnapshot replaced = mock(BlockSnapshot.class);
+        when(replaced.getPos()).thenReturn(pos);
+        when(replaced.getState()).thenReturn(Blocks.AIR.defaultBlockState());
+        when(event.getBlockSnapshot()).thenReturn(replaced);
         when(event.isCanceled()).thenReturn(true, false);
 
         UUID owner = UUID.randomUUID();

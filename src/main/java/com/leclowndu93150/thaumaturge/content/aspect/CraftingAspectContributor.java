@@ -38,7 +38,7 @@ public final class CraftingAspectContributor implements IAspectRecipeContributor
         magic = registries.lookupOrThrow(IAspect.REGISTRY_KEY).getOrThrow(TTAspects.PRAECANTATIO);
         Map<Item, List<Candidate>> map = new HashMap<>();
         int skipped = 0;
-        for (RecipeHolder<?> holder : Recipes.getRecipes(recipes)) {
+        for (RecipeHolder<?> holder : AspectRecipes.usable(recipes)) {
             Recipe<?> recipe = holder.value();
             try {
                 if (recipe instanceof ArcaneCraftingRecipe arcane) {
@@ -73,6 +73,13 @@ public final class CraftingAspectContributor implements IAspectRecipeContributor
         if (list == null) {
             return Optional.empty();
         }
+        List<Candidate> original = list.stream()
+                .filter(candidate -> !RecipeAspectDerivation.consumesItself(item, candidate.ingredients()))
+                .toList();
+        return lightest(original, partial).or(() -> lightest(list, partial));
+    }
+
+    private Optional<AspectList> lightest(List<Candidate> list, IAspectIndex partial) {
         AspectList best = null;
         int bestSize = Integer.MAX_VALUE;
         for (Candidate candidate : list) {

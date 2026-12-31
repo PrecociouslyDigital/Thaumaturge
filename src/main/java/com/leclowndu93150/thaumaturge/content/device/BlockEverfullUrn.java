@@ -1,5 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.device;
 
+import com.leclowndu93150.thaumaturge.platform.capabilities.Capabilities;
+import com.leclowndu93150.thaumaturge.platform.capabilities.CapabilityLookups;
 import com.leclowndu93150.thaumaturge.platform.component.Components;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.platform.component.PotionContents;
@@ -66,11 +68,13 @@ public final class BlockEverfullUrn extends BaseEntityBlock {
             Player player,
             InteractionHand hand,
             BlockHitResult hit) {
-        if (level.isClientSide()) {
-            return ItemInteractionResult.SUCCESS;
-        }
         if (!(level.getBlockEntity(pos) instanceof BlockEntityEverfullUrn urn)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide()) {
+            return stack.is(Items.GLASS_BOTTLE) || holdsFluid(stack)
+                    ? ItemInteractionResult.SUCCESS
+                    : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
             urn.setChanged();
@@ -113,6 +117,10 @@ public final class BlockEverfullUrn extends BaseEntityBlock {
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    private static boolean holdsFluid(ItemStack stack) {
+        return CapabilityLookups.getCapability(stack.copyWithCount(1), Capabilities.FluidHandler.ITEM) != null;
     }
 
     @Override

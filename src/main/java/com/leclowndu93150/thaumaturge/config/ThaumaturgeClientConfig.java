@@ -8,6 +8,7 @@ public final class ThaumaturgeClientConfig {
     public static final ForgeConfigSpec SPEC;
 
     private static final ForgeConfigSpec.BooleanValue SHOW_ASPECTS_BY_DEFAULT;
+    private static final ForgeConfigSpec.BooleanValue SHOW_ASPECT_MEANINGS;
     private static final ForgeConfigSpec.BooleanValue LARGE_TAG_TEXT;
     private static final ForgeConfigSpec.BooleanValue DIAL_BOTTOM;
     private static final ForgeConfigSpec.BooleanValue ELDRITCH_GUARDIAN_FOG;
@@ -16,7 +17,6 @@ public final class ThaumaturgeClientConfig {
     private static final ForgeConfigSpec.BooleanValue TAINTED_LANDS_WATER_FOG;
     private static final ForgeConfigSpec.BooleanValue FLUX_GOO_FOG;
     private static final ForgeConfigSpec.BooleanValue OUTER_LANDS_FOG;
-    // private static final ModConfigSpec.BooleanValue HIDE_RECIPES_IF_MISSING_RESEARCH;
 
     private static final ForgeConfigSpec.BooleanValue DONATOR_CAPE;
 
@@ -26,6 +26,10 @@ public final class ThaumaturgeClientConfig {
         SHOW_ASPECTS_BY_DEFAULT = builder.comment(
                         "When true, item aspects render on tooltips by default and Shift hides them. When false, Shift reveals them.")
                 .define("tooltip.show_aspects_by_default", false);
+
+        SHOW_ASPECT_MEANINGS = builder.comment(
+                        "Show what an aspect means after its name in tooltips, for example Aer (Air).")
+                .define("tooltip.show_aspect_meanings", true);
 
         LARGE_TAG_TEXT = builder.comment(
                         "When true, aspect tag amount and bonus counters render at full font size. When false, they render half-scale to fit narrow GUIs.")
@@ -51,10 +55,6 @@ public final class ThaumaturgeClientConfig {
                         "Donators only: shows your Thaumaturge cape. While it is on, every player on the server sees it.")
                 .define(DONATOR_CAPE_KEY, true);
 
-        /*HIDE_RECIPES_IF_MISSING_RESEARCH = builder
-        .comment("Hide recipes from JEI if you don't have the research for it")
-        .define("jei.hide_recipes_without_research", false);*/
-
         SPEC = builder.build();
     }
 
@@ -62,6 +62,10 @@ public final class ThaumaturgeClientConfig {
 
     public static boolean showAspectsByDefault() {
         return SHOW_ASPECTS_BY_DEFAULT.get();
+    }
+
+    public static boolean showAspectMeanings() {
+        return SHOW_ASPECT_MEANINGS.get();
     }
 
     public static boolean largeTagText() {
@@ -96,9 +100,6 @@ public final class ThaumaturgeClientConfig {
         return OUTER_LANDS_FOG.get();
     }
 
-    /*public static boolean hideRecipesIfMissingResearch(){
-        return HIDE_RECIPES_IF_MISSING_RESEARCH.get();
-    }*/
     public static boolean donatorCape() {
         return DONATOR_CAPE.get();
     }

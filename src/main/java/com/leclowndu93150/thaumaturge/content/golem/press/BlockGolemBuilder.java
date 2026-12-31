@@ -1,6 +1,7 @@
 package com.leclowndu93150.thaumaturge.content.golem.press;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.content.recipe.dust.ReplacedBlockHolder;
 import com.leclowndu93150.thaumaturge.content.research.DeviceGate;
 import com.leclowndu93150.thaumaturge.platform.world.BlockInteractions;
 import com.leclowndu93150.thaumaturge.platform.world.Menus;
@@ -97,7 +98,7 @@ public final class BlockGolemBuilder extends BaseEntityBlock {
             if (pos.equals(broken)) {
                 continue;
             }
-            BlockState counterpart = counterpart(level.getBlockState(pos));
+            BlockState counterpart = counterpart(level, pos);
             if (counterpart != null) {
                 level.setBlock(pos, counterpart, Block.UPDATE_ALL);
             }
@@ -110,12 +111,15 @@ public final class BlockGolemBuilder extends BaseEntityBlock {
         }
     }
 
-    private static @Nullable BlockState counterpart(BlockState placeholder) {
+    private static @Nullable BlockState counterpart(LevelAccessor level, BlockPos pos) {
+        BlockState placeholder = level.getBlockState(pos);
         if (placeholder.is(TTBlocks.PLACEHOLDER_IRON_BARS.value())) {
             return Blocks.IRON_BARS.defaultBlockState();
         }
         if (placeholder.is(TTBlocks.PLACEHOLDER_ANVIL.value())) {
-            return Blocks.ANVIL.defaultBlockState();
+            return level.getBlockEntity(pos) instanceof ReplacedBlockHolder anvil
+                    ? anvil.replacedBlock()
+                    : Blocks.ANVIL.defaultBlockState();
         }
         if (placeholder.is(TTBlocks.PLACEHOLDER_CAULDRON.value())) {
             return Blocks.CAULDRON.defaultBlockState();
