@@ -76,6 +76,7 @@ public final class PechTradeBootstrap {
         add(mage, 5, Items.ENCHANTED_GOLDEN_APPLE);
         add(mage, 5, TTItems.PECH_WAND.get());
         add(mage, 5, TTItems.CURIO_KNOWLEDGE.get());
+        add(mage, 5, TTItems.AMULET_VIS.get());
         add(mage, 5, Items.TOTEM_OF_UNDYING);
         register(ctx, "mage", mage);
 
@@ -97,6 +98,7 @@ public final class PechTradeBootstrap {
         stalker.add(book(5, Enchantments.FLAMING_ARROWS));
         stalker.add(book(5, Enchantments.INFINITY_ARROWS));
         add(stalker, 5, TTItems.CURIO_KNOWLEDGE.get());
+        add(stalker, 5, TTItems.RING_APPRENTICE.get());
         register(ctx, "stalker", stalker);
     }
 

@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.client.RenderTypeHelper;
 import net.minecraftforge.client.model.data.ModelData;
 
-/** Animated crystalizer crystals. */
 public final class EssentiaCrystalizerRenderer implements BlockEntityRenderer<BlockEntityEssentiaCrystalizer> {
     public static final ModelResourceLocation CRYSTAL_MODEL_ID =
             new ModelResourceLocation(TTIds.rl("block/crystalizer_crystal"), "standalone");

@@ -5,7 +5,7 @@ import org.slf4j.event.Level
 
 plugins {
     id("dev.prism")
-    id("com.diffplug.spotless") version "8.9.0"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 fun prop(name: String): String = providers.gradleProperty(name).get()

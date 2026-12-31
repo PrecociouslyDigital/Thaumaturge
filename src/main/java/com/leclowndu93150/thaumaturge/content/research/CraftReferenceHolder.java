@@ -13,7 +13,6 @@ import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Cache of every item a research entry asks the player to craft, rebuilt on datapack sync. */
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class CraftReferenceHolder {
     private static volatile Set<Item> items = Set.of();

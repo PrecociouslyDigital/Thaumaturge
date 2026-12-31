@@ -30,7 +30,6 @@ import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Keeps command-created specimens inert on both sides, including entities with custom lifetimes. */
 @Mod.EventBusSubscriber(modid = TTIds.MODID)
 public final class ShowcaseEntities {
     private static final String MARKER = "thaumaturge_showcase";
@@ -41,7 +40,6 @@ public final class ShowcaseEntities {
 
     static void freeze(Entity entity) {
         entity.addTag(MARKER);
-        // The name style also reaches clients through vanilla entity data and survives world saves.
         entity.setCustomName(entity.getType().getDescription().copy().withStyle(style -> style.withInsertion(MARKER)));
         entity.setCustomNameVisible(true);
         entity.setNoGravity(true);
@@ -106,11 +104,9 @@ public final class ShowcaseEntities {
 
     static int displayTickCount(Entity entity) {
         if (entity instanceof AbstractTaintacle) {
-            // The model animates its emergence from the ground based on entity age.
             return (int) Math.ceil(entity.getBbHeight() * 10.0F);
         }
         if (entity instanceof EntityCultistPortalGreater || entity instanceof EntityCultistPortalLesser) {
-            // The portal renderer scales from zero over its first 50 ticks.
             return 50;
         }
         return 1;

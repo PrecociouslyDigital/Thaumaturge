@@ -16,6 +16,7 @@ import com.leclowndu93150.thaumaturge.content.golem.EntityThaumaturgeGolem;
 import com.leclowndu93150.thaumaturge.content.spell.carrier.SpellBat;
 import com.leclowndu93150.thaumaturge.content.taint.entity.EntityTaintSpore;
 import com.leclowndu93150.thaumaturge.content.taint.entity.EntityTaintSporeSwarmer;
+import com.leclowndu93150.thaumaturge.platform.tags.ConventionTags;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import com.leclowndu93150.thaumaturge.registry.TTEntities;
 import net.minecraft.world.entity.SpawnPlacements;
@@ -50,6 +51,7 @@ public final class TTEntityEvents {
                 SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, reason, pos, random) -> !level.getBiome(pos).is(TTBiomeTags.IS_TAINTED)
+                        && !level.getBiome(pos).is(ConventionTags.Biomes.NO_DEFAULT_MONSTERS)
                         && Monster.checkMonsterSpawnRules(type, level, reason, pos, random),
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(

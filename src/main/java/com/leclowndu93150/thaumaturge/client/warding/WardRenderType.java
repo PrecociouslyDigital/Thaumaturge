@@ -25,7 +25,7 @@ public final class WardRenderType {
             RenderType.CompositeState.builder()
                     .setShaderState(SHADER)
                     .setTextureState(BLOCK_ATLAS)
-                    .setTransparencyState(RenderStateShards.ADDITIVE_TRANSPARENCY)
+                    .setTransparencyState(RenderStateShards.LIGHTNING_TRANSPARENCY)
                     .setDepthTestState(RenderStateShards.LEQUAL_DEPTH_TEST)
                     .setWriteMaskState(RenderStateShards.COLOR_WRITE)
                     .setCullState(RenderStateShards.NO_CULL)

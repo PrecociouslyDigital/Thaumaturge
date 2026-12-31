@@ -215,6 +215,7 @@ public final class TTCreativeTabs {
 
                         output.accept(TTItems.SPA.get());
                         output.accept(TTItems.BATH_SALTS.get());
+                        output.accept(TTItems.PURIFYING_SPLASH_POTION.get());
                         output.accept(TTItems.SANITY_SOAP.get());
 
                         output.accept(TTItems.ALUMENTUM.get());
@@ -488,6 +489,9 @@ public final class TTCreativeTabs {
                         output.accept(TTItems.FORTRESS_HELM.get());
                         output.accept(TTItems.FORTRESS_CHEST.get());
                         output.accept(TTItems.FORTRESS_LEGS.get());
+                        output.accept(TTItems.NETHERITE_FORTRESS_HELM.get());
+                        output.accept(TTItems.NETHERITE_FORTRESS_CHEST.get());
+                        output.accept(TTItems.NETHERITE_FORTRESS_LEGS.get());
                         output.accept(TTItems.VOID_ROBE_HELM.get());
                         output.accept(TTItems.VOID_ROBE_CHEST.get());
                         output.accept(TTItems.VOID_ROBE_LEGS.get());

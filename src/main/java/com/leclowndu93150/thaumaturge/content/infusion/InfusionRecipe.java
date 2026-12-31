@@ -8,8 +8,10 @@ import com.leclowndu93150.thaumaturge.platform.codec.RegistryFriendlyByteBuf;
 import com.leclowndu93150.thaumaturge.platform.codec.StreamCodec;
 import com.leclowndu93150.thaumaturge.platform.codec.VanillaStreamCodecs;
 import com.leclowndu93150.thaumaturge.platform.component.DataComponentPatch;
+import com.leclowndu93150.thaumaturge.platform.component.DataComponents;
 import com.leclowndu93150.thaumaturge.platform.crafting.IngredientCodecs;
 import com.leclowndu93150.thaumaturge.platform.util.Codecs;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -41,6 +43,7 @@ public final class InfusionRecipe implements InfusionJobRecipe {
                             DataComponentPatch.CODEC
                                     .optionalFieldOf("catalyst_patch")
                                     .forGetter(r -> r.catalystPatch),
+                            Codec.BOOL.optionalFieldOf("keep_components", false).forGetter(r -> r.keepsComponents),
                             ResearchGate.CODEC.optionalFieldOf("research").forGetter(r -> r.research))
                     .apply(i, InfusionRecipe::new)),
             recipe -> recipe.result.isPresent() == recipe.catalystPatch.isPresent()
@@ -64,6 +67,7 @@ public final class InfusionRecipe implements InfusionJobRecipe {
                 ByteBufCodecs.VAR_INT.encode(buffer, recipe.instability);
                 RESULT_STREAM_CODEC.encode(buffer, recipe.result);
                 PATCH_STREAM_CODEC.encode(buffer, recipe.catalystPatch);
+                ByteBufCodecs.BOOL.encode(buffer, recipe.keepsComponents);
                 RESEARCH_STREAM_CODEC.encode(buffer, recipe.research);
             },
             buffer -> new InfusionRecipe(
@@ -73,6 +77,7 @@ public final class InfusionRecipe implements InfusionJobRecipe {
                     ByteBufCodecs.VAR_INT.decode(buffer),
                     RESULT_STREAM_CODEC.decode(buffer),
                     PATCH_STREAM_CODEC.decode(buffer),
+                    ByteBufCodecs.BOOL.decode(buffer),
                     RESEARCH_STREAM_CODEC.decode(buffer)));
 
     public static final RecipeSerializer<InfusionRecipe> SERIALIZER =
@@ -84,6 +89,7 @@ public final class InfusionRecipe implements InfusionJobRecipe {
     private final int instability;
     private final Optional<ItemStack> result;
     private final Optional<DataComponentPatch> catalystPatch;
+    private final boolean keepsComponents;
     private final Optional<ResearchGate> research;
 
     public InfusionRecipe(
@@ -93,7 +99,7 @@ public final class InfusionRecipe implements InfusionJobRecipe {
             int instability,
             ItemStack result,
             Optional<ResearchGate> research) {
-        this(catalyst, components, aspects, instability, Optional.of(result), Optional.empty(), research);
+        this(catalyst, components, aspects, instability, Optional.of(result), Optional.empty(), false, research);
     }
 
     public InfusionRecipe(
@@ -103,6 +109,7 @@ public final class InfusionRecipe implements InfusionJobRecipe {
             int instability,
             Optional<ItemStack> result,
             Optional<DataComponentPatch> catalystPatch,
+            boolean keepsComponents,
             Optional<ResearchGate> research) {
         this.catalyst = catalyst;
         this.components = List.copyOf(components);
@@ -110,6 +117,7 @@ public final class InfusionRecipe implements InfusionJobRecipe {
         this.instability = instability;
         this.result = result;
         this.catalystPatch = catalystPatch;
+        this.keepsComponents = keepsComponents;
         this.research = research;
     }
 
@@ -159,14 +167,35 @@ public final class InfusionRecipe implements InfusionJobRecipe {
         return research;
     }
 
+    public boolean patchesCatalyst() {
+        return catalystPatch.isPresent();
+    }
+
+    @Override
+    public boolean setsDamage() {
+        return catalystPatch.stream()
+                .flatMap(patch -> patch.entrySet().stream())
+                .anyMatch(entry -> entry.getKey() == DataComponents.DAMAGE);
+    }
+
     @Override
     public ItemStack assemble(InfusionInput input, HolderLookup.Provider registries) {
         if (result.isPresent()) {
-            return result.get().copy();
+            return keepsComponents
+                    ? upgraded(input.catalyst(), result.get())
+                    : result.get().copy();
         }
         ItemStack out = input.catalyst().copyWithCount(1);
         catalystPatch.ifPresent(patch -> patch.applyTo(out));
         return out;
+    }
+
+    private static ItemStack upgraded(ItemStack catalyst, ItemStack result) {
+        ItemStack upgraded = ItemStacks.transmuteCopy(catalyst, result.getItem(), result.getCount());
+        if (result.hasTag()) {
+            upgraded.getOrCreateTag().merge(result.getTag());
+        }
+        return upgraded;
     }
 
     @Override

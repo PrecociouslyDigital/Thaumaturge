@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.data.tag;
 
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.data.worldgen.biome.TTBiomes;
+import com.leclowndu93150.thaumaturge.platform.tags.ConventionTags;
 import com.leclowndu93150.thaumaturge.registry.TTBiomeTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -24,6 +25,7 @@ public final class TTBiomeTagsProvider extends TagsProvider<Biome> {
 
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
+        tag(ConventionTags.Biomes.NO_DEFAULT_MONSTERS).add(Biomes.MUSHROOM_FIELDS, Biomes.DEEP_DARK);
         tag(TTBiomeTags.HAS_GREATWOOD)
                 .add(Biomes.FOREST)
                 .add(Biomes.FLOWER_FOREST)

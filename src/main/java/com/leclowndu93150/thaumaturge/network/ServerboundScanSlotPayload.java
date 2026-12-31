@@ -3,6 +3,7 @@ package com.leclowndu93150.thaumaturge.network;
 import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanTarget;
 import com.leclowndu93150.thaumaturge.api.research.scan.ScanningManager;
+import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.item.ThaumometerItem;
 import com.leclowndu93150.thaumaturge.content.research.scan.ScanSlots;
 import com.leclowndu93150.thaumaturge.platform.attachment.Attachments;
@@ -19,7 +20,8 @@ import net.minecraft.world.inventory.Slot;
 
 public record ServerboundScanSlotPayload(int slot) implements CustomPacketPayload {
     public static final int SELF = -1;
-    public static final int CHANNEL_TICKS = 25;
+    private static final int CHANNEL_TICKS = 25;
+    private static final int INSTANT_TICKS = 1;
     private static final int LATENCY_ALLOWANCE_TICKS = 5;
 
     public static final Type<ServerboundScanSlotPayload> TYPE = new Type<>(TTIds.rl("scan_slot"));
@@ -27,6 +29,10 @@ public record ServerboundScanSlotPayload(int slot) implements CustomPacketPayloa
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundScanSlotPayload> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.VAR_INT, ServerboundScanSlotPayload::slot, ServerboundScanSlotPayload::new);
+
+    public static int channelTicks() {
+        return ThaumaturgeServerConfig.instantScanning() ? INSTANT_TICKS : CHANNEL_TICKS;
+    }
 
     public static void handle(ServerboundScanSlotPayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
@@ -37,7 +43,7 @@ public record ServerboundScanSlotPayload(int slot) implements CustomPacketPayloa
             long now = player.level().getGameTime();
             if (!(menu.getCarried().getItem() instanceof ThaumometerItem)
                     || now - Attachments.getData(player, TTAttachments.SLOT_SCAN_TIME)
-                            < CHANNEL_TICKS - LATENCY_ALLOWANCE_TICKS) {
+                            < channelTicks() - LATENCY_ALLOWANCE_TICKS) {
                 return;
             }
             Attachments.setData(player, TTAttachments.SLOT_SCAN_TIME, now);

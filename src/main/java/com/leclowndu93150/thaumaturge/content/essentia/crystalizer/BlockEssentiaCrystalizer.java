@@ -25,7 +25,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-/** Automated essentia-to-crystal endpoint. */
 public final class BlockEssentiaCrystalizer extends BaseEntityBlock {
     private static final VoxelShape BODY = Shapes.or(
             Block.box(5.0, 0.0, 5.0, 11.0, 1.0, 11.0),

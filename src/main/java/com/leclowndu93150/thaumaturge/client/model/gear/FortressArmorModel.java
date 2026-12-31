@@ -1,6 +1,8 @@
 package com.leclowndu93150.thaumaturge.client.model.gear;
 
 import com.leclowndu93150.thaumaturge.content.equipment.FortressArmorItem;
+import java.util.List;
+import java.util.Optional;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -15,8 +17,7 @@ import net.minecraft.world.item.ItemStack;
 public final class FortressArmorModel extends AbstractTTArmorModel {
     private static final int TEXTURE_WIDTH = 256;
     private static final int TEXTURE_HEIGHT = 128;
-    private static final int MASK_U = 42;
-    private static final int[] MASK_V = {20, 11, 2};
+    private static final int[][] MASK_UV = {{42, 20}, {42, 11}, {42, 2}, {16, 68}, {130, 80}, {130, 90}};
     private static final String PART_MASK_PREFIX = "mask_";
     private static final String BROW = "brow";
     private static final String CREST = "crest";
@@ -24,11 +25,29 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
     private static final String HIP = "hip";
     private static final String SKIRT = "skirt";
 
-    private final ModelPart[] masks = new ModelPart[MASK_V.length];
+    private static final int PAIR = 2;
+    private static final int FULL_SET = 3;
+    private static final List<SetPart> SET_PARTS = List.of(
+            new SetPart(PAIR, "head", PlateHelmet.HELMET, BROW, "left_flap"),
+            new SetPart(PAIR, "head", PlateHelmet.HELMET, BROW, "right_flap"),
+            new SetPart(FULL_SET, "head", PlateHelmet.HELMET, BROW, CREST),
+            new SetPart(PAIR, "body", CHESTPLATE, "satchel"),
+            new SetPart(PAIR, "right_arm", "right_shoulder", "right_sleeve", "right_pauldron"),
+            new SetPart(
+                    FULL_SET, "right_arm", "right_shoulder", "right_sleeve", "right_pauldron", "right_pauldron_edge"),
+            new SetPart(PAIR, "left_arm", "left_shoulder", "left_sleeve", "left_pauldron"),
+            new SetPart(FULL_SET, "left_arm", "left_shoulder", "left_sleeve", "left_pauldron", "left_pauldron_edge"),
+            new SetPart(FULL_SET, "body", HIP, SKIRT, "scroll"),
+            new SetPart(PAIR, "right_leg", "right_tasset", "right_greave"),
+            new SetPart(PAIR, "left_leg", "left_tasset", "left_greave"));
+
+    private final ModelPart root;
+    private final ModelPart[] masks = new ModelPart[MASK_UV.length];
     private final ModelPart goggles;
 
     public FortressArmorModel(ModelPart root) {
         super(root);
+        this.root = root;
         ModelPart mask = head.getChild(PlateHelmet.HELMET).getChild(PlateHelmet.MASK);
         for (int i = 0; i < masks.length; i++) {
             masks[i] = mask.getChild(maskName(i));
@@ -53,6 +72,14 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
             masks[i].visible = selected == i;
         }
         goggles.visible = FortressArmorItem.hasGoggles(helmet);
+        showSetParts(FortressArmorItem.countWorn(
+                helmet, entity.getItemBySlot(EquipmentSlot.CHEST), entity.getItemBySlot(EquipmentSlot.LEGS)));
+    }
+
+    private void showSetParts(int worn) {
+        for (SetPart part : SET_PARTS) {
+            part.find(root).ifPresent(found -> found.visible = worn >= part.pieces());
+        }
     }
 
     public static LayerDefinition createHead() {
@@ -87,9 +114,10 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
                         .addBox(-2.0F, -2.0F, -1.0F, 4.0F, 4.0F, 2.0F, new CubeDeformation(-0.5F)),
                 PartPose.offsetAndRotation(0.0F, -0.25F, -1.0F, 0.0F, 0.0F, 0.7854F));
         PartDefinition mask = PlateHelmet.mask(helmet);
-        for (int i = 0; i < MASK_V.length; i++) {
-            PlateHelmet.visor(mask, maskName(i), MASK_U, MASK_V[i]);
+        for (int i = 0; i < MASK_UV.length; i++) {
+            PlateHelmet.visor(mask, maskName(i), MASK_UV[i][0], MASK_UV[i][1]);
         }
+        pigFace(mask.getChild(maskName(FortressArmorItem.PIGLIN_MASK)));
         PlateHelmet.goggles(mask);
         return finish(mesh);
     }
@@ -139,16 +167,20 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
                         .texOffs(88, 46)
                         .addBox(0.0F, 5.75F, -2.5F, 2.0F, 3.0F, 5.0F, new CubeDeformation(-0.2F)),
                 PartPose.offset(0.0F, -0.25F, 0.0F));
-        rightSleeve.addOrReplaceChild(
+        PartDefinition rightPauldron = rightSleeve.addOrReplaceChild(
                 "right_pauldron",
                 CubeListBuilder.create()
                         .texOffs(55, 32)
-                        .addBox(-4.0F, -4.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.25F))
+                        .addBox(-4.0F, -4.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.25F)),
+                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.0013F, 0.0227F, 0.4343F));
+        rightPauldron.addOrReplaceChild(
+                "right_pauldron_edge",
+                CubeListBuilder.create()
                         .texOffs(39, 32)
                         .addBox(-3.5F, -1.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.26F))
                         .texOffs(39, 32)
                         .addBox(-3.0F, 1.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.27F)),
-                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.0013F, 0.0227F, 0.4343F));
+                PartPose.ZERO);
         PartDefinition leftShoulder = root.getChild("left_arm")
                 .addOrReplaceChild(
                         "left_shoulder",
@@ -170,13 +202,17 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
                         .addBox(-2.0F, 5.5F, -2.5F, 2.0F, 3.0F, 5.0F, new CubeDeformation(-0.2F))
                         .mirror(false),
                 PartPose.ZERO);
-        leftSleeve.addOrReplaceChild(
+        PartDefinition leftPauldron = leftSleeve.addOrReplaceChild(
                 "left_pauldron",
                 CubeListBuilder.create()
                         .texOffs(55, 32)
                         .mirror()
                         .addBox(2.0F, -4.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.25F))
-                        .mirror(false)
+                        .mirror(false),
+                PartPose.offsetAndRotation(0.0F, -0.25F, 0.0F, -0.0013F, -0.0227F, -0.4343F));
+        leftPauldron.addOrReplaceChild(
+                "left_pauldron_edge",
+                CubeListBuilder.create()
                         .texOffs(39, 32)
                         .mirror()
                         .addBox(1.5F, -1.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.26F))
@@ -185,7 +221,7 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
                         .mirror()
                         .addBox(1.0F, 1.0F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.27F))
                         .mirror(false),
-                PartPose.offsetAndRotation(0.0F, -0.25F, 0.0F, -0.0013F, -0.0227F, -0.4343F));
+                PartPose.ZERO);
         return finish(mesh);
     }
 
@@ -270,6 +306,57 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
         return finish(mesh);
     }
 
+    private static void pigFace(PartDefinition face) {
+        face.addOrReplaceChild(
+                "snout",
+                CubeListBuilder.create()
+                        .texOffs(20, 78)
+                        .addBox(-3.0F, -2.0F, -1.0F, 6.0F, 4.0F, 2.0F, new CubeDeformation(-0.4F)),
+                PartPose.offset(-4.0F, 1.787F, 0.346F));
+        face.addOrReplaceChild(
+                "left_tusk_root",
+                CubeListBuilder.create()
+                        .texOffs(24, 84)
+                        .addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.2F)),
+                PartPose.offsetAndRotation(-1.0F, 4.028F, 0.149F, 0.1656F, -0.4346F, 0.0406F));
+        face.addOrReplaceChild(
+                "left_tusk",
+                CubeListBuilder.create()
+                        .texOffs(24, 84)
+                        .addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.25F)),
+                PartPose.offsetAndRotation(-0.303F, 3.649F, -1.318F, -0.7071F, -0.4346F, 0.0406F));
+        face.addOrReplaceChild(
+                "left_tusk_tip",
+                CubeListBuilder.create()
+                        .texOffs(25, 84)
+                        .addBox(-0.5F, -0.5F, -1.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.1F)),
+                PartPose.offsetAndRotation(-0.213F, 2.328F, -1.397F, -0.803F, 0.1192F, 0.6127F));
+        face.addOrReplaceChild(
+                "right_tusk_root",
+                CubeListBuilder.create()
+                        .texOffs(24, 84)
+                        .mirror()
+                        .addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.2F))
+                        .mirror(false),
+                PartPose.offsetAndRotation(-7.0F, 4.028F, 0.149F, 0.1656F, 0.4346F, -0.0406F));
+        face.addOrReplaceChild(
+                "right_tusk",
+                CubeListBuilder.create()
+                        .texOffs(24, 84)
+                        .mirror()
+                        .addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(-0.25F))
+                        .mirror(false),
+                PartPose.offsetAndRotation(-7.697F, 3.649F, -1.318F, -0.7071F, 0.4346F, -0.0406F));
+        face.addOrReplaceChild(
+                "right_tusk_tip",
+                CubeListBuilder.create()
+                        .texOffs(25, 84)
+                        .mirror()
+                        .addBox(-0.5F, -0.5F, -1.0F, 1.0F, 1.0F, 2.0F, new CubeDeformation(-0.1F))
+                        .mirror(false),
+                PartPose.offsetAndRotation(-7.787F, 2.328F, -1.397F, -0.803F, -0.1192F, -0.6127F));
+    }
+
     private static String maskName(int index) {
         return PART_MASK_PREFIX + index;
     }
@@ -282,10 +369,23 @@ public final class FortressArmorModel extends AbstractTTArmorModel {
         MeshDefinition mesh = KnightArmorModel.emptyMesh();
         PartDefinition mask = KnightArmorModel.emptyChild(
                 KnightArmorModel.emptyChild(mesh.getRoot().getChild("head"), PlateHelmet.HELMET), PlateHelmet.MASK);
-        for (int i = 0; i < MASK_V.length; i++) {
+        for (int i = 0; i < MASK_UV.length; i++) {
             mask.addOrReplaceChild(maskName(i), CubeListBuilder.create(), PartPose.ZERO);
         }
         mask.addOrReplaceChild(PlateHelmet.GOGGLES, CubeListBuilder.create(), PartPose.ZERO);
         return mesh;
+    }
+
+    private record SetPart(int pieces, String... path) {
+        private Optional<ModelPart> find(ModelPart root) {
+            ModelPart part = root;
+            for (String name : path) {
+                if (!part.hasChild(name)) {
+                    return Optional.empty();
+                }
+                part = part.getChild(name);
+            }
+            return Optional.of(part);
+        }
     }
 }

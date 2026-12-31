@@ -1,44 +1,30 @@
 package com.leclowndu93150.thaumaturge.client.model.gear;
 
-import java.util.EnumSet;
-import java.util.Set;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 
 public final class RobeArmorModel extends AbstractTTArmorModel {
     private static final int TEXTURE_WIDTH = 128;
     private static final int TEXTURE_HEIGHT = 128;
-    private static final float DEGREES_TO_RADIANS = (float) (Math.PI / 180.0);
-    private static final float TAIL_REST = 6.0F * DEGREES_TO_RADIANS;
-    private static final float HEM_REST = 4.0F * DEGREES_TO_RADIANS;
-    private static final float LEG_PUSH = 1.25F;
-    private static final float CROUCH_LIFT = 0.5F;
-    private static final float TRAILING_LIFT = 0.65F;
-    private static final Set<Direction> SKIP_SOUTH =
-            EnumSet.of(Direction.NORTH, Direction.EAST, Direction.WEST, Direction.DOWN, Direction.UP);
-    private static final Set<Direction> SKIP_NORTH =
-            EnumSet.of(Direction.EAST, Direction.SOUTH, Direction.WEST, Direction.DOWN, Direction.UP);
-    private static final String[] SIDES = {"right", "left"};
 
-    private final ModelPart rightTail;
-    private final ModelPart rightHem;
-    private final ModelPart leftTail;
-    private final ModelPart leftHem;
+    private final ModelPart front;
+    private final ModelPart frontEnd;
+    private final ModelPart back;
+    private final ModelPart backEnd;
 
     public RobeArmorModel(ModelPart root) {
         super(root);
-        rightTail = body.getChild("tail_right_upper");
-        rightHem = rightTail.getChild("tail_right_lower");
-        leftTail = body.getChild("tail_left_upper");
-        leftHem = leftTail.getChild("tail_left_lower");
+        front = body.getChild("front");
+        frontEnd = front.getChild("front_end");
+        back = body.getChild("back");
+        backEnd = back.getChild("back_end");
     }
 
     @Override
@@ -50,198 +36,241 @@ public final class RobeArmorModel extends AbstractTTArmorModel {
             float netHeadYaw,
             float headPitch) {
         super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        ArmorCloth.Motion motion = ArmorCloth.sample(entity, limbSwing, limbSwingAmount, ageInTicks);
         if (entity instanceof ArmorStand) {
             return;
         }
-        float speed = Mth.clamp(limbSwingAmount, 0.0F, 1.0F);
-        float flutter = Mth.sin(ageInTicks * 0.16F) * (0.012F + speed * 0.028F);
-        float trailing = entity.isFallFlying() || entity.isVisuallySwimming() ? TRAILING_LIFT : 0.0F;
-        float stride = Math.abs(Mth.cos(limbSwing * 0.6662F)) * speed;
-        float crouch = entity.isCrouching() ? 1.0F : 0.0F;
-        swingTail(rightTail, rightHem, rightLeg, new Motion(stride, crouch, flutter, trailing));
-        swingTail(leftTail, leftHem, leftLeg, new Motion(stride, crouch, -flutter, trailing));
-    }
-
-    private void swingTail(ModelPart tail, ModelPart hem, ModelPart leg, Motion motion) {
-        float stride = motion.stride();
-        float crouch = motion.crouch();
-        float flutter = motion.flutter();
-        float backLeg = Math.max(0.0F, leg.xRot - body.xRot);
-        tail.xRot = TAIL_REST + backLeg * LEG_PUSH + stride * 0.1F + flutter + crouch * CROUCH_LIFT + motion.trailing();
-        hem.xRot = HEM_REST + stride * 0.12F + flutter * 1.5F;
-    }
-
-    private record Motion(float stride, float crouch, float flutter, float trailing) {}
-
-    private record Cube(int u, int v, float x, float y, float z, float w, float h, float d, Set<Direction> faces) {
-        static Cube of(int u, int v, float x, float y, float z, float w, float h, float d) {
-            return new Cube(u, v, x, y, z, w, h, d, null);
-        }
-
-        static Cube faced(Set<Direction> faces, int u, int v, float x, float y, float z, float w, float h, float d) {
-            return new Cube(u, v, x, y, z, w, h, d, faces);
-        }
-
-        void addTo(CubeListBuilder builder) {
-            builder.texOffs(u, v);
-            if (faces == null) {
-                builder.addBox(x, y, z, w, h, d);
-            } else {
-                builder.addBox(x, y, z, w, h, d, faces);
-            }
-        }
-    }
-
-    private static PartDefinition part(PartDefinition parent, String name, PartPose pose, Cube... cubes) {
-        CubeListBuilder builder = CubeListBuilder.create();
-        for (Cube cube : cubes) {
-            cube.addTo(builder);
-        }
-        return parent.addOrReplaceChild(name, builder, pose);
-    }
-
-    private static PartPose at(float x, float y, float z) {
-        return PartPose.offset(x, y, z);
-    }
-
-    private static PartPose tilted(float x, float y, float z, float rx, float ry, float rz) {
-        return PartPose.offsetAndRotation(x, y, z, rx, ry, rz);
+        ArmorCloth.hangFront(front, frontEnd, Math.min(rightLeg.xRot, leftLeg.xRot), body, motion);
+        ArmorCloth.hangBack(back, backEnd, Math.max(rightLeg.xRot, leftLeg.xRot), body, motion);
     }
 
     public static LayerDefinition createHead() {
         MeshDefinition mesh = createMesh();
-        PartDefinition hood = part(
-                mesh.getRoot(),
+        PartDefinition root = mesh.getRoot();
+        PartDefinition head = root.addOrReplaceChild(
                 "head",
-                at(0.0F, 0.0F, 0.0F),
-                Cube.of(1, 1, -4.75F, -8.75F, -4.5F, 9.5F, 9.0F, 9.0F),
-                Cube.of(1, 20, -5.0F, -7.375F, -5.0F, 10.0F, 1.0F, 10.0F),
-                Cube.faced(SKIP_SOUTH, 42, 20, -1.0F, -7.875F, -5.25F, 2.0F, 2.0F, 0.5F),
-                Cube.of(48, 20, -5.125F, -6.5F, -4.25F, 0.5F, 6.5F, 6.0F),
-                Cube.of(62, 20, 4.625F, -6.5F, -4.25F, 0.5F, 6.5F, 6.0F));
-        part(
-                hood,
-                "hood_peak_upper",
-                tilted(0.0F, -8.5F, 4.5F, 0.3490659F, 0.0F, 0.0F),
-                Cube.of(71, 59, -3.5F, -0.25F, -0.5F, 7.0F, 5.5F, 1.5F));
-        part(
-                hood,
-                "hood_peak_lower",
-                tilted(0.0F, -5.0F, 5.0F, 0.5934119F, 0.0F, 0.0F),
-                Cube.of(89, 59, -2.5F, 0.5F, 0.0F, 5.0F, 4.0F, 1.0F));
+                CubeListBuilder.create()
+                        .texOffs(5, 47)
+                        .addBox(-4.5F, -8.5F, -4.5F, 9.0F, 9.0F, 9.0F, new CubeDeformation(0.25F)),
+                PartPose.ZERO);
+        head.addOrReplaceChild(
+                "peak",
+                CubeListBuilder.create().texOffs(15, 65).addBox(-4.0F, -5.0F, -1.0F, 5.0F, 5.0F, 3.0F),
+                PartPose.offsetAndRotation(1.5F, -2.0F, 4.0F, -0.2618F, 0.0F, 0.0F));
+        head.addOrReplaceChild(
+                "peak_tip",
+                CubeListBuilder.create().texOffs(16, 73).addBox(-4.0F, -5.0F, -1.0F, 4.0F, 4.0F, 3.0F),
+                PartPose.offsetAndRotation(2.0F, 0.0F, 4.5F, -0.48F, 0.0F, 0.0F));
         return LayerDefinition.create(mesh, TEXTURE_WIDTH, TEXTURE_HEIGHT);
     }
 
     public static LayerDefinition createChest() {
         MeshDefinition mesh = createMesh();
         PartDefinition root = mesh.getRoot();
-        PartDefinition torso = part(
-                root,
+        PartDefinition body = root.addOrReplaceChild(
                 "body",
-                at(0.0F, 0.0F, 0.0F),
-                Cube.of(39, 1, -4.5F, 0.25F, -2.5F, 9.0F, 10.5F, 5.0F),
-                Cube.of(68, 1, -4.75F, 10.375F, -2.75F, 9.5F, 1.5F, 5.5F),
-                Cube.faced(SKIP_SOUTH, 82, 20, -2.5F, 1.25F, -3.375F, 5.0F, 7.0F, 0.5F),
-                Cube.faced(SKIP_NORTH, 94, 20, -4.25F, -0.25F, 2.5625F, 8.5F, 10.5F, 0.5F),
-                Cube.faced(SKIP_SOUTH, 104, 47, -1.0F, 10.125F, -3.0F, 2.0F, 2.0F, 0.5F),
-                Cube.of(110, 47, -4.375F, 11.75F, -3.375F, 2.5F, 3.0F, 1.5F),
-                Cube.of(119, 47, 1.875F, 11.75F, -3.375F, 2.5F, 3.0F, 1.5F));
-        part(
-                torso,
-                "sash",
-                tilted(0.0F, 6.0F, -2.625F, 0.0F, 0.0F, -0.6108652F),
-                Cube.faced(SKIP_SOUTH, 76, 20, -1.0F, -7.0F, -0.25F, 2.0F, 13.5F, 0.5F));
-        part(
-                torso,
-                "back_scroll",
-                tilted(0.0F, 8.75F, 4.3F, 0.0F, 0.0F, -0.19F),
-                Cube.of(102, 59, -3.75F, -1.25F, -1.25F, 7.5F, 2.5F, 2.5F));
-        part(
-                torso,
-                "void_tome",
-                tilted(-5.75F, 12.6F, 0.25F, 1.5707964F, 1.3507963F, 1.6907964F),
-                Cube.of(1, 72, -2.5F, 0.0F, -1.0F, 5.0F, 7.0F, 2.0F));
-        PartDefinition rightUpper = part(
-                torso,
-                "tail_right_upper",
-                tilted(-2.25F, 11.25F, 3.0F, 0.1047198F, 0.0F, 0.0F),
-                Cube.of(1, 59, -1.5F, 0.0F, -0.125F, 3.0F, 7.0F, 0.5F));
-        part(
-                rightUpper,
-                "tail_right_lower",
-                tilted(0.0F, 7.0F, 0.0F, 0.0698132F, 0.0F, 0.0F),
-                Cube.of(9, 59, -1.25F, -0.125F, -0.0625F, 2.5F, 6.0F, 0.5F));
-        PartDefinition leftUpper = part(
-                torso,
-                "tail_left_upper",
-                tilted(2.25F, 11.25F, 3.0F, 0.1047198F, 0.0F, 0.0F),
-                Cube.of(16, 59, -1.5F, 0.0F, -0.125F, 3.0F, 7.0F, 0.5F));
-        part(
-                leftUpper,
-                "tail_left_lower",
-                tilted(0.0F, 7.0F, 0.0F, 0.0698132F, 0.0F, 0.0F),
-                Cube.of(24, 59, -1.25F, -0.125F, -0.0625F, 2.5F, 6.0F, 0.5F));
-        part(
-                root,
+                CubeListBuilder.create()
+                        .texOffs(64, 33)
+                        .addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.45F))
+                        .texOffs(0, 5)
+                        .addBox(-4.0F, 1.5F, -4.0F, 8.0F, 8.0F, 2.0F, new CubeDeformation(-0.25F))
+                        .texOffs(0, 21)
+                        .addBox(-4.0F, 1.0F, 2.0F, 8.0F, 10.0F, 2.0F, new CubeDeformation(-0.25F))
+                        .texOffs(22, 17)
+                        .addBox(-5.0F, 6.0F, -3.5F, 10.0F, 4.0F, 7.0F, new CubeDeformation(-0.5F))
+                        .texOffs(22, 17)
+                        .addBox(-5.0F, 1.0F, -3.5F, 10.0F, 4.0F, 7.0F, new CubeDeformation(-0.5F))
+                        .texOffs(1, 36)
+                        .addBox(-2.5F, 3.35F, -4.25F, 5.0F, 5.0F, 1.0F, new CubeDeformation(-0.2F)),
+                PartPose.ZERO);
+        body.addOrReplaceChild(
+                "collar",
+                CubeListBuilder.create()
+                        .texOffs(61, 49)
+                        .addBox(-4.0F, -1.0F, -3.5F, 8.0F, 2.0F, 7.0F, new CubeDeformation(0.6F)),
+                PartPose.offsetAndRotation(0.0F, 1.0F, 0.5F, 0.1745F, 0.0F, 0.0F));
+        body.addOrReplaceChild(
+                "book",
+                CubeListBuilder.create()
+                        .texOffs(22, 31)
+                        .addBox(-3.0F, -4.0F, -1.5F, 6.0F, 8.0F, 3.0F, new CubeDeformation(-0.5F)),
+                PartPose.offsetAndRotation(-0.25F, 6.25F, 4.75F, 0.0F, 0.0F, 0.6109F));
+        PartDefinition rightArm = root.addOrReplaceChild(
                 "right_arm",
-                at(-5.0F, 2.0F, 0.0F),
-                Cube.of(86, 35, -3.75F, -2.375F, -2.75F, 5.0F, 3.5F, 5.5F),
-                Cube.of(108, 35, -3.375F, 1.25F, -2.375F, 4.5F, 6.0F, 4.5F),
-                Cube.of(20, 47, -3.5F, 9.0625F, -2.625F, 5.0F, 1.0F, 5.0F),
-                Cube.of(62, 47, -3.5F, 7.3125F, -2.625F, 5.0F, 1.0F, 5.0F));
-        PartDefinition sleeve = part(
-                root,
+                CubeListBuilder.create()
+                        .texOffs(88, 33)
+                        .addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.29F))
+                        .texOffs(89, 49)
+                        .addBox(-2.5F, 5.25F, 2.0F, 3.0F, 5.0F, 1.0F)
+                        .texOffs(97, 49)
+                        .addBox(-2.0F, 7.25F, 2.5F, 2.0F, 3.0F, 1.0F, new CubeDeformation(-0.1F))
+                        .texOffs(50, 0)
+                        .addBox(-5.0F, -4.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(-1.7F)),
+                PartPose.offset(-5.0F, 2.0F, 0.0F));
+        rightArm.addOrReplaceChild(
+                "right_pauldron",
+                CubeListBuilder.create()
+                        .texOffs(61, 19)
+                        .addBox(-3.0F, -2.0F, -3.0F, 6.0F, 4.0F, 6.0F, new CubeDeformation(-0.5F)),
+                PartPose.offsetAndRotation(-1.31F, -1.41F, 0.0F, 0.0F, 0.0F, -0.1745F));
+        rightArm.addOrReplaceChild(
+                "right_pauldron_guard",
+                CubeListBuilder.create().texOffs(41, 29).addBox(1.0F, -2.0F, -3.0F, 1.0F, 5.0F, 6.0F),
+                PartPose.offsetAndRotation(-1.5F, -3.22F, 0.0F, 0.0F, 0.0F, -0.1745F));
+        rightArm.addOrReplaceChild(
+                "right_lame",
+                CubeListBuilder.create()
+                        .texOffs(40, 40)
+                        .addBox(-3.25F, 0.25F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.5F))
+                        .texOffs(40, 40)
+                        .addBox(-2.75F, 2.25F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.51F)),
+                PartPose.offsetAndRotation(-0.5F, -0.25F, 0.0F, 0.0F, 0.0F, 0.1745F));
+        PartDefinition leftArm = root.addOrReplaceChild(
                 "left_arm",
-                at(5.0F, 2.0F, 0.0F),
-                Cube.of(1, 35, -1.375F, -3.0F, -2.875F, 5.5F, 4.0F, 6.0F),
-                Cube.of(25, 35, 3.875F, -3.5F, -2.75F, 0.5F, 3.5F, 5.5F),
-                Cube.of(1, 47, -1.125F, 1.25F, -2.375F, 4.5F, 6.0F, 4.5F),
-                Cube.of(41, 47, -1.5F, 9.0625F, -2.625F, 5.0F, 1.0F, 5.0F),
-                Cube.of(83, 47, -1.5F, 7.3125F, -2.625F, 5.0F, 1.0F, 5.0F));
-        part(
-                sleeve,
-                "pauldron_lame_left0",
-                tilted(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, -0.4363323F),
-                Cube.of(38, 35, 3.375F, -1.0F, -3.5F, 1.0F, 3.5F, 7.0F));
-        part(
-                sleeve,
-                "pauldron_lame_left1",
-                tilted(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, -0.4363323F),
-                Cube.of(55, 35, 2.5F, 1.0F, -3.25F, 1.0F, 3.5F, 6.5F));
-        part(
-                sleeve,
-                "pauldron_lame_left2",
-                tilted(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, -0.4363323F),
-                Cube.of(71, 35, 1.625F, 3.0F, -3.0F, 1.0F, 3.5F, 6.0F));
+                CubeListBuilder.create()
+                        .texOffs(88, 33)
+                        .mirror()
+                        .addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.29F))
+                        .mirror(false)
+                        .texOffs(89, 49)
+                        .mirror()
+                        .addBox(-0.5F, 5.25F, 2.0F, 3.0F, 5.0F, 1.0F)
+                        .mirror(false)
+                        .texOffs(97, 49)
+                        .mirror()
+                        .addBox(0.0F, 7.25F, 2.5F, 2.0F, 3.0F, 1.0F, new CubeDeformation(-0.1F))
+                        .mirror(false)
+                        .texOffs(50, 0)
+                        .mirror()
+                        .addBox(-3.0F, -4.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(-1.7F))
+                        .mirror(false),
+                PartPose.offset(5.0F, 2.0F, 0.0F));
+        leftArm.addOrReplaceChild(
+                "left_pauldron",
+                CubeListBuilder.create()
+                        .texOffs(61, 19)
+                        .mirror()
+                        .addBox(-3.0F, -2.0F, -3.0F, 6.0F, 4.0F, 6.0F, new CubeDeformation(-0.5F))
+                        .mirror(false),
+                PartPose.offsetAndRotation(1.31F, -1.41F, 0.0F, 0.0F, 0.0F, 0.1745F));
+        leftArm.addOrReplaceChild(
+                "left_pauldron_guard",
+                CubeListBuilder.create()
+                        .texOffs(41, 29)
+                        .mirror()
+                        .addBox(-2.0F, -2.0F, -3.0F, 1.0F, 5.0F, 6.0F)
+                        .mirror(false),
+                PartPose.offsetAndRotation(1.5F, -3.22F, 0.0F, 0.0F, 0.0F, 0.1745F));
+        leftArm.addOrReplaceChild(
+                "left_lame",
+                CubeListBuilder.create()
+                        .texOffs(40, 40)
+                        .mirror()
+                        .addBox(1.25F, 0.25F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.5F))
+                        .mirror(false)
+                        .texOffs(40, 40)
+                        .mirror()
+                        .addBox(0.75F, 2.25F, -3.0F, 2.0F, 4.0F, 6.0F, new CubeDeformation(-0.51F))
+                        .mirror(false),
+                PartPose.offsetAndRotation(0.5F, -0.25F, 0.0F, 0.0F, 0.0F, -0.1745F));
+        PartDefinition front = body.addOrReplaceChild(
+                "front",
+                CubeListBuilder.create()
+                        .texOffs(90, 14)
+                        .addBox(-3.0F, -0.25F, -0.5F, 6.0F, 7.0F, 1.0F, new CubeDeformation(-0.2F)),
+                PartPose.offsetAndRotation(0.0F, 12.5F, -3.0F, -0.0873F, 0.0F, 0.0F));
+        front.addOrReplaceChild(
+                "front_end",
+                CubeListBuilder.create()
+                        .texOffs(90, 22)
+                        .addBox(-3.0F, -0.25F, -0.5F, 6.0F, 3.0F, 1.0F, new CubeDeformation(-0.2F))
+                        .texOffs(91, 26)
+                        .addBox(-2.5F, 2.25F, -0.5F, 5.0F, 2.0F, 1.0F, new CubeDeformation(-0.2F)),
+                PartPose.offsetAndRotation(0.0F, 6.5F, 0.0F, -0.0873F, 0.0F, 0.0F));
+        PartDefinition back = body.addOrReplaceChild(
+                "back",
+                CubeListBuilder.create()
+                        .texOffs(90, 14)
+                        .addBox(-3.0F, -0.25F, -0.5F, 6.0F, 7.0F, 1.0F, new CubeDeformation(-0.2F)),
+                PartPose.offsetAndRotation(0.0F, 12.5F, 3.0F, -0.0873F, 3.1416F, 0.0F));
+        back.addOrReplaceChild(
+                "back_end",
+                CubeListBuilder.create()
+                        .texOffs(90, 22)
+                        .addBox(-3.0F, -0.25F, -0.5F, 6.0F, 3.0F, 1.0F, new CubeDeformation(-0.2F))
+                        .texOffs(91, 26)
+                        .addBox(-2.5F, 2.25F, -0.5F, 5.0F, 2.0F, 1.0F, new CubeDeformation(-0.2F)),
+                PartPose.offsetAndRotation(0.0F, 6.5F, 0.0F, -0.0873F, 0.0F, 0.0F));
         return LayerDefinition.create(mesh, TEXTURE_WIDTH, TEXTURE_HEIGHT);
     }
 
     public static LayerDefinition createLegs() {
         MeshDefinition mesh = createMesh();
         PartDefinition root = mesh.getRoot();
-        part(
-                root,
+        root.addOrReplaceChild(
+                "body",
+                CubeListBuilder.create()
+                        .texOffs(91, 0)
+                        .addBox(-5.0F, 9.5F, -3.5F, 10.0F, 4.0F, 7.0F, new CubeDeformation(-0.4F)),
+                PartPose.ZERO);
+        PartDefinition rightLeg = root.addOrReplaceChild(
                 "right_leg",
-                at(-1.9F, 12.0F, 0.0F),
-                Cube.faced(SKIP_SOUTH, 31, 59, -1.975F, 5.0F, -2.4375F, 3.5F, 4.5F, 0.5F),
-                Cube.of(49, 59, -2.725F, 0.0F, -2.25F, 0.5F, 7.0F, 4.5F));
-        part(
-                root,
+                CubeListBuilder.create()
+                        .texOffs(88, 33)
+                        .addBox(-2.0F, 0.0F, -2.0F, 4.0F, 9.0F, 4.0F, new CubeDeformation(0.3F)),
+                PartPose.offset(-1.9F, 12.0F, 0.0F));
+        PartDefinition leftLeg = root.addOrReplaceChild(
                 "left_leg",
-                at(1.9F, 12.0F, 0.0F),
-                Cube.faced(SKIP_SOUTH, 40, 59, -1.525F, 5.0F, -2.4375F, 3.5F, 4.5F, 0.5F),
-                Cube.of(60, 59, 2.225F, 0.0F, -2.25F, 0.5F, 7.0F, 4.5F));
+                CubeListBuilder.create()
+                        .texOffs(88, 33)
+                        .mirror()
+                        .addBox(-2.0F, 0.0F, -2.0F, 4.0F, 9.0F, 4.0F, new CubeDeformation(0.29F))
+                        .mirror(false),
+                PartPose.offset(1.9F, 12.0F, 0.0F));
+        rightLeg.addOrReplaceChild(
+                "right_cloak",
+                CubeListBuilder.create().texOffs(105, 32).addBox(-2.0F, 1.0F, -2.5F, 5.0F, 8.0F, 5.0F),
+                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.2094F));
+        rightLeg.addOrReplaceChild(
+                "right_tasset",
+                CubeListBuilder.create().texOffs(25, 9).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 1.0F),
+                PartPose.offsetAndRotation(-1.55F, 2.95F, -2.5F, -0.1745F, 0.0F, 0.0349F));
+        rightLeg.addOrReplaceChild(
+                "right_tasset_2",
+                CubeListBuilder.create().texOffs(25, 9).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 1.0F),
+                PartPose.offsetAndRotation(-1.62F, 4.95F, -2.5F, -0.1745F, 0.0F, 0.0349F));
+        rightLeg.addOrReplaceChild(
+                "right_tasset_3",
+                CubeListBuilder.create().texOffs(25, 9).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 1.0F),
+                PartPose.offsetAndRotation(-1.69F, 6.95F, -2.5F, -0.1745F, 0.0F, 0.0349F));
+        leftLeg.addOrReplaceChild(
+                "left_cloak",
+                CubeListBuilder.create()
+                        .texOffs(105, 32)
+                        .mirror()
+                        .addBox(-3.0F, 1.0F, -2.5F, 5.0F, 8.0F, 5.0F)
+                        .mirror(false),
+                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, -0.2094F));
+        leftLeg.addOrReplaceChild(
+                "left_tasset",
+                CubeListBuilder.create().texOffs(25, 12).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 1.0F),
+                PartPose.offsetAndRotation(1.6F, 2.95F, -2.5F, -0.1745F, 0.0F, -0.0349F));
+        leftLeg.addOrReplaceChild(
+                "left_tasset_2",
+                CubeListBuilder.create().texOffs(25, 12).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 1.0F),
+                PartPose.offsetAndRotation(1.67F, 4.94F, -2.5F, -0.1745F, 0.0F, -0.0349F));
+        leftLeg.addOrReplaceChild(
+                "left_tasset_3",
+                CubeListBuilder.create().texOffs(25, 12).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 1.0F),
+                PartPose.offsetAndRotation(1.74F, 6.94F, -2.5F, -0.1745F, 0.0F, -0.0349F));
         return LayerDefinition.create(mesh, TEXTURE_WIDTH, TEXTURE_HEIGHT);
     }
 
     private static MeshDefinition createMesh() {
         MeshDefinition mesh = KnightArmorModel.emptyMesh();
-        PartDefinition torso = mesh.getRoot().getChild("body");
-        for (String side : SIDES) {
-            String tail = "tail_" + side;
-            PartDefinition upper = KnightArmorModel.emptyChild(torso, tail + "_upper");
-            KnightArmorModel.emptyChild(upper, tail + "_lower");
-        }
+        PartDefinition body = mesh.getRoot().getChild("body");
+        KnightArmorModel.emptyChild(KnightArmorModel.emptyChild(body, "front"), "front_end");
+        KnightArmorModel.emptyChild(KnightArmorModel.emptyChild(body, "back"), "back_end");
         return mesh;
     }
 }

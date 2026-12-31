@@ -1,8 +1,10 @@
 package com.leclowndu93150.thaumaturge.client.render.blockentity;
 
 import com.leclowndu93150.thaumaturge.TTIds;
+import com.leclowndu93150.thaumaturge.content.eldritch.altar.AltarEyes;
 import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
 import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
@@ -45,6 +47,7 @@ public final class TTBlockEntityRenderers {
         event.registerBlockEntityRenderer(TTBlockEntities.TUBE_VALVE.get(), TubeValveRenderer::new);
         event.registerBlockEntityRenderer(TTBlockEntities.ELDRITCH_OBELISK.get(), EldritchObeliskRenderer::new);
         event.registerBlockEntityRenderer(TTBlockEntities.RESEARCH_TABLE.get(), ResearchTableRenderer::new);
+        event.registerBlockEntityRenderer(BlockEntityType.LECTERN, ThaumonomiconLecternRenderer::new);
         event.registerBlockEntityRenderer(TTBlockEntities.ARCANE_WORKBENCH.get(), WorkbenchWandDisplayRenderer::new);
         event.registerBlockEntityRenderer(TTBlockEntities.DECONSTRUCTION_TABLE.get(), DeconstructionTableRenderer::new);
         event.registerBlockEntityRenderer(
@@ -54,7 +57,7 @@ public final class TTBlockEntityRenderers {
                         EldritchObeliskRenderer.CAP_MODEL,
                         EldritchCapRenderer.CAP_TEXTURE,
                         EldritchCapRenderer.CAP_TEXTURE_OUTER,
-                        cap -> 0));
+                        cap -> AltarEyes.NONE));
         event.registerBlockEntityRenderer(TTBlockEntities.ELDRITCH_PORTAL.get(), EldritchPortalRenderer::new);
         event.registerBlockEntityRenderer(TTBlockEntities.ELDRITCH_ALTAR.get(), EldritchAltarRenderer::new);
         event.registerBlockEntityRenderer(TTBlockEntities.ELDRITCH_NOTHING.get(), EldritchNothingRenderer::new);

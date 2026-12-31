@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.client.render.GuiBlend;
 import com.leclowndu93150.thaumaturge.client.screen.TTScreenTextures;
 import com.leclowndu93150.thaumaturge.client.screen.casters.SpellPartIcons;
+import com.leclowndu93150.thaumaturge.platform.world.ItemStacks;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
@@ -144,6 +145,10 @@ public final class EntryIconRenderer {
         }
     }
 
+    public static ItemStack itemStack(ResearchIcon icon) {
+        return ItemStacks.of(BuiltInRegistries.ITEM.get(icon.id()), 1, icon.components());
+    }
+
     public static Object resolveIcon(IResearchEntry entry, long ticks) {
         List<ResearchIcon> icons = entry.icons();
         if (!icons.isEmpty()) {
@@ -154,7 +159,7 @@ public final class EntryIconRenderer {
             if (icon.texture()) {
                 return icon.id();
             }
-            return new ItemStack(BuiltInRegistries.ITEM.get(icon.id()));
+            return itemStack(icon);
         }
         for (IResearchStage stage : entry.stages()) {
             for (List<ResearchRequirement> reqs : List.of(stage.obtain(), stage.craft())) {

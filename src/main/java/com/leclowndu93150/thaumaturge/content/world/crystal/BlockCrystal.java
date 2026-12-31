@@ -2,12 +2,14 @@ package com.leclowndu93150.thaumaturge.content.world.crystal;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aura.AuraHelper;
+import com.leclowndu93150.thaumaturge.client.render.crystal.CrystalGlow;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -21,6 +23,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockCrystal extends Block {
+    private static final int NEIGHBOUR_GLOW = 11;
     private static final int MAX_SIZE = 3;
     private static final int MAX_GENERATION = 4;
 
@@ -266,5 +269,12 @@ public final class BlockCrystal extends Block {
         STARVED,
         RICH,
         MIDDLE
+    }
+
+    @Override
+    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+        int emitted = super.getLightEmission(state, level, pos);
+        boolean shading = level instanceof BlockAndTintGetter && !(level instanceof LevelAccessor);
+        return shading && CrystalGlow.blendsSmoothly() ? Math.max(NEIGHBOUR_GLOW, emitted) : emitted;
     }
 }

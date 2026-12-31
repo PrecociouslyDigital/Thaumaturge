@@ -187,7 +187,6 @@ public class BlockEntityInfernalFurnace extends AbstractSyncedBlockEntity {
                                     1.0F,
                                     true);
 
-                        // Remove after smelting
                         inventory.setStackInSlot(
                                 slot,
                                 inputStack.copyWithCount(
@@ -350,7 +349,6 @@ public class BlockEntityInfernalFurnace extends AbstractSyncedBlockEntity {
     }
 
     private Optional<Holder<Item>> getRandomBoundItem(InfernalBonus bonus) {
-
         if (level == null) return Optional.empty();
 
         Optional<Holder<Item>> optItem = Optional.empty();

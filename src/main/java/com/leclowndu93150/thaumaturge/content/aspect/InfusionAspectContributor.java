@@ -6,7 +6,6 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspectIndex;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspectRecipeContributor;
 import com.leclowndu93150.thaumaturge.content.infusion.InfusionRecipe;
 import com.leclowndu93150.thaumaturge.platform.crafting.RecipeHolder;
-import com.leclowndu93150.thaumaturge.platform.crafting.Recipes;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -26,8 +25,8 @@ public final class InfusionAspectContributor implements IAspectRecipeContributor
     @Override
     public void beginBuild(RecipeManager recipes, HolderLookup.Provider registries) {
         Map<Item, List<Candidate>> map = new HashMap<>();
-        for (RecipeHolder<?> holder : Recipes.getRecipes(recipes)) {
-            if (!(holder.value() instanceof InfusionRecipe infusion)) {
+        for (RecipeHolder<?> holder : AspectRecipes.usable(recipes)) {
+            if (!(holder.value() instanceof InfusionRecipe infusion) || infusion.patchesCatalyst()) {
                 continue;
             }
             ItemStack output = infusion.resultItem();
@@ -37,6 +36,9 @@ public final class InfusionAspectContributor implements IAspectRecipeContributor
             List<Ingredient> ingredients = new ArrayList<>(infusion.components().size() + 1);
             ingredients.add(infusion.catalyst());
             ingredients.addAll(infusion.components());
+            if (RecipeAspectDerivation.consumesItself(output.getItem(), ingredients)) {
+                continue;
+            }
             map.computeIfAbsent(output.getItem(), item -> new ArrayList<>())
                     .add(new Candidate(List.copyOf(ingredients), infusion.aspects(), output.getCount()));
         }

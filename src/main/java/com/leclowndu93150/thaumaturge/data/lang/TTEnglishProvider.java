@@ -100,6 +100,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("gui.thaumaturge.thaumonomicon.search", "Search");
         add("treePack.thaumaturge.name", "Thaumaturge");
         add("pack.thaumaturge.dynamic_trees", "Thaumaturge Dynamic Trees");
+        add("pack.thaumaturge.christmas", "Thaumaturge Christmas");
         add("gui.thaumaturge.thaumonomicon.search_more", "...too many results found. Refine your search");
         add("gui.thaumaturge.research_table.no_ink.0", "You have run out of ink!");
         add("gui.thaumaturge.research_table.no_ink.1", "Refill your scribing tools.");
@@ -107,6 +108,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("tooltip.thaumaturge.research.unknown_item", "Unknown item");
         add("gui.thaumaturge.thaumonomicon.warp_warning", " Warping level: %s");
         add("tooltip.thaumaturge.amount", "%s x%s");
+        add("tooltip.thaumaturge.aspect.meaning", "%s (%s)");
         add("tooltip.thaumaturge.amount_needed", "%s %s/%s");
         add("gui.thaumaturge.fraction", "%s/%s");
         add("gui.thaumaturge.percent", "%s%%");
@@ -315,6 +317,8 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("item.thaumaturge.chunk_mutton", "Mutton Nugget");
         add("item.thaumaturge.triple_meat_treat", "Triple Meat Treat");
         add("attributes.thaumaturge.vis_discount", "Vis Discount");
+        add("attributes.thaumaturge.spell_damage", "Spell Damage");
+        add("attributes.thaumaturge.spell_cooldown_reduction", "Spell Cooldown Reduction");
         add("subtitles.thaumaturge.jar", "Jar clinks");
         add("subtitles.thaumaturge.zap", "Magic crackles");
         add("subtitles.thaumaturge.creak", "Tube creaks");
@@ -544,6 +548,12 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("item.thaumaturge.fortress_helm.mask.0", "Grinning Devil");
         add("item.thaumaturge.fortress_helm.mask.1", "Angry Ghost");
         add("item.thaumaturge.fortress_helm.mask.2", "Sipping Fiend");
+        add("item.thaumaturge.fortress_helm.mask.3", "Greedy Piglin");
+        add("item.thaumaturge.fortress_helm.mask.4", "Weeping Ghast");
+        add("item.thaumaturge.fortress_helm.mask.5", "Hollow Wither");
+        add("item.thaumaturge.netherite_fortress_helm", "Netherite Fortress Helm");
+        add("item.thaumaturge.netherite_fortress_chest", "Netherite Fortress Cuirass");
+        add("item.thaumaturge.netherite_fortress_legs", "Netherite Fortress Thigh Guards");
         add("item.thaumaturge.void_robe_helm", "Void Thaumaturge Hood");
         add("item.thaumaturge.void_robe_chest", "Void Thaumaturge Robe");
         add("item.thaumaturge.void_robe_legs", "Void Thaumaturge Leggings");
@@ -710,6 +720,8 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("entity.thaumaturge.falling_taint", "Falling Taint");
         add("entity.thaumaturge.bottle_taint", "Bottle of Tainted Goo");
         add("item.thaumaturge.bottle_taint", "Bottle of Taint");
+        add("entity.thaumaturge.purifying_splash_potion", "Purifying Splash Potion");
+        add("item.thaumaturge.purifying_splash_potion", "Purifying Splash Potion");
         add("item.thaumaturge.tainted_goo", "Tainted Goo");
         add("item.thaumaturge.tainted_egg", "Tainted Egg");
         add("entity.thaumaturge.tainted_egg", "Tainted Egg");
@@ -1295,6 +1307,7 @@ public final class TTEnglishProvider extends LanguageProvider {
         add("enchantment.thaumaturge.essence", "Essence Harvester");
         add("enchantment.thaumaturge.lamplight", "Lamplighter");
         add("block.thaumaturge.effect_glimmer", "Glimmer");
+        add("block.thaumaturge.mage_light", "Mage Light");
     }
 
     private void langGolemancy() {
@@ -1842,8 +1855,8 @@ public final class TTEnglishProvider extends LanguageProvider {
         addJadeMode("focal_manipulators", "Focal Manipulators");
         addJadeMode("mirrors", "Magic Mirrors");
         addJadeMode("essentia_mirrors", "Essentia Mirrors");
-        add("config.jade.thaumaturge", "Thaumcraft");
-        add("config.jade.plugin_thaumaturge.display", "Thaumcraft Overlay Information");
+        add("config.jade.thaumaturge", "Thaumaturge");
+        add("config.jade.plugin_thaumaturge.display", "Thaumaturge Overlay Information");
         add("jade.thaumaturge.essentia.none", "Essentia: None");
         add("jade.thaumaturge.essentia.empty_capacity", "Essentia: Empty (0 / %s)");
         add("jade.thaumaturge.essentia.amount", "Essentia stored: %s / %s");

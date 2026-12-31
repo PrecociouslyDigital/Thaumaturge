@@ -500,8 +500,6 @@ public class BlockEntityNode extends AbstractSyncedBlockEntity implements IAspec
     }
 
     private void starve() {
-        // alternative behavior: preserve brightness under either stabilizer.
-        // if (lock > 0 && nodeModifier != NodeModifier.FADING) return;
         if (nodeModifier == NodeModifier.BRIGHT) {
             nodeModifier = null;
         } else if (nodeModifier == null) {
@@ -557,8 +555,6 @@ public class BlockEntityNode extends AbstractSyncedBlockEntity implements IAspec
                 } else {
                     aspects = reduce(aspects, entry.aspect(), aspects.amountOf(entry.aspect()));
                     aspectsBase = reduce(aspectsBase, entry.aspect(), remaining + 1);
-                    // matching guard: only unlocked nodes lose brightness as aspects decay.
-                    // if (lock == 0) {
                     if (random.nextInt(DECAY_MODIFIER_ODDS) == 0) {
                         if (nodeModifier == NodeModifier.BRIGHT) {
                             nodeModifier = null;
@@ -569,7 +565,6 @@ public class BlockEntityNode extends AbstractSyncedBlockEntity implements IAspec
                     if (nodeModifier == NodeModifier.PALE && random.nextInt(DECAY_FADE_ODDS) == 0) {
                         nodeModifier = NodeModifier.FADING;
                     }
-                    // }
                 }
                 nodeChange();
                 change = true;
@@ -775,9 +770,17 @@ public class BlockEntityNode extends AbstractSyncedBlockEntity implements IAspec
         NodeBiomeSpread.tick(serverLevel, this, pos, count);
     }
 
+    private void drinkWater(ServerLevel serverLevel, BlockPos pos) {
+        BlockState state = getBlockState();
+        if (state.is(TTBlocks.NODE.get()) && state.getValue(BlockNode.WATERLOGGED)) {
+            serverLevel.setBlock(pos, state.setValue(BlockNode.WATERLOGGED, false), Block.UPDATE_ALL);
+        }
+    }
+
     private boolean handleTypeBehavior(ServerLevel serverLevel, BlockPos pos) {
         RandomSource random = serverLevel.getRandom();
         if (nodeType == NodeType.HUNGRY) {
+            drinkWater(serverLevel, pos);
             hunger.tick(serverLevel, pos, count);
             if (ThaumaturgeCommonConfig.HUNGRY_NODE_EATS_BLOCKS.get() && NodeHunger.eatDue(count)) {
                 eatBlock(serverLevel, pos, random);

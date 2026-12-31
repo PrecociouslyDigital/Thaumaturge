@@ -51,4 +51,13 @@ public final class ItemStacks {
         patch.applyTo(stack);
         return stack;
     }
+
+    /** ItemStack.transmuteCopy from 1.21: a different item with the same tag. */
+    public static ItemStack transmuteCopy(ItemStack stack, ItemLike item, int count) {
+        ItemStack copy = new ItemStack(item, count);
+        if (stack.hasTag()) {
+            copy.setTag(stack.getTag().copy());
+        }
+        return copy;
+    }
 }

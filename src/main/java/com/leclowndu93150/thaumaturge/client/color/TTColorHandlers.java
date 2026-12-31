@@ -59,6 +59,10 @@ public final class TTColorHandlers {
         }
         event.register(constant(GREATWOOD_FOLIAGE_ARGB), TTItems.LEAVES_GREATWOOD.get());
         event.register(
+                constant(EssentiaPortBlockColors.IDLE_GLASS),
+                TTItems.ESSENTIA_INPUT.get(),
+                TTItems.ESSENTIA_OUTPUT.get());
+        event.register(
                 (stack, tintIndex) -> tintIndex == 0 ? 0xFF000000 | GrassColor.get(0.5D, 1.0D) : -1,
                 TTItems.GRASS_AMBIENT.get());
         event.register(dyed(CRYSTAL_AER_COLOR), TTItems.CRYSTAL_AER.get());
@@ -72,7 +76,10 @@ public final class TTColorHandlers {
                 trimmed(dyed(ROBES_UNDYED_ARGB), DYED_TRIM_LAYER),
                 TTItems.CLOTH_CHEST.get(),
                 TTItems.CLOTH_LEGS.get(),
-                TTItems.CLOTH_BOOTS.get());
+                TTItems.CLOTH_BOOTS.get(),
+                TTItems.VOID_ROBE_CHEST.get(),
+                TTItems.VOID_ROBE_LEGS.get());
+        event.register(trimmed(dyed(ROBES_UNDYED_ARGB), PLAIN_TRIM_LAYER), TTItems.VOID_ROBE_HELM.get());
         event.register(
                 trimmed((stack, tintIndex) -> UNTINTED, PLAIN_TRIM_LAYER),
                 TTItems.THAUMIUM_HELM.get(),
@@ -83,11 +90,6 @@ public final class TTColorHandlers {
                 TTItems.VOID_CHEST.get(),
                 TTItems.VOID_LEGS.get(),
                 TTItems.VOID_BOOTS.get());
-        event.register(
-                dyed(ROBES_UNDYED_ARGB),
-                TTItems.VOID_ROBE_HELM.get(),
-                TTItems.VOID_ROBE_CHEST.get(),
-                TTItems.VOID_ROBE_LEGS.get());
         ItemColor dyedCloth = dyedOverlay();
         for (Item item : CultistArmorDyeing.dyeableArmor()) {
             event.register(dyedCloth, item);

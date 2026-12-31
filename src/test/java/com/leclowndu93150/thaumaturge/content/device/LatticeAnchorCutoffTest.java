@@ -2,6 +2,7 @@ package com.leclowndu93150.thaumaturge.content.device;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
@@ -288,7 +289,7 @@ class LatticeAnchorCutoffTest {
         when(player.getAbilities()).thenReturn(new Abilities());
         ItemStack filter = new ItemStack(TTItems.FILTER.get(), 2);
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(BlockPos.ZERO), Direction.EAST, BlockPos.ZERO, false);
-        try (var aspects = mockStatic(Aspects.class);
+        try (var aspects = mockStatic(Aspects.class, CALLS_REAL_METHODS);
                 var drops = mockConstruction(ItemEntity.class, (drop, context) -> {
                     assertSame(level, context.arguments().get(0));
                     assertEquals(1.125, (double) context.arguments().get(1));

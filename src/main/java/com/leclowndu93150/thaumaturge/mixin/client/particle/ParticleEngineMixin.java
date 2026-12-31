@@ -54,7 +54,6 @@ public class ParticleEngineMixin {
             return;
         }
 
-        // Fabulous composites its particle target with alpha, which dims the world behind additive particles.
         RenderStateShards.PARTICLES_TARGET.clearRenderState();
         try {
             draw.call(layer, tesselator);

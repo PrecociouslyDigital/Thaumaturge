@@ -3,12 +3,14 @@ package com.leclowndu93150.thaumaturge.platform.tags;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
 /**
@@ -18,6 +20,13 @@ import net.minecraft.world.level.block.Block;
  */
 public final class ConventionTags {
     private ConventionTags() {}
+
+    public static final class Biomes {
+        public static final TagKey<Biome> NO_DEFAULT_MONSTERS =
+                TagKey.create(Registries.BIOME, new ResourceLocation("forge", "no_default_monsters"));
+
+        private Biomes() {}
+    }
 
     public static final class Items {
         public static final TagKey<Item> BUCKETS_EMPTY = tag("buckets/empty");

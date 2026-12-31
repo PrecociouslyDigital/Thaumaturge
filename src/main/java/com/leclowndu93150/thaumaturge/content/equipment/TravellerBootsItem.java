@@ -114,14 +114,11 @@ public final class TravellerBootsItem extends ArmorItem {
     }
 
     static boolean isActive(Player player, ItemStack boots) {
-        return RechargeAccess.storedVis(boots) > 0
-                && !player.getAbilities().flying
-                && !player.isFallFlying()
-                && !player.isShiftKeyDown();
+        return RechargeAccess.storedVis(boots) > 0 && !player.getAbilities().flying && !player.isFallFlying();
     }
 
     static boolean isStepActive(Player player, ItemStack boots) {
-        return isActive(player, boots);
+        return isActive(player, boots) && !player.isShiftKeyDown();
     }
 
     public static void clientMovementTick(Player player, ItemStack stack) {
